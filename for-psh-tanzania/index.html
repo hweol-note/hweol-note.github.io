@@ -321,6 +321,27 @@
   .foot-main{margin:0; font-family:var(--serif); font-size:13px; font-weight:700; color:var(--ink-2)}
   .foot-fine{margin:4px 0 0; font-size:11px; line-height:1.55; color:var(--ink-3)}
 
+  /* ---------- 감사 헌정 배지 (푸터) ---------- */
+  .dedication{
+    position:relative; overflow:hidden; max-width:560px; margin:0 auto; padding:24px 20px 20px;
+    border:1px solid var(--line); border-radius:22px;
+    background:
+      radial-gradient(320px 150px at 100% 0%, var(--gold-tint), transparent 70%),
+      linear-gradient(165deg, var(--card) 0%, var(--wine-soft) 100%);
+    box-shadow:var(--shadow-soft);
+  }
+  .dedication::before{
+    content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:58px; height:3px; border-radius:0 0 3px 3px;
+    background:linear-gradient(90deg, var(--gold), var(--wine));
+  }
+  .dedication-dove{display:block; font-size:23px; line-height:1; margin-bottom:12px}
+  .dedication-text{margin:0; font-family:var(--serif); font-size:14.5px; font-weight:600; line-height:1.82; letter-spacing:-.015em; color:var(--ink); word-break:keep-all}
+  .dedication-sign{margin:14px 0 0; font-family:var(--sans); font-size:13px; font-weight:800; letter-spacing:.01em; color:var(--wine-deep)}
+  .dedication-sign::before{content:"— "; color:var(--gold)}
+  .dedication-sign::after{content:" —"; color:var(--gold)}
+  .dedication + .foot-fine{margin-top:12px}
+
   /* ---------- 토스트 ---------- */
   .toast{
     position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(8px);
@@ -1011,7 +1032,11 @@
   </main>
 
   <footer class="foot">
-    <p class="foot-main">탄자니아로 가는 빛의 동행 · 응원하는 제자 올림</p>
+    <div class="dedication">
+      <span class="dedication-dove" aria-hidden="true">🕊️</span>
+      <p class="dedication-text">비록 몸은 멀리 떨어져 있어도, 탄자니아 선교의 모든 발걸음 위에 기도와 마음으로 늘 함께 동행하겠습니다. 주님의 평강과 은혜가 가득하시기를 두 손 모아 축복합니다.</p>
+      <p class="dedication-sign">기도로 동행하는 제자 올림</p>
+    </div>
     <p class="foot-fine">성경 본문: 개역개정 © 대한성서공회 · 긴급 연락처·안전 정보: 외교부 · 주탄자니아 대한민국 대사관 안내(2026.10.)</p>
   </footer>
 </div>
@@ -1542,7 +1567,7 @@
     ctx.fillText("탄자니아로 가는 빛의 동행", 540, 1238);
     ctx.fillStyle = "#75675B";
     ctx.font = '600 22px Pretendard, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText("1월 탄자니아 선교 · 응원하는 제자", 540, 1272);
+    ctx.fillText("1월 탄자니아 선교 · 기도로 동행하는 제자", 540, 1272);
     return c;
   }
   function saveCanvasPng(canvas, filename, done) {
