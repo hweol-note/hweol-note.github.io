@@ -1,5 +1,5 @@
-/* 탄자니아로 가는 빛의 동행 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "tanzania-companion-v4";
+/* 탄자니아에 심는 빛 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
+const CACHE_NAME = "tanzania-companion-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
