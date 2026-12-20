@@ -1,5 +1,5 @@
 /* 짝꿍의 오늘의 외조 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "psh-mate-v3";
+const CACHE_NAME = "psh-mate-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
