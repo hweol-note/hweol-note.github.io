@@ -1,5 +1,5 @@
 /* 탄자니아에 심는 빛 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "tanzania-companion-v5";
+const CACHE_NAME = "tanzania-companion-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
