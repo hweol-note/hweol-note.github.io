@@ -1,0 +1,26 @@
+{
+  "name": "탄자니아로 가는 빛의 동행",
+  "short_name": "선교 동행",
+  "description": "1월 탄자니아 선교 · 말씀과 감사의 기록 — 오프라인 포켓 동행 앱",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

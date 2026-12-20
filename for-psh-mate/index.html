@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F0E3" id="themeMeta">
+<meta name="description" content="바쁜 아내를 위한 10초 외조 미션과 칭찬 포토카드. 훨훨쌤 어록 12문장과 함께.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="짝꿍의 오늘의 외조">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>짝꿍의 오늘의 외조</title>
+<style>
+/* 짝꿍의 오늘의 외조 — look notes
+   이 페이지가 휴대폰 밖에서 물건이라면 무엇일까, 세 가지:
+   1) 부엌 카운터의 월넛 쟁반 위, 와인색 리본으로 묶인 아이보리 레터프레스 카드 더미와 커피잔 자국.
+   2) 카페 단골 적립 카드 — 크림색 종이에 네이비 잉크, 도장 열 칸.
+   3) 놋쇠 초인종 — 누르면 누군가 달려온다.
+   고른 것: 1) 쟁반 위의 레터프레스 카드. 바탕은 종이의 색(#F6F0E3) 그대로이고, 그 위의 모든 것은
+   인쇄물처럼 놓인다. 잉크는 네이비(#22304A), 리본과 도장은 와인(#7B2E3C), 나무와 커피는 월넛 브라운(#6B4E37).
+   재료는 종이·잉크·도장·리본뿐 — 카드는 헤어라인 테두리와 살짝 눌린 그림자로 종이 두께를 내고,
+   손으로 쓴 한 줄은 가을 잉크(Gaegu)로만 쓴다. 불을 낮추면(dark) 같은 책상에 스탠드만 켠 색이 된다.
+*/
+:root{
+  --paper:#F6F0E3;
+  --paper-2:#FBF7EE;
+  --paper-3:#F1E9D9;
+  --ink:#22304A;
+  --ink-soft:#5D5445;
+  --ink-faint:#8A7E6B;
+  --wine:#7B2E3C;
+  --wine-deep:#64222E;
+  --brown:#6B4E37;
+  --line:#DCCFB7;
+  --line-strong:#C3B191;
+  --btn-bg:#7B2E3C;
+  --btn-fg:#FCF7EC;
+  --ghost-line:#B9A78A;
+  --shadow:0 1px 1px rgba(74,56,34,.05), 0 14px 30px -24px rgba(74,56,34,.55);
+  --shadow-lift:0 2px 3px rgba(74,56,34,.08), 0 18px 40px -26px rgba(74,56,34,.6);
+  --radius:12px;
+}
+html[data-theme="dark"]{
+  --paper:#1A1613;
+  --paper-2:#231E19;
+  --paper-3:#2A231D;
+  --ink:#F2E9D8;
+  --ink-soft:#C0B19C;
+  --ink-faint:#9B8D7A;
+  --wine:#D48F9C;
+  --wine-deep:#B9707E;
+  --brown:#C7A483;
+  --line:#3B332A;
+  --line-strong:#51463A;
+  --btn-bg:#8E3A49;
+  --btn-fg:#FBF0E7;
+  --ghost-line:#5A4E41;
+  --shadow:0 1px 1px rgba(0,0,0,.3), 0 16px 32px -24px rgba(0,0,0,.85);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.35), 0 20px 44px -26px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; min-height:100%}
+html{
+  background:
+    radial-gradient(1100px 720px at 12% -12%, rgba(255,253,246,.75), transparent 62%),
+    radial-gradient(880px 620px at 104% -6%, rgba(186,152,108,.14), transparent 58%),
+    var(--paper);
+}
+html[data-theme="dark"]{
+  background:
+    radial-gradient(1000px 680px at 10% -10%, rgba(120,92,60,.16), transparent 62%),
+    radial-gradient(820px 560px at 104% 0%, rgba(123,46,60,.14), transparent 58%),
+    var(--paper);
+}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  color:var(--ink);
+  background:transparent;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,canvas{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:Hahmlet, serif;font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--wine); outline-offset:3px; border-radius:6px}
+
+.wrap{
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  padding:22px 20px calc(46px + env(safe-area-inset-bottom));
+}
+
+/* ── 머리 ───────────────────────────── */
+.masthead{position:relative; padding:6px 0 16px; text-align:center}
+.to{
+  font-family:Gaegu, "Nanum Pen", cursive;
+  font-size:17px;
+  color:var(--brown);
+  letter-spacing:.01em;
+  margin-bottom:6px;
+}
+.masthead h1{
+  font-size:clamp(26px, 7.4vw, 34px);
+  line-height:1.22;
+  color:var(--ink);
+}
+.masthead h1 em{font-style:normal;color:var(--wine)}
+.tagline{
+  margin-top:8px;
+  font-size:14px;
+  color:var(--ink-soft);
+  letter-spacing:.01em;
+}
+.rule{
+  margin:16px auto 0;
+  height:6px;
+  max-width:260px;
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);
+}
+.theme{
+  position:absolute; top:0; right:0;
+  width:44px; height:44px;
+  display:grid; place-items:center;
+  font-size:18px;
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:50%;
+  cursor:pointer;
+  transition:background .15s, border-color .15s;
+}
+.theme:hover{background:var(--paper-2); border-color:var(--line-strong)}
+.theme:active{transform:scale(.95)}
+
+/* ── 탭 ─────────────────────────────── */
+.tabs{
+  position:sticky; top:0; z-index:20;
+  display:flex; gap:6px;
+  margin:0 -20px 18px;
+  padding:10px 16px calc(10px + 0px);
+  background:var(--paper);
+  box-shadow:0 12px 16px -18px rgba(74,56,34,.55);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 0 auto;
+  min-height:44px;
+  padding:9px 13px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  font-size:13.5px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:var(--ink-soft);
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-bottom-width:3px;
+  border-radius:9px 9px 4px 4px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:color .15s, border-color .15s, background .15s, transform .12s;
+}
+.tab:hover{color:var(--ink); border-color:var(--line-strong)}
+.tab:active{transform:translateY(1px)}
+.tab.is-on{
+  color:var(--wine);
+  background:var(--paper-3);
+  border-color:var(--line-strong);
+  border-bottom-color:var(--wine);
+}
+html[data-theme="dark"] .tab.is-on{background:#2F2721;color:var(--wine)}
+
+/* ── 공통 조각 ───────────────────────── */
+.panel{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+.btn{
+  min-height:46px;
+  padding:11px 18px;
+  border-radius:9px;
+  border:1px solid transparent;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  transition:transform .12s, filter .15s, background .15s, border-color .15s;
+}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn-primary{background:var(--btn-bg); color:var(--btn-fg); box-shadow:0 8px 18px -12px rgba(123,46,60,.9)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent; color:var(--ink); border-color:var(--ghost-line)}
+.btn-ghost:hover{background:var(--paper-2)}
+.linkbtn{
+  background:none; border:0; padding:6px 2px;
+  font-size:12.5px; color:var(--ink-faint); text-decoration:underline; text-underline-offset:3px;
+  cursor:pointer; min-height:34px;
+}
+.linkbtn:hover{color:var(--wine)}
+.hint{font-size:12.5px; color:var(--ink-faint); line-height:1.5}
+
+/* ── 미션 슬립 ──────────────────────── */
+.slip{
+  position:relative;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px 18px 18px;
+  overflow:hidden;
+}
+.slip::before,.slip::after{
+  content:""; position:absolute; left:0; right:0; height:1px;
+  background:repeating-linear-gradient(90deg, var(--line-strong) 0 5px, transparent 5px 10px);
+  opacity:.7;
+}
+.slip::before{top:9px}
+.slip::after{bottom:9px}
+.slip.flip{animation:flip .42s ease-out}
+@keyframes flip{
+  0%{transform:rotateX(0) scale(1); opacity:1}
+  45%{transform:rotateX(72deg) scale(.985); opacity:.35}
+  100%{transform:rotateX(0) scale(1); opacity:1}
+}
+.slip-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+.slip-label{
+  font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-faint); font-weight:600; padding-top:6px;
+}
+.slip-no{
+  display:block; margin-top:4px;
+  font-family:JetBrains Mono, ui-monospace, monospace;
+  font-size:12px; color:var(--wine); letter-spacing:.06em;
+}
+.stamp{
+  flex:0 0 auto;
+  width:68px; height:68px;
+  border:3px double var(--wine);
+  border-radius:50%;
+  display:grid; place-items:center;
+  text-align:center;
+  font-family:Gaegu, cursive;
+  font-size:14.5px; line-height:1.05;
+  color:var(--wine);
+  transform:rotate(-12deg) scale(0);
+  opacity:0;
+  pointer-events:none;
+}
+.stamp span{border-top:0}
+.stamp.on{animation:stampIn .55s cubic-bezier(.2,1.5,.45,1) forwards}
+@keyframes stampIn{
+  0%{transform:rotate(-24deg) scale(1.9); opacity:0}
+  55%{transform:rotate(-10deg) scale(.94); opacity:.95}
+  100%{transform:rotate(-12deg) scale(1); opacity:.88}
+}
+.mission-text{
+  font-family:Hahmlet, serif;
+  font-size:clamp(21px, 5.6vw, 26px);
+  line-height:1.48;
+  letter-spacing:-.015em;
+  color:var(--ink);
+  margin:6px 0 18px;
+  min-height:2.9em;
+  word-break:keep-all;
+}
+.slip-actions{display:flex; flex-wrap:wrap; gap:10px}
+.slip-actions .btn{flex:1 1 auto}
+.slip-note{
+  margin-top:12px;
+  font-size:12.5px;
+  color:var(--ink-faint);
+  min-height:1.2em;
+}
+
+/* ── 도장 카드 ──────────────────────── */
+.stampcard{
+  margin-top:18px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px 18px 14px;
+}
+.stampcard-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:12px}
+.stampcard-head h2{font-size:17px; letter-spacing:-.01em}
+.stamp-total{
+  font-family:JetBrains Mono, ui-monospace, monospace;
+  font-size:12.5px; color:var(--wine);
+  border:1px solid var(--line-strong);
+  border-radius:999px; padding:3px 10px;
+}
+.dots{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:9px; max-width:352px}
+.dot{
+  aspect-ratio:1/1;
+  border:1px dashed var(--line-strong);
+  border-radius:50%;
+  display:grid; place-items:center;
+  color:transparent;
+}
+.dot i{
+  font-style:normal;
+  font-family:Gaegu, cursive;
+  font-size:13px;
+  transform:rotate(-9deg);
+  opacity:0;
+}
+.dot.on{
+  border:2px solid var(--wine);
+  background:radial-gradient(circle at 35% 30%, rgba(123,46,60,.13), rgba(123,46,60,.05));
+  color:var(--wine);
+  animation:pop .32s ease-out;
+}
+.dot.on i{opacity:.95}
+@keyframes pop{from{transform:scale(.6); opacity:.4} to{transform:scale(1); opacity:1}}
+.stampcard-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px}
+.tier{font-size:13px; color:var(--ink-soft)}
+.tier b{color:var(--wine); font-weight:600}
+
+/* ── 새 외조 미션 ───────────────────── */
+.minecard{
+  margin-top:18px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px 18px 16px;
+}
+.minecard-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:12px}
+.minecard-head h2{font-size:17px; letter-spacing:-.01em}
+.mine-count{
+  font-family:JetBrains Mono, ui-monospace, monospace;
+  font-size:12px; color:var(--wine);
+  border:1px solid var(--line-strong);
+  border-radius:999px; padding:3px 10px;
+  white-space:nowrap;
+}
+.mineform-row{display:flex; gap:8px; align-items:stretch}
+#mineInput{
+  flex:1 1 auto; min-width:0; min-height:46px;
+  padding:11px 13px;
+  font-family:Pretendard, sans-serif;
+  font-size:15px; line-height:1.4;
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:9px;
+}
+#mineInput::placeholder{color:var(--ink-faint)}
+#mineInput:focus{outline:2px solid var(--wine); outline-offset:1px; border-color:var(--wine)}
+.mineform-row .btn{flex:0 0 auto; min-width:80px}
+.minehint{margin-top:9px; min-height:1.2em; word-break:keep-all}
+.minehint.good{color:var(--wine); font-weight:600}
+.minehint.warn{color:var(--wine-deep); font-weight:600}
+html[data-theme="dark"] .minehint.warn{color:var(--wine)}
+.minelist{list-style:none; padding:0; margin:12px 0 0; display:grid; gap:8px}
+.minelist li{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px;
+  background:var(--paper);
+  border:1px dashed var(--line-strong);
+  border-radius:9px;
+}
+.minelist .mt{
+  flex:1 1 auto; min-width:0;
+  font-size:14px; line-height:1.45;
+  color:var(--ink);
+  word-break:keep-all;
+}
+.delbtn{
+  flex:0 0 auto; min-height:44px; padding:8px 13px;
+  border:1px solid var(--line-strong); border-radius:999px;
+  background:transparent; color:var(--ink-soft);
+  font-size:12.5px; font-weight:600;
+  cursor:pointer; white-space:nowrap;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.delbtn:hover{border-color:var(--wine); color:var(--wine)}
+.delbtn.armed{background:var(--wine); color:var(--btn-fg); border-color:var(--wine)}
+.delbtn.armed:hover{filter:brightness(1.06); color:var(--btn-fg)}
+.mineempty{
+  display:none; margin-top:12px;
+  font-size:12.5px; color:var(--ink-faint); line-height:1.5;
+}
+.mineempty.on{display:block}
+
+/* ── 어록 ───────────────────────────── */
+.panel-head h2{font-size:21px; line-height:1.3}
+.panel-head .sub{margin-top:6px; font-size:13.5px; color:var(--ink-soft); word-break:keep-all}
+.toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:14px 0 14px}
+.toolbar .btn{padding:9px 14px; min-height:44px; font-size:13.5px}
+.chip{
+  min-height:44px; padding:9px 14px;
+  border:1px solid var(--line-strong); border-radius:999px;
+  background:transparent; color:var(--ink-soft);
+  font-size:13.5px; font-weight:600; cursor:pointer;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.chip[aria-pressed="true"]{background:var(--wine); color:var(--btn-fg); border-color:var(--wine)}
+.chip-count{font-family:JetBrains Mono, monospace; font-size:12px; color:var(--ink-faint); margin-left:auto}
+.quotes{list-style:none; padding:0; margin:0; display:grid; gap:12px}
+.quote{
+  position:relative;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px 16px 14px;
+  scroll-margin-top:78px;
+  transition:box-shadow .2s, border-color .2s, transform .2s;
+}
+.quote.picked{border-color:var(--wine); box-shadow:var(--shadow-lift); transform:translateY(-1px)}
+.qno{
+  font-family:JetBrains Mono, ui-monospace, monospace;
+  font-size:11.5px; letter-spacing:.08em; color:var(--wine);
+}
+.qtext{
+  font-family:Hahmlet, serif;
+  font-size:16.5px;
+  line-height:1.62;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  margin:8px 0 10px;
+  padding-right:34px;
+  word-break:keep-all;
+}
+.qsrc{font-size:11.5px; color:var(--ink-faint); letter-spacing:.01em}
+.qnote{
+  margin-top:11px;
+  padding-top:10px;
+  border-top:1px dashed var(--line-strong);
+  font-family:Gaegu, "Nanum Pen", cursive;
+  font-size:16px;
+  line-height:1.5;
+  color:var(--ink-soft);
+  word-break:keep-all;
+}
+.qnote b{font-weight:400; color:var(--wine)}
+.heart{
+  position:absolute; top:8px; right:8px;
+  width:44px; height:44px;
+  display:grid; place-items:center;
+  font-size:19px; line-height:1;
+  background:transparent; border:0; border-radius:50%;
+  color:var(--ink-faint); cursor:pointer;
+  transition:transform .15s, color .15s, background .15s;
+}
+.heart:hover{background:var(--paper-3)}
+.heart:active{transform:scale(.9)}
+.heart[aria-pressed="true"]{color:var(--wine)}
+.heart[aria-pressed="true"]{animation:heartPop .32s ease-out}
+@keyframes heartPop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+.quotes.filtering .quote:not(.is-fav){display:none}
+.empty{
+  display:none;
+  padding:26px 18px;
+  text-align:center;
+  font-size:14px; color:var(--ink-soft);
+  border:1px dashed var(--line-strong);
+  border-radius:var(--radius);
+}
+.empty.on{display:block}
+
+/* ── 포토카드 ───────────────────────── */
+.cardwrap{display:grid; gap:20px}
+.preview{
+  background:var(--paper-3);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow);
+}
+#cardCanvas{width:100%; height:auto; border-radius:6px; box-shadow:0 10px 24px -18px rgba(74,56,34,.8)}
+.cardform .panel-head{margin-bottom:16px}
+.field{display:block; margin-bottom:18px}
+.label{
+  display:block;
+  font-size:12.5px; font-weight:600; letter-spacing:.04em;
+  color:var(--ink-soft); margin-bottom:8px;
+}
+.stickers{display:flex; flex-wrap:wrap; gap:8px}
+.sticker{
+  min-height:44px;
+  padding:10px 15px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:var(--paper-2);
+  color:var(--ink-soft);
+  font-size:14px; font-weight:600;
+  cursor:pointer;
+  transition:background .15s, color .15s, border-color .15s, transform .12s;
+}
+.sticker:hover{border-color:var(--wine); color:var(--wine)}
+.sticker:active{transform:scale(.98)}
+.sticker.is-on{background:var(--wine); color:var(--btn-fg); border-color:var(--wine)}
+textarea#msg{
+  width:100%;
+  min-height:96px;
+  resize:vertical;
+  padding:13px 14px;
+  font-family:Pretendard, sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink);
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:10px;
+}
+textarea#msg::placeholder{color:var(--ink-faint)}
+textarea#msg:focus{outline:2px solid var(--wine); outline-offset:1px; border-color:var(--wine)}
+.msgfoot{display:flex; justify-content:flex-end; margin-top:6px}
+#msgLen{font-family:JetBrains Mono, monospace; font-size:12px; color:var(--ink-faint)}
+.save{width:100%; margin-top:4px}
+.save.shake{animation:shake .4s ease-in-out}
+@keyframes shake{0%,100%{transform:translateX(0)}22%{transform:translateX(-5px)}44%{transform:translateX(5px)}66%{transform:translateX(-3px)}88%{transform:translateX(3px)}}
+.savehint{margin-top:10px; text-align:center}
+.savehint.good{color:var(--wine)}
+
+/* ── 바닥 ───────────────────────────── */
+.foot{
+  margin-top:30px; padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:11.5px;
+  line-height:1.7;
+  color:var(--ink-faint);
+  text-align:center;
+  word-break:keep-all;
+}
+.foot b{font-weight:600; color:var(--ink-soft)}
+
+/* ── 넓은 화면 ──────────────────────── */
+@media (min-width:900px){
+  .wrap{max-width:1080px; padding:34px 40px 70px}
+  .masthead{text-align:left; padding-right:64px}
+  .masthead h1{font-size:38px}
+  .rule{margin-left:0; max-width:320px}
+  .tabs{margin:0 0 24px; padding:12px 0; background:transparent; backdrop-filter:none; border-bottom:1px solid var(--line)}
+  .tab{flex:0 0 auto; padding:9px 22px; font-size:14.5px}
+  .mission-row{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:20px; align-items:start}
+  .mission-text{font-size:27px; min-height:2.8em}
+  .dots{grid-template-columns:repeat(10, minmax(0,1fr)); gap:7px; max-width:none}
+  .dot i{font-size:10px}
+  .mineform-row{max-width:620px}
+  .quotes{grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px}
+  .qtext{font-size:17px}
+  .cardwrap{grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:34px; align-items:start}
+  .preview{padding:16px}
+}
+@media (min-width:1200px){
+  .wrap{max-width:1160px}
+  .masthead h1{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+}
+
+  /* ---------- PWA 설치 안내 배너 ---------- */
+  .pwa-banner{
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr) 44px;
+    column-gap:10px; row-gap:8px;
+    align-items:center;
+    margin:0 0 16px;
+    padding:12px 10px 12px 14px;
+    background:var(--paper-2);
+    border:1px solid var(--line-strong);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    color:var(--ink);
+  }
+  .pwa-banner[hidden]{display:none !important}
+  .pwa-banner-icon{grid-column:1; grid-row:1; width:44px; height:44px; border-radius:12px; box-shadow:0 3px 10px rgba(60,32,24,.16); flex:none}
+  .pwa-banner-text{grid-column:2; grid-row:1; min-width:0}
+  .pwa-banner-title{margin:0 0 3px; font-family:Hahmlet, serif; font-size:14.5px; font-weight:800; line-height:1.35; color:var(--ink); letter-spacing:-.01em}
+  .pwa-banner-desc{margin:0; font-family:Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; font-size:12.5px; line-height:1.55; color:var(--ink-soft); word-break:keep-all}
+  .pwa-banner-desc[hidden]{display:none !important}
+  .pwa-banner-desc b{font-weight:800; color:var(--wine-deep); white-space:nowrap}
+  .pwa-banner-desc svg{width:15px; height:15px; display:inline-block; vertical-align:-2px; margin:0 1px}
+  .pwa-banner-close{
+    grid-column:3; grid-row:1; justify-self:end;
+    width:44px; height:44px; display:grid; place-items:center;
+    border:0; border-radius:50%; background:transparent; color:var(--ink-faint);
+    font-size:17px; line-height:1; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s ease, color .15s ease;
+  }
+  .pwa-banner-close:hover{background:rgba(123,46,60,.08); color:var(--ink)}
+  .pwa-banner-close:active{transform:scale(.92)}
+  .pwa-banner-install{
+    grid-column:1 / -1; grid-row:2; width:100%;
+    min-height:44px; padding:0 18px;
+    border:0; border-radius:999px;
+    background:var(--wine); color:var(--btn-fg);
+    font-family:Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; font-size:13.5px; font-weight:800; letter-spacing:-.01em;
+    box-shadow:0 8px 18px rgba(100,34,46,.22);
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease, filter .15s ease;
+  }
+  .pwa-banner-install[hidden]{display:none !important}
+  .pwa-banner-install:active{transform:scale(.98)}
+  .pwa-banner-close:focus-visible, .pwa-banner-install:focus-visible{outline:2.5px solid var(--wine); outline-offset:2px}
+  @media (min-width:640px){
+    .pwa-banner{grid-template-columns:44px minmax(0,1fr) auto 44px; row-gap:0; padding:12px 12px 12px 14px}
+    .pwa-banner-install{grid-column:3; grid-row:1; width:auto; white-space:nowrap; padding:0 20px}
+    .pwa-banner-close{grid-column:4}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <button class="theme" id="themeBtn" type="button" aria-label="어둡게 보기">🌙</button>
+    <p class="to">훨훨쌤의 짝꿍에게</p>
+    <h1>짝꿍의 <em>오늘의 외조</em></h1>
+    <p class="tagline">하루 한 줄, 10초면 충분한 외조</p>
+    <div class="rule" aria-hidden="true"></div>
+  </header>
+
+  <aside class="pwa-banner" id="pwaInstallBanner" aria-label="홈 화면 앱 설치 안내" hidden>
+    <img class="pwa-banner-icon" src="./icon-192.png" alt="" width="44" height="44">
+    <div class="pwa-banner-text">
+      <p class="pwa-banner-title">홈 화면에 외조 앱 설치하기</p>
+      <p class="pwa-banner-desc" data-pwa-desc="default">브라우저 메뉴에서 ‘앱으로 설치’ 또는 ‘홈 화면에 추가’를 누르면 앱처럼 열려요.</p>
+      <p class="pwa-banner-desc" data-pwa-desc="ios" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사파리 하단 <b>[공유]</b> 버튼 → <b>[홈 화면에 추가]</b>를 누르면 앱처럼 실행돼요</p>
+    </div>
+    <button type="button" class="pwa-banner-install" id="pwaInstallBtn" hidden>앱으로 설치하기</button>
+    <button type="button" class="pwa-banner-close" id="pwaInstallClose" aria-label="설치 안내 닫기">✕</button>
+  </aside>
+
+<script>
+/* PWA: 서비스 워커 등록 + 홈 화면 설치 안내 배너 */
+(function () {
+  "use strict";
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function (err) {
+        console.warn("서비스 워커 등록 실패", err);
+      });
+    });
+  }
+
+  var banner = document.getElementById("pwaInstallBanner");
+  if (!banner) return;
+
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+                   window.navigator.standalone === true;
+  if (standalone) return;
+
+  var KEY = "psh.pwa.install.dismissedAt";
+  var HIDE_DAYS = 14;
+  try {
+    var dismissedAt = parseInt(localStorage.getItem(KEY) || "0", 10);
+    if (dismissedAt && (Date.now() - dismissedAt) < HIDE_DAYS * 24 * 60 * 60 * 1000) return;
+  } catch (e) {}
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isSafari = isIOS && /Safari/.test(ua) &&
+                 !/CriOS|FxiOS|EdgiOS|OPiOS|KAKAOTALK|NAVER|DaumApps/i.test(ua);
+
+  var descDefault = banner.querySelector('[data-pwa-desc="default"]');
+  var descIOS = banner.querySelector('[data-pwa-desc="ios"]');
+  var installBtn = document.getElementById("pwaInstallBtn");
+  var closeBtn = document.getElementById("pwaInstallClose");
+
+  if (isSafari) {
+    if (descDefault) descDefault.hidden = true;
+    if (descIOS) descIOS.hidden = false;
+  }
+  banner.hidden = false;
+
+  function dismiss() {
+    banner.hidden = true;
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  }
+  if (closeBtn) closeBtn.addEventListener("click", dismiss);
+
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (isSafari) return;
+    if (descDefault) descDefault.textContent = "이제 아래 버튼으로 홈 화면에 앱을 바로 설치할 수 있어요.";
+    if (installBtn) installBtn.hidden = false;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", function () {
+      if (!deferredPrompt) return;
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      installBtn.hidden = true;
+      p.prompt();
+      if (p.userChoice && p.userChoice.then) {
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") dismiss();
+        }).catch(function () {});
+      }
+    });
+  }
+
+  window.addEventListener("appinstalled", dismiss);
+})();
+</script>
+
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button class="tab is-on" id="tab-missions" role="tab" aria-selected="true" aria-controls="panel-missions" data-panel="panel-missions" type="button">🎲 외조 미션</button>
+    <button class="tab" id="tab-quotes" role="tab" aria-selected="false" aria-controls="panel-quotes" data-panel="panel-quotes" tabindex="-1" type="button">✨ 빛나는 말 12</button>
+    <button class="tab" id="tab-card" role="tab" aria-selected="false" aria-controls="panel-card" data-panel="panel-card" tabindex="-1" type="button">💌 칭찬 포토카드</button>
+  </nav>
+
+  <main>
+
+    <!-- ══ 1. 미션 ══ -->
+    <section class="panel" id="panel-missions" role="tabpanel" aria-labelledby="tab-missions">
+      <div class="mission-row">
+        <div class="slip" id="slip">
+          <div class="slip-top">
+            <div>
+              <span class="slip-label">Today&rsquo;s Mission</span>
+              <span class="slip-no" id="missionNo">No. —</span>
+            </div>
+            <div class="stamp" id="stampMark" aria-hidden="true"><span>외조<br>완료</span></div>
+          </div>
+          <p class="mission-text" id="missionText" aria-live="polite"></p>
+          <div class="slip-actions">
+            <button class="btn btn-ghost" id="drawBtn" type="button">다른 미션 뽑기</button>
+            <button class="btn btn-primary" id="doneBtn" type="button">도장 찍기</button>
+          </div>
+          <p class="slip-note" id="slipNote"></p>
+        </div>
+
+        <div class="stampcard">
+          <div class="stampcard-head">
+            <h2>외조 도장 카드</h2>
+            <span class="stamp-total" id="stampTotal">0개</span>
+          </div>
+          <div class="dots" id="dots" aria-label="도장 열 칸"></div>
+          <div class="stampcard-foot">
+            <p class="tier" id="tier"></p>
+            <button class="linkbtn" id="resetBtn" type="button">기록 지우기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="minecard" id="mineCard">
+        <div class="minecard-head">
+          <h2>새 외조 미션</h2>
+          <span class="mine-count" id="mineCount">직접 넣은 0개</span>
+        </div>
+        <form class="mineform" id="mineForm" novalidate>
+          <div class="mineform-row">
+            <input id="mineInput" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"
+                   placeholder="예: 현관 신발 정리해 두기" aria-label="새 외조 미션 한 줄">
+            <button class="btn btn-primary" id="mineAdd" type="submit">추가</button>
+          </div>
+          <p class="hint minehint" id="mineHint">넣은 미션은 뽑기 목록에 섞여요. 기본 24개는 그대로 남고, 이 기기에만 저장돼요.</p>
+        </form>
+        <ul class="minelist" id="mineList" aria-label="내가 넣은 외조 미션"></ul>
+        <p class="mineempty" id="mineEmpty">아직 직접 넣은 미션이 없어요. 위에 한 줄 적고 <b>추가</b>를 눌러 보세요.</p>
+      </div>
+    </section>
+
+    <!-- ══ 2. 어록 ══ -->
+    <section class="panel" id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" hidden>
+      <div class="panel-head">
+        <h2>아내의 빛나는 말 12선</h2>
+        <p class="sub">훨훨쌤의 강의 어록에서 동반자·마음·성장에 관한 문장만 골랐어요. 원문 그대로입니다.</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-ghost" id="randQuote" type="button">🎲 랜덤 한 줄</button>
+        <button class="chip" id="favFilter" type="button" aria-pressed="false">♥ 찜한 말만</button>
+        <span class="chip-count" id="favCount">찜 0</span>
+      </div>
+      <ol class="quotes" id="quotes"></ol>
+      <p class="empty" id="quotesEmpty">아직 찜한 말이 없어요. 마음에 닿는 문장에 ♥를 눌러 보세요.</p>
+    </section>
+
+    <!-- ══ 3. 포토카드 ══ -->
+    <section class="panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card" hidden>
+      <div class="cardwrap">
+        <div class="preview">
+          <canvas id="cardCanvas" width="1080" height="1350" role="img" aria-label="칭찬 포토카드 미리보기"></canvas>
+        </div>
+        <div class="cardform">
+          <div class="panel-head">
+            <h2>아내에게 보내는 칭찬 포토카드</h2>
+            <p class="sub">스티커를 고르고 한 줄만 적으면 카드가 완성돼요. 저장하면 사진첩에 담아 보낼 수 있어요.</p>
+          </div>
+
+          <div class="field">
+            <span class="label">칭찬 스티커</span>
+            <div class="stickers" id="stickers" role="radiogroup" aria-label="칭찬 스티커">
+              <button class="sticker is-on" type="button" role="radio" aria-checked="true" data-sticker="오늘도 최고였어!">오늘도 최고였어!</button>
+              <button class="sticker" type="button" role="radio" aria-checked="false" data-sticker="고생했어 여보!">고생했어 여보!</button>
+              <button class="sticker" type="button" role="radio" aria-checked="false" data-sticker="존경하는 내 짝꿍 ✨">존경하는 내 짝꿍 ✨</button>
+            </div>
+          </div>
+
+          <label class="field" for="msg">
+            <span class="label">한 줄 메시지</span>
+            <textarea id="msg" maxlength="60" rows="3" placeholder="예: 오늘 강의 준비하느라 고생 많았어. 저녁은 내가 할게."></textarea>
+            <span class="msgfoot"><span id="msgLen">0</span></span>
+          </label>
+
+          <button class="btn btn-primary save" id="saveBtn" type="button">PNG로 저장</button>
+          <p class="hint savehint" id="saveHint">1080 × 1350 크기로 저장돼요.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p><b>훨훨쌤 어록 367문장</b> 가운데 12문장을 원문 그대로 옮겼습니다.</p>
+    <p>직접 넣은 미션과 뽑은 미션, 도장은 이 기기에만 저장되고, 어디로도 보내지 않아요.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* 저장소 — 값 하나에 키 하나 */
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  var P = 'mate.v1.';
+
+  /* ── 테마 ─────────────────────────── */
+  var themeBtn = $('#themeBtn');
+  var meta = $('#themeMeta');
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? '밝게 보기' : '어둡게 보기');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#1A1613' : '#F6F0E3');
+  }
+  var savedTheme = get(P + 'theme');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  applyTheme(savedTheme || (mq.matches ? 'dark' : 'light'));
+  if (mq.addEventListener) {
+    mq.addEventListener('change', function (e) {
+      if (!get(P + 'theme')) applyTheme(e.matches ? 'dark' : 'light');
+    });
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    set(P + 'theme', next);
+  });
+
+  /* ── 탭 ───────────────────────────── */
+  var tabs = $$('.tab');
+  var panels = $$('.panel');
+  function showTab(panelId, focus) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.panel === panelId;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach(function (p) { p.hidden = p.id !== panelId; });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { showTab(t.dataset.panel, false); });
+    t.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(t);
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') n = tabs[0];
+      else if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); showTab(n.dataset.panel, true); }
+    });
+  });
+
+  /* ── 미션 ─────────────────────────── */
+  var MISSIONS = [
+    { id: 'm01', t: '오늘은 묻지도 따지지도 말고 따뜻한 차 한 잔 건네기 ☕' },
+    { id: 'm02', t: '퇴근 후 “오늘도 멋졌어” 하고 5초 안아주기 🫂' },
+    { id: 'm03', t: '강의 준비로 바쁜 날엔 조용히 좋아하는 간식 놓아두기 🍫' },
+    { id: 'm04', t: '아내가 말할 때 끊지 않고, 끝까지 듣기' },
+    { id: 'm05', t: '설거지는 묻지 말고 먼저 하기' },
+    { id: 'm06', t: '휴대폰 내려놓고 10분만 눈 맞추고 이야기 듣기' },
+    { id: 'm07', t: '아내가 공부하는 동안 방문 닫아주고 TV 소리 줄이기' },
+    { id: 'm08', t: '자기 전에 발 5분만 주물러주기' },
+    { id: 'm09', t: '“고생했어” 대신 “오늘 뭐가 제일 힘들었어?” 물어보기' },
+    { id: 'm10', t: '아내가 좋아하는 노래 한 곡 틀어주기' },
+    { id: 'm11', t: '출근길에 “오늘도 예쁘다” 문자 한 통 보내기' },
+    { id: 'm12', t: '냉장고에 먹고 싶어 하던 음료 채워두기' },
+    { id: 'm13', t: '강의 들은 날 밤, “오늘 뭐 배웠어?” 하고 물어봐 주기' },
+    { id: 'm14', t: '주말 아침, 아내가 늦잠 잘 수 있게 조용히 먼저 일어나기' },
+    { id: 'm15', t: '아내가 아끼는 컵으로 커피 내려주기' },
+    { id: 'm16', t: '오늘의 집안일 하나 골라 말없이 끝내기' },
+    { id: 'm17', t: '“당신 덕분에 우리 집이 편해” 말해주기' },
+    { id: 'm18', t: '아내 가방에 응원 쪽지 몰래 넣어두기' },
+    { id: 'm19', t: '같이 10분 산책하고, 오늘은 아내 이야기만 듣기' },
+    { id: 'm20', t: '웃긴 영상 하나 보내서 웃게 하기' },
+    { id: 'm21', t: '아내가 세운 계획에 “좋은데?” 하고 먼저 맞장구치기' },
+    { id: 'm22', t: '따뜻한 물 채운 족욕통 준비해 두기' },
+    { id: 'm23', t: '오늘 아내가 제일 멋있었던 순간 하나 말해주기' },
+    { id: 'm24', t: '“내일도 같이 가자” 한마디 남기고 먼저 자기' }
+  ];
+
+  /* 직접 넣은 미션 — 값 하나에 키 하나 (mate.v1.mine.<번호> = 문장) */
+  var MINE = [];
+  var MINE_PREFIX = P + 'mine.';
+  var MINE_HINT = '넣은 미션은 뽑기 목록에 섞여요. 기본 24개는 그대로 남고, 이 기기에만 저장돼요.';
+
+  function loadMine() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(MINE_PREFIX) !== 0) continue;
+        var raw = get(k);
+        if (!raw) continue;
+        var t = String(raw).replace(/\s+/g, ' ').trim();
+        if (!t) continue;
+        out.push({ id: 'u' + k.slice(MINE_PREFIX.length), t: t, mine: true });
+      }
+    } catch (e) {}
+    /* 번호가 작은 것부터 — 넣은 순서 그대로 */
+    out.sort(function (a, b) {
+      return (parseInt(a.id.slice(1), 10) || 0) - (parseInt(b.id.slice(1), 10) || 0);
+    });
+    return out;
+  }
+
+  function poolMissions() { return MISSIONS.concat(MINE); }
+  function poolTotal() { return MISSIONS.length + MINE.length; }
+  function mineIndex(id) {
+    for (var i = 0; i < MINE.length; i++) { if (MINE[i].id === id) return i; }
+    return -1;
+  }
+  function plain(s) {
+    return String(s).toLowerCase().replace(/[\s.,!?~"'’”“…·:;\-()]/g, '');
+  }
+
+  var slip = $('#slip');
+  var missionText = $('#missionText');
+  var missionNo = $('#missionNo');
+  var drawBtn = $('#drawBtn');
+  var doneBtn = $('#doneBtn');
+  var stampMark = $('#stampMark');
+  var slipNote = $('#slipNote');
+  var dotsEl = $('#dots');
+  var stampTotal = $('#stampTotal');
+  var tierEl = $('#tier');
+  var resetBtn = $('#resetBtn');
+
+  var current = null;
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dayOfYear() {
+    var d = new Date();
+    var s = new Date(d.getFullYear(), 0, 1);
+    return Math.floor((d - s) / 86400000);
+  }
+  function doneKey() { return P + 'done.' + todayKey(); }
+  function totalStamps() {
+    var n = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(P + 'done.') === 0) n++;
+      }
+    } catch (e) {}
+    return n;
+  }
+
+  function labelFor(m) {
+    if (m.mine) {
+      var mi = mineIndex(m.id);
+      return '내 미션 · No. ' + (MISSIONS.length + mi + 1) + ' / ' + poolTotal();
+    }
+    return 'No. ' + m.id.slice(1) + ' / ' + poolTotal();
+  }
+
+  function setMission(m, animate) {
+    current = m;
+    missionText.textContent = m.t;
+    missionNo.textContent = labelFor(m);
+    if (animate) {
+      slip.classList.remove('flip');
+      void slip.offsetWidth;
+      slip.classList.add('flip');
+    }
+    drawBtn.textContent = '다른 미션 뽑기';
+    refreshMissionState();
+  }
+
+  function refreshMissionState() {
+    var doneToday = get(doneKey());
+    var isThis = doneToday && current && doneToday === current.id;
+    stampMark.classList.toggle('on', !!isThis);
+    doneBtn.hidden = !!doneToday;
+    if (doneToday) {
+      slipNote.textContent = isThis
+        ? '오늘의 외조 완료. 내일 또 만나요 ☕'
+        : '오늘은 이미 도장을 찍었어요. 이 미션은 내일 해도 좋아요.';
+    } else {
+      slipNote.textContent = '완료하면 도장 카드에 한 칸이 채워져요.';
+    }
+  }
+
+  function drawMission() {
+    var pool = poolMissions().filter(function (m) { return !current || m.id !== current.id; });
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    sset(P + 'draw', pick.id);
+    setMission(pick, true);
+  }
+
+  drawBtn.addEventListener('click', drawMission);
+
+  doneBtn.addEventListener('click', function () {
+    if (!current) return;
+    if (get(doneKey())) { refreshMissionState(); return; }
+    set(doneKey(), current.id);
+    stampMark.classList.remove('on');
+    void stampMark.offsetWidth;
+    stampMark.classList.add('on');
+    renderDots(true);
+    refreshMissionState();
+  });
+
+  function renderDots(pop) {
+    var total = totalStamps();
+    var filled = total === 0 ? 0 : (total % 10 === 0 ? 10 : total % 10);
+    dotsEl.innerHTML = '';
+    for (var i = 0; i < 10; i++) {
+      var d = document.createElement('span');
+      d.className = 'dot' + (i < filled ? ' on' : '');
+      var it = document.createElement('i');
+      it.textContent = '외조';
+      d.appendChild(it);
+      dotsEl.appendChild(d);
+    }
+    stampTotal.textContent = total + '개';
+    var tier;
+    if (total === 0) tier = '첫 도장을 기다리는 중';
+    else if (total < 5) tier = '외조 새내기';
+    else if (total < 10) tier = '외조 유망주';
+    else if (total < 20) tier = '외조 달인';
+    else tier = '외조 장인 🏅';
+    var left = 10 - filled;
+    tierEl.innerHTML = '<b>' + tier + '</b> · ' + (left === 0 ? '한 바퀴 완주!' : '다음 칸까지 ' + left + '개');
+  }
+
+  var resetArmed = false, resetTimer = null;
+  resetBtn.addEventListener('click', function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      resetBtn.textContent = '정말 지울까요? 한 번 더';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        resetArmed = false;
+        resetBtn.textContent = '기록 지우기';
+      }, 4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    resetBtn.textContent = '기록 지우기';
+    try {
+      var kill = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(P + 'done.') === 0) kill.push(k);
+      }
+      kill.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+    renderDots(false);
+    refreshMissionState();
+  });
+
+  /* ── 내가 넣는 미션 ─────────────────── */
+  var mineForm = $('#mineForm');
+  var mineInput = $('#mineInput');
+  var mineHint = $('#mineHint');
+  var mineList = $('#mineList');
+  var mineEmpty = $('#mineEmpty');
+  var mineCount = $('#mineCount');
+  var mineHintTimer = null;
+  var armedDel = null, armedTimer = null;
+
+  function mineHintSay(text, kind) {
+    mineHint.textContent = text;
+    mineHint.classList.remove('good', 'warn');
+    if (kind) mineHint.classList.add(kind);
+    clearTimeout(mineHintTimer);
+    if (kind) {
+      mineHintTimer = setTimeout(function () {
+        mineHint.textContent = MINE_HINT;
+        mineHint.classList.remove('good', 'warn');
+      }, 4500);
+    }
+  }
+
+  function renderMine() {
+    var n = MINE.length;
+    mineCount.textContent = '직접 넣은 ' + n + '개';
+    mineEmpty.classList.toggle('on', n === 0);
+    mineList.hidden = n === 0;
+    mineList.innerHTML = '';
+    MINE.forEach(function (m) {
+      var li = document.createElement('li');
+      var tx = document.createElement('span');
+      tx.className = 'mt';
+      tx.textContent = m.t;
+      var del = document.createElement('button');
+      del.type = 'button';
+      var armed = armedDel === m.id;
+      del.className = 'delbtn' + (armed ? ' armed' : '');
+      del.dataset.id = m.id;
+      del.textContent = armed ? '정말 지울까요?' : '삭제';
+      del.setAttribute('aria-label', (armed ? '정말 지울까요? ' : '') + '미션 삭제' + (armed ? ' 확인' : '') + ': ' + m.t);
+      li.appendChild(tx);
+      li.appendChild(del);
+      mineList.appendChild(li);
+    });
+    if (current) missionNo.textContent = labelFor(current);
+  }
+
+  function disarmDel() {
+    clearTimeout(armedTimer);
+    armedDel = null;
+  }
+
+  mineForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = (mineInput.value || '').replace(/\s+/g, ' ').trim();
+    if (!text) {
+      mineHintSay('한 줄 먼저 적어 주세요.', 'warn');
+      mineInput.focus();
+      return;
+    }
+    if (text.length > 60) text = text.slice(0, 60);
+    var dup = poolMissions().some(function (m) { return plain(m.t) === plain(text); });
+    if (dup) {
+      mineHintSay('같은 미션이 이미 있어요. 조금만 바꿔 적어 볼까요?', 'warn');
+      return;
+    }
+    var n = Date.now();
+    while (get(MINE_PREFIX + n)) n++;
+    set(MINE_PREFIX + n, text);
+    if (get(MINE_PREFIX + n) !== text) {
+      mineHintSay('지금은 저장 공간을 쓸 수 없어 넣지 못했어요.', 'warn');
+      return;
+    }
+    disarmDel();
+    MINE = loadMine();
+    renderMine();
+    mineInput.value = '';
+    var added = MINE[mineIndex('u' + n)];
+    if (added) {
+      sset(P + 'draw', added.id);
+      setMission(added, true);
+      mineHintSay('추가했어요. 방금 넣은 미션을 카드에 올려뒀어요.', 'good');
+    } else {
+      mineHintSay('추가했어요. 뽑기 목록에 함께 들어갔어요.', 'good');
+    }
+  });
+
+  mineList.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.delbtn') : null;
+    if (!btn) return;
+    var id = btn.dataset.id;
+    if (!id) return;
+    if (armedDel !== id) {
+      armedDel = id;
+      renderMine();
+      clearTimeout(armedTimer);
+      armedTimer = setTimeout(function () { armedDel = null; renderMine(); }, 3500);
+      return;
+    }
+    clearTimeout(armedTimer);
+    armedDel = null;
+    try { localStorage.removeItem(MINE_PREFIX + id.slice(1)); } catch (err) {}
+    MINE = loadMine();
+    renderMine();
+    if (current && current.id === id) {
+      var base = MISSIONS[dayOfYear() % MISSIONS.length];
+      sset(P + 'draw', base.id);
+      setMission(base, false);
+    } else {
+      refreshMissionState();
+    }
+    var left = MINE.length;
+    mineHintSay('지웠어요. 뽑기 목록에서도 빠졌고, 기본 24개는 그대로예요.' + (left ? '' : ' 다시 넣으면 언제든 돌아와요.'), 'good');
+  });
+
+  /* 시작 미션: 오늘 날짜로 고정, 다시 뽑았으면 그 미션 */
+  (function () {
+    MINE = loadMine();
+    renderMine();
+    var today = get(doneKey());
+    var prev = sget(P + 'draw');
+    var base = MISSIONS[dayOfYear() % MISSIONS.length];
+    var all = poolMissions();
+    var chosen = null;
+    [today, prev].forEach(function (id) {
+      if (chosen || !id) return;
+      var hit = all.filter(function (m) { return m.id === id; })[0];
+      if (hit) chosen = hit;
+    });
+    setMission(chosen || base, false);
+    renderDots(false);
+  })();
+
+  /* ── 어록 ─────────────────────────── */
+  var QUOTES = [
+  {
+    "y": 2024,
+    "c": "갈아타기와 포트폴리오",
+    "t": "부부가 같은 마음이어야 해요. 잘하는 사람이 주도하더라도 함께 방향을 맞추세요."
+  },
+  {
+    "y": 2026,
+    "c": "마인드",
+    "t": "가족과 보내는 시간이 너무너무 소중하거든요. 집중해서 공부할 기간을 가족에게 먼저 이야기하고 양해를 구하세요."
+  },
+  {
+    "y": 2024,
+    "c": "마인드",
+    "t": "내가 바로 서면 우리 가족 전체가 편안해져요. 사람의 그늘이 참 커요."
+  },
+  {
+    "y": 2024,
+    "c": "마인드",
+    "t": "집이 일하는 동안 나도 성장해야 해요. 자기 성장 없는 자산 성장은 어느 순간 멈춥니다."
+  },
+  {
+    "y": 2026,
+    "c": "마인드",
+    "t": "내가 힘들다고 하면, 성장하고 있구나 생각하면서 즐거운 마음으로 공부하세요."
+  },
+  {
+    "y": 2024,
+    "c": "마인드",
+    "t": "기술을 배우는 것보다 마음을 바꾸는 게 더 어려워요. 스스로를 믿어 보세요."
+  },
+  {
+    "y": 2026,
+    "c": "갈아타기와 포트폴리오",
+    "t": "시장은 뜨거워졌다 차가워졌다를 반복해요. 그사이에 우리의 열정과 몸값과 자본이 함께 자라야죠."
+  },
+  {
+    "y": 2026,
+    "c": "공부와 임장",
+    "t": "내가 같이 깨야지, 어디 한번 내 인생을 바꿔 봐라 하고 있으면 얻어 가실 수 있는 게 없습니다."
+  },
+  {
+    "y": 2026,
+    "c": "마인드",
+    "t": "여러분이 진짜 잘 됐으면 좋겠어요. 여러분이 진짜 행복한 집을 누리셨으면 좋겠어요."
+  },
+  {
+    "y": 2024,
+    "c": "자금과 대출 설계",
+    "t": "레버리지 표는 예시일 뿐이에요. 무리하지 마세요. 마음이 편안한 투자가 가장 좋은 투자예요."
+  },
+  {
+    "y": 2024,
+    "c": "마인드",
+    "t": "남들이 다 간다고 나도 따라가면 끝이 없어요. 쏟아부을 때와 내 삶을 돌볼 때의 균형을 맞추세요."
+  },
+  {
+    "y": 2026,
+    "c": "마인드",
+    "t": "좋은 사람들을 만났을 때 나도 성장하고 싶어진다는 것, 그게 참 좋은 동기부여예요."
+  }
+];
+  var NOTES = [
+  "방향은 당신이 정해도 좋아. 같이 걷는 건 내 몫이니까.",
+  "양해는 언제든 구해도 돼. 나는 늘 OK 쪽이야.",
+  "당신이 바로 서면, 제일 편해지는 사람은 나야.",
+  "집이 크는 동안 나도 크자. 뒤처지기 없기.",
+  "힘들다는 말은 그냥 들어줄게. 해결은 같이 하고.",
+  "나는 이미 당신 편이야. 믿는 건 자신 있음.",
+  "시장이 차가운 날엔 내가 담요가 되겠습니다.",
+  "같이 깨는 사람 1호, 지금 지원 완료.",
+  "그 마음 그대로, 나도 당신 잘 되길 바라.",
+  "숫자보다 당신 얼굴이 편한 게 먼저야. 무리 금지.",
+  "오늘 쏟아붓는 날이면 저녁은 내가 책임질게.",
+  "좋은 사람 1호는 당신. 그래서 요즘 내가 크는 중."
+];
+  var quotesEl = $('#quotes');
+  var favFilter = $('#favFilter');
+  var favCount = $('#favCount');
+  var emptyEl = $('#quotesEmpty');
+
+  function favKey(i) { return P + 'fav.q' + (i + 1); }
+
+  function renderQuotes() {
+    quotesEl.innerHTML = '';
+    var favN = 0;
+    QUOTES.forEach(function (q, i) {
+      var li = document.createElement('li');
+      li.className = 'quote';
+      li.id = 'q' + (i + 1);
+
+      var h = document.createElement('button');
+      h.type = 'button';
+      h.className = 'heart';
+      h.setAttribute('aria-label', '찜하기');
+      var on = get(favKey(i)) === '1';
+      h.setAttribute('aria-pressed', on ? 'true' : 'false');
+      h.textContent = on ? '♥' : '♡';
+      if (on) { li.classList.add('is-fav'); favN++; }
+      h.addEventListener('click', function () {
+        var now = h.getAttribute('aria-pressed') !== 'true';
+        h.setAttribute('aria-pressed', now ? 'true' : 'false');
+        h.textContent = now ? '♥' : '♡';
+        li.classList.toggle('is-fav', now);
+        if (now) set(favKey(i), '1'); else { try { localStorage.removeItem(favKey(i)); } catch (e) {} }
+        updateFavCount();
+      });
+
+      var no = document.createElement('span');
+      no.className = 'qno';
+      no.textContent = (i < 9 ? '0' : '') + (i + 1);
+
+      var p = document.createElement('p');
+      p.className = 'qtext';
+      p.textContent = q.t;
+
+      var src = document.createElement('p');
+      src.className = 'qsrc';
+      src.textContent = q.y + ' · ' + q.c;
+
+      var note = document.createElement('p');
+      note.className = 'qnote';
+      var b = document.createElement('b');
+      b.textContent = '☕ 짝꿍의 시선';
+      note.appendChild(b);
+      note.appendChild(document.createTextNode(' — ' + NOTES[i]));
+
+      li.appendChild(h);
+      li.appendChild(no);
+      li.appendChild(p);
+      li.appendChild(src);
+      li.appendChild(note);
+      quotesEl.appendChild(li);
+    });
+    updateFavCount();
+  }
+
+  function updateFavCount() {
+    var n = $$('.quote.is-fav', quotesEl).length;
+    favCount.textContent = '찜 ' + n;
+    var filtering = favFilter.getAttribute('aria-pressed') === 'true';
+    emptyEl.classList.toggle('on', filtering && n === 0);
+  }
+
+  favFilter.addEventListener('click', function () {
+    var on = favFilter.getAttribute('aria-pressed') !== 'true';
+    favFilter.setAttribute('aria-pressed', on ? 'true' : 'false');
+    quotesEl.classList.toggle('filtering', on);
+    updateFavCount();
+  });
+
+  $('#randQuote').addEventListener('click', function () {
+    if (favFilter.getAttribute('aria-pressed') === 'true') {
+      favFilter.setAttribute('aria-pressed', 'false');
+      quotesEl.classList.remove('filtering');
+    }
+    var i = Math.floor(Math.random() * QUOTES.length);
+    var el = document.getElementById('q' + (i + 1));
+    $$('.quote.picked', quotesEl).forEach(function (q) { q.classList.remove('picked'); });
+    if (el) {
+      el.classList.add('picked');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { el.classList.remove('picked'); }, 2800);
+    }
+  });
+
+  renderQuotes();
+
+  /* ── 포토카드 ─────────────────────── */
+  var canvas = $('#cardCanvas');
+  var ctx = canvas.getContext('2d');
+  var msgEl = $('#msg');
+  var msgLen = $('#msgLen');
+  var saveBtn = $('#saveBtn');
+  var saveHint = $('#saveHint');
+  var stickers = $$('.sticker');
+  var CW = 1080, CH = 1350;
+  var sticker = '오늘도 최고였어!';
+
+  var draftMsg = sget(P + 'card.msg');
+  var draftSticker = sget(P + 'card.sticker');
+  if (draftMsg) msgEl.value = draftMsg;
+  if (draftSticker) {
+    var hit = stickers.filter(function (s) { return s.dataset.sticker === draftSticker; })[0];
+    if (hit) { stickers.forEach(function (s) { s.classList.remove('is-on'); s.setAttribute('aria-checked', 'false'); }); hit.classList.add('is-on'); hit.setAttribute('aria-checked', 'true'); sticker = draftSticker; }
+  }
+  msgLen.textContent = String(msgEl.value.length);
+
+  stickers.forEach(function (s) {
+    s.addEventListener('click', function () {
+      stickers.forEach(function (o) { o.classList.remove('is-on'); o.setAttribute('aria-checked', 'false'); });
+      s.classList.add('is-on');
+      s.setAttribute('aria-checked', 'true');
+      sticker = s.dataset.sticker;
+      sset(P + 'card.sticker', sticker);
+      paintCard();
+    });
+  });
+
+  var t = null;
+  msgEl.addEventListener('input', function () {
+    msgLen.textContent = String(msgEl.value.length);
+    sset(P + 'card.msg', msgEl.value);
+    clearTimeout(t);
+    t = setTimeout(paintCard, 90);
+    if (saveHint.dataset.state === 'error') {
+      saveHint.dataset.state = '';
+      saveHint.textContent = '1080 × 1350 크기로 저장돼요.';
+      saveHint.classList.remove('good');
+    }
+  });
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function drawSpaced(c, text, cx, y, spacing) {
+    var chars = Array.from(text);
+    var total = 0;
+    chars.forEach(function (ch) { total += c.measureText(ch).width + spacing; });
+    total -= spacing;
+    var x = cx - total / 2;
+    chars.forEach(function (ch) {
+      c.fillText(ch, x, y);
+      x += c.measureText(ch).width + spacing;
+    });
+  }
+
+  function drawCup(c, cx, cy, k) {
+    c.save();
+    c.translate(cx, cy);
+    c.scale(k, k);
+    c.strokeStyle = '#6B4E37';
+    c.lineWidth = 3.5;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(-36, -4);
+    c.lineTo(-27, 46);
+    c.quadraticCurveTo(0, 60, 27, 46);
+    c.lineTo(36, -4);
+    c.stroke();
+    c.beginPath();
+    c.arc(40, 12, 17, -Math.PI / 2.2, Math.PI / 2.2);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(-56, 58);
+    c.lineTo(56, 58);
+    c.stroke();
+    c.strokeStyle = 'rgba(107,78,55,.55)';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(-13, -22);
+    c.bezierCurveTo(-25, -38, -3, -46, -13, -64);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(13, -22);
+    c.bezierCurveTo(1, -38, 23, -46, 13, -64);
+    c.stroke();
+    c.restore();
+  }
+
+  function wrapLines(c, text, maxW) {
+    var out = [];
+    var line = '';
+    var chars = Array.from(text);
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (ch === '\n') { out.push(line); line = ''; continue; }
+      var test = line + ch;
+      if (line && c.measureText(test).width > maxW) {
+        var sp = line.lastIndexOf(' ');
+        if (sp > 0 && line.length - sp < 14) {
+          out.push(line.slice(0, sp));
+          line = line.slice(sp + 1) + ch;
+        } else {
+          out.push(line);
+          line = ch;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line) out.push(line);
+    return out;
+  }
+
+  function balancedLines(c, text, maxW) {
+    var base = wrapLines(c, text, maxW);
+    var best = base;
+    for (var w = maxW - 8; w >= maxW * 0.56; w -= 8) {
+      var ls = wrapLines(c, text, w);
+      if (ls.length <= base.length) { best = ls; }
+    }
+    return best;
+  }
+
+  function paintCard() {
+    var msg = msgEl.value.replace(/\s+$/g, '');
+    c_bg();
+    c_frame();
+    c_ring();
+    drawCup(ctx, CW / 2, 258, 1.15);
+
+    /* 머리글 */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#8A7E6B';
+    ctx.font = '500 25px Pretendard, sans-serif';
+    drawSpaced(ctx, '오늘의 칭찬 포토카드', CW / 2, 152, 5);
+
+    /* 스티커 */
+    var pillFont = '600 41px Pretendard, sans-serif';
+    ctx.font = pillFont;
+    var pw = ctx.measureText(sticker).width + 92;
+    var ph = 100;
+    var py = 398;
+    var grad = ctx.createLinearGradient(0, py, 0, py + ph);
+    grad.addColorStop(0, '#8A3546');
+    grad.addColorStop(1, '#6E2735');
+    ctx.fillStyle = grad;
+    roundRect(ctx, CW / 2 - pw / 2, py, pw, ph, ph / 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(252,247,236,.35)';
+    ctx.lineWidth = 2;
+    roundRect(ctx, CW / 2 - pw / 2 + 8, py + 8, pw - 16, ph - 16, (ph - 16) / 2);
+    ctx.stroke();
+    ctx.fillStyle = '#FCF7EC';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(sticker, CW / 2, py + ph / 2 + 2);
+    ctx.textBaseline = 'alphabetic';
+
+    /* 메시지 */
+    var maxW = CW - 260;
+    var shown = msg || '한 줄을 적으면 여기에 담겨요';
+    var size = 64, lines;
+    ctx.font = '400 ' + size + 'px Gaegu, cursive';
+    lines = balancedLines(ctx, shown, maxW);
+    if (lines.length > 4) {
+      size = 54;
+      ctx.font = '400 ' + size + 'px Gaegu, cursive';
+      lines = balancedLines(ctx, shown, maxW);
+    }
+    if (lines.length > 6) {
+      size = 47;
+      ctx.font = '400 ' + size + 'px Gaegu, cursive';
+      lines = balancedLines(ctx, shown, maxW);
+    }
+    var lh = size * 1.46;
+    var blockH = lines.length * lh;
+    var top = 620 + Math.max(0, (330 - blockH) / 2);
+    ctx.fillStyle = msg ? '#22304A' : '#A6977F';
+    ctx.textAlign = 'center';
+    lines.forEach(function (ln, i) {
+      ctx.fillText(ln, CW / 2, top + i * lh + size * 0.82);
+    });
+
+    /* 구분선 */
+    var dy = 1046;
+    ctx.strokeStyle = 'rgba(123,46,60,.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(CW / 2 - 70, dy);
+    ctx.lineTo(CW / 2 + 70, dy);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(123,46,60,.55)';
+    ctx.beginPath();
+    ctx.arc(CW / 2, dy, 3.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* 서명 */
+    ctx.fillStyle = '#7B2E3C';
+    ctx.font = '600 38px Hahmlet, serif';
+    ctx.fillText('— 짝꿍 드림', CW / 2, dy + 74);
+
+    var d = new Date();
+    ctx.fillStyle = '#8A7E6B';
+    ctx.font = '400 27px Pretendard, sans-serif';
+    ctx.fillText(d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.', CW / 2, dy + 122);
+
+    ctx.fillStyle = '#A6977F';
+    ctx.font = '500 22px Pretendard, sans-serif';
+    drawSpaced(ctx, '훨훨쌤의 오늘의 외조 한 줄', CW / 2, CH - 96, 4);
+  }
+
+  function c_bg() {
+    ctx.clearRect(0, 0, CW, CH);
+    ctx.fillStyle = '#F6F0E3';
+    ctx.fillRect(0, 0, CW, CH);
+    var g = ctx.createLinearGradient(0, 0, 0, CH);
+    g.addColorStop(0, 'rgba(255,253,246,.85)');
+    g.addColorStop(0.55, 'rgba(255,253,246,0)');
+    g.addColorStop(1, 'rgba(238,226,203,.55)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, CW, CH);
+  }
+
+  function c_frame() {
+    ctx.strokeStyle = '#7B2E3C';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(46, 46, CW - 92, CH - 92);
+    ctx.strokeStyle = 'rgba(107,78,55,.32)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(64, 64, CW - 128, CH - 128);
+    /* 모서리 표식 */
+    ctx.strokeStyle = 'rgba(123,46,60,.55)';
+    ctx.lineWidth = 2;
+    var m = 46, L = 22;
+    [[m, m, 1, 1], [CW - m, m, -1, 1], [m, CH - m, 1, -1], [CW - m, CH - m, -1, -1]].forEach(function (p) {
+      ctx.beginPath();
+      ctx.moveTo(p[0] + p[2] * L, p[1]);
+      ctx.lineTo(p[0], p[1]);
+      ctx.lineTo(p[0], p[1] + p[3] * L);
+      ctx.stroke();
+    });
+  }
+
+  function c_ring() {
+    ctx.save();
+    ctx.translate(878, 214);
+    ctx.rotate(-0.14);
+    ctx.strokeStyle = 'rgba(139,101,63,.20)';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.arc(0, 0, 112, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(139,101,63,.12)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(7, -5, 99, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function saveCard() {
+    var msg = msgEl.value.trim();
+    if (!msg) {
+      saveBtn.classList.remove('shake');
+      void saveBtn.offsetWidth;
+      saveBtn.classList.add('shake');
+      saveHint.textContent = '한 줄 메시지를 먼저 적어 주세요.';
+      saveHint.classList.remove('good');
+      saveHint.dataset.state = 'error';
+      msgEl.focus();
+      return;
+    }
+    paintCard();
+    var name = '칭찬포토카드_' + todayKey() + '.png';
+    function done(url) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      window.setTimeout(function () {
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 6000);
+    }
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { done(canvas.toDataURL('image/png')); return; }
+        done(URL.createObjectURL(blob));
+      }, 'image/png');
+    } else {
+      done(canvas.toDataURL('image/png'));
+    }
+    saveHint.textContent = '카드를 저장했어요. 사진첩이나 파일에서 확인해 보세요.';
+    saveHint.classList.add('good');
+    saveHint.dataset.state = 'saved';
+  }
+
+  saveBtn.addEventListener('click', saveCard);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { paintCard(); });
+  }
+  paintCard();
+
+  /* 처음 화면이 비어 보이지 않도록, 어록은 한 장을 미리 펼쳐 둔다 */
+  msgEl.addEventListener('focus', function () { sset(P + 'seenCard', '1'); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "우리 엄마의 날개노트",
+  "short_name": "날개노트",
+  "description": "엄마의 이야기와 인생 한 줄, 그리고 엄마에게 보내는 응원 카드를 담은 날개노트",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF6EE",
+  "theme_color": "#FDF6EE",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

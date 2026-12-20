@@ -1,0 +1,1776 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="description" content="1월 탄자니아 선교 · 말씀과 감사의 기록 — 오프라인 포켓 동행 앱">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="선교 동행">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>탄자니아로 가는 빛의 동행</title>
+<style>
+/* 탄자니아로 가는 빛의 동행 — look notes
+   이 페이지는 세 가지 물건이 될 수 있었다:
+   1) 해 질 녘 사바나의 여행 수첩 — 샌드 아이보리 종이(#FAF7F2)에 선셋 테라코타·버건디(#8B3A4B)와 올리브 골드(#B08D57) 잉크, 십자가·비행기·햇살 모티브.
+   2) 금박 눌림 버건디 여권 — 짙은 와인 가죽과 금박 테두리.
+   3) 비행기 창밖의 노을을 그린 기내 엽서 — 주황·자주 노을 그라디언트.
+   고른 것: 1) 해 질 녘 사바나의 여행 수첩. 1월 탄자니아 선교라는 한 번의 여정을 챙겨 가는 손안의 수첩.
+   바탕은 따뜻한 샌드 아이보리(#FAF7F2) 한 장, 그 위에 말씀은 명조(Hahmlet)로 크게 놓이고,
+   주제 표시·구분선·별은 올리브 골드, 단추·강조는 선셋 버건디(#8B3A4B)로 쓴다.
+   다크 모드는 같은 수첩의 밤: 에스프레소빛 바탕에 따뜻한 종이색 글씨. */
+  :root{
+    --bg:#FAF7F2; --bg-2:#F3ECE1; --card:#FFFDF8; --card-2:#FBF5EA;
+    --ink:#2B221C; --ink-2:#584A40; --ink-3:#75675B;
+    --line:rgba(70,45,38,.12); --line-2:rgba(70,45,38,.22);
+    --wine:#8B3A4B; --wine-deep:#6E2A39; --wine-soft:#F3E2E4; --wine-tint:rgba(139,58,75,.08);
+    --gold:#B08D57; --gold-deep:#836334; --gold-soft:#F3E9D7; --gold-tint:rgba(176,141,87,.16);
+    --ok:#456B4C; --ok-soft:#E4EEDF; --on-wine:#FFF9F2;
+    --toast-bg:#2B221C; --toast-fg:#FAF7F2; --toast-accent:#E3B96F;
+    --shadow:0 14px 34px rgba(60,32,24,.09), 0 2px 0 rgba(60,32,24,.04);
+    --shadow-soft:0 4px 14px rgba(60,32,24,.06);
+    --shadow-lg:0 24px 60px rgba(40,20,14,.24);
+    --serif:Hahmlet, "Nanum Myeongjo", "Noto Serif KR", "Batang", Georgia, "Times New Roman", serif;
+    --sans:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171311; --bg-2:#221C18; --card:#211B18; --card-2:#2A221D;
+      --ink:#F4EBDD; --ink-2:#CFC0B2; --ink-3:#A99A8D;
+      --line:rgba(244,235,221,.12); --line-2:rgba(244,235,221,.24);
+      --wine:#E09AA6; --wine-deep:#F0BCC6; --wine-soft:#3B2529; --wine-tint:rgba(224,154,166,.12);
+      --gold:#D5B57C; --gold-deep:#E7CE9F; --gold-soft:#332A1E; --gold-tint:rgba(213,181,124,.15);
+      --ok:#9BC79B; --ok-soft:#1F3227; --on-wine:#231A18;
+      --toast-bg:#F4EBDD; --toast-fg:#171311; --toast-accent:#8B3A4B;
+      --shadow:0 16px 38px rgba(0,0,0,.42), 0 2px 0 rgba(0,0,0,.25);
+      --shadow-soft:0 4px 16px rgba(0,0,0,.35);
+      --shadow-lg:0 28px 70px rgba(0,0,0,.6);
+    }
+  }
+
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.62;
+    letter-spacing:-.01em; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(1100px 520px at 6% -8%, var(--wine-tint), transparent 62%),
+      radial-gradient(900px 480px at 102% -4%, var(--gold-tint), transparent 58%),
+      repeating-linear-gradient(0deg, transparent 0 43px, rgba(139,58,75,.026) 43px 44px);
+    background-attachment:fixed;
+  }
+  @media (prefers-color-scheme: dark){
+    body{
+      background-image:
+        radial-gradient(1100px 520px at 6% -8%, var(--wine-tint), transparent 62%),
+        radial-gradient(900px 480px at 102% -4%, var(--gold-tint), transparent 58%),
+        repeating-linear-gradient(0deg, transparent 0 43px, rgba(213,181,124,.03) 43px 44px);
+    }
+  }
+  button, input{font-family:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  button:focus-visible, a:focus-visible, input:focus-visible{outline:2.5px solid var(--wine); outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  }
+  .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  .sprite{position:absolute; width:0; height:0; overflow:hidden}
+  .ic{width:1.2em; height:1.2em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; display:inline-block; vertical-align:-.18em}
+
+  .app{width:100%; max-width:1140px; margin:0 auto; padding:18px 16px calc(98px + env(safe-area-inset-bottom))}
+
+  /* ---------- 머리말 ---------- */
+  .masthead{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:2px 2px 14px}
+  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .brand-mark{width:52px; height:52px; flex:none; filter:drop-shadow(0 4px 8px rgba(110,42,57,.16))}
+  .brand-text{min-width:0}
+  .brand h1{margin:0; font-family:var(--serif); font-weight:800; font-size:clamp(21px, 5.5vw, 31px); line-height:1.18; letter-spacing:-.02em; color:var(--ink)}
+  .subtitle{margin:4px 0 0; font-family:var(--serif); font-size:clamp(12px, 3.1vw, 13.5px); font-weight:600; letter-spacing:.03em; color:var(--ink-2)}
+
+  /* ---------- 탭바 (모바일 하단 고정 / PC 상단 알약) ---------- */
+  .tabbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:var(--card); border-top:1px solid var(--line);
+    box-shadow:0 -8px 24px rgba(60,32,24,.08);
+  }
+  .tab-btn{
+    min-height:54px; border:0; background:transparent; color:var(--ink-3);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    font-size:12px; font-weight:800; letter-spacing:-.01em; border-radius:14px;
+    -webkit-tap-highlight-color:transparent; transition:background .15s ease, color .15s ease, transform .12s ease;
+  }
+  .tab-btn .ic{width:22px; height:22px}
+  .tab-btn[aria-selected="true"]{color:var(--wine); background:var(--wine-tint)}
+  .tab-btn:active{transform:scale(.97)}
+  @media (min-width:900px){
+    .app{padding:28px 24px 48px}
+    .masthead{padding-bottom:18px}
+    .tabbar{
+      position:sticky; top:10px; left:auto; right:auto; bottom:auto; z-index:40;
+      width:max-content; max-width:100%; margin:0 auto 22px; display:flex; gap:6px; padding:6px;
+      border:1px solid var(--line); border-radius:999px; box-shadow:var(--shadow-soft);
+    }
+    .tab-btn{flex-direction:row; gap:8px; padding:0 20px; min-height:44px; font-size:14px; border-radius:999px}
+    .tab-btn .ic{width:18px; height:18px}
+  }
+
+  /* ---------- 공통 카드 ---------- */
+  .panel{animation:fadeIn .22s ease}
+  @keyframes fadeIn{from{opacity:.4; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .split, .guide-grid{display:block; min-width:0}
+  .hero-col, .list-col, .guide-col{min-width:0}
+  .hero-card{
+    position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line);
+    border-radius:26px; box-shadow:var(--shadow); padding:20px 18px 18px;
+  }
+  .hero-card::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(420px 220px at 100% 0%, var(--gold-tint), transparent 70%),
+      radial-gradient(340px 200px at 0% 100%, var(--wine-tint), transparent 70%);
+  }
+  .hero-card > *{position:relative}
+  .list-card{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:16px 14px; box-shadow:var(--shadow-soft); min-width:0}
+  .list-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+  .list-head h2{margin:0; font-family:var(--serif); font-size:19px; font-weight:800; letter-spacing:-.015em; color:var(--ink)}
+  .hero-meta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:13px}
+  .date-chip{font-size:12.5px; font-weight:700; color:var(--ink-2); background:var(--bg-2); border-radius:999px; padding:5px 12px; white-space:nowrap}
+  .counter{font-size:12.5px; font-weight:800; color:var(--gold-deep); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .badge-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:13px}
+  .badge-theme{display:inline-flex; align-items:center; font-size:12.5px; font-weight:800; letter-spacing:.02em; color:var(--gold-deep); background:var(--gold-soft); border-radius:999px; padding:4px 12px}
+  .badge-soft{display:inline-flex; align-items:center; font-size:12px; font-weight:800; color:var(--wine-deep); background:var(--wine-tint); border-radius:999px; padding:4px 11px}
+  .tag{display:inline-flex; align-items:center; font-size:11px; font-weight:800; color:var(--gold-deep); background:var(--gold-soft); border-radius:999px; padding:2px 8px; white-space:nowrap}
+  .tag.wine{color:var(--wine-deep); background:var(--wine-soft)}
+
+  /* ---------- 탭 1: 오늘의 말씀 ---------- */
+  .verse-text{
+    margin:0; font-family:var(--serif); font-weight:700; font-size:clamp(21px, 5.4vw, 29px);
+    line-height:1.74; letter-spacing:-.015em; color:var(--ink);
+  }
+  .verse-text::before{content:"“"; font-family:Georgia, "Times New Roman", serif; color:var(--gold); font-size:1.45em; line-height:0; vertical-align:-.2em; margin-right:2px}
+  .verse-ref{margin:14px 0 0; font-family:var(--serif); font-weight:700; font-size:15px; color:var(--wine-deep); text-align:right}
+  .orn{display:flex; align-items:center; gap:10px; margin:18px 0 14px; color:var(--gold)}
+  .orn::before, .orn::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--line-2), transparent)}
+  .orn .ic{width:18px; height:18px}
+  .reflect{margin-bottom:14px}
+  .mini-label{display:flex; align-items:center; gap:6px; margin:0 0 6px; font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--gold-deep)}
+  .mini-label .ic{width:15px; height:15px}
+  .reflect p{margin:0; font-size:15px; line-height:1.68; color:var(--ink-2); font-weight:600}
+  .prayer-box{background:var(--wine-tint); border-radius:16px; padding:13px 15px 14px}
+  .prayer-box .mini-label{color:var(--wine-deep)}
+  .prayer-box p{margin:0; font-size:14.5px; line-height:1.68; color:var(--ink)}
+
+  .hero-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .btn{
+    min-height:46px; padding:0 16px; border-radius:999px; border:1.5px solid var(--line-2);
+    background:var(--card); color:var(--ink); font-size:14px; font-weight:800; letter-spacing:-.01em;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none;
+    -webkit-tap-highlight-color:transparent; transition:transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn .ic{width:18px; height:18px}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--wine); color:var(--on-wine); border-color:var(--wine); box-shadow:0 8px 18px rgba(110,42,57,.22)}
+  .btn.is-on{color:var(--gold-deep); background:var(--gold-soft); border-color:var(--gold)}
+  .btn.is-on .ic{fill:var(--gold); stroke:var(--gold-deep)}
+  .hero-actions .btn{flex:1 1 auto}
+  .chip-fav{margin-left:auto}
+  .toggle-fav{
+    min-height:44px; padding:0 12px; border-radius:999px; border:1.5px solid var(--line-2); background:var(--card);
+    color:var(--ink-2); font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; gap:5px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .toggle-fav .ic{width:15px; height:15px}
+  .toggle-fav[aria-pressed="true"]{background:var(--gold-soft); border-color:var(--gold); color:var(--gold-deep)}
+  .toggle-fav[aria-pressed="true"] .ic{fill:var(--gold); stroke:var(--gold-deep)}
+
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; min-width:0}
+  .chip{
+    min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-2); background:var(--card);
+    color:var(--ink-2); font-size:13px; font-weight:800; display:inline-flex; align-items:center; gap:5px;
+    -webkit-tap-highlight-color:transparent; transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip .ic{width:15px; height:15px}
+  .chip[aria-pressed="true"]{background:var(--wine); color:var(--on-wine); border-color:var(--wine)}
+  .chip-fav[aria-pressed="true"]{background:var(--gold-deep); border-color:var(--gold-deep); color:#FFF9F2}
+  .chip-fav[aria-pressed="true"] .ic{fill:#FFF9F2; stroke:#FFF9F2}
+
+  .verse-list, .sw-list{display:flex; flex-direction:column; gap:8px; min-width:0}
+  .verse-item, .sw-item{
+    display:grid; grid-template-columns:minmax(0, 1fr) 44px; align-items:center; gap:2px;
+    border:1.5px solid var(--line); border-radius:16px; background:var(--card-2); padding:2px 4px 2px 2px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .verse-item.is-active, .sw-item.is-active{border-color:var(--wine); background:var(--card)}
+  .vi-main, .si-main{
+    appearance:none; -webkit-appearance:none; border:0; background:transparent; text-align:left; width:100%; min-width:0;
+    padding:11px 8px 11px 12px; min-height:56px; display:flex; flex-direction:column; gap:4px; cursor:pointer;
+    color:inherit; font-family:inherit; -webkit-tap-highlight-color:transparent;
+  }
+  .vi-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .vi-theme{font-size:11.5px; font-weight:800; color:var(--gold-deep); background:var(--gold-soft); border-radius:999px; padding:2px 8px}
+  .vi-ref{font-size:13px; font-weight:800; color:var(--wine-deep)}
+  .vi-text{font-family:var(--serif); font-size:14.5px; font-weight:600; line-height:1.55; color:var(--ink-2); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .star-btn{
+    width:44px; height:44px; flex:none; border-radius:50%; border:1.5px solid var(--line-2); background:var(--card);
+    color:var(--ink-3); display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease, color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .star-btn .ic{width:20px; height:20px}
+  .star-btn[aria-pressed="true"]{color:var(--gold-deep); background:var(--gold-soft); border-color:var(--gold)}
+  .star-btn[aria-pressed="true"] .ic{fill:var(--gold); stroke:var(--gold-deep)}
+  .star-btn:active{transform:scale(.92)}
+
+  /* ---------- 탭 2: 스와힐리어 ---------- */
+  .sw-big{margin:4px 0 6px; font-family:var(--serif); font-weight:800; font-size:clamp(34px, 10.5vw, 58px); line-height:1.16; letter-spacing:-.02em; color:var(--ink); overflow-wrap:anywhere}
+  .sw-ko{margin:0 0 4px; font-size:clamp(19px, 4.8vw, 23px); font-weight:800; color:var(--wine-deep); letter-spacing:-.01em}
+  .sw-ko em{font-style:normal; color:var(--wine-deep); background:var(--gold-tint); border-radius:5px; padding:0 3px; box-shadow: inset 0 -2px 0 var(--gold)}
+  .sw-meaning{margin:6px 0 8px; font-size:clamp(18px, 4.6vw, 22px); font-weight:800; color:var(--ink); letter-spacing:-.015em}
+  .sw-tip{margin:0 0 14px; font-size:14.5px; line-height:1.68; color:var(--ink-2)}
+  .sw-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
+  .sw-nav-note{font-size:12px; line-height:1.4; color:var(--ink-3); text-align:center}
+  .round-btn{
+    width:46px; height:46px; flex:none; border-radius:50%; border:1.5px solid var(--line-2); background:var(--card);
+    color:var(--ink); display:grid; place-items:center; box-shadow:var(--shadow-soft); text-decoration:none;
+    -webkit-tap-highlight-color:transparent; transition:transform .12s ease;
+  }
+  .round-btn .ic{width:19px; height:19px}
+  .round-btn:active{transform:scale(.94)}
+  .round-btn.call-btn{background:var(--wine); color:var(--on-wine); border-color:var(--wine)}
+  .si-sw{font-family:var(--serif); font-weight:800; font-size:16.5px; line-height:1.3; color:var(--ink); overflow-wrap:anywhere}
+  .si-sub{font-size:12.5px; line-height:1.5; color:var(--ink-2); font-weight:600}
+  .si-sub b{color:var(--wine-deep); font-weight:800}
+
+  /* ---------- 탭 3: 필수 & 응급 ---------- */
+  .clock-card{padding-bottom:16px}
+  .clocks{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px}
+  .clock{border-radius:16px; background:var(--bg-2); padding:12px 10px 10px; text-align:center; min-width:0}
+  .clock.tz{background:var(--wine-tint)}
+  .clock-label{font-size:12px; font-weight:800; color:var(--ink-2)}
+  .clock-time{font-family:var(--serif); font-weight:800; font-size:clamp(25px, 6.8vw, 33px); line-height:1.2; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:var(--ink)}
+  .clock.tz .clock-time{color:var(--wine-deep)}
+  .clock-date{font-size:11.5px; font-weight:700; color:var(--ink-3)}
+  .clock-note{margin:12px 0 0; font-size:12.5px; line-height:1.58; color:var(--ink-2)}
+  .guide-col > * + *{margin-top:16px}
+  .contact{display:grid; grid-template-columns:minmax(0, 1fr) 46px; gap:10px; align-items:center; padding:12px 2px}
+  .contact + .contact{border-top:1px solid var(--line)}
+  .contact-top{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+  .contact-top strong{font-size:14.5px; font-weight:800; color:var(--ink)}
+  .contact-tel{font-family:var(--serif); font-weight:800; font-size:19px; letter-spacing:-.01em; color:var(--wine-deep); margin-top:2px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+  .contact-desc{margin:3px 0 0; font-size:12.5px; line-height:1.58; color:var(--ink-2); font-weight:500}
+  .note-box{margin-top:12px; padding:11px 13px; border-radius:14px; background:var(--bg-2); font-size:12.5px; line-height:1.6; color:var(--ink-2)}
+  .tips{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+  .tip{display:grid; grid-template-columns:40px minmax(0, 1fr); gap:10px; align-items:start}
+  .tip-ico{width:40px; height:40px; border-radius:12px; background:var(--gold-tint); color:var(--gold-deep); display:grid; place-items:center}
+  .tip-ico .ic{width:20px; height:20px}
+  .tip strong{display:block; font-size:14px; font-weight:800; color:var(--ink); margin:1px 0 2px}
+  .tip p{margin:0; font-size:13px; line-height:1.62; color:var(--ink-2)}
+
+  .progress{height:8px; border-radius:999px; background:var(--bg-2); overflow:hidden; margin:4px 0 14px}
+  .progress span{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, var(--gold), var(--wine)); transition:width .25s ease}
+  .prayer-list{display:flex; flex-direction:column; gap:8px}
+  .prayer-item{
+    display:grid; grid-template-columns:minmax(0, 1fr) 44px; align-items:center; gap:2px;
+    border:1.5px solid var(--line); border-radius:16px; background:var(--card-2); padding:2px 4px 2px 2px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .prayer-item.is-checked{border-color:var(--ok); background:var(--ok-soft)}
+  .prayer-check{
+    display:flex; align-items:flex-start; gap:11px; text-align:left; width:100%; min-height:60px;
+    padding:10px 6px 10px 10px; border:0; background:transparent; color:inherit; font-family:inherit;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .box{width:24px; height:24px; flex:none; border-radius:8px; border:2px solid var(--line-2); background:var(--card); display:grid; place-items:center; color:transparent; margin-top:1px; transition:background .15s ease, border-color .15s ease}
+  .box .ic{width:15px; height:15px; stroke-width:2.6}
+  .prayer-check[aria-checked="true"] .box{background:var(--ok); border-color:var(--ok); color:var(--card)}
+  .prayer-body{min-width:0}
+  .prayer-body strong{display:block; font-size:14px; font-weight:800; line-height:1.45; color:var(--ink)}
+  .prayer-body small{display:block; margin-top:2px; font-size:12px; line-height:1.5; color:var(--ink-2)}
+  .prayer-item.custom .prayer-body strong{font-size:14.5px; line-height:1.55; word-break:break-word}
+  .del-btn{
+    width:44px; height:44px; border-radius:50%; border:0; background:transparent; color:var(--ink-3);
+    display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
+  }
+  .del-btn .ic{width:18px; height:18px}
+  .del-btn:hover{background:var(--wine-tint); color:var(--wine-deep)}
+  .confirm-row{grid-column:1 / -1; display:flex; align-items:center; justify-content:flex-end; gap:6px; padding:0 8px 10px; font-size:12.5px; font-weight:700; color:var(--wine-deep)}
+  .mini-btn{
+    min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-2); background:var(--card);
+    color:var(--ink); font-size:12.5px; font-weight:800; -webkit-tap-highlight-color:transparent;
+  }
+  .mini-btn.danger{background:var(--wine); border-color:var(--wine); color:var(--on-wine)}
+  .sub-h{margin:18px 0 8px; font-family:var(--serif); font-size:16px; font-weight:800; color:var(--ink)}
+  .add-form{display:flex; gap:8px; margin-top:12px; min-width:0}
+  .add-form input{
+    flex:1; min-width:0; min-height:46px; border-radius:14px; border:1.5px solid var(--line-2); background:var(--card);
+    color:var(--ink); font-size:14px; padding:0 13px; letter-spacing:-.01em;
+  }
+  .add-form input::placeholder{color:var(--ink-3); opacity:1}
+  .add-form .btn{flex:none; padding:0 15px}
+  .fine{margin:8px 0 0; font-size:11.5px; line-height:1.58; color:var(--ink-3)}
+  .foot{margin:26px 4px 6px; text-align:center}
+  .foot-main{margin:0; font-family:var(--serif); font-size:13px; font-weight:700; color:var(--ink-2)}
+  .foot-fine{margin:4px 0 0; font-size:11px; line-height:1.55; color:var(--ink-3)}
+
+  /* ---------- 토스트 ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(8px);
+    width:min(460px, calc(100vw - 28px)); z-index:80; background:var(--toast-bg); color:var(--toast-fg);
+    border-radius:18px; padding:13px 15px; box-shadow:var(--shadow-lg); opacity:0; pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .t-head{display:flex; flex-direction:column; gap:3px}
+  .t-sw{font-family:var(--serif); font-size:22px; font-weight:800; line-height:1.2; letter-spacing:-.01em; overflow-wrap:anywhere}
+  .t-ko{font-size:15px; font-weight:800; opacity:.96}
+  .t-ko em{font-style:normal; color:var(--toast-accent); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:2px}
+  .t-note{display:flex; align-items:flex-start; gap:6px; margin-top:7px; font-size:12px; line-height:1.5; opacity:.92}
+  .t-note .ic{width:15px; height:15px; flex:none; margin-top:1px}
+  .t-simple{font-size:13.5px; font-weight:700; line-height:1.5}
+
+  /* ---------- PC 와이드 ---------- */
+  @media (min-width:980px){
+    .split, .guide-grid{display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr); gap:22px; align-items:start}
+    .hero-col, .guide-col{position:sticky; top:84px}
+    .guide-col{position:static}
+    .verse-list, .sw-list{max-height:760px; overflow-y:auto; padding-right:4px; scrollbar-width:thin}
+    .toast{bottom:24px}
+  }
+  @media (min-width:980px) and (max-width:1099px){
+    .hero-col{position:static}
+  }
+
+  /* ---------- PWA 설치 안내 배너 ---------- */
+  .pwa-banner{
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr) 44px;
+    column-gap:10px; row-gap:8px;
+    align-items:center;
+    margin:0 0 16px;
+    padding:12px 10px 12px 14px;
+    background:var(--card);
+    border:1px solid var(--line-2);
+    border-radius:18px;
+    box-shadow:var(--shadow-soft);
+    color:var(--ink);
+    position:relative; z-index:1;
+  }
+  .pwa-banner[hidden]{display:none !important}
+  .pwa-banner-icon{grid-column:1; grid-row:1; width:44px; height:44px; border-radius:12px; box-shadow:0 3px 10px rgba(60,32,24,.16); flex:none}
+  .pwa-banner-text{grid-column:2; grid-row:1; min-width:0}
+  .pwa-banner-title{margin:0 0 3px; font-family:var(--serif); font-size:14.5px; font-weight:800; line-height:1.35; color:var(--ink); letter-spacing:-.01em}
+  .pwa-banner-desc{margin:0; font-family:var(--sans); font-size:12.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all}
+  .pwa-banner-desc[hidden]{display:none !important}
+  .pwa-banner-desc b{font-weight:800; color:var(--wine-deep); white-space:nowrap}
+  .pwa-banner-desc svg{width:15px; height:15px; display:inline-block; vertical-align:-2px; margin:0 1px}
+  .pwa-banner-close{
+    grid-column:3; grid-row:1; justify-self:end;
+    width:44px; height:44px; display:grid; place-items:center;
+    border:0; border-radius:50%; background:transparent; color:var(--ink-3);
+    font-size:17px; line-height:1; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s ease, color .15s ease;
+  }
+  .pwa-banner-close:hover{background:var(--wine-tint); color:var(--ink)}
+  .pwa-banner-close:active{transform:scale(.92)}
+  .pwa-banner-install{
+    grid-column:1 / -1; grid-row:2; width:100%;
+    min-height:44px; padding:0 18px;
+    border:0; border-radius:999px;
+    background:var(--wine); color:var(--on-wine);
+    font-family:var(--sans); font-size:13.5px; font-weight:800; letter-spacing:-.01em;
+    box-shadow:0 8px 18px rgba(110,42,57,.24);
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease, filter .15s ease;
+  }
+  .pwa-banner-install[hidden]{display:none !important}
+  .pwa-banner-install:active{transform:scale(.98)}
+  .pwa-banner-close:focus-visible, .pwa-banner-install:focus-visible{outline:2.5px solid var(--wine); outline-offset:2px}
+  @media (min-width:640px){
+    .pwa-banner{grid-template-columns:44px minmax(0,1fr) auto 44px; row-gap:0; padding:12px 12px 12px 14px}
+    .pwa-banner-install{grid-column:3; grid-row:1; width:auto; white-space:nowrap; padding:0 20px}
+    .pwa-banner-close{grid-column:4}
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6.5C10.4 5 8.2 4.5 5 4.5v13c3.2 0 5.4.5 7 2 1.6-1.5 3.8-2 7-2v-13c-3.2 0-5.4.5-7 2z"/><path d="M12 6.5v13"/></symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.8 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.8-4-9s1.4-6.4 4-9z"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-2.9 8.1-7 10-4.1-1.9-7-5.5-7-10V6z"/><path d="M12 8.5v6M9 11.5h6"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+  <symbol id="ic-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="ic-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4.5 17l4.5-4 4 3.5 2.8-2.4 4 3.4"/></symbol>
+  <symbol id="ic-shuffle" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.2"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.2"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="ic-prev" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></symbol>
+  <symbol id="ic-next" viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h2.7l1.4 4-2 1.5a12 12 0 0 0 6.4 6.4l1.5-2 4 1.4v2.7a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12.2h9.4L17.5 7"/></symbol>
+  <symbol id="ic-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></symbol>
+  <symbol id="ic-bowl" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8.5c0-1.5 1.5-1.5 1.5-3M12 8.5c0-1.5 1.5-1.5 1.5-3M16 8.5c0-1.5 1.5-1.5 1.5-3"/></symbol>
+  <symbol id="ic-bug" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="3" ry="4.6"/><path d="M12 8.4V4.5M9 9.4L5.5 6.5M15 9.4l3.5-2.9M8.6 12.5H4.5M15.4 12.5h4.1M9 16.5l-3 2.6M15 16.5l3 2.6"/><path d="M12 8.4c1.6 0 2.6 1 2.6 2.4"/></symbol>
+  <symbol id="ic-shield-check" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-2.9 8.1-7 10-4.1-1.9-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="ic-passport" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><circle cx="12" cy="9.5" r="2.5"/><path d="M8.5 16h7"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="bmSun" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#D8AE68"/><stop offset="1" stop-color="#B08D57"/>
+          </linearGradient>
+        </defs>
+        <circle cx="35" cy="27" r="11" fill="url(#bmSun)"/>
+        <g stroke="#B08D57" stroke-width="2" stroke-linecap="round" fill="none">
+          <path d="M35 9v4M18 27h4M53 27h-5M22.5 14.5l2.8 2.8M47.5 39.5l2.8 2.8"/>
+          <path d="M47.5 14.5l-2.8 2.8"/>
+        </g>
+        <path d="M5 49c7-7 18-9 28-4 8-4 18-3 26 3v9H5z" fill="#8B3A4B"/>
+        <path d="M7 53c8-5 16-6 24-3 9-4 19-3 27 3" fill="none" stroke="#6E2A39" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M17 49V32M12.5 38h9" fill="none" stroke="#FFF9F2" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M27 21l17-9-6.5 15-4-5z" fill="#6E2A39"/>
+        <path d="M27 21l10.5 1" fill="none" stroke="#FAF7F2" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M22 25l4-4" fill="none" stroke="#B08D57" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 3"/>
+      </svg>
+      <div class="brand-text">
+        <h1>탄자니아로 가는 빛의 동행</h1>
+        <p class="subtitle">1월 탄자니아 선교 · 말씀과 감사의 기록</p>
+      </div>
+    </div>
+  </header>
+
+  <aside class="pwa-banner" id="pwaInstallBanner" aria-label="홈 화면 앱 설치 안내" hidden>
+    <img class="pwa-banner-icon" src="./icon-192.png" alt="" width="44" height="44">
+    <div class="pwa-banner-text">
+      <p class="pwa-banner-title">홈 화면에 ‘선교 동행’ 설치하기</p>
+      <p class="pwa-banner-desc" data-pwa-desc="default">설치해 두면 비행기 안이나 인터넷이 없는 곳에서도 바로 열려요. 브라우저 메뉴에서 ‘앱으로 설치’ 또는 ‘홈 화면에 추가’를 누르세요.</p>
+      <p class="pwa-banner-desc" data-pwa-desc="ios" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사파리 하단 <b>[공유]</b> 버튼 → <b>[홈 화면에 추가]</b>를 누르면 앱처럼 실행돼요</p>
+    </div>
+    <button type="button" class="pwa-banner-install" id="pwaInstallBtn" hidden>앱으로 설치하기</button>
+    <button type="button" class="pwa-banner-close" id="pwaInstallClose" aria-label="설치 안내 닫기">✕</button>
+  </aside>
+
+<script>
+/* PWA: 서비스 워커 등록 + 홈 화면 설치 안내 배너 */
+(function () {
+  "use strict";
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function (err) {
+        console.warn("서비스 워커 등록 실패", err);
+      });
+    });
+  }
+
+  var banner = document.getElementById("pwaInstallBanner");
+  if (!banner) return;
+
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+                   window.navigator.standalone === true;
+  if (standalone) return;
+
+  var KEY = "tz.pwa.install.dismissedAt";
+  var HIDE_DAYS = 14;
+  try {
+    var dismissedAt = parseInt(localStorage.getItem(KEY) || "0", 10);
+    if (dismissedAt && (Date.now() - dismissedAt) < HIDE_DAYS * 24 * 60 * 60 * 1000) return;
+  } catch (e) {}
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isSafari = isIOS && /Safari/.test(ua) &&
+                 !/CriOS|FxiOS|EdgiOS|OPiOS|KAKAOTALK|NAVER|DaumApps/i.test(ua);
+
+  var descDefault = banner.querySelector('[data-pwa-desc="default"]');
+  var descIOS = banner.querySelector('[data-pwa-desc="ios"]');
+  var installBtn = document.getElementById("pwaInstallBtn");
+  var closeBtn = document.getElementById("pwaInstallClose");
+
+  if (isSafari) {
+    if (descDefault) descDefault.hidden = true;
+    if (descIOS) descIOS.hidden = false;
+  }
+  banner.hidden = false;
+
+  function dismiss() {
+    banner.hidden = true;
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  }
+  if (closeBtn) closeBtn.addEventListener("click", dismiss);
+
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (isSafari) return;
+    if (descDefault) descDefault.textContent = "이제 아래 버튼으로 홈 화면에 바로 설치할 수 있어요.";
+    if (installBtn) installBtn.hidden = false;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", function () {
+      if (!deferredPrompt) return;
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      installBtn.hidden = true;
+      p.prompt();
+      if (p.userChoice && p.userChoice.then) {
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") dismiss();
+        }).catch(function () {});
+      }
+    });
+  }
+
+  window.addEventListener("appinstalled", dismiss);
+})();
+</script>
+
+  <nav class="tabbar" role="tablist" aria-label="선교 동행 메뉴">
+    <button type="button" class="tab-btn" role="tab" id="tab-verse" aria-controls="panel-verse" aria-selected="true" data-tab="verse">
+      <svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg><span>말씀 &amp; 기도</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="tab-swahili" aria-controls="panel-swahili" aria-selected="false" data-tab="swahili" tabindex="-1">
+      <svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg><span>스와힐리어</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide" tabindex="-1">
+      <svg class="ic" aria-hidden="true"><use href="#ic-shield"></use></svg><span>필수 &amp; 응급</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- ================= 탭 1 · 오늘의 말씀 & 기도 ================= -->
+    <section class="panel" id="panel-verse" role="tabpanel" aria-labelledby="tab-verse">
+      <div class="split">
+        <div class="hero-col">
+          <article class="hero-card verse-hero" aria-live="polite">
+            <div class="hero-meta">
+              <span class="date-chip" id="todayLabel">오늘</span>
+              <span class="counter" id="cycleLabel">순환 1 / 21</span>
+            </div>
+            <div class="badge-row">
+              <span class="badge-theme" id="vTheme">선교</span>
+              <span class="badge-soft">개역개정</span>
+            </div>
+            <blockquote class="verse-text" id="vText"></blockquote>
+            <p class="verse-ref" id="vRef"></p>
+            <div class="orn" aria-hidden="true"><svg class="ic"><use href="#ic-sun"></use></svg></div>
+            <div class="reflect">
+              <p class="mini-label"><svg class="ic" aria-hidden="true"><use href="#ic-sun"></use></svg>선교 묵상 한 줄</p>
+              <p id="vReflect"></p>
+            </div>
+            <div class="prayer-box">
+              <p class="mini-label"><svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg>아침 기도</p>
+              <p id="vPrayer"></p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn" id="vFavBtn" aria-pressed="false">
+                <svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg><span id="vFavLabel">찜하기</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="vSaveBtn">
+                <svg class="ic" aria-hidden="true"><use href="#ic-image"></use></svg>말씀 카드 저장
+              </button>
+              <button type="button" class="btn" id="vDrawBtn">
+                <svg class="ic" aria-hidden="true"><use href="#ic-shuffle"></use></svg>다른 말씀 뽑기
+              </button>
+            </div>
+          </article>
+        </div>
+        <div class="list-col">
+          <section class="list-card" aria-labelledby="allVersesTitle">
+            <div class="list-head">
+              <h2 id="allVersesTitle">말씀 21구절</h2>
+              <button type="button" class="toggle-fav" id="vFavOnly" aria-pressed="false">
+                <svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>찜한 말씀만
+              </button>
+            </div>
+            <div class="chips" id="vThemeChips" role="group" aria-label="주제별 말씀"></div>
+            <div class="verse-list" id="verseList"></div>
+            <p class="fine" id="vListEmpty" hidden>찜한 말씀이 아직 없어요. 마음에 남는 구절의 별을 눌러 보세요.</p>
+            <p class="fine">성경 본문은 개역개정(대한성서공회) 본문을 그대로 옮겼어요.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 탭 2 · 스와힐리어 선교 회화 ================= -->
+    <section class="panel" id="panel-swahili" role="tabpanel" aria-labelledby="tab-swahili" hidden>
+      <div class="split">
+        <div class="hero-col">
+          <article class="hero-card sw-hero" aria-live="polite">
+            <div class="hero-meta">
+              <span class="badge-theme" id="swTopicBadge">인사</span>
+              <span class="counter" id="swCounter">1 / 25</span>
+            </div>
+            <p class="sw-big" id="swBig">Jambo!</p>
+            <p class="sw-ko" id="swKo"></p>
+            <p class="sw-meaning" id="swMeaning"></p>
+            <p class="sw-tip" id="swTip"></p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="swSpeakBtn">
+                <svg class="ic" aria-hidden="true"><use href="#ic-speaker"></use></svg>발음 듣기
+              </button>
+              <button type="button" class="btn" id="swFavBtn" aria-pressed="false">
+                <svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg><span id="swFavLabel">즐겨찾기</span>
+              </button>
+            </div>
+            <div class="sw-nav">
+              <button type="button" class="round-btn" id="swPrev" aria-label="이전 표현">
+                <svg class="ic" aria-hidden="true"><use href="#ic-prev"></use></svg>
+              </button>
+              <span class="sw-nav-note">강세는 보통 뒤에서 두 번째 음절에 붙어요</span>
+              <button type="button" class="round-btn" id="swNext" aria-label="다음 표현">
+                <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+        <div class="list-col">
+          <section class="list-card" aria-labelledby="swListTitle">
+            <div class="list-head">
+              <h2 id="swListTitle">선교 회화 25개</h2>
+            </div>
+            <div class="chips" id="swTopicChips" role="group" aria-label="주제별 회화"></div>
+            <div class="sw-list" id="swList"></div>
+            <p class="fine" id="swListEmpty" hidden>이 주제에서 즐겨찾기한 표현이 아직 없어요.</p>
+            <p class="fine">발음은 한국어로 들리는 대로 적었고, 강조한 음절에 강세를 두고 읽어요.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 탭 3 · 탄자니아 필수 & 응급 ================= -->
+    <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <div class="guide-grid">
+        <div class="guide-col">
+          <article class="hero-card clock-card">
+            <div class="hero-meta">
+              <p class="mini-label"><svg class="ic" aria-hidden="true"><use href="#ic-clock"></use></svg>한국 · 탄자니아 시차</p>
+              <span class="badge-theme">한국이 6시간 빨라요</span>
+            </div>
+            <div class="clocks">
+              <div class="clock">
+                <div class="clock-label">대한민국 · 서울</div>
+                <div class="clock-time" id="clockSeoul">--:--:--</div>
+                <div class="clock-date" id="dateSeoul"></div>
+              </div>
+              <div class="clock tz">
+                <div class="clock-label">탄자니아 · 다르에살람</div>
+                <div class="clock-time" id="clockTz">--:--:--</div>
+                <div class="clock-date" id="dateTz"></div>
+              </div>
+            </div>
+            <p class="clock-note">탄자니아 시각은 한국보다 <strong>6시간 느려요</strong>. 탄자니아는 일광절약시간이 없어 일 년 내내 같아요. (한국 UTC+9 · 탄자니아 UTC+3)</p>
+          </article>
+
+          <section class="list-card" aria-labelledby="contactsTitle">
+            <div class="list-head">
+              <h2 id="contactsTitle">긴급 연락처</h2>
+              <span class="tag wine">저장해 두세요</span>
+            </div>
+
+            <div class="contact">
+              <div class="contact-main">
+                <div class="contact-top"><strong>영사안전콜센터</strong><span class="tag">24시간 · 해외 긴급</span></div>
+                <div class="contact-tel">+82-2-3210-0404</div>
+                <p class="contact-desc">사건·사고 접수, 7개국어 통역, 신속해외송금 · 한국에서 걸면 02-3210-0404</p>
+              </div>
+              <a class="round-btn call-btn" href="tel:+82232100404" aria-label="영사안전콜센터로 전화">
+                <svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>
+              </a>
+            </div>
+
+            <div class="contact">
+              <div class="contact-main">
+                <div class="contact-top"><strong>주탄자니아 대한민국 대사관</strong><span class="tag">근무시간</span></div>
+                <div class="contact-tel">+255-22-211-6086~8</div>
+                <p class="contact-desc">대표전화 월~금 07:30-12:00, 13:00-15:30 · 영사민원실 월~금 08:00-12:00, 13:00-15:00<br>19th Floor, Golden Jubilee Towers, Ohio Street, City Centre, Dar es Salaam</p>
+              </div>
+              <a class="round-btn call-btn" href="tel:+255222116086" aria-label="주탄자니아 대한민국 대사관으로 전화">
+                <svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>
+              </a>
+            </div>
+
+            <div class="contact">
+              <div class="contact-main">
+                <div class="contact-top"><strong>재외동포청 365 민원콜센터</strong><span class="tag">24시간</span></div>
+                <div class="contact-tel">+82-2-6747-0404</div>
+                <p class="contact-desc">근무시간 외 민원 안내 (통화요금 부과)</p>
+              </div>
+              <a class="round-btn call-btn" href="tel:+82267470404" aria-label="재외동포청 365 민원콜센터로 전화">
+                <svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>
+              </a>
+            </div>
+
+            <div class="contact">
+              <div class="contact-main">
+                <div class="contact-top"><strong>탄자니아 현지 긴급 신고</strong><span class="tag">경찰 · 소방 · 구급</span></div>
+                <div class="contact-tel">112</div>
+                <p class="contact-desc">현지 사정에 따라 111(민방위)·114(소방)도 사용해요</p>
+              </div>
+              <a class="round-btn call-btn" href="tel:112" aria-label="탄자니아 현지 긴급 신고 112로 전화">
+                <svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>
+              </a>
+            </div>
+
+            <div class="contact">
+              <div class="contact-main">
+                <div class="contact-top"><strong>Aga Khan Hospital 응급실</strong><span class="tag">다레살람 · 24시간</span></div>
+                <div class="contact-tel">+255 782 004 001</div>
+                <p class="contact-desc">주탄자니아 대사관 안전여행 길잡이가 안내하는 주요 의료기관 응급실</p>
+              </div>
+              <a class="round-btn call-btn" href="tel:+255782004001" aria-label="Aga Khan Hospital 응급실로 전화">
+                <svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>
+              </a>
+            </div>
+
+            <p class="note-box">근무시간 외 사건·사고는 <strong>영사안전콜센터(+82-2-3210-0404)</strong>로 연락하세요. 대사관은 병원 방문·경찰 신고 시 통역을 제공하지 않으니, 영어 통역이 필요할 때도 영사안전콜센터를 이용하세요.</p>
+            <p class="fine">출처: 외교부 · 주탄자니아 대한민국 대사관 「탄자니아 안전여행 길잡이」(2026.10.1. 기준)</p>
+          </section>
+
+          <section class="list-card" aria-labelledby="tipsTitle">
+            <div class="list-head">
+              <h2 id="tipsTitle">선교 체크 팁</h2>
+            </div>
+            <ul class="tips">
+              <li class="tip">
+                <span class="tip-ico" aria-hidden="true"><svg class="ic"><use href="#ic-drop"></use></svg></span>
+                <div><strong>물</strong><p>밀봉된 생수만 마시고 수돗물·얼음은 피해요. 양치도 생수로 하면 안전해요.</p></div>
+              </li>
+              <li class="tip">
+                <span class="tip-ico" aria-hidden="true"><svg class="ic"><use href="#ic-bowl"></use></svg></span>
+                <div><strong>음식</strong><p>뜨겁게 익힌 음식과 껍질을 벗긴 과일 위주로 먹고, 길거리 음식은 신중하게 골라요.</p></div>
+              </li>
+              <li class="tip">
+                <span class="tip-ico" aria-hidden="true"><svg class="ic"><use href="#ic-bug"></use></svg></span>
+                <div><strong>모기</strong><p>긴소매·모기기피제·모기장을 챙기고, 말라리아 예방약은 출국 전 의사와 상의해요.</p></div>
+              </li>
+              <li class="tip">
+                <span class="tip-ico" aria-hidden="true"><svg class="ic"><use href="#ic-sun"></use></svg></span>
+                <div><strong>햇볕 · 수분</strong><p>자주 물을 마시고 모자·자외선 차단으로 열사병과 탈수를 예방해요.</p></div>
+              </li>
+              <li class="tip">
+                <span class="tip-ico" aria-hidden="true"><svg class="ic"><use href="#ic-shield-check"></use></svg></span>
+                <div><strong>안전</strong><p>밤 외출은 자제하고 이동할 때는 차량을 이용해요. 휴대폰·여권은 드러내지 말고 사본을 따로 보관해요.</p></div>
+              </li>
+              <li class="tip">
+                <span class="tip-ico" aria-hidden="true"><svg class="ic"><use href="#ic-passport"></use></svg></span>
+                <div><strong>입국 준비</strong><p>여행자 보험은 입국 시 의무(2026.10.1.~)예요. 황열병 접종 카드 소지가 권고되고, 여권 사본과 비상 연락처를 챙겨요.</p></div>
+              </li>
+            </ul>
+            <p class="fine">출처: 주탄자니아 대한민국 대사관 「탄자니아 안전여행 길잡이」(2026.10.1.) · 외교부 해외안전여행(0404.go.kr)</p>
+          </section>
+        </div>
+
+        <div class="guide-col">
+          <section class="list-card prayer-card" aria-labelledby="prayerTitle">
+            <div class="list-head">
+              <h2 id="prayerTitle">탄자니아 선교 중보기도</h2>
+              <span class="counter" id="prayerCount">0 / 6</span>
+            </div>
+            <div class="progress" aria-hidden="true"><span id="prayerBar"></span></div>
+            <div class="prayer-list" id="prayerList">
+              <div class="prayer-item">
+                <button type="button" class="prayer-check" role="checkbox" aria-checked="false" data-pid="team">
+                  <span class="box" aria-hidden="true"><svg class="ic"><use href="#ic-check"></use></svg></span>
+                  <span class="prayer-body"><strong>팀원들의 건강과 안전</strong><small>이동과 현장 적응, 체력과 안전을 지켜 주세요</small></span>
+                </button>
+              </div>
+              <div class="prayer-item">
+                <button type="button" class="prayer-check" role="checkbox" aria-checked="false" data-pid="church">
+                  <span class="box" aria-hidden="true"><svg class="ic"><use href="#ic-check"></use></svg></span>
+                  <span class="prayer-body"><strong>현지 교회 건축과 예배</strong><small>세워지는 교회와 예배가 견고히 세워지게 하소서</small></span>
+                </button>
+              </div>
+              <div class="prayer-item">
+                <button type="button" class="prayer-check" role="checkbox" aria-checked="false" data-pid="children">
+                  <span class="box" aria-hidden="true"><svg class="ic"><use href="#ic-check"></use></svg></span>
+                  <span class="prayer-body"><strong>만나는 아이들과 영혼들</strong><small>아이들의 얼굴에 사랑과 평안이 머물게 하소서</small></span>
+                </button>
+              </div>
+              <div class="prayer-item">
+                <button type="button" class="prayer-check" role="checkbox" aria-checked="false" data-pid="workers">
+                  <span class="box" aria-hidden="true"><svg class="ic"><use href="#ic-check"></use></svg></span>
+                  <span class="prayer-body"><strong>현지 동역자들</strong><small>함께 세워 가는 동역자들에게 힘과 지혜를</small></span>
+                </button>
+              </div>
+              <div class="prayer-item">
+                <button type="button" class="prayer-check" role="checkbox" aria-checked="false" data-pid="family">
+                  <span class="box" aria-hidden="true"><svg class="ic"><use href="#ic-check"></use></svg></span>
+                  <span class="prayer-body"><strong>한국과 가정의 평안</strong><small>남겨진 가족과 한국 교회의 평안을 지켜 주세요</small></span>
+                </button>
+              </div>
+              <div class="prayer-item">
+                <button type="button" class="prayer-check" role="checkbox" aria-checked="false" data-pid="boldness">
+                  <span class="box" aria-hidden="true"><svg class="ic"><use href="#ic-check"></use></svg></span>
+                  <span class="prayer-body"><strong>담대한 말씀 선포</strong><small>주신 말씀을 담대하게 전하게 하소서</small></span>
+                </button>
+              </div>
+            </div>
+
+            <h3 class="sub-h">나의 기도제목</h3>
+            <div class="prayer-list" id="customPrayerList"></div>
+            <p class="fine" id="customEmpty">아직 추가한 기도제목이 없어요. 아래에 적어 더해 보세요.</p>
+
+            <form class="add-form" id="prayerForm" autocomplete="off">
+              <label class="sr-only" for="prayerInput">나의 기도제목 추가</label>
+              <input id="prayerInput" type="text" maxlength="80" placeholder="나의 기도제목 (예: 현지 아이들의 건강)">
+              <button type="submit" class="btn btn-primary">
+                <svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg>추가
+              </button>
+            </form>
+            <p class="fine" id="prayerHint" hidden></p>
+            <p class="fine">기도제목과 체크는 이 기기에만 저장돼요.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-main">탄자니아로 가는 빛의 동행 · 응원하는 제자 올림</p>
+    <p class="foot-fine">성경 본문: 개역개정 © 대한성서공회 · 긴급 연락처·안전 정보: 외교부 · 주탄자니아 대한민국 대사관 안내(2026.10.)</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 저장소 도우미 ---------- */
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    keys: function () { try { return Object.keys(localStorage); } catch (e) { return []; } }
+  };
+  var sess = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function accentHtml(accent) {
+    return esc(accent).replace(/\[([^\]]+)\]/g, "<em>$1</em>");
+  }
+  function accentPlain(accent) { return String(accent).replace(/[\[\]]/g, ""); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function koDate(d) {
+    d = d || new Date();
+    var wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + wd + "요일";
+  }
+
+  /* ---------- 말씀 21구절 (개역개정, 대한성서공회 본문 그대로) ---------- */
+  var VERSES = [
+    { id: "mt28", theme: "선교", ref: "마태복음 28:19-20",
+      text: "그러므로 너희는 가서 모든 민족을 제자로 삼아 아버지와 아들과 성령의 이름으로 세례를 베풀고 내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라 볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라",
+      reflect: "모든 민족을 제자로 삼으라는 부르심은 ‘내가 함께 있으리라’는 약속 위에 서 있습니다.",
+      prayer: "모든 민족을 향한 주님의 마음을 품고, 탄자니아 땅에서도 세상 끝날까지 함께하시는 주님을 신뢰하게 하소서." },
+    { id: "act1", theme: "선교", ref: "사도행전 1:8",
+      text: "오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라 하시니라",
+      reflect: "권능은 나의 준비가 아니라 성령께서 오실 때 시작됩니다.",
+      prayer: "성령이 임하실 때 담대히 증인이 되는 은혜를 베푸사, 땅 끝까지 이어지는 탄자니아 선교를 붙드소서." },
+    { id: "rom10", theme: "선교", ref: "로마서 10:15",
+      text: "보내심을 받지 아니하였으면 어찌 전파하리요 기록된 바 아름답도다 좋은 소식을 전하는 자들의 발이여 함과 같으니라",
+      reflect: "보내심을 받은 발이 가는 곳마다 좋은 소식이 먼저 닿습니다.",
+      prayer: "보내심의 기쁨으로 걸어가게 하시고, 복음을 전하는 발걸음을 아름답게 하소서." },
+
+    { id: "isa6", theme: "소명", ref: "이사야 6:8",
+      text: "내가 또 주의 목소리를 들으니 주께서 이르시되 내가 누구를 보내며 누가 우리를 위하여 갈꼬 하시니 그 때에 내가 이르되 내가 여기 있나이다 나를 보내소서 하였더니",
+      reflect: "‘내가 여기 있나이다’라는 한마디로 선교는 시작되었습니다.",
+      prayer: "주님의 음성에 ‘나를 보내소서’로 응답하는 순종의 마음을 주소서." },
+    { id: "mt4", theme: "소명", ref: "마태복음 4:19",
+      text: "말씀하시되 나를 따라오라 내가 너희를 사람을 낚는 어부가 되게 하리라 하시니",
+      reflect: "예수님은 준비된 사람이 아니라 따르는 사람을 사람을 낚는 어부로 세우십니다.",
+      prayer: "나를 따라오라 하시는 부르심에 기꺼이 그물을 내려놓고 세상 영혼을 품게 하소서." },
+    { id: "act20", theme: "소명", ref: "사도행전 20:24",
+      text: "내가 달려갈 길과 주 예수께 받은 사명 곧 하나님의 은혜의 복음을 증언하는 일을 마치려 함에는 나의 생명조차 조금도 귀한 것으로 여기지 아니하노라",
+      reflect: "사명의 무게보다 주께 받은 은혜의 복음이 나의 길을 이끕니다.",
+      prayer: "달려갈 길을 완주하도록, 생명조차 주의 사명 앞에 기꺼이 내어놓는 마음을 주소서." },
+
+    { id: "jos1", theme: "담대함", ref: "여호수아 1:9",
+      text: "내가 네게 명령한 것이 아니냐 강하고 담대하라 두려워하지 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라",
+      reflect: "강하고 담대함은 내 용기에서 나오지 않고, 함께하시는 하나님에서 나옵니다.",
+      prayer: "낯선 땅과 새 사람들 앞에서도 두려워하지 말고 놀라지 않게 하시고, 늘 함께하시는 주님을 신뢰하게 하소서." },
+    { id: "2ti1", theme: "담대함", ref: "디모데후서 1:7",
+      text: "하나님이 우리에게 주신 것은 두려워하는 마음이 아니요 오직 능력과 사랑과 절제하는 마음이니",
+      reflect: "하나님이 주신 마음은 위축이 아니라 능력과 사랑과 절제입니다.",
+      prayer: "두려움 대신 능력과 사랑과 절제의 마음으로 탄자니아에서 복음을 전하게 하소서." },
+    { id: "act4", theme: "담대함", ref: "사도행전 4:29",
+      text: "주여 이제도 그들의 위협함을 굽어보시옵고 또 종들로 하여금 담대히 하나님의 말씀을 전하게 하여 주시오며",
+      reflect: "위협 앞에서 초대교회는 침묵하지 않고 다시 담대함을 구했습니다.",
+      prayer: "위협과 두려움이 있을지라도 종들로 하여금 담대히 하나님의 말씀을 전하게 하여 주소서." },
+
+    { id: "jhn3", theme: "사랑", ref: "요한복음 3:16",
+      text: "하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라",
+      reflect: "선교의 뿌리는 하나님이 세상을 이처럼 사랑하신 그 사랑입니다.",
+      prayer: "세상을 향한 하나님의 사랑을 품고, 그 사랑을 사람들에게 전하는 통로가 되게 하소서." },
+    { id: "1jn4", theme: "사랑", ref: "요한일서 4:19",
+      text: "우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라",
+      reflect: "먼저 사랑받은 자로 살아갈 때 비로소 사랑할 수 있습니다.",
+      prayer: "주님이 먼저 사랑하신 그 사랑 안에 거하게 하시고, 낯선 이들과 아이들을 사랑의 눈으로 보게 하소서." },
+    { id: "1co13", theme: "사랑", ref: "고린도전서 13:13",
+      text: "그런즉 믿음, 소망, 사랑, 이 세 가지는 항상 있을 것인데 그 중의 제일은 사랑이라",
+      reflect: "믿음과 소망이 흘러가도, 가장 오래 남는 것은 사랑입니다.",
+      prayer: "모든 선교의 열매 위에 사랑이 온전히 매어지게 하소서." },
+
+    { id: "jhn14", theme: "평안", ref: "요한복음 14:27",
+      text: "평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것과 같지 아니하니라 너희는 마음에 근심하지도 말고 두려워하지도 말라",
+      reflect: "세상이 주지 않는 주님의 평안은 멀리 떠난 마음도 지킵니다.",
+      prayer: "비행기와 낯선 현장 가운데서도 마음에 근심하지 않고, 주님이 주시는 평안을 누리게 하소서." },
+    { id: "isa41", theme: "평안", ref: "이사야 41:10",
+      text: "두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라",
+      reflect: "두려워하지 말라는 말씀에는 ‘내가 함께 있다’는 약속이 붙어 있습니다.",
+      prayer: "나의 오른손을 붙드시는 의로운 손을 신뢰하며, 담대하고도 평온한 마음으로 나아가게 하소서." },
+    { id: "php4", theme: "평안", ref: "빌립보서 4:6-7",
+      text: "아무 것도 염려하지 말고 다만 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라",
+      reflect: "염려를 기도로 바꾸어 놓을 때, 하나님의 평강이 마음과 생각을 지킵니다.",
+      prayer: "모든 염려를 기도와 간구로 아뢰며, 지각에 뛰어난 하나님의 평강으로 마음을 지키게 하소서." },
+
+    { id: "1th5", theme: "감사", ref: "데살로니가전서 5:18",
+      text: "범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라",
+      reflect: "범사에 감사하는 것은 형편이 아니라 그리스도 예수 안에서 향하신 하나님의 뜻입니다.",
+      prayer: "작은 일에도 감사하고, 탄자니아의 매 순간에서 하나님의 손길을 알아보게 하소서." },
+    { id: "psa100", theme: "감사", ref: "시편 100:4",
+      text: "감사함으로 그의 문에 들어가며 찬송함으로 그의 궁정에 들어가서 그에게 감사하며 그의 이름을 송축할지어다",
+      reflect: "감사의 문으로 들어갈 때 우리는 이미 하나님의 집 안에 있습니다.",
+      prayer: "감사하며 주님의 문에 들어가고, 찬송으로 주님의 이름을 높이는 하루가 되게 하소서." },
+    { id: "col3", theme: "감사", ref: "골로새서 3:15",
+      text: "그리스도의 평강이 너희 마음을 주장하게 하라 너희는 평강을 위하여 한 몸으로 부르심을 받았나니 너희는 또한 감사하는 자가 되라",
+      reflect: "그리스도의 평강이 마음을 주장하면 입술에 감사가 머뭅니다.",
+      prayer: "평강의 주님께 마음을 맡기고, 한 몸으로 부르심을 받은 은혜에 감사하게 하소서." },
+
+    { id: "eph2", theme: "교회 세움", ref: "에베소서 2:20-22",
+      text: "너희는 사도들과 선지자들의 터 위에 세우심을 입은 자라 그리스도 예수께서 친히 모퉁잇돌이 되셨느니라 그의 안에서 건물마다 서로 연결하여 주 안에서 성전이 되어 가고 너희도 성령 안에서 하나님이 거하실 처소가 되기 위하여 그리스도 예수 안에서 함께 지어져 가느니라",
+      reflect: "교회는 사람이 세우는 건물이 아니라 그리스도가 모퉁잇돌이 되어 함께 지어져 가는 성전입니다.",
+      prayer: "탄자니아에 세워질 현지 교회가 그리스도 예수 안에서 견고히 지어져 가게 하소서." },
+    { id: "mt16", theme: "교회 세움", ref: "마태복음 16:18",
+      text: "또 내가 네게 이르노니 너는 베드로라 내가 이 반석 위에 내 교회를 세우리니 음부의 권세가 이기지 못하리라",
+      reflect: "주님이 친히 세우시는 교회는 음부의 권세가 이기지 못합니다.",
+      prayer: "새로 세워질 현지 교회가 어떤 어려움 앞에서도 주님이 세우신 반석 위에 든든히 서게 하소서." },
+    { id: "act2", theme: "교회 세움", ref: "사도행전 2:42",
+      text: "그들이 사도의 가르침을 받아 서로 교제하고 떡을 떼며 오로지 기도하기를 힘쓰니라",
+      reflect: "초대교회의 힘은 가르침, 교제, 떡을 뗌, 오로지 기도에 있었습니다.",
+      prayer: "탄자니아 교회가 말씀과 교제와 기도에 힘쓰며 날마다 성도가 더해지는 은혜를 누리게 하소서." }
+  ];
+  var V_THEMES = ["선교", "소명", "담대함", "사랑", "평안", "감사", "교회 세움"];
+
+  /* ---------- 스와힐리어 25표현 (철자·뜻·발음 검증) ---------- */
+  var SWAHILI = [
+    { id: "jambo", topic: "인사", sw: "Jambo!", accent: "[잠]보", meaning: "안녕하세요!", tip: "탄자니아에서 가장 널리 쓰이는 친근한 인사예요. “Habari?”라고 답해도 좋아요." },
+    { id: "habari-yako", topic: "인사", sw: "Habari yako?", accent: "하[바]리 [야]코", meaning: "어떻게 지내세요?", tip: "한 사람에게 묻는 인사예요. 대답은 “Nzuri”(은주리, 좋아요) 또는 “Salama”(살라마, 평안해요)." },
+    { id: "habari-asubuhi", topic: "인사", sw: "Habari za asubuhi?", accent: "하[바]리 자 아수[부]히", meaning: "좋은 아침이에요?", tip: "오전까지 쓰는 아침 인사예요. “asubuhi”가 아침이라는 뜻이에요." },
+    { id: "shikamoo", topic: "인사", sw: "Shikamoo", accent: "시카[모]", meaning: "안녕하세요 (어르신께)", tip: "연장자에게 존경을 담아 건네는 인사예요. 어르신은 “Marahaba”(마라하바)로 답해 주세요." },
+    { id: "kwaheri", topic: "인사", sw: "Kwaheri", accent: "콰[헤]리", meaning: "안녕히 가세요", tip: "헤어질 때 쓰는 인사예요. 여러 명에게는 “Kwaherini”(콰헤리니)." },
+    { id: "tutaonana", topic: "인사", sw: "Tutaonana tena", accent: "투타오[나]나 [테]나", meaning: "또 만나요", tip: "문자 그대로 “우리가 다시 서로 보게 될 거예요”라는 뜻이에요." },
+
+    { id: "mungu-upendo", topic: "축복", sw: "Mungu ni upendo", accent: "문구 니 우[펜]도", meaning: "하나님은 사랑이시다", tip: "요한1서 4:8의 말씀을 스와힐리어로 담았어요." },
+    { id: "yesu-bwana", topic: "축복", sw: "Yesu ni Bwana", accent: "[예]수 니 브[와]나", meaning: "예수님은 주님이시다", tip: "현지 교회에서 자주 듣게 될 신앙 고백이에요." },
+    { id: "mungu-akubariki", topic: "축복", sw: "Mungu akubariki", accent: "문구 아쿠바[리]키", meaning: "하나님께서 당신을 축복하시기를", tip: "한 사람에게 건네는 축복 인사예요. 여러 명에게는 “Mungu awabariki”(문구 아와바리키)." },
+    { id: "baraka-tele", topic: "축복", sw: "Baraka tele", accent: "바[라]카 [텔]레", meaning: "넘치는 축복", tip: "“baraka”는 축복, “tele”는 풍성함이에요. 감사와 축복을 전할 때 써 보세요." },
+    { id: "mungu-akulinde", topic: "축복", sw: "Mungu akulinde", accent: "문구 아쿨[린]데", meaning: "하나님께서 지켜 주시기를", tip: "여행길이나 헤어질 때 나누기 좋은 축복 기도예요. “Mungu akulinde safarini”라고 하면 “여정을 지켜 주시기를”." },
+
+    { id: "asante-sana", topic: "일상", sw: "Asante sana", accent: "아[산]테 [사]나", meaning: "정말 감사합니다", tip: "“Asante”만으로도 감사해요. 여러 명에게는 “Asanteni sana”(아산테니 사나)." },
+    { id: "karibu-sana", topic: "일상", sw: "Karibu sana", accent: "카[리]부 [사]나", meaning: "어서 오세요 · 환영합니다", tip: "“Asante”에 대한 대답으로도 “Karibu”라고 해요. 여러 명에게는 “Karibuni”(카리부니)." },
+    { id: "tafadhali", topic: "일상", sw: "Tafadhali", accent: "타파[달]리", meaning: "부탁합니다 · 실례지만", tip: "무언가를 정중히 부탁할 때 쓰는 말이에요." },
+    { id: "samahani", topic: "일상", sw: "Samahani", accent: "사마[하]니", meaning: "죄송합니다 · 실례합니다", tip: "실수했을 때, 혹은 누군가의 주의를 끌 때 쓰는 말이에요." },
+    { id: "pole-pole", topic: "일상", sw: "Pole pole", accent: "[폴]레 [폴]레", meaning: "천천히 · 천천히", tip: "서두르지 말라는 따뜻한 조언이에요. “Pole” 하나만 쓰면 “안타까워요”라는 위로의 말이에요." },
+    { id: "hakuna-matata", topic: "일상", sw: "Hakuna matata", accent: "하[쿠]나 마[타]타", meaning: "걱정 마세요 · 문제없어요", tip: "탄자니아에서는 “Hamna shida”(함나 시다)도 “문제없어요”로 많이 들어요." },
+
+    { id: "nisaidie", topic: "응급·실전", sw: "Nisaidie!", accent: "니사이[디]에", meaning: "도와주세요!", tip: "한 사람에게 도움을 청할 때 쓰는 말이에요. 큰 도움이 필요하면 “Msaada!”(음사아다)라고 외쳐도 좋아요." },
+    { id: "nahitaji-daktari", topic: "응급·실전", sw: "Nahitaji daktari", accent: "나히[타]지 닥[타]리", meaning: "의사가 필요해요", tip: "“Nahitaji”는 “나 ~가 필요해요”라는 뜻이에요." },
+    { id: "tumbo-linauma", topic: "응급·실전", sw: "Tumbo linaniuma", accent: "툼[보] 리나니[우]마", meaning: "배가 아파요", tip: "문자 그대로 “배가 나를 아프게 해요”. “Ninaumwa na tumbo”(니나움와 나 툼보)라고 해도 같은 뜻이에요." },
+    { id: "hospitali-wapi", topic: "응급·실전", sw: "Hospitali iko wapi?", accent: "호스피[탈]리 이[코] [와]피", meaning: "병원이 어디예요?", tip: "주변에 큰 병원이 있는지 물을 때 그대로 써 보세요." },
+    { id: "duka-dawa", topic: "응급·실전", sw: "Duka la dawa liko wapi?", accent: "[두]카 라 [다]와 [리]코 [와]피", meaning: "약국이 어디예요?", tip: "“duka la dawa”가 약국이에요. “dawa”는 약이라는 뜻이기도 해요." },
+    { id: "maji-kunywa", topic: "응급·실전", sw: "Maji ya kunywa, tafadhali", accent: "마[지] 야 쿠[니]와, 타파[달]리", meaning: "마실 물(생수) 주세요", tip: "“maji ya kunywa”는 마실 물, “maji ya chupa”는 병에 든 물이에요." },
+    { id: "choo-wapi", topic: "응급·실전", sw: "Choo kiko wapi?", accent: "[초]오 [키]코 [와]피", meaning: "화장실이 어디예요?", tip: "“choo”는 화장실이에요. 길게 “초오”로 읽어요." },
+    { id: "mkorea", topic: "응급·실전", sw: "Mimi ni Mkorea", accent: "[미]미 니 므코[레]아", meaning: "한국인입니다", tip: "한국 사람은 “Mkorea”(므코레아)예요. “Ninatoka Korea”(니나토카 코레아)라고 해도 “한국에서 왔어요”." }
+  ];
+  var SW_TOPICS = ["인사", "축복", "일상", "응급·실전"];
+
+  var TABS = ["verse", "swahili", "guide"];
+  var state = {
+    verseId: null, vTheme: "전체", vFavOnly: false,
+    swId: null, swTopic: "전체", swFavOnly: false
+  };
+  var toastTimer = null, toastHideTimer = null;
+
+  /* ---------- 토스트 ---------- */
+  function showToast(html, ms) {
+    var el = $("#toast");
+    if (!el) return;
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
+    el.innerHTML = html;
+    el.hidden = false;
+    el.classList.remove("show");
+    void el.offsetWidth;
+    el.classList.add("show");
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+      toastHideTimer = setTimeout(function () { el.hidden = true; }, 220);
+    }, ms || 3400);
+  }
+  function showNote(text, ms) {
+    showToast('<span class="t-simple">' + esc(text) + "</span>", ms || 3000);
+  }
+
+  /* ---------- 탭 전환 ---------- */
+  function setTab(name, focus, skipScroll) {
+    if (TABS.indexOf(name) === -1) name = "verse";
+    TABS.forEach(function (t) {
+      var btn = $("#tab-" + t), panel = $("#panel-" + t);
+      if (!btn || !panel) return;
+      var on = (t === name);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+    sess.set("tz.tab", name);
+    if (name === "guide") updateClocks();
+    if (focus) { var b = $("#tab-" + name); if (b) b.focus(); }
+    if (!skipScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
+  }
+  function bindTabs() {
+    $$(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () { setTab(btn.getAttribute("data-tab"), false); });
+      btn.addEventListener("keydown", function (e) {
+        var i = TABS.indexOf(btn.getAttribute("data-tab"));
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); setTab(TABS[(i + 1) % TABS.length], true); }
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); setTab(TABS[(i - 1 + TABS.length) % TABS.length], true); }
+        else if (e.key === "Home") { e.preventDefault(); setTab(TABS[0], true); }
+        else if (e.key === "End") { e.preventDefault(); setTab(TABS[TABS.length - 1], true); }
+      });
+    });
+  }
+
+  /* ---------- 찜 ---------- */
+  function isFav(kind, id) { return store.get("tz." + kind + ".fav." + id) === "1"; }
+  function setFav(kind, id, on) {
+    if (on) store.set("tz." + kind + ".fav." + id, "1");
+    else store.remove("tz." + kind + ".fav." + id);
+  }
+
+  /* =========================================================
+     탭 1 · 오늘의 말씀
+     ========================================================= */
+  function verseById(id) {
+    for (var i = 0; i < VERSES.length; i++) if (VERSES[i].id === id) return VERSES[i];
+    return VERSES[0];
+  }
+  function poolRemaining() {
+    var pool = [];
+    try { pool = JSON.parse(store.get("tz.verse.pool") || "[]"); } catch (e) { pool = []; }
+    if (!Array.isArray(pool)) pool = [];
+    pool = pool.filter(function (id) { return VERSES.some(function (v) { return v.id === id; }); });
+    return pool;
+  }
+  function drawVerse(excludeId) {
+    var pool = poolRemaining();
+    var fresh = false;
+    if (pool.length === 0) {
+      pool = VERSES.map(function (v) { return v.id; });
+      fresh = true;
+    }
+    var candidates = pool.filter(function (id) { return id !== excludeId; });
+    if (candidates.length === 0) candidates = pool.slice();
+    var id = candidates[Math.floor(Math.random() * candidates.length)];
+    var idx = pool.indexOf(id);
+    if (idx !== -1) pool.splice(idx, 1);
+    store.set("tz.verse.pool", JSON.stringify(pool));
+    store.set("tz.verse.current", id);
+    return { id: id, fresh: fresh, remaining: pool.length };
+  }
+  function renderVerseHero() {
+    var v = verseById(state.verseId);
+    $("#vTheme").textContent = v.theme;
+    $("#vText").textContent = v.text;
+    $("#vRef").textContent = "— " + v.ref + " · 개역개정";
+    $("#vReflect").textContent = v.reflect;
+    $("#vPrayer").textContent = v.prayer;
+    var drawn = VERSES.length - poolRemaining().length;
+    if (drawn < 1) drawn = 1;
+    $("#cycleLabel").textContent = "순환 " + drawn + " / " + VERSES.length;
+    var fav = isFav("verse", v.id);
+    var fb = $("#vFavBtn");
+    fb.classList.toggle("is-on", fav);
+    fb.setAttribute("aria-pressed", fav ? "true" : "false");
+    $("#vFavLabel").textContent = fav ? "찜했어요" : "찜하기";
+  }
+  function renderVerseChips() {
+    var html = '<button type="button" class="chip" data-vtheme="전체" aria-pressed="' + (state.vTheme === "전체") + '">전체</button>';
+    V_THEMES.forEach(function (t) {
+      html += '<button type="button" class="chip" data-vtheme="' + esc(t) + '" aria-pressed="' + (state.vTheme === t) + '">' + esc(t) + "</button>";
+    });
+    $("#vThemeChips").innerHTML = html;
+  }
+  function renderVerseList() {
+    var list = VERSES.filter(function (v) {
+      if (state.vTheme !== "전체" && v.theme !== state.vTheme) return false;
+      if (state.vFavOnly && !isFav("verse", v.id)) return false;
+      return true;
+    });
+    var html = list.map(function (v) {
+      var fav = isFav("verse", v.id);
+      return '<div class="verse-item' + (v.id === state.verseId ? " is-active" : "") + '">' +
+        '<button type="button" class="vi-main" data-vpick="' + v.id + '">' +
+          '<span class="vi-top"><span class="vi-theme">' + esc(v.theme) + '</span><span class="vi-ref">' + esc(v.ref) + "</span></span>" +
+          '<span class="vi-text">' + esc(v.text) + "</span>" +
+        "</button>" +
+        '<button type="button" class="star-btn" data-star="verse" data-id="' + v.id + '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + esc(v.ref) + ' 찜">' +
+          '<svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>' +
+        "</button>" +
+      "</div>";
+    }).join("");
+    $("#verseList").innerHTML = html;
+    var empty = $("#vListEmpty");
+    if (state.vFavOnly && list.length === 0) empty.hidden = false;
+    else empty.hidden = true;
+  }
+  function selectVerse(id, announce) {
+    if (!VERSES.some(function (v) { return v.id === id; })) return;
+    state.verseId = id;
+    store.set("tz.verse.current", id);
+    renderVerseHero();
+    renderVerseList();
+    if (announce) {
+      var v = verseById(id);
+      showNote(v.ref + " 말씀을 보여드려요.");
+    }
+  }
+  function initVerse() {
+    var today = ymd();
+    var cur = store.get("tz.verse.current");
+    var day = store.get("tz.verse.date");
+    if (cur && !VERSES.some(function (v) { return v.id === cur; })) cur = null;
+    if (cur && day === today) {
+      state.verseId = cur;
+    } else {
+      var r = drawVerse(cur);
+      state.verseId = r.id;
+      store.set("tz.verse.date", today);
+    }
+    $("#todayLabel").textContent = koDate();
+    renderVerseHero();
+    renderVerseChips();
+    renderVerseList();
+
+    $("#vThemeChips").addEventListener("click", function (e) {
+      var chip = e.target.closest ? e.target.closest("[data-vtheme]") : null;
+      if (!chip) return;
+      state.vTheme = chip.getAttribute("data-vtheme");
+      renderVerseChips();
+      renderVerseList();
+    });
+    $("#vFavOnly").addEventListener("click", function () {
+      state.vFavOnly = !state.vFavOnly;
+      this.setAttribute("aria-pressed", state.vFavOnly ? "true" : "false");
+      renderVerseList();
+    });
+    $("#verseList").addEventListener("click", function (e) {
+      var star = e.target.closest ? e.target.closest('[data-star="verse"]') : null;
+      if (star) {
+        var sid = star.getAttribute("data-id");
+        var on = !isFav("verse", sid);
+        setFav("verse", sid, on);
+        if (state.verseId === sid) renderVerseHero();
+        renderVerseList();
+        showNote(on ? verseById(sid).ref + " 말씀을 찜했어요." : "찜을 해제했어요.");
+        return;
+      }
+      var pick = e.target.closest ? e.target.closest("[data-vpick]") : null;
+      if (pick) selectVerse(pick.getAttribute("data-vpick"), true);
+    });
+    $("#vFavBtn").addEventListener("click", function () {
+      var v = verseById(state.verseId);
+      var on = !isFav("verse", v.id);
+      setFav("verse", v.id, on);
+      renderVerseHero();
+      renderVerseList();
+      showNote(on ? v.ref + " 말씀을 찜했어요." : "찜을 해제했어요.");
+    });
+    $("#vDrawBtn").addEventListener("click", function () {
+      var r = drawVerse(state.verseId);
+      state.verseId = r.id;
+      store.set("tz.verse.date", ymd());
+      $("#todayLabel").textContent = koDate();
+      renderVerseHero();
+      renderVerseList();
+      var v = verseById(r.id);
+      showNote((r.fresh ? "새 순환을 시작해요 · " : "") + v.ref + " 말씀을 뽑았어요.");
+    });
+    $("#vSaveBtn").addEventListener("click", function () {
+      var v = verseById(state.verseId);
+      try {
+        var canvas = buildVerseCard(v);
+        var safe = v.ref.replace(/\s+/g, "").replace(/[:]/g, "-");
+        saveCanvasPng(canvas, "말씀카드_" + safe + ".png", function (ok) {
+          showNote(ok ? "말씀 카드 이미지를 저장했어요." : "이미지 저장을 준비하지 못했어요. 다시 눌러 주세요.");
+        });
+      } catch (e) {
+        showNote("이미지 저장을 준비하지 못했어요. 다시 눌러 주세요.");
+      }
+    });
+  }
+
+  /* ---------- 말씀 카드 캔버스 ---------- */
+  function wrapKo(ctx, text, maxWidth) {
+    var lines = [], line = "", words = String(text).split(" ");
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var cand = line ? line + " " + w : w;
+      if (ctx.measureText(cand).width <= maxWidth) { line = cand; continue; }
+      if (line) { lines.push(line); line = ""; }
+      if (ctx.measureText(w).width <= maxWidth) { line = w; continue; }
+      var chunk = "";
+      for (var j = 0; j < w.length; j++) {
+        var ch = w.charAt(j);
+        if (ctx.measureText(chunk + ch).width > maxWidth && chunk) { lines.push(chunk); chunk = ch; }
+        else chunk += ch;
+      }
+      line = chunk;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function buildVerseCard(v) {
+    var W = 1080, H = 1350;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var ctx = c.getContext("2d");
+
+    // 바탕: 샌드 아이보리 + 햇살 그라디언트
+    ctx.fillStyle = "#FAF7F2";
+    ctx.fillRect(0, 0, W, H);
+    var g1 = ctx.createRadialGradient(540, 300, 40, 540, 300, 760);
+    g1.addColorStop(0, "rgba(176,141,87,0.22)");
+    g1.addColorStop(1, "rgba(176,141,87,0)");
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    var g2 = ctx.createRadialGradient(980, 1240, 30, 980, 1240, 560);
+    g2.addColorStop(0, "rgba(139,58,75,0.13)");
+    g2.addColorStop(1, "rgba(139,58,75,0)");
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+    // 테두리
+    ctx.strokeStyle = "#B08D57"; ctx.lineWidth = 3;
+    roundRect(ctx, 46, 46, W - 92, H - 92, 38); ctx.stroke();
+    ctx.strokeStyle = "rgba(176,141,87,0.42)"; ctx.lineWidth = 1.5;
+    roundRect(ctx, 64, 64, W - 128, H - 128, 26); ctx.stroke();
+
+    // 위쪽 모티브: 해 + 언덕 + 십자가
+    var sx = 540, sy = 220;
+    ctx.save();
+    ctx.strokeStyle = "#B08D57"; ctx.lineWidth = 6; ctx.lineCap = "round";
+    for (var k = 0; k < 12; k++) {
+      var a = (Math.PI * 2 / 12) * k - Math.PI / 2;
+      var r1 = 76, r2 = (k % 2 === 0) ? 104 : 92;
+      ctx.beginPath();
+      ctx.moveTo(sx + Math.cos(a) * r1, sy + Math.sin(a) * r1);
+      ctx.lineTo(sx + Math.cos(a) * r2, sy + Math.sin(a) * r2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#D5A75C";
+    ctx.beginPath(); ctx.arc(sx, sy, 54, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // 언덕
+    ctx.save();
+    ctx.fillStyle = "#8B3A4B";
+    ctx.beginPath();
+    ctx.moveTo(64, 344);
+    ctx.bezierCurveTo(220, 262, 430, 258, 600, 304);
+    ctx.bezierCurveTo(760, 346, 900, 344, 1016, 310);
+    ctx.lineTo(1016, 360); ctx.lineTo(64, 360); ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    // 십자가
+    ctx.save();
+    ctx.strokeStyle = "#6E2A39"; ctx.lineWidth = 13; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(540, 222); ctx.lineTo(540, 318); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(510, 256); ctx.lineTo(570, 256); ctx.stroke();
+    ctx.restore();
+
+    // 주제 배지
+    var theme = v.theme;
+    ctx.font = '800 30px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    var tw = ctx.measureText(theme).width;
+    var pw = Math.max(150, tw + 80);
+    roundRect(ctx, 540 - pw / 2, 378, pw, 62, 31);
+    ctx.fillStyle = "#F3E9D7"; ctx.fill();
+    ctx.strokeStyle = "rgba(176,141,87,0.55)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#836334"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(theme, 540, 411);
+
+    // 말씀 본문 (크기 자동 조절)
+    var sizes = [62, 58, 54, 50, 46, 42, 38];
+    var chosen = sizes[sizes.length - 1], lines = [];
+    var maxW = W - 240, maxH = 560;
+    for (var si = 0; si < sizes.length; si++) {
+      var fs = sizes[si];
+      ctx.font = "700 " + fs + "px Hahmlet, 'Nanum Myeongjo', 'Noto Serif KR', Batang, serif";
+      var ls = wrapKo(ctx, v.text, maxW);
+      if (ls.length * (fs * 1.66) <= maxH && ls.length <= 9) { chosen = fs; lines = ls; break; }
+      chosen = fs; lines = ls;
+    }
+    var fsFinal = chosen, lh = fsFinal * 1.66;
+    var blockH = lines.length * lh;
+    var startY = 502 + Math.max(0, (maxH - blockH) / 2);
+    ctx.font = "700 " + fsFinal + "px Hahmlet, 'Nanum Myeongjo', 'Noto Serif KR', Batang, serif";
+    ctx.fillStyle = "#2B221C"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    lines.forEach(function (ln, i) {
+      ctx.fillText(ln, 540, startY + lh * i + lh / 2);
+    });
+
+    // 구절 표시
+    var refY = Math.min(1116, startY + blockH + 72);
+    ctx.fillStyle = "#8B3A4B";
+    ctx.font = "800 38px Hahmlet, Pretendard, sans-serif";
+    ctx.fillText(v.ref, 540, refY);
+    ctx.fillStyle = "#75675B";
+    ctx.font = '600 24px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText("개역개정", 540, refY + 44);
+
+    // 아래 단아한 구분선
+    ctx.strokeStyle = "rgba(176,141,87,0.55)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(320, 1196); ctx.lineTo(520, 1196); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(560, 1196); ctx.lineTo(760, 1196); ctx.stroke();
+    ctx.fillStyle = "#B08D57";
+    ctx.beginPath(); ctx.arc(540, 1196, 7, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#836334";
+    ctx.font = "700 28px Hahmlet, Pretendard, sans-serif";
+    ctx.fillText("탄자니아로 가는 빛의 동행", 540, 1238);
+    ctx.fillStyle = "#75675B";
+    ctx.font = '600 22px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText("1월 탄자니아 선교 · 응원하는 제자", 540, 1272);
+    return c;
+  }
+  function saveCanvasPng(canvas, filename, done) {
+    try {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { done(false); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = filename; a.style.display = "none";
+          document.body.appendChild(a); a.click();
+          setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 5000);
+          done(true);
+        }, "image/png");
+      } else {
+        var a2 = document.createElement("a");
+        a2.href = canvas.toDataURL("image/png"); a2.download = filename;
+        document.body.appendChild(a2); a2.click(); a2.remove();
+        done(true);
+      }
+    } catch (e) { done(false); }
+  }
+
+  /* =========================================================
+     탭 2 · 스와힐리어
+     ========================================================= */
+  function swById(id) {
+    for (var i = 0; i < SWAHILI.length; i++) if (SWAHILI[i].id === id) return SWAHILI[i];
+    return SWAHILI[0];
+  }
+  function swFiltered() {
+    return SWAHILI.filter(function (s) {
+      if (state.swTopic !== "전체" && s.topic !== state.swTopic) return false;
+      if (state.swFavOnly && !isFav("sw", s.id)) return false;
+      return true;
+    });
+  }
+  function renderSwChips() {
+    var html = '<button type="button" class="chip" data-swtopic="전체" aria-pressed="' + (state.swTopic === "전체" && !state.swFavOnly) + '">전체</button>';
+    SW_TOPICS.forEach(function (t) {
+      html += '<button type="button" class="chip" data-swtopic="' + esc(t) + '" aria-pressed="' + (state.swTopic === t && !state.swFavOnly) + '">' + esc(t) + "</button>";
+    });
+    html += '<button type="button" class="chip chip-fav" id="swFavChip" data-swtopic="__fav" aria-pressed="' + (state.swFavOnly ? "true" : "false") + '">' +
+      '<svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>즐겨찾기</button>';
+    $("#swTopicChips").innerHTML = html;
+  }
+  function renderSwHero() {
+    var list = swFiltered();
+    var item = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === state.swId) item = list[i];
+    if (!item) { item = list.length ? list[0] : null; if (item) { state.swId = item.id; } }
+    if (!item) {
+      $("#swTopicBadge").textContent = state.swFavOnly ? "즐겨찾기" : state.swTopic;
+      $("#swCounter").textContent = "0 / 0";
+      $("#swBig").textContent = "—";
+      $("#swKo").textContent = "";
+      $("#swMeaning").textContent = "표현을 골라 주세요";
+      $("#swTip").textContent = state.swFavOnly ? "별을 누른 표현이 여기에 모여요." : "다른 주제를 골라 보세요.";
+      var fb0 = $("#swFavBtn"); fb0.setAttribute("aria-pressed", "false"); fb0.classList.remove("is-on");
+      $("#swFavLabel").textContent = "즐겨찾기";
+      return;
+    }
+    var idx = list.indexOf(item);
+    $("#swTopicBadge").textContent = state.swFavOnly ? "★ " + item.topic : item.topic;
+    $("#swCounter").textContent = (idx + 1) + " / " + list.length;
+    $("#swBig").textContent = item.sw;
+    $("#swKo").innerHTML = accentHtml(item.accent);
+    $("#swMeaning").textContent = item.meaning;
+    $("#swTip").textContent = item.tip;
+    var fav = isFav("sw", item.id);
+    var fb = $("#swFavBtn");
+    fb.classList.toggle("is-on", fav);
+    fb.setAttribute("aria-pressed", fav ? "true" : "false");
+    $("#swFavLabel").textContent = fav ? "즐겨찾기했어요" : "즐겨찾기";
+  }
+  function renderSwList() {
+    var list = swFiltered();
+    var html = list.map(function (s) {
+      var fav = isFav("sw", s.id);
+      return '<div class="sw-item' + (s.id === state.swId ? " is-active" : "") + '">' +
+        '<button type="button" class="si-main" data-swpick="' + s.id + '">' +
+          '<span class="si-sw">' + esc(s.sw) + "</span>" +
+          '<span class="si-sub"><b>' + esc(accentPlain(s.accent)) + "</b> · " + esc(s.meaning) + "</span>" +
+        "</button>" +
+        '<button type="button" class="star-btn" data-star="sw" data-id="' + s.id + '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + esc(s.sw) + ' 즐겨찾기">' +
+          '<svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>' +
+        "</button>" +
+      "</div>";
+    }).join("");
+    $("#swList").innerHTML = html;
+    $("#swListEmpty").hidden = !(state.swFavOnly && list.length === 0);
+  }
+  function selectSw(id, announce) {
+    if (!SWAHILI.some(function (s) { return s.id === id; })) return;
+    state.swId = id;
+    renderSwHero();
+    renderSwList();
+    if (announce) { var s = swById(id); showNote(s.sw + " · " + accentPlain(s.accent) + " (" + s.meaning + ")"); }
+  }
+  function speakCurrent() {
+    var item = null;
+    var list = swFiltered();
+    for (var i = 0; i < list.length; i++) if (list[i].id === state.swId) item = list[i];
+    if (!item) item = swById(state.swId);
+    if (!item) return;
+    var head = '<span class="t-sw">' + esc(item.sw) + '</span><span class="t-ko">' + accentHtml(item.accent) + "</span>";
+    var noteNoSupport = "이 기기에서는 발음 재생을 지원하지 않아요 · 강세 표시와 함께 크게 읽어 보세요";
+    var noteNoVoice = "사용할 수 있는 음성이 없어 강세 안내를 보여드려요 · 강조한 음절을 크게 읽어 보세요";
+    var noteError = "발음 재생이 어려워요 · 강세 표시와 함께 크게 읽어 보세요";
+    function show(headHtml, note) {
+      showToast('<div class="t-head">' + headHtml + '</div><div class="t-note">' +
+        '<svg class="ic" aria-hidden="true"><use href="#ic-speaker"></use></svg><span>' + esc(note) + "</span></div>", 4800);
+    }
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      show(head, noteNoSupport); return;
+    }
+    var synth;
+    try { synth = window.speechSynthesis; } catch (e) { synth = null; }
+    if (!synth) { show(head, noteNoSupport); return; }
+    function doSpeak() {
+      var voices = [];
+      try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+      var swVoice = null, enVoice = null;
+      for (var vi = 0; vi < voices.length; vi++) {
+        var lang = String(voices[vi].lang || "").toLowerCase().replace("_", "-");
+        if (!swVoice && /^sw([-]|$)/.test(lang)) swVoice = voices[vi];
+        if (!enVoice && /^en([-]|$)/.test(lang)) enVoice = voices[vi];
+      }
+      var voice = swVoice || enVoice || (voices.length ? voices[0] : null);
+      if (!voice) { show(head, noteNoVoice); return; }
+      var mode = swVoice ? "sw" : (enVoice ? "en" : "default");
+      var note = mode === "sw" ? "스와힐리어 음성으로 천천히 읽어 드려요"
+        : mode === "en" ? "기기에 스와힐리어 음성이 없어 영어 음성으로 읽어 드려요 · 강세 표시를 함께 봐 주세요"
+        : "기본 음성으로 읽어 드려요 · 강세 표시를 함께 봐 주세요";
+      try {
+        if (typeof synth.cancel === "function") synth.cancel();
+        var u = new SpeechSynthesisUtterance(item.sw);
+        try { u.voice = voice; } catch (e) {}
+        u.lang = voice.lang || (mode === "sw" ? "sw-TZ" : "en-US");
+        u.rate = mode === "sw" ? 0.82 : 0.74;
+        u.pitch = 1;
+        u.onerror = function () { show(head, noteError); };
+        synth.speak(u);
+        show(head, note);
+      } catch (e) {
+        show(head, noteError);
+      }
+    }
+    var v0 = [];
+    try { v0 = synth.getVoices() || []; } catch (e) { v0 = []; }
+    if (v0.length === 0) {
+      var fired = false;
+      var onReady = function () {
+        if (fired) return; fired = true;
+        try { synth.removeEventListener("voiceschanged", onReady); } catch (e) {}
+        doSpeak();
+      };
+      try { synth.addEventListener("voiceschanged", onReady); } catch (e) {}
+      setTimeout(onReady, 280);
+    } else {
+      doSpeak();
+    }
+  }
+  function initSwahili() {
+    state.swId = SWAHILI[0].id;
+    renderSwChips();
+    renderSwHero();
+    renderSwList();
+
+    $("#swTopicChips").addEventListener("click", function (e) {
+      var chip = e.target.closest ? e.target.closest("[data-swtopic]") : null;
+      if (!chip) return;
+      var t = chip.getAttribute("data-swtopic");
+      if (t === "__fav") {
+        state.swFavOnly = !state.swFavOnly;
+        if (state.swFavOnly && state.swTopic !== "전체") state.swTopic = "전체";
+      } else {
+        state.swTopic = t; state.swFavOnly = false;
+      }
+      renderSwChips(); renderSwHero(); renderSwList();
+    });
+    $("#swList").addEventListener("click", function (e) {
+      var star = e.target.closest ? e.target.closest('[data-star="sw"]') : null;
+      if (star) {
+        var sid = star.getAttribute("data-id");
+        var on = !isFav("sw", sid);
+        setFav("sw", sid, on);
+        if (state.swId === sid) renderSwHero();
+        renderSwList();
+        showNote(on ? "표현을 즐겨찾기했어요." : "즐겨찾기를 해제했어요.");
+        return;
+      }
+      var pick = e.target.closest ? e.target.closest("[data-swpick]") : null;
+      if (pick) selectSw(pick.getAttribute("data-swpick"), true);
+    });
+    $("#swPrev").addEventListener("click", function () { stepSw(-1); });
+    $("#swNext").addEventListener("click", function () { stepSw(1); });
+    $("#swFavBtn").addEventListener("click", function () {
+      var item = swById(state.swId);
+      if (!item) return;
+      var on = !isFav("sw", item.id);
+      setFav("sw", item.id, on);
+      renderSwHero(); renderSwList();
+      showNote(on ? "표현을 즐겨찾기했어요." : "즐겨찾기를 해제했어요.");
+    });
+    $("#swSpeakBtn").addEventListener("click", speakCurrent);
+  }
+  function stepSw(dir) {
+    var list = swFiltered();
+    if (!list.length) return;
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === state.swId) idx = i;
+    if (idx === -1) idx = 0;
+    idx = (idx + dir + list.length) % list.length;
+    state.swId = list[idx].id;
+    renderSwHero(); renderSwList();
+  }
+
+  /* =========================================================
+     탭 3 · 필수 & 응급 (시계 · 기도)
+     ========================================================= */
+  function fmtClock(tz) {
+    var d = new Date();
+    try {
+      var t = new Intl.DateTimeFormat("ko-KR", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(d);
+      var dt = new Intl.DateTimeFormat("ko-KR", { timeZone: tz, month: "long", day: "numeric", weekday: "short" }).format(d);
+      return { t: t, dt: dt };
+    } catch (e) {
+      var off = (tz === "Asia/Seoul") ? 9 : 3;
+      var u = new Date(d.getTime() + off * 3600000);
+      var wd = ["일", "월", "화", "수", "목", "금", "토"][u.getUTCDay()];
+      return {
+        t: pad2(u.getUTCHours()) + ":" + pad2(u.getUTCMinutes()) + ":" + pad2(u.getUTCSeconds()),
+        dt: (u.getUTCMonth() + 1) + "월 " + u.getUTCDate() + "일 (" + wd + ")"
+      };
+    }
+  }
+  function updateClocks() {
+    if (!$("#clockSeoul")) return;
+    var s = fmtClock("Asia/Seoul"), t = fmtClock("Africa/Dar_es_Salaam");
+    $("#clockSeoul").textContent = s.t; $("#dateSeoul").textContent = s.dt;
+    $("#clockTz").textContent = t.t; $("#dateTz").textContent = t.dt;
+  }
+
+  var CUSTOM_PREFIX = "tz.prayer.custom.";
+  var DEFAULT_PIDS = ["team", "church", "children", "workers", "family", "boldness"];
+  function loadCustomPrayers() {
+    var out = [];
+    store.keys().forEach(function (k) {
+      if (k.indexOf(CUSTOM_PREFIX) !== 0) return;
+      var id = k.slice(CUSTOM_PREFIX.length);
+      var raw = store.get(k);
+      var text = "", at = 0;
+      try {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj.text === "string") { text = obj.text; at = obj.at || 0; }
+        else if (typeof obj === "string") text = obj;
+      } catch (e) { text = raw || ""; }
+      text = String(text).trim();
+      if (text) out.push({ id: id, text: text, at: at });
+    });
+    out.sort(function (a, b) { return (a.at - b.at) || a.id.localeCompare(b.id); });
+    return out;
+  }
+  function renderCustomPrayers() {
+    var list = loadCustomPrayers();
+    var html = list.map(function (p) {
+      var checked = store.get("tz.prayer.check." + p.id) === "1";
+      return '<div class="prayer-item custom' + (checked ? " is-checked" : "") + '" data-cid="' + esc(p.id) + '">' +
+        '<button type="button" class="prayer-check" role="checkbox" aria-checked="' + (checked ? "true" : "false") + '" data-check="' + esc(p.id) + '">' +
+          '<span class="box" aria-hidden="true"><svg class="ic"><use href="#ic-check"></use></svg></span>' +
+          '<span class="prayer-body"><strong>' + esc(p.text) + "</strong></span>" +
+        "</button>" +
+        '<button type="button" class="del-btn" data-del="' + esc(p.id) + '" aria-label="기도제목 삭제">' +
+          '<svg class="ic" aria-hidden="true"><use href="#ic-trash"></use></svg>' +
+        "</button>" +
+        '<div class="confirm-row" hidden>' +
+          "<span>삭제할까요?</span>" +
+          '<button type="button" class="mini-btn danger" data-del-yes="' + esc(p.id) + '">삭제</button>' +
+          '<button type="button" class="mini-btn" data-del-no="' + esc(p.id) + '">취소</button>' +
+        "</div>" +
+      "</div>";
+    }).join("");
+    $("#customPrayerList").innerHTML = html;
+    $("#customEmpty").hidden = list.length > 0;
+  }
+  function updatePrayerProgress() {
+    var total = DEFAULT_PIDS.length, done = 0;
+    DEFAULT_PIDS.forEach(function (pid) { if (store.get("tz.prayer.check." + pid) === "1") done++; });
+    var customs = loadCustomPrayers();
+    total += customs.length;
+    customs.forEach(function (p) { if (store.get("tz.prayer.check." + p.id) === "1") done++; });
+    $("#prayerCount").textContent = done + " / " + total;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $("#prayerBar").style.width = pct + "%";
+  }
+  function togglePrayer(pid) {
+    var key = "tz.prayer.check." + pid;
+    var on = store.get(key) !== "1";
+    if (on) store.set(key, "1"); else store.remove(key);
+    return on;
+  }
+  function initGuide() {
+    // 기본 기도 체크 초기 상태
+    $$("#prayerList .prayer-check").forEach(function (btn) {
+      var pid = btn.getAttribute("data-pid");
+      var on = store.get("tz.prayer.check." + pid) === "1";
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+      var item = btn.closest ? btn.closest(".prayer-item") : btn.parentNode;
+      if (item) item.classList.toggle("is-checked", on);
+    });
+    renderCustomPrayers();
+    updatePrayerProgress();
+    updateClocks();
+    setInterval(updateClocks, 1000);
+
+    $("#prayerList").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-pid]") : null;
+      if (!btn) return;
+      var pid = btn.getAttribute("data-pid");
+      var on = togglePrayer(pid);
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+      var item = btn.closest ? btn.closest(".prayer-item") : btn.parentNode;
+      if (item) item.classList.toggle("is-checked", on);
+      updatePrayerProgress();
+    });
+    $("#customPrayerList").addEventListener("click", function (e) {
+      var t = e.target;
+      var check = t.closest ? t.closest("[data-check]") : null;
+      if (check) {
+        var pid = check.getAttribute("data-check");
+        var on = togglePrayer(pid);
+        check.setAttribute("aria-checked", on ? "true" : "false");
+        var item = check.closest(".prayer-item");
+        if (item) item.classList.toggle("is-checked", on);
+        updatePrayerProgress();
+        return;
+      }
+      var del = t.closest ? t.closest("[data-del]") : null;
+      if (del) {
+        var row = del.closest(".prayer-item");
+        var conf = row ? row.querySelector(".confirm-row") : null;
+        if (conf) conf.hidden = false;
+        return;
+      }
+      var no = t.closest ? t.closest("[data-del-no]") : null;
+      if (no) {
+        var row2 = no.closest(".prayer-item");
+        var conf2 = row2 ? row2.querySelector(".confirm-row") : null;
+        if (conf2) conf2.hidden = true;
+        return;
+      }
+      var yes = t.closest ? t.closest("[data-del-yes]") : null;
+      if (yes) {
+        var cid = yes.getAttribute("data-del-yes");
+        store.remove(CUSTOM_PREFIX + cid);
+        store.remove("tz.prayer.check." + cid);
+        renderCustomPrayers();
+        updatePrayerProgress();
+        showNote("기도제목을 삭제했어요.");
+      }
+    });
+    $("#prayerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var inp = $("#prayerInput"), hint = $("#prayerHint");
+      var text = String(inp.value || "").replace(/\s+/g, " ").trim();
+      if (text.length > 80) text = text.slice(0, 80);
+      var existing = loadCustomPrayers();
+      if (!text) { hint.hidden = false; hint.textContent = "기도제목을 적어 주세요."; try { inp.focus(); } catch (er) {} return; }
+      if (existing.some(function (p) { return p.text === text; })) { hint.hidden = false; hint.textContent = "이미 같은 기도제목이 있어요."; return; }
+      if (existing.length >= 20) { hint.hidden = false; hint.textContent = "기도제목은 20개까지 저장할 수 있어요."; return; }
+      var id = "c" + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
+      store.set(CUSTOM_PREFIX + id, JSON.stringify({ text: text, at: Date.now() }));
+      inp.value = "";
+      hint.hidden = true;
+      renderCustomPrayers();
+      updatePrayerProgress();
+      showNote("나의 기도제목을 추가했어요.");
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    initVerse();
+    initSwahili();
+    initGuide();
+    bindTabs();
+    var saved = sess.get("tz.tab");
+    setTab(TABS.indexOf(saved) !== -1 ? saved : "verse", false, true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
