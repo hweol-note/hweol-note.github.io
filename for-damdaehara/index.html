@@ -104,6 +104,14 @@
   }
   .brand .subtitle{margin:4px 0 0; font-size:clamp(12px, 3.2vw, 13.5px); font-weight:600; letter-spacing:-.01em; color:var(--ink-2)}
 
+  /* ---------- 소개 배너 (만든 이유 · 아이콘 의미) ---------- */
+  .intro-note{
+    margin:0 0 14px; padding:13px 16px 12px; border-radius:18px;
+    background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft);
+  }
+  .intro-reason{margin:0; font-size:13.5px; font-weight:700; line-height:1.6; letter-spacing:-.01em; color:var(--ink)}
+  .intro-meaning{margin:7px 0 0; padding-top:8px; border-top:1px dashed var(--line-2); font-size:12.5px; line-height:1.6; color:var(--ink-3)}
+
   /* ---------- PWA 설치 안내 배너 ---------- */
   .pwa-banner{
     display:grid; grid-template-columns:44px minmax(0,1fr) 44px; column-gap:10px; row-gap:8px; align-items:center;
@@ -254,7 +262,7 @@
   .fav-del:hover{background:var(--red-tint); color:var(--red-deep)}
   .fav-del svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round}
 
-  /* ---------- 탭2 · 아내의 응원 ---------- */
+  /* ---------- 탭2 · 정민의 응원 ---------- */
   .love-card{
     position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line);
     border-radius:26px; padding:22px 22px 20px; box-shadow:var(--shadow);
@@ -282,8 +290,10 @@
 
   .coupons{margin-top:22px}
   .coupon-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px}
+  .coupon-cell{position:relative; display:flex; min-width:0}
   .coupon{
-    position:relative; display:flex; flex-direction:column; gap:5px; align-items:flex-start; text-align:left;
+    position:relative; flex:1; min-width:0; overflow:hidden;
+    display:flex; flex-direction:column; gap:5px; align-items:flex-start; text-align:left;
     min-height:152px; padding:16px 14px 14px; border-radius:18px; background:var(--card);
     border:1.5px dashed var(--red); color:var(--ink); box-shadow:var(--shadow-soft);
     transition:transform .12s ease, background .15s ease, border-color .15s ease;
@@ -293,14 +303,63 @@
   .coupon-title{font-size:15px; font-weight:800; line-height:1.35; letter-spacing:-.02em; padding-right:2px}
   .coupon-desc{font-size:12.5px; line-height:1.5; color:var(--ink-2)}
   .coupon-foot{margin-top:auto; padding-top:6px; font-size:11.5px; font-weight:800; letter-spacing:.01em; color:var(--red-deep)}
-  .coupon.is-used{background:var(--card-2); border-style:solid; border-color:var(--line-2)}
+  .coupon.is-used{background:var(--card-2); border-style:solid; border-color:var(--red)}
   .coupon.is-used .coupon-title, .coupon.is-used .coupon-desc{color:var(--ink-3)}
   .coupon.is-used .coupon-foot{color:var(--ink-3)}
-  .coupon-stamp{
-    position:absolute; right:8px; bottom:34px; transform:rotate(-9deg); padding:3px 8px; border-radius:10px;
-    border:2px solid var(--red); background:var(--stamp-bg); color:var(--red-deep);
-    font-size:11.5px; font-weight:800; letter-spacing:.02em; line-height:1.3; white-space:nowrap;
+  .coupon-del{
+    position:absolute; top:4px; right:4px; z-index:2; width:44px; height:44px; display:grid; place-items:center;
+    border:0; border-radius:50%; background:transparent; color:var(--ink-3);
   }
+  .coupon-del:hover{background:var(--red-tint); color:var(--red-deep)}
+  .coupon-del svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round}
+  .coupon.is-used.stamp-new{animation:couponThud .38s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes couponThud{0%{transform:scale(1)} 35%{transform:scale(.95)} 70%{transform:scale(1.02)} 100%{transform:scale(1)}}
+  .coupon-stamp{
+    position:absolute; left:50%; top:50%; width:104px; height:104px; margin:-52px 0 0 -52px;
+    display:grid; place-items:center; text-align:center; padding:7px;
+    border-radius:50%; border:3px double var(--red); background:var(--bg); color:var(--red);
+    font-size:12.5px; font-weight:900; line-height:1.28; letter-spacing:-.01em; word-break:keep-all;
+    box-shadow:inset 0 0 0 2px var(--bg), inset 0 0 0 3.5px var(--red), 0 2px 10px rgba(156,34,38,.12);
+    transform:translate(-50%,-50%) rotate(-14deg); pointer-events:none;
+  }
+  .coupon.is-used.stamp-new .coupon-stamp{animation:stampSlam .5s cubic-bezier(.2,.9,.3,1.25) both}
+  @keyframes stampSlam{
+    0%{opacity:0; transform:translate(-50%,-50%) rotate(-26deg) scale(2.2)}
+    60%{opacity:1; transform:translate(-50%,-50%) rotate(-14deg) scale(.9)}
+    80%{transform:translate(-50%,-50%) rotate(-14deg) scale(1.07)}
+    100%{opacity:1; transform:translate(-50%,-50%) rotate(-14deg) scale(1)}
+  }
+
+  .coupon-add{margin-top:14px; padding:14px 14px 14px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+  .coupon-add h3{margin:0 0 2px; font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--ink)}
+  .coupon-add input{
+    display:block; width:100%; min-height:46px; margin-top:8px; padding:0 13px; border-radius:13px;
+    border:1.5px solid var(--line-2); background:var(--card-2); color:var(--ink); font-size:14.5px; letter-spacing:-.01em;
+  }
+  .coupon-add input::placeholder{color:var(--ink-3); opacity:.9}
+  .coupon-add input:focus{outline:none; border-color:var(--red); box-shadow:0 0 0 3px var(--red-tint)}
+  .coupon-add .btn{width:100%; margin-top:10px}
+
+  /* ---------- 정민에게 한마디 카드 ---------- */
+  .msg-card{margin-top:22px; padding:20px 18px 18px; border-radius:26px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+  .msg-card h2{margin:0; font-size:17.5px; font-weight:800; letter-spacing:-.02em}
+  .msg-sub{margin:4px 0 12px; font-size:13px; line-height:1.55; color:var(--ink-2)}
+  #msgInput{
+    display:block; width:100%; min-height:92px; resize:vertical; padding:12px 14px; border-radius:16px;
+    border:1.5px solid var(--line-2); background:var(--card-2); color:var(--ink); font-size:15.5px; line-height:1.6;
+    letter-spacing:-.01em;
+  }
+  #msgInput::placeholder{color:var(--ink-3); opacity:.85}
+  #msgInput:focus{outline:none; border-color:var(--red); box-shadow:0 0 0 3px var(--red-tint)}
+  .msg-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+  .msg-chip{
+    min-height:44px; padding:0 13px; border-radius:999px; border:1px solid var(--line-2); background:var(--card);
+    color:var(--ink-2); font-size:12.5px; font-weight:700; letter-spacing:-.01em; text-align:left; line-height:1.3;
+  }
+  .msg-chip:hover{border-color:var(--red); color:var(--red-deep); background:var(--red-tint)}
+  .msg-chip:active{transform:scale(.97)}
+  .msg-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .msg-actions .btn{flex:1 1 auto}
 
   /* ---------- 탭3 · 우리의 비전 ---------- */
   .ddays{
@@ -444,6 +503,11 @@
     </div>
   </header>
 
+  <aside class="intro-note" aria-label="담대하라를 만든 이유와 아이콘 의미">
+    <p class="intro-reason">요즘 담대함과 긍정 주파수로 나아가는 영민을 위해, 정민이 마음을 담아 만든 작은 선물 💛</p>
+    <p class="intro-meaning">⚛️ 아이콘의 의미: 힘차게 도는 양자 궤도처럼, 담대한 생각과 긍정의 주파수가 현실로 퍼져 나가는 모습을 담았어요.</p>
+  </aside>
+
   <aside class="pwa-banner" id="pwaInstallBanner" aria-label="홈 화면 앱 설치 안내" hidden>
     <img class="pwa-banner-icon" src="./icon-192.png" alt="" width="44" height="44">
     <div class="pwa-banner-text">
@@ -511,17 +575,17 @@
       </section>
     </section>
 
-    <!-- ================= 탭 2 · 아내의 응원 ================= -->
+    <!-- ================= 탭 2 · 정민의 응원 ================= -->
     <section class="panel" id="panel-heal" role="tabpanel" aria-labelledby="tab-heal" hidden>
       <div class="panel-head">
-        <h2>아내의 응원</h2>
+        <h2>정민의 응원</h2>
         <p>근무·당직 끝난 여보에게 한 장씩 꺼내 쓰는 힐링 &amp; 유머 카드.</p>
       </div>
 
       <article class="love-card" id="loveCard">
         <div class="love-quote" aria-hidden="true">“</div>
         <p class="love-msg" id="loveMsg"></p>
-        <p class="love-sign">— 아내가</p>
+        <p class="love-sign">— 정민이가</p>
         <div class="love-actions">
           <button type="button" class="btn btn-primary" id="nextLoveBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/></svg>
@@ -539,6 +603,27 @@
           <p>쓸 때 콕 눌러 도장을 찍어. 다시 누르면 취소돼.</p>
         </div>
         <div class="coupon-grid" id="couponGrid"></div>
+      </section>
+
+      <form class="coupon-add" id="couponAddForm" novalidate>
+        <h3>+ 내가 원하는 쿠폰 만들기</h3>
+        <label class="sr-only" for="couponTitleInput">쿠폰 제목</label>
+        <input type="text" id="couponTitleInput" maxlength="24" placeholder="쿠폰 제목 (예: 오늘 저녁 내가 요리하기)" autocomplete="off">
+        <label class="sr-only" for="couponDescInput">쿠폰 설명</label>
+        <input type="text" id="couponDescInput" maxlength="60" placeholder="어떤 쿠폰인지 한 줄로 적어 주세요" autocomplete="off">
+        <button type="submit" class="btn btn-primary" id="couponAddBtn">쿠폰 추가</button>
+      </form>
+
+      <section class="msg-card" aria-labelledby="msgTitle">
+        <h2 id="msgTitle">💌 정민에게 한마디 카드 만들기</h2>
+        <p class="msg-sub">고마움, 당직 끝 인사, 쿠폰 사용 요청… 지금 하고 싶은 말을 카드로 만들어 전해 보세요.</p>
+        <label class="sr-only" for="msgInput">정민에게 할 말</label>
+        <textarea id="msgInput" rows="3" maxlength="140" placeholder="정민에게 하고 싶은 말을 적어 주세요"></textarea>
+        <div class="msg-chips" id="msgChips" aria-label="빠른 추천 문구"></div>
+        <div class="msg-actions">
+          <button type="button" class="btn btn-primary" id="saveMsgCardBtn">카드로 저장하기 (PNG)</button>
+          <button type="button" class="btn btn-ghost" id="shareMsgCardBtn" hidden>공유하기</button>
+        </div>
       </section>
     </section>
 
@@ -603,9 +688,9 @@
     </section>
   </main>
 
-  <p class="foot-note">⚛️ 아이콘의 의미: 힘차게 도는 양자 궤도처럼, 담대한 생각과 긍정의 주파수가 현실로 뻗어 나가는 모습을 담았어요.</p>
+  <p class="foot-note">⚛️ 아이콘의 의미: 힘차게 도는 양자 궤도처럼, 담대한 생각과 긍정의 주파수가 현실로 퍼져 나가는 모습을 담았어요.</p>
 
-  <footer class="app-foot">여보의 모든 오늘을 늘 응원하는 아내 올림 💛</footer>
+  <footer class="app-foot">여보의 모든 오늘을 늘 응원하는 정민 올림 💛</footer>
 </div>
 
 <nav class="tabbar" role="tablist" aria-label="화면 이동">
@@ -615,7 +700,7 @@
   </button>
   <button type="button" class="tab-btn" id="tab-heal" data-tab="heal" role="tab" aria-controls="panel-heal" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.4-7.2-10.1A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7.2 2.6c0 5.7-7.2 10.1-7.2 10.1z"/></svg>
-    <span>아내의 응원</span>
+    <span>정민의 응원</span>
   </button>
   <button type="button" class="tab-btn" id="tab-vision" data-tab="vision" role="tab" aria-controls="panel-vision" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 10v9.3h11.6V10"/><path d="M10 19.3v-5.2h4v5.2"/></svg>
@@ -647,7 +732,11 @@
     gratPrefix: "damdae.gratitude.",
     qOffset: "damdae.quantum.offset",
     tab: "damdae.tab",
-    pwaDismiss: "damdae.pwa.install.dismissedAt"
+    pwaDismiss: "damdae.pwa.install.dismissedAt",
+    seenFreq: "damdae.seen.freq",
+    seenCheer: "damdae.seen.cheer",
+    seenTune: "damdae.seen.tune",
+    customCoupons: "damdae.coupon.custom"
   };
 
   var $ = function (s) { return document.querySelector(s); };
@@ -666,7 +755,7 @@
   var todayStr = ymd(today);
 
   /* ================= 데이터 ================= */
-  /* 탭 1 · 퀀텀 한 줄 — 양자역학 비유 + 긍정 마인드셋 (담대함 테마 8개 포함, 36개) */
+  /* 탭 1 · 퀀텀 한 줄 — 양자역학 비유 + 담대함 + 일상 긍정 마인드셋 (80개) */
   var QUOTES = [
     { c: "관찰자 효과", t: "전자가 어디에 있는지는 ‘보는 순간’ 정해진다고 해. 우리 하루도 같아. 무엇에 시선을 두는지가 오늘의 현실을 만든다.", a: "오늘 나는 좋은 것에 내 시선을 두고, 좋은 현실을 관찰한다." },
     { c: "슈뢰딩거의 파동", t: "상자를 열어보기 전까지 그 안은 가능성으로 가득해. 아직 결과가 정해지지 않은 일에는, 아직 희망도 함께 살아 있어.", a: "오늘 나는 어떤 가능성도 미리 닫지 않는다." },
@@ -703,10 +792,54 @@
     { c: "담대함의 공명", t: "같은 파동끼리 공명하듯, 담대한 태도는 담대한 기회를 끌어당겨. 내 주파수를 조금 더 높여 봐.", a: "오늘 나는 내 주파수를 담대함에 맞춘다." },
     { c: "담대한 한 걸음의 운동량", t: "빛은 밀어내는 힘을 가지고 있어, 맞서는 벽도 조금씩 밀고 나가. 담대한 한 걸음은 벽을 움직인다.", a: "여보의 담대한 한 걸음이 오늘의 벽을 움직인다." },
     { c: "행동이라는 관측", t: "생각만으로는 상자가 열리지 않아. 담대한 행동이 비로소 가능성을 현실로 관측해.", a: "오늘 나는 생각을 행동으로 관측한다. 담대하게." },
-    { c: "담대함의 중첩", t: "나는 신중한 나이기도 하고 담대한 나이기도 해. 오늘은 담대한 쪽에 조금 더 무게를 실어.", a: "오늘 나는 내 안의 담대한 쪽을 가장 크게 울린다." }
+    { c: "담대함의 중첩", t: "나는 신중한 나이기도 하고 담대한 나이기도 해. 오늘은 담대한 쪽에 조금 더 무게를 실어.", a: "오늘 나는 내 안의 담대한 쪽을 가장 크게 울린다." },
+    { c: "물질파", t: "드브로이에 따르면 움직이는 모든 것에는 파동이 함께해. 오늘 내가 내딛는 발걸음도 이 공간에 잔잔한 물결을 남겨.", a: "오늘 나는 내 걸음이 만드는 파동을 믿는다." },
+    { c: "큐비트", t: "0과 1을 동시에 품는 게 큐비트야. 아직 정해지지 않은 나를 미리 단정할 필요 없어. 가능성으로 채운 채로 굴러가면 돼.", a: "나는 아직 정해지지 않은 가능성을 품는다." },
+    { c: "코펜하겐 해석", t: "결과는 관측하기 전까지 가능성의 목록으로 남아 있어. 결과를 미리 걱정하기보다, 가능성의 목록을 펼쳐 두는 편이 낫지.", a: "오늘 나는 결과 대신 가능성의 목록을 펼쳐 본다." },
+    { c: "들뜬 상태", t: "전자는 빛을 받으면 더 높은 에너지 상태로 뛰어올라. 좋은 자극 하나가 오늘의 나를 한 단계 위로 들뜨게 해.", a: "오늘 나는 좋은 자극을 받아 한 뼘 더 높이 뛰어오른다." },
+    { c: "바닥 상태", t: "가장 낮은 에너지 상태에서도 입자는 미세하게 떨고 있어. 가라앉은 날에도 내 안의 작은 떨림은 꺼지지 않아.", a: "가라앉은 날에도 나의 최소한의 빛은 살아 있다." },
+    { c: "양자 요동", t: "텅 빈 진공도 가만있지 않고 조용히 출렁여. 아무 일 없어 보이는 시간에도 가능성은 끓고 있어.", a: "오늘 나는 비어 보이는 시간 속 가능성을 믿는다." },
+    { c: "쌍생성", t: "빛 한 덩어리가 입자와 반입자 한 쌍을 함께 낳아. 어려운 순간 하나가 나의 반대편 힘도 함께 깨워.", a: "오늘 나는 힘든 순간에 깨어나는 반대편 힘을 신뢰한다." },
+    { c: "임계점", t: "100도가 되는 마지막 1도에서 물은 비로소 끓어 올라. 끝나 갈 때의 1%가 상태를 바꾼다.", a: "오늘 나는 마지막 1%를 참고 한 번 더 데운다." },
+    { c: "브라운 운동", t: "보이지 않는 작은 입자들이 쉬지 않고 밀고 밀어 물체가 움직여. 작은 선택들의 미세한 밀림이 결국 큰 방향을 만든다.", a: "오늘 나는 작은 선택의 밀림을 계속 쌓는다." },
+    { c: "엔트로피", t: "질서는 놔두면 흩어지지만, 의지를 쓰면 다시 모여. 정리는 마음의 에너지로 세상을 깔끔하게 유지하는 일이야.", a: "오늘 나는 작은 질서 하나로 하루를 정돈한다." },
+    { c: "시간 팽창", t: "빠르게 달릴수록 시간은 천천히 흘러. 남보다 빠른 걸음이어도, 나만의 시간은 충분히 잘 지켜지고 있어.", a: "오늘 나는 내 속도를 조급함 없이 믿는다." },
+    { c: "중력 렌즈", t: "무거운 별은 주변의 빛을 굽혀 더 멀리까지 보이게 해. 큰 경험은 시야를 넓혀 더 많은 길을 보여 줘.", a: "오늘 나는 지나온 경험으로 더 넓게 본다." },
+    { c: "사건의 지평선", t: "되돌아올 수 없는 경계는 늘 요란하지 않고 조용히 다가와. 대담한 결단도 결국 그 조용한 한 점을 지나는 일이야.", a: "오늘 나는 조용히 다가온 결단의 순간을 담대하게 넘는다." },
+    { c: "별의 핵융합", t: "수소 원자들이 부딪쳐 합쳐지며 별은 빛을 내. 서로 다른 마음이 부딪힐 때도 어쩌면 그 빛이 나는 거야.", a: "오늘 나는 부딪힘 속에서도 빛을 만든다." },
+    { c: "광전 효과", t: "빛의 알갱이가 금속을 두드리면 잠자던 전자가 깨어나. 짧은 응원 한 마디가 누군가의 용기를 깨우기도 해.", a: "오늘 나는 짧은 응원 한 마디의 힘을 믿는다." },
+    { c: "상대성", t: "모든 것은 어디서 보느냐에 따라 달라 보여. 힘든 일도 한 걸음 물러서서 보면, 다른 크기로 다가와.", a: "오늘 나는 한 걸음 물러서서 더 크게 보는 법을 택한다." },
+    { c: "레이저", t: "같은 위상으로 정렬된 빛은 폭발적으로 강해져. 마음이 같은 방향으로 모이면 훨씬 멀리까지 닿아.", a: "오늘 나는 내 마음의 위상을 한 방향으로 정렬한다." },
+    { c: "초전도", t: "차가워질수록 저항이 사라지는 물질이 있어. 마음이 차분히 가라앉을 때 길은 비로소 매끄러워져.", a: "오늘 나는 차분함 속에서 저항을 지운다." },
+    { c: "빅뱅", t: "우주도 아주 작은 점 하나에서 시작됐어. 시작이 작다고 해서 작게 끝날 일은 없어.", a: "오늘 나는 작은 시작을 대담하게 연다." },
+    { c: "파울리 배타 원리", t: "두 전자는 같은 상태로 함께 있을 수 없어. 저마다의 자리를 존중하는 것이 자연의 질서야.", a: "오늘 나는 내 자리와 남의 자리를 함께 존중한다." },
+    { c: "첫발의 관성", t: "가장 먼 길도 첫발을 떼고 나면 관성이 붙어. 시작이 제일 무거울 뿐, 다음 걸음은 저절로 가벼워져.", a: "오늘 나는 무거운 첫발을 먼저 떼어 낸다." },
+    { c: "대담한 질문", t: "좋은 질문은 답보다 먼저 세상의 문을 열어. 오늘은 ‘왜 안 될까’ 대신 ‘어떻게 될까’를 물어 보자.", a: "오늘 나는 ‘어떻게 될까’를 묻는다." },
+    { c: "거절의 용기", t: "필요 없는 부탁을 정중히 거절하는 것도 담대한 자기 존중이야. 내 시간의 문을 내가 지키는 일이니까.", a: "오늘 나는 정중하게, 그러나 분명하게 거절할 용기를 낸다." },
+    { c: "실패의 데이터", t: "실패는 틀린 답이 아니라 다음 실험을 위한 데이터야. 데이터가 쌓일수록 길은 점점 좁혀져.", a: "오늘 나는 실패를 데이터로 받아 적는다." },
+    { c: "5분의 용기", t: "큰 결심보다 ‘5분만 더’가 하루를 바꿔. 짧은 용기는 어느새 긴 자신감으로 자라.", a: "오늘 나는 5분만 더 해 보는 용기를 고른다." },
+    { c: "말의 주파수", t: "내가 뱉는 말이 내 안의 소리를 정해. 오늘은 남에게 건네는 말처럼 나에게도 다정하게 말해 봐.", a: "오늘 나는 나에게 다정한 말로 주파수를 맞춘다." },
+    { c: "감사의 발견", t: "감사는 조건이 아니라 시선의 기술이야. 마음이 발견한 만큼 오늘은 채워져.", a: "오늘 나는 감사의 시선으로 하루를 발견한다." },
+    { c: "쉼의 용기", t: "멈추는 것도 전진의 일부야. 잠깐 쉬어야 다음 주파수가 또렷하게 들려.", a: "오늘 나는 쉬는 것도 담대하게 허락한다." },
+    { c: "완벽의 함정", t: "완벽을 기다리다 지치기 전에, 오늘의 80%를 끝내고 내일의 100%를 열어 둬.", a: "오늘 나는 완벽 대신 80%의 완성을 택한다." },
+    { c: "비교의 지옥", t: "남의 궤도가 아니라 내 궤도의 속도로 돌면 돼. 궤도마다 반지름이 다른 건 당연한 일이야.", a: "오늘 나는 내 궤도의 속도만 본다." },
+    { c: "내 편의 언어", t: "스스로에게 던지는 말 한 마디가 하루의 주파수를 정해. 나를 깎는 말 대신 나를 세우는 말을 골라.", a: "오늘 나는 내 편이 되어 주는 말을 고른다." },
+    { c: "되돌아보기의 근거", t: "지나온 길은 후회의 이유가 아니라 지금의 나를 만든 데이터야. 돌아보고, 근거로 삼고, 다시 걷자.", a: "오늘 나는 지나온 길을 내 근거로 삼는다." },
+    { c: "내려놓음", t: "내려놓음은 포기가 아니라 짐을 고르는 기술이야. 오늘은 무겁게 붙어 있던 하나만 내려놔 보자.", a: "오늘 나는 하나쯤 가볍게 내려놓는다." },
+    { c: "나를 지키는 선", t: "담대함은 늘 밀어붙이는 게 아니야. 나를 지키는 선을 분명히 아는 것도 담대함의 한 모습이지.", a: "오늘 나는 내 선을 담대하게 지킨다." },
+    { c: "움직이면 생기는 연료", t: "동기는 기다리면 오지 않고, 움직이면 생겨. 몸을 먼저 움직이면 마음이 뒤따라와.", a: "오늘 나는 동기를 기다리지 않고 먼저 움직인다." },
+    { c: "웃음의 상태 변화", t: "웃는 순간 기분이 한 칸 좋아지지? 그게 가장 빠른 상태 변화야. 오늘은 일부러 한 번 웃어 보자.", a: "오늘 나는 일부러라도 크게 한 번 웃는다." },
+    { c: "내일의 나에게", t: "오늘의 수고는 내일의 나에게 보내는 선물이야. 지금 흘린 땀만큼 내일의 문이 가벼워져.", a: "오늘 나는 내일의 나에게 좋은 선물을 쓴다." },
+    { c: "평범한 담대함", t: "대단한 날은 없어도, 평범한 하루를 담대하게 이어 가는 사람이 결국 멀리 가. 그게 제일 어려운 일이니까.", a: "오늘 나는 평범한 하루를 담대하게 이어 간다." },
+    { c: "미루지 않기", t: "미루는 건 실패가 아니라, 할 수 있다는 걸 알면서도 잠깐 접어 둔 거야. 작게라도 지금 열어 보자.", a: "오늘 나는 작게라도 지금 시작한다." },
+    { c: "코리올리 효과", t: "돌고 있는 지구 위에서도 곧은 길은 살짝 휘어 보여. 휘어지는 건 틀린 게 아니라, 돌아가는 세계 위를 걷고 있다는 증거야.", a: "오늘 나는 휘어져 보여도 내 방향을 믿는다." },
+    { c: "별자리", t: "멀리 떨어진 별들이 선으로 이어질 때 이야기가 돼. 흩어진 경험도 연결하면 나만의 지도가 돼.", a: "오늘 나는 흩어진 경험을 이어 지도를 그린다." },
+    { c: "등속 운동", t: "힘을 받지 않으면 움직이던 물체는 계속 움직여. 일단 내딛은 걸음은 그대로 이어 가기만 하면 돼.", a: "오늘 나는 내가 시작한 걸음을 멈추지 않는다." },
+    { c: "마찰열", t: "문지르면 뜨거워지듯, 부딪히는 자리에 열이 생겨. 그 열이 식기 전에 한 걸음 더 나아가 보자.", a: "오늘 나는 부딪힘에서 생긴 열을 힘으로 바꾼다." },
+    { c: "초점", t: "렌즈는 빛을 한곳에 모아 불을 태워. 오늘의 마음도 한 곳에 모으면 엄청난 에너지가 돼.", a: "오늘 나는 마음을 한곳에 모아 불을 밝힌다." }
   ];
 
-  /* 3초 주파수 튜닝 한 마디 */
+  /* 3초 주파수 튜닝 한 마디 (32개) */
   var TUNE_MSGS = [
     "숨을 길게 내쉬어. 지금 이 순간, 여보의 파동은 이미 잔잔해졌어.",
     "짜증은 그냥 지나가는 파동이야. 여보는 파동을 통과할 수 있는 사람이야.",
@@ -721,10 +854,28 @@
     "숨 한 번, 어깨 한 번, 그리고 물 한 모금. 그게 오늘의 리셋이야.",
     "여보가 애쓴 만큼, 우주도 조용히 여보 편을 들고 있어.",
     "담대하게 숨 쉬어. 세상에서 제일 편한 자리가 여기 있다고.",
-    "파동은 결국 다시 고요해져. 여보의 마음도 그러라고."
+    "파동은 결국 다시 고요해져. 여보의 마음도 그러라고.",
+    "여보의 하루는 어떤 파동이었든 지금 이 순간 잔잔해지고 있어.",
+    "깊게 들이마시고, 길게 내쉬어. 들숨보다 날숨이 조금 더 길면 돼.",
+    "오늘은 ‘잘해야 돼’ 대신 ‘그래도 괜찮아’를 골라 봐. 마음이 훨씬 가벼워질 거야.",
+    "여보는 오늘도 세상에 필요한 사람이야. 자리만 있어도 이미 충분해.",
+    "씻고 자고 일어나면, 오늘의 무거움은 절반이 되어 있을 거야.",
+    "안개 속이라도 발밑 한 걸음은 보여. 그 한 걸음이면 오늘은 충분해.",
+    "여보의 속도로 가도 늦지 않아. 시간은 누구에게나 공정하게 흘러.",
+    "한숨은 길게 한 번, 그리고 물 한 모금. 몸이 마음을 다시 데워 줄 거야.",
+    "누구 하나도 여보만큼 애쓴 사람 없어. 내가 제일 잘 알고 있어.",
+    "지금 그 짜증, 여보 잘못이 아니야. 파동이 크면 그냥 지나가 주면 돼.",
+    "여보가 내려놓는 그 순간, 어깨가 한 뼘 가벼워질 거야. 시도해 봐.",
+    "내일의 여보에게 오늘의 수고를 미리 전해 둘게. ‘이만큼 잘 해냈어’라고.",
+    "우주는 넓고, 여보의 가능성은 그보다 더 넓어.",
+    "여보가 지금 숨 쉬고 있는 것만으로도 내 하루는 좋은 하루야.",
+    "자꾸만 생각나는 그 일, 파도처럼 밀려오면 파도처럼 지나가게 둬.",
+    "여보의 심장은 오늘도 충실히 뛰고 있어. 그 리듬에 고맙다고 말해 줘.",
+    "잘 안 풀리는 날은 쉬어 가라는 우주의 신호야. 오늘은 그 신호를 따라가 보자.",
+    "담대한 한 걸음은 거창할 필요 없어. 숨 한 번 깊게 쉬는 것도 담대한 시작이야."
   ];
 
-  /* 탭 2 · 아내의 응원 카드 (담대함 테마 8개 포함, 30장) */
+  /* 탭 2 · 정민의 응원 카드 (유머·근무 위로·칭찬·담대함 응원, 64장) */
   var LOVE_CARDS = [
     "오늘도 지구를 지킨 여보, 퇴근 후엔 내 옆에서 양자 얽힘 휴식 모드 ON 🤍",
     "오늘 안 풀린 일은 다 다른 평행우주로 보냈어. 이 우주에서는 맛있는 거 먹자 🍜",
@@ -755,15 +906,62 @@
     "세상아, 우리 여보 담대하다! 미리 알려줄게 — 우리는 대담하게, 담대하게 나아간다 🚀",
     "‘해보자, 한번!’ 하고 나서 미소 짓는 여보가 제일 담대해. 오늘도 그 미소 지켜줄게 😎",
     "만약의 확률 1%가 두려우면 나를 떠올려. 우리 둘이면 그 확률, 금방 반으로 줄어 ㅋㅋ",
-    "여보가 큰 꿈 얘기할 때 내 마음도 콩닥콩닥해. 담대하게, 끝까지 가자! 💛"
+    "여보가 큰 꿈 얘기할 때 내 마음도 콩닥콩닥해. 담대하게, 끝까지 가자! 💛",
+    "여보 오늘 하루도 수고했어! 이제부터는 경찰 수첩 대신 내 품속으로 출근해 🫂",
+    "순찰 끝난 여보의 발, 오늘은 내가 전담 마사지 담당이야. 발바닥부터 힐링 시작! 🦶✨",
+    "야근이든 당직이든 다 이겨낸 여보, 오늘의 MVP는 무조건 여보야 🏆",
+    "배고픈 건 참아도 여보가 배고픈 건 못 참아. 뭐 먹고 싶어? 내가 바로 출동할게 🚚🍲",
+    "여보, 오늘 무슨 일 있어도 밥은 꼭 먹었지? 안 먹었으면 내가 칭찬 대신 밥부터 챙겨 줄게 🍙",
+    "아침에 눈 뜨자마자 ‘오늘도 담대하게’ 외치는 여보가 제일 멋져. 나도 따라 외쳐 봤어 📣",
+    "정민이가 오늘 여보를 응원하는 방법: 물 한 잔 따라 주기, 어깨 두드려 주기, 그리고 무한 반복 ‘잘했어’ 💛",
+    "여보가 지쳤을 땐 세상에서 제일 편한 소파가 되어 줄게. 그냥 툭 기대 🛋️",
+    "오늘 혹시 속상한 일 있었어? 말 안 해도 돼. 그냥 내가 옆에 있어 줄게 🤍",
+    "여보의 하루가 힘들었단 소리에 내가 ‘오늘 저녁은 내가 다 한다’를 선언함. 이의 있으면 맛있는 걸로 🤭",
+    "당직 후 몽롱한 여보도 귀엽지만, 푹 잔 여보가 제일 반가워. 오늘은 아무 알람 없이 자자 😴",
+    "여보의 걸음걸이 소리만 들어도 오늘 하루를 다 읽어. 수고했어, 나의 담대한 사람 💛",
+    "세상에서 제일 맛있는 요리는 여보가 ‘맛있다’ 해 줄 때 완성돼. 오늘 저녁 메뉴는 뭐가 좋을까? 🍳",
+    "여보, 오늘도 무사히 귀가! 이 한 줄이면 내 하루는 이미 만점이야 💯",
+    "여보가 늘 ‘괜찮다’고 말해 주지만, 괜찮지 않아도 괜찮아. 내 앞에서는 다 내려놔도 돼 🤗",
+    "정민이의 소원: 오늘 밤 여보가 푹 자고 내일 아침에 활짝 웃는 것. 소원 하나 빌기 성공! 🌠",
+    "여보가 힘든 날엔 양자 얽힘 가동! 멀리 있어도 내 마음은 이미 여보 옆에 착 붙어 있어 💞",
+    "오늘도 두려움보다 담대함을 고른 여보, 도전 자체가 이미 멋진 거야. 결과는 천천히 따라와도 돼 🌟",
+    "주저하지 않고 ‘한번 해보자’ 하는 여보의 눈빛이 제일 좋아. 그 눈빛이면 다 될 거야! 🔥",
+    "대담한 선택은 조용히 오지 않아. 여보가 그 순간을 붙잡을 때마다 내가 뒤에서 박수 치고 있어 👏",
+    "여보가 큰 결심 할 땐 ‘응원 3종 세트’ 발동: 안아주기, 믿어주기, 맛있는 거 사주기 🎁",
+    "오늘 내가 여보에게 해 주고 싶은 말은 하나야. ‘넌 이미 충분히 담대하고, 충분히 잘하고 있어.’ 💛",
+    "용기는 무섭지 않은 게 아니라, 무서워도 앞으로 나가는 거래. 여보가 오늘 그걸 해냈어. 정말 멋져!",
+    "당당하게 자기 생각을 말하는 여보, 나는 그런 여보가 제일 자랑스러워 ✨",
+    "여보의 담대함은 우리 집의 기둥이야. 흔들려도 다시 서는 게 여보니까, 나는 그 곁을 파도처럼 지킬게 🌊",
+    "어제의 걱정은 어제의 여보에게 맡기고, 오늘의 여보는 오늘만 담대하면 돼. 그거면 충분해 🌤️",
+    "세상이 ‘안 돼’라고 해도 여보는 ‘해 볼게’라고 말하는 사람. 그 한마디가 얼마나 멋진지 몰라 🚀",
+    "여보가 실패해도 나는 여보 편. 실패한 게 아니라 한 번 더 해 보는 용기를 낸 거니까 💪",
+    "정민이는 여보가 도전하는 모습이 제일 멋있다고 생각해. 실패도 멋짐 항목에 포함돼! 😎",
+    "여보, 오늘 하루도 완벽하지 않아도 괜찮아. 담대하게 버텨 준 것만으로 이미 오늘은 합격이야 🎯",
+    "웃음이 제일 좋은 보약이래. 내가 오늘 웃긴 얘기 하나 준비했는데… 여보 지금 웃으면 바로 소화 시작! ㅋㅋ",
+    "여보가 ‘나 좀 쉴게’라고 말할 수 있는 것도 용기야. 집안일은 내가 거들게, 오늘은 진짜 아무것도 하지 마 🛋️",
+    "우리 집 주파수: 여보가 웃으면 나도 웃고, 내가 웃으면 여보도 웃는 무한 공명 중 💛",
+    "여보, 내가 매일 아침 스케줄 확인하는 이유는 오늘 여보가 몇 시에 바쁜지 알아서 응원 이모지 미리 준비하려고야 📨💛"
   ];
 
-  /* 소소한 응원 쿠폰 4종 */
+  /* 소소한 응원 쿠폰 9종 (기본) */
   var COUPONS = [
-    { id: "arm", title: "어깨 안마 10분권", desc: "여보 어깨, 내 두 손으로 10분 정성껏 주무르기" },
+    { id: "arm", title: "어깨 안마 10분권", desc: "여보 어깨, 정민이 두 손으로 10분 정성껏 주무르기" },
     { id: "chicken", title: "치킨·야식 소환권", desc: "여보가 부르면 오늘 밤 야식이 바로 도착" },
     { id: "sleep", title: "주말 늦잠 프리패스", desc: "주말 아침, 여보가 일어날 때까지 아무도 깨우지 않기" },
-    { id: "side", title: "무조건 내 편 들어주기권", desc: "여보 편이 언제나 옳아. 이의 없음" }
+    { id: "side", title: "무조건 내 편 들어주기권", desc: "여보 편이 언제나 옳아. 이의 없음" },
+    { id: "dish", title: "설거지 하루 면제권", desc: "오늘 설거지는 정민이가 다 할게. 여보는 푹 쉬어" },
+    { id: "coffee", title: "정민표 달달한 커피·디저트권", desc: "정민이가 직접 고른 커피와 디저트 한 세트" },
+    { id: "date", title: "주말 데이트 코스 선택권", desc: "주말 데이트 코스는 여보 마음대로. 정민이가 따라갈게" },
+    { id: "praise", title: "칭찬 폭격 10분권", desc: "10분 동안 여보 칭찬이 멈추지 않아요" },
+    { id: "hug", title: "10초 꼭 안아주기권", desc: "집에 오자마자 10초 동안 꼭 안아 주기" }
+  ];
+
+  /* 정민에게 한마디 카드 빠른 추천 문구 */
+  var MSG_IDEAS = [
+    "오늘도 수고했어, 정민아. 늘 고마워 💛",
+    "쿠폰 쓰고 싶어! 정민이 도장 찍어 줘 💮",
+    "당직 끝나고 왔어. 정민아 보고 싶었어 💪",
+    "사랑해, 오래오래 담대하게 가자 💛"
   ];
 
   /* ================= 토스트 ================= */
@@ -774,6 +972,55 @@
     t.classList.add("is-on");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
+  }
+
+  /* ================= 한 바퀴 중복 방지 (본 카드 기억) ================= */
+  function readSeen(key) {
+    try {
+      var raw = store.get(key);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      arr.forEach(function (v) { if (typeof v === "number" && isFinite(v) && out.indexOf(v) < 0) out.push(v); });
+      return out;
+    } catch (e) { return []; }
+  }
+  function resetSeen(key) {
+    try { localStorage.setItem(key, "[]"); } catch (e) {}
+  }
+  function markSeen(key, idx) {
+    var arr = readSeen(key);
+    if (arr.indexOf(idx) < 0) {
+      arr.push(idx);
+      try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+    }
+    return arr;
+  }
+  function pickRandomUnseen(key, total, exclude) {
+    var seen = readSeen(key);
+    var pool = [];
+    for (var i = 0; i < total; i++) if (seen.indexOf(i) < 0) pool.push(i);
+    var cycled = false;
+    if (!pool.length) {
+      resetSeen(key);
+      cycled = true;
+      for (var j = 0; j < total; j++) pool.push(j);
+    }
+    if (pool.length > 1 && typeof exclude === "number") {
+      var rest = pool.filter(function (x) { return x !== exclude; });
+      if (rest.length) pool = rest;
+    }
+    return { idx: pool[Math.floor(Math.random() * pool.length)], cycled: cycled };
+  }
+  function pickNextUnseen(key, total, from) {
+    var seen = readSeen(key);
+    for (var step = 1; step <= total; step++) {
+      var cand = (from + step) % total;
+      if (seen.indexOf(cand) < 0) return { idx: cand, cycled: false };
+    }
+    resetSeen(key);
+    return { idx: (from + 1) % total, cycled: true };
   }
 
   /* ================= 탭 전환 ================= */
@@ -817,6 +1064,7 @@
   function renderQuote(animate) {
     var n = QUOTES.length;
     qIndex = ((baseIndex() + qOffset) % n + n) % n;
+    markSeen(K.seenFreq, qIndex);
     var q = QUOTES[qIndex];
     $("#qConcept").textContent = q.c;
     $("#qInsight").textContent = q.t;
@@ -836,9 +1084,11 @@
     }
   }
   $("#nextQuoteBtn").addEventListener("click", function () {
-    qOffset = (qOffset + 1) % QUOTES.length;
+    var pick = pickNextUnseen(K.seenFreq, QUOTES.length, qIndex);
+    qOffset = ((pick.idx - baseIndex()) % QUOTES.length + QUOTES.length) % QUOTES.length;
     sess.set(K.qOffset, String(qOffset));
     renderQuote(true);
+    if (pick.cycled) toast("오늘의 한 줄 " + QUOTES.length + "개를 한 바퀴 다 봤어요! 새 바퀴를 시작해요 🔄");
   });
   $("#qTodayReset").addEventListener("click", function () {
     qOffset = 0;
@@ -1048,7 +1298,7 @@
     // 꼬리말
     ctx.textAlign = "center";
     ctx.fillStyle = "#7C605D"; ctx.font = "600 25px " + SERIF_STACK;
-    ctx.fillText("여보의 모든 오늘을 늘 응원하는 아내 올림", CARD_W / 2, CARD_H - 98);
+    ctx.fillText("여보의 모든 오늘을 늘 응원하는 정민 올림", CARD_W / 2, CARD_H - 98);
 
     return cv;
   }
@@ -1185,9 +1435,10 @@
     }, 2000));
     tuneState.timers.push(setTimeout(function () {
       cnt.hidden = true;
-      var idx;
-      do { idx = Math.floor(Math.random() * TUNE_MSGS.length); } while (TUNE_MSGS.length > 1 && idx === tuneState.lastIdx);
+      var pick = pickRandomUnseen(K.seenTune, TUNE_MSGS.length, tuneState.lastIdx);
+      var idx = pick.idx;
       tuneState.lastIdx = idx;
+      markSeen(K.seenTune, idx);
       var m = $("#tuneMsg");
       m.textContent = TUNE_MSGS[idx];
       m.hidden = false;
@@ -1195,21 +1446,15 @@
       btn.disabled = false;
       btn.textContent = "한 번 더 튜닝하기";
       try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {}
+      if (pick.cycled) toast("튜닝 한 마디 " + TUNE_MSGS.length + "개를 한 바퀴 다 들었어요! 새 바퀴를 시작해요 🔄");
     }, 3000));
   }
   $("#tuneBtn").addEventListener("click", startTune);
 
-  /* ================= 탭 2 · 아내의 응원 ================= */
+  /* ================= 탭 2 · 정민의 응원 ================= */
   var loveIdx = 0;
-  function pickLove(notIdx) {
-    var n = LOVE_CARDS.length;
-    var i = Math.floor(Math.random() * n);
-    if (notIdx !== undefined && n > 1) {
-      while (i === notIdx) i = Math.floor(Math.random() * n);
-    }
-    return i;
-  }
   function renderLove(animate) {
+    markSeen(K.seenCheer, loveIdx);
     $("#loveMsg").textContent = LOVE_CARDS[loveIdx];
     if (animate) {
       var card = $("#loveCard");
@@ -1219,8 +1464,10 @@
     }
   }
   $("#nextLoveBtn").addEventListener("click", function () {
-    loveIdx = pickLove(loveIdx);
+    var pick = pickRandomUnseen(K.seenCheer, LOVE_CARDS.length, loveIdx);
+    loveIdx = pick.idx;
     renderLove(true);
+    if (pick.cycled) toast("응원 카드 " + LOVE_CARDS.length + "장을 한 바퀴 다 봤어요! 새 바퀴를 시작해요 🔄");
   });
   (function buildDeck() {
     var deck = $("#loveDeck");
@@ -1247,32 +1494,64 @@
     this.textContent = open ? "전체 카드 접기" : "전체 카드 보기 (" + LOVE_CARDS.length + "장)";
   });
 
-  /* 응원 쿠폰 */
-  function renderCoupons(focusId) {
+  /* 응원 쿠폰 (기본 9종 + 직접 만든 쿠폰) */
+  function loadCustomCoupons() {
+    try {
+      var raw = store.get(K.customCoupons);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (c) { return c && typeof c.id === "string" && typeof c.title === "string"; });
+    } catch (e) { return []; }
+  }
+  function saveCustomCoupons(arr) {
+    try { localStorage.setItem(K.customCoupons, JSON.stringify(arr)); return true; } catch (e) { return false; }
+  }
+  function allCoupons() {
+    return COUPONS.concat(loadCustomCoupons().map(function (c) {
+      return { id: c.id, title: c.title, desc: c.desc || "여보가 직접 만든 우리만의 쿠폰", custom: true };
+    }));
+  }
+  function renderCoupons(focusId, stampId) {
     var grid = $("#couponGrid");
     grid.innerHTML = "";
-    COUPONS.forEach(function (c) {
+    allCoupons().forEach(function (c) {
       var usedAt = store.get(K.coupon(c.id));
+      var cell = document.createElement("div");
+      cell.className = "coupon-cell";
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "coupon" + (usedAt ? " is-used" : "");
+      btn.className = "coupon" + (usedAt ? " is-used" : "") + (usedAt && stampId === c.id ? " stamp-new" : "");
       btn.setAttribute("aria-pressed", usedAt ? "true" : "false");
       btn.setAttribute("data-id", c.id);
       var t = document.createElement("span");
       t.className = "coupon-title"; t.textContent = c.title;
       var d = document.createElement("span");
-      d.className = "coupon-desc"; d.textContent = c.desc;
+      d.className = "coupon-desc"; d.textContent = c.desc || "여보가 직접 만든 우리만의 쿠폰";
       var f = document.createElement("span");
       f.className = "coupon-foot";
       f.textContent = usedAt ? "사용일 " + usedAt.replace(/-/g, ".") : "탭해서 사용";
       btn.appendChild(t); btn.appendChild(d); btn.appendChild(f);
       if (usedAt) {
         var st = document.createElement("span");
-        st.className = "coupon-stamp"; st.textContent = "사용 완료";
+        st.className = "coupon-stamp"; st.textContent = "정민 승인 · 사용완료 💮";
+        st.setAttribute("aria-hidden", "true");
         btn.appendChild(st);
       }
       btn.addEventListener("click", function () { toggleCoupon(c.id); });
-      grid.appendChild(btn);
+      cell.appendChild(btn);
+      if (c.custom) {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "coupon-del";
+        del.setAttribute("aria-label", c.title + " 쿠폰 삭제");
+        del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>';
+        del.addEventListener("click", function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          deleteCustomCoupon(c.id, c.title);
+        });
+        cell.appendChild(del);
+      }
+      grid.appendChild(cell);
       if (focusId && focusId === c.id) { try { btn.focus(); } catch (e) {} }
     });
   }
@@ -1281,12 +1560,232 @@
     if (cur) {
       store.del(K.coupon(id));
       toast("쿠폰 사용을 취소했어요");
+      renderCoupons(id);
     } else {
       if (!store.set(K.coupon(id), ymd(new Date()))) { toast("이 화면에서는 저장되지 않아요"); return; }
-      toast("쿠폰 사용! 아내에게 보여 주세요");
+      toast("정민 승인 도장이 찍혔어요 💮");
+      renderCoupons(id, id);
     }
-    renderCoupons(id);
   }
+  function addCustomCoupon(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var titleEl = $("#couponTitleInput"), descEl = $("#couponDescInput");
+    var title = titleEl.value.trim();
+    var desc = descEl.value.trim();
+    if (!title) { toast("쿠폰 제목을 적어 주세요"); try { titleEl.focus(); } catch (err) {} return; }
+    var arr = loadCustomCoupons();
+    if (arr.length >= 20) { toast("쿠폰은 20개까지 만들 수 있어요"); return; }
+    var id = "cus" + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+    arr.push({ id: id, title: title.slice(0, 24), desc: desc.slice(0, 60) });
+    if (!saveCustomCoupons(arr)) { toast("이 화면에서는 저장되지 않아요"); return; }
+    titleEl.value = ""; descEl.value = "";
+    renderCoupons();
+    toast("새 쿠폰을 추가했어요");
+  }
+  function deleteCustomCoupon(id, title) {
+    var arr = loadCustomCoupons().filter(function (c) { return c.id !== id; });
+    saveCustomCoupons(arr);
+    store.del(K.coupon(id));
+    renderCoupons();
+    toast("‘" + title + "’ 쿠폰을 삭제했어요");
+  }
+  $("#couponAddForm").addEventListener("submit", addCustomCoupon);
+
+  /* ----- 정민에게 한마디 카드 만들기 ----- */
+  (function buildMsgChips() {
+    var box = $("#msgChips");
+    if (!box) return;
+    MSG_IDEAS.forEach(function (txt) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "msg-chip";
+      b.textContent = txt;
+      b.addEventListener("click", function () {
+        var input = $("#msgInput");
+        input.value = txt;
+        try { input.focus(); } catch (e) {}
+        toast("문구를 채웠어요. 다듬어도 좋아요");
+      });
+      box.appendChild(b);
+    });
+  })();
+
+  function wrapCanvasLines(ctx, text, maxWidth) {
+    var out = [];
+    String(text).split(/\r?\n/).forEach(function (para) {
+      var p = para.trim();
+      if (!p) { out.push(""); return; }
+      out = out.concat(wrapCanvasText(ctx, p, maxWidth));
+    });
+    return out.length ? out : [""];
+  }
+
+  function drawMessageCard(msg, dateStr) {
+    var cv = document.createElement("canvas");
+    cv.width = CARD_W; cv.height = CARD_H;
+    var ctx = cv.getContext("2d");
+
+    var g = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
+    g.addColorStop(0, "#FFFBF8"); g.addColorStop(0.55, "#FDF2EB"); g.addColorStop(1, "#FAE4D8");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    var rg1 = ctx.createRadialGradient(940, 70, 0, 940, 70, 560);
+    rg1.addColorStop(0, "rgba(229,96,74,.20)"); rg1.addColorStop(1, "rgba(229,96,74,0)");
+    ctx.fillStyle = rg1; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    var rg2 = ctx.createRadialGradient(80, 1290, 0, 80, 1290, 560);
+    rg2.addColorStop(0, "rgba(196,54,50,.14)"); rg2.addColorStop(1, "rgba(196,54,50,0)");
+    ctx.fillStyle = rg2; ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+    // 별가루 (메시지마다 고정된 배치)
+    var seed = 7919;
+    for (var ci = 0; ci < msg.length; ci++) seed = (seed * 31 + msg.charCodeAt(ci)) % 233280;
+    seed = (seed * 9301 + 49297) % 233280;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var si = 0; si < 46; si++) {
+      var sx = rnd() * CARD_W, sy = rnd() * CARD_H, sr = rnd() * 3.2 + 1.4;
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(196,54,50," + (0.10 + rnd() * 0.16).toFixed(2) + ")"; ctx.fill();
+    }
+
+    // 양자 궤도 모티프
+    ctx.save();
+    ctx.translate(880, 196);
+    ctx.strokeStyle = "rgba(196,54,50,.16)"; ctx.lineWidth = 3;
+    [0, 60, 120].forEach(function (deg) {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 150, 58, deg * Math.PI / 180, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fillStyle = "rgba(196,54,50,.35)"; ctx.fill();
+    ctx.restore();
+
+    // 프레임
+    roundRect(ctx, 42, 42, CARD_W - 84, CARD_H - 84, 46);
+    ctx.strokeStyle = "rgba(196,54,50,.24)"; ctx.lineWidth = 2.5; ctx.stroke();
+
+    // 머리: 브랜드 · 날짜
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#9C2226"; ctx.font = "800 36px " + SANS_STACK;
+    ctx.fillText("담대하라", 96, 148);
+    ctx.fillStyle = "#7C605D"; ctx.font = "600 24px " + SANS_STACK;
+    ctx.fillText("정민에게 한마디", 96, 184);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#7C605D"; ctx.font = "600 24px " + SANS_STACK;
+    ctx.fillText(dateStr, CARD_W - 96, 148);
+
+    // 영민 → 정민 칩
+    ctx.textAlign = "left";
+    var y = 252;
+    ctx.font = "700 32px " + SANS_STACK;
+    var chipText = "영민 → 정민 💌";
+    var chipW = ctx.measureText(chipText).width + 44;
+    roundRect(ctx, 96, y, chipW, 60, 30);
+    ctx.fillStyle = "rgba(196,54,50,.11)"; ctx.fill();
+    ctx.fillStyle = "#9C2226";
+    ctx.fillText(chipText, 96 + 22, y + 41);
+
+    // 한마디 본문
+    var textX = CARD_W / 2, textW = CARD_W - 220;
+    var bodyTop = y + 60 + 72, bodyBottom = 1086;
+    var fsList = [60, 56, 52, 48, 44, 40, 36, 32, 28];
+    var chosen = null;
+    for (var fi = 0; fi < fsList.length; fi++) {
+      var fs = fsList[fi];
+      ctx.font = "600 " + fs + "px " + SERIF_STACK;
+      var lines = wrapCanvasLines(ctx, msg, textW);
+      var lh = Math.round(fs * 1.62);
+      var total = lines.length * lh;
+      if (bodyTop + total <= bodyBottom || fi === fsList.length - 1) { chosen = { fs: fs, lines: lines, lh: lh }; break; }
+    }
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#2A1518"; ctx.font = "600 " + chosen.fs + "px " + SERIF_STACK;
+    var blockH = chosen.lines.length * chosen.lh;
+    var startY = bodyTop + Math.max(0, (bodyBottom - bodyTop - blockH) / 2) + chosen.fs * 0.85;
+    for (var li = 0; li < chosen.lines.length; li++) {
+      if (chosen.lines[li]) ctx.fillText(chosen.lines[li], textX, startY + li * chosen.lh);
+    }
+
+    // 구분선 · 서명 · 꼬리말
+    var sepY = 1122;
+    roundRect(ctx, CARD_W / 2 - 36, sepY, 72, 5, 2.5);
+    ctx.fillStyle = "#C43632"; ctx.fill();
+    ctx.fillStyle = "#9C2226"; ctx.font = "600 34px " + SERIF_STACK;
+    ctx.fillText("— 영민이", CARD_W / 2, sepY + 62);
+    ctx.fillStyle = "#7C605D"; ctx.font = "600 24px " + SANS_STACK;
+    ctx.fillText("영민이의 마음을 담아 💛", CARD_W / 2, CARD_H - 88);
+
+    return cv;
+  }
+
+  function buildMsgCardBlob(msg, cb, fail) {
+    var d = new Date();
+    var dateStr = d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate());
+    function go() {
+      try {
+        var cv = drawMessageCard(msg, dateStr);
+        if (cv.toBlob) {
+          cv.toBlob(function (blob) {
+            if (!blob) { if (fail) fail(); return; }
+            cb(blob, ymd(d));
+          }, "image/png");
+        } else if (fail) fail();
+      } catch (e) { if (fail) fail(); }
+    }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(go).catch(go);
+    } else go();
+  }
+
+  function msgCardText() {
+    var msg = $("#msgInput").value.trim();
+    if (!msg) {
+      toast("정민에게 전할 한마디를 적어 주세요");
+      try { $("#msgInput").focus(); } catch (e) {}
+      return "";
+    }
+    return msg.slice(0, 140);
+  }
+
+  $("#saveMsgCardBtn").addEventListener("click", function () {
+    var msg = msgCardText();
+    if (!msg) return;
+    buildMsgCardBlob(msg, function (blob, ymdStr) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "담대하라_한마디_" + ymdStr + ".png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      toast("한마디 카드를 저장했어요");
+    }, function () { toast("카드를 만들지 못했어요"); });
+  });
+
+  function refreshShareBtn() {
+    var btn = $("#shareMsgCardBtn");
+    if (!btn) return;
+    var can = false;
+    try {
+      can = !!(navigator.canShare && navigator.share && window.File &&
+               navigator.canShare({ files: [new File(["x"], "x.png", { type: "image/png" })] }));
+    } catch (e) { can = false; }
+    btn.hidden = !can;
+  }
+  $("#shareMsgCardBtn").addEventListener("click", function () {
+    var msg = msgCardText();
+    if (!msg) return;
+    buildMsgCardBlob(msg, function (blob, ymdStr) {
+      try {
+        var file = new File([blob], "담대하라_한마디_" + ymdStr + ".png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          navigator.share({ files: [file], title: "담대하라 · 정민에게 한마디", text: msg }).catch(function () {});
+        } else {
+          toast("이 화면에서는 공유 대신 저장만 돼요");
+        }
+      } catch (e) { toast("공유를 열지 못했어요"); }
+    }, function () { toast("카드를 만들지 못했어요"); });
+  });
+  refreshShareBtn();
 
   /* ================= 탭 3 · 우리의 비전 ================= */
   var TARGET = new Date(2027, 0, 8);
@@ -1497,7 +1996,7 @@
   $("#todayDate").textContent = fmtLong(today);
   renderQuote(false);
   renderFavs();
-  loveIdx = pickLove();
+  loveIdx = pickRandomUnseen(K.seenCheer, LOVE_CARDS.length).idx;
   renderLove(false);
   renderCoupons();
   renderDday();
