@@ -1665,25 +1665,56 @@
     function doSpeak() {
       var voices = [];
       try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
-      var swVoice = null, enVoice = null;
-      for (var vi = 0; vi < voices.length; vi++) {
-        var lang = String(voices[vi].lang || "").toLowerCase().replace("_", "-");
-        if (!swVoice && /^sw([-]|$)/.test(lang)) swVoice = voices[vi];
-        if (!enVoice && /^en([-]|$)/.test(lang)) enVoice = voices[vi];
+      /* 음성 선택: 스와힐리어(sw-TZ > sw-KE > sw)를 최우선으로 찾고, 없으면 영어(en) 음성으로 폴백.
+         같은 언어 안에서는 이름·voiceURI에 여성 힌트가 있는 음성을 우선하고,
+         남성 힌트가 없는 음성을 다음 순위로 고른다. */
+      var FEMALE_HINT_RE = /(female|woman|girl|samantha|victoria|karen|serena|zira|susan|ava|allison|yuna|sora|asha|amani|zawadi|rehema|google us english|-f-|_f_|fem)/;
+      var MALE_HINT_RE = /(?:^|[^a-z])(male|man|daniel|alex|fred|david|mark)(?:[^a-z]|$)|[-_]m[-_]/;
+      function voiceTone(v) {
+        var key = (String(v.name || "") + " " + String(v.voiceURI || "")).toLowerCase();
+        var female = FEMALE_HINT_RE.test(key);
+        var male = !female && MALE_HINT_RE.test(key);
+        return { female: female, male: male, score: female ? 30 : (male ? 0 : 12) };
       }
-      var voice = swVoice || enVoice || (voices.length ? voices[0] : null);
-      if (!voice) { show(head, noteNoVoice); return; }
-      var mode = swVoice ? "sw" : (enVoice ? "en" : "default");
+      function pickVoice(langScore) {
+        var best = null;
+        for (var vi = 0; vi < voices.length; vi++) {
+          var cv = voices[vi];
+          var clang = String(cv.lang || "").toLowerCase().replace(/_/g, "-");
+          var base = langScore(clang);
+          if (base < 0) continue;
+          var tone = voiceTone(cv);
+          var total = base + tone.score;
+          if (!best || total > best.total) best = { voice: cv, tone: tone, total: total };
+        }
+        return best;
+      }
+      var swPick = pickVoice(function (lang) {
+        if (lang === "sw-tz") return 420;
+        if (lang === "sw-ke") return 410;
+        return /^sw([-]|$)/.test(lang) ? 400 : -1;
+      });
+      var enPick = swPick ? null : pickVoice(function (lang) {
+        if (lang === "en-us" || lang === "en-gb") return 220;
+        return /^en([-]|$)/.test(lang) ? 200 : -1;
+      });
+      var anyPick = (swPick || enPick) ? null : pickVoice(function () { return 0; });
+      var pick = swPick || enPick || anyPick;
+      if (!pick) { show(head, noteNoVoice); return; }
+      var voice = pick.voice;
+      var mode = swPick ? "sw" : (enPick ? "en" : "default");
       var note = mode === "sw" ? "스와힐리어 음성으로 천천히 읽어 드려요"
         : mode === "en" ? "기기에 스와힐리어 음성이 없어 영어 음성으로 읽어 드려요 · 강세 표시를 함께 봐 주세요"
         : "기본 음성으로 읽어 드려요 · 강세 표시를 함께 봐 주세요";
+      /* 부드러운 톤: 여성 음성 1.08, 남성 음성만 있을 때도 조금 덜 무겁게 1.05, 성별 불명 1.02 */
+      var pitch = pick.tone.female ? 1.08 : (pick.tone.male ? 1.05 : 1.02);
       try {
         if (typeof synth.cancel === "function") synth.cancel();
         var u = new SpeechSynthesisUtterance(item.sw);
         try { u.voice = voice; } catch (e) {}
         u.lang = voice.lang || (mode === "sw" ? "sw-TZ" : "en-US");
         u.rate = mode === "sw" ? 0.82 : 0.74;
-        u.pitch = 1;
+        u.pitch = pitch;
         u.onerror = function () { show(head, noteError); };
         synth.speak(u);
         show(head, note);
