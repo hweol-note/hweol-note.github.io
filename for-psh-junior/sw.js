@@ -1,5 +1,5 @@
 /* 우리 엄마의 날개노트 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "psh-junior-v2";
+const CACHE_NAME = "psh-junior-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
