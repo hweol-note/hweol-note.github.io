@@ -1,5 +1,5 @@
 /* 오늘의 훨훨 한 줄 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "psh-hweol-v1";
+const CACHE_NAME = "psh-hweol-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

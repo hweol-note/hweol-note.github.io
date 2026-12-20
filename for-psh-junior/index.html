@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FDF6EE" id="themeMeta">
+<meta name="theme-color" content="#FFFFFF" id="themeMeta">
 <meta name="description" content="엄마의 이야기와 인생 한 줄, 그리고 엄마에게 보내는 응원 카드를 담은 날개노트">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -643,6 +643,232 @@
     *,*::before,*::after{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
   }
 
+/* ===== REDESIGN V2 (2026-12-20 modern pastel) ===== */
+
+  /* ===== REDESIGN V2 (2026-12-20 modern pastel) ===== */
+  :root{
+    --ground:#FFFFFF;
+    --ground-2:#F8F4FF;
+    --paper:#FFFFFF;
+    --paper-2:#FAF7FF;
+    --ink:#2C2740;
+    --ink-2:#5B5478;
+    --ink-3:#8A82A6;
+    --rose:#B388EB;
+    --rose-deep:#7C5CC4;
+    --rose-soft:#EFE6FF;
+    --rose-tint:rgba(179,136,235,.10);
+    --butter:#FFE7E2;
+    --butter-ink:#D46A7E;
+    --sage:#3F8F7B;
+    --sage-soft:#E3F5EF;
+    --line:rgba(124,92,196,.13);
+    --line-2:rgba(124,92,196,.26);
+    --shadow-sm:0 4px 14px rgba(124,92,196,.08);
+    --shadow:0 18px 44px rgba(124,92,196,.14), 0 2px 6px rgba(124,92,196,.06);
+    --shadow-lg:0 26px 70px rgba(60,30,120,.20);
+    --tape:rgba(255,196,206,.75);
+    --tape-2:rgba(239,230,255,.80);
+    --glow-1:rgba(255,214,224,.60);
+    --glow-2:rgba(224,205,255,.70);
+    --glow-3:rgba(255,236,214,.55);
+    --art-fill:rgba(255,255,255,.60);
+    --art-shine:rgba(255,255,255,.90);
+    --font-title:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --font-read:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --font-serif:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --font-hand:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  :root[data-theme="dark"]{
+    --ground:#15111E;
+    --ground-2:#1D1730;
+    --paper:#201A32;
+    --paper-2:#282040;
+    --ink:#F2EDFF;
+    --ink-2:#C8BFE0;
+    --ink-3:#9A91B5;
+    --rose:#C9A6F5;
+    --rose-deep:#E2C8FF;
+    --rose-soft:#2F2747;
+    --rose-tint:rgba(201,166,245,.14);
+    --butter:#3A2A32;
+    --butter-ink:#FFB7C4;
+    --sage:#8FD9C2;
+    --sage-soft:#1E332E;
+    --line:rgba(242,237,255,.13);
+    --line-2:rgba(242,237,255,.26);
+    --shadow-sm:0 4px 14px rgba(0,0,0,.35);
+    --shadow:0 18px 44px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.30);
+    --shadow-lg:0 26px 70px rgba(0,0,0,.58);
+    --tape:rgba(201,166,245,.28);
+    --tape-2:rgba(255,183,196,.24);
+    --glow-1:rgba(124,92,196,.34);
+    --glow-2:rgba(212,106,126,.24);
+    --glow-3:rgba(96,68,140,.26);
+    --art-fill:rgba(255,255,255,.08);
+    --art-shine:rgba(201,166,245,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#15111E;
+      --ground-2:#1D1730;
+      --paper:#201A32;
+      --paper-2:#282040;
+      --ink:#F2EDFF;
+      --ink-2:#C8BFE0;
+      --ink-3:#9A91B5;
+      --rose:#C9A6F5;
+      --rose-deep:#E2C8FF;
+      --rose-soft:#2F2747;
+      --rose-tint:rgba(201,166,245,.14);
+      --butter:#3A2A32;
+      --butter-ink:#FFB7C4;
+      --sage:#8FD9C2;
+      --sage-soft:#1E332E;
+      --line:rgba(242,237,255,.13);
+      --line-2:rgba(242,237,255,.26);
+      --shadow-sm:0 4px 14px rgba(0,0,0,.35);
+      --shadow:0 18px 44px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.30);
+      --shadow-lg:0 26px 70px rgba(0,0,0,.58);
+      --glow-1:rgba(124,92,196,.34);
+      --glow-2:rgba(212,106,126,.24);
+      --glow-3:rgba(96,68,140,.26);
+    }
+  }
+  body{background:var(--ground);}
+  body::after{
+    background:
+      radial-gradient(920px 520px at 6% -8%, var(--glow-1), transparent 62%),
+      radial-gradient(760px 520px at 96% 0%, var(--glow-2), transparent 58%),
+      radial-gradient(880px 700px at 50% 108%, var(--glow-3), transparent 62%),
+      linear-gradient(180deg, #FFFFFF 0%, var(--ground-2) 100%);
+  }
+  :root[data-theme="dark"] body::after{
+    background:
+      radial-gradient(920px 520px at 6% -8%, var(--glow-1), transparent 62%),
+      radial-gradient(760px 520px at 96% 0%, var(--glow-2), transparent 58%),
+      radial-gradient(880px 700px at 50% 108%, var(--glow-3), transparent 62%),
+      linear-gradient(180deg, var(--ground) 0%, var(--ground-2) 100%);
+  }
+  body::before{display:none;}
+  .top{padding:22px 0 14px;}
+  .brand-wing{
+    width:46px; height:46px; padding:9px; border-radius:15px; box-sizing:border-box;
+    background:linear-gradient(135deg, var(--rose-soft) 0%, var(--butter) 100%);
+    color:var(--rose-deep);
+  }
+  .eyebrow{font-size:11.5px; letter-spacing:.02em; font-weight:800; color:var(--rose-deep); text-transform:none;}
+  .brand h1{font-family:var(--font-title); font-weight:800; font-size:25px; letter-spacing:-.03em;}
+  .icon-btn{border:1px solid var(--line); background:var(--paper); color:var(--ink-2); box-shadow:var(--shadow-sm);}
+  .tabs{
+    background:color-mix(in srgb, #FFFFFF 90%, transparent);
+    border-top:1px solid var(--line);
+    box-shadow:0 -10px 30px rgba(124,92,196,.10);
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom)); gap:6px;
+  }
+  :root[data-theme="dark"] .tabs{background:color-mix(in srgb, var(--paper) 90%, transparent);}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tabs{background:color-mix(in srgb, var(--paper) 90%, transparent);}
+  }
+  .tab{border-radius:18px; font-weight:700; min-height:54px;}
+  .tab[aria-selected="true"]{background:var(--rose-soft); color:var(--rose-deep);}
+  .tab .tab-ico{font-size:18px;}
+  .paper{border-radius:22px; border:1px solid var(--line); background:var(--paper);}
+  .btn{border-radius:999px; border:1px solid var(--line-2); background:var(--paper);}
+  .btn-rose{
+    background:linear-gradient(135deg, #B388EB 0%, #F49DB1 100%);
+    border-color:transparent; color:#FFFFFF;
+    box-shadow:0 10px 22px rgba(179,136,235,.30);
+  }
+  :root[data-theme="dark"] .btn-rose{color:#231736; box-shadow:0 10px 22px rgba(0,0,0,.4);}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .btn-rose{color:#231736; box-shadow:0 10px 22px rgba(0,0,0,.4);}
+  }
+  .story-intro p{font-family:var(--font-read); font-size:16px; font-weight:600; color:var(--ink-2); letter-spacing:-.01em;}
+  .deck{margin:0;}
+  .deck::before, .deck::after{display:none;}
+  .story-card{
+    border-radius:26px; border:1px solid var(--line); box-shadow:var(--shadow);
+    padding:12px 12px 22px; background:var(--paper);
+  }
+  .tape{display:none;}
+  .story-art{
+    border-radius:20px;
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.9), transparent 60%),
+      linear-gradient(150deg, #EFE6FF 0%, #FFE4E9 55%, #FFEFE0 100%);
+  }
+  .story-tag{background:var(--rose-soft); color:var(--rose-deep); font-weight:800; border-radius:999px;}
+  .story-body h2{font-family:var(--font-title); font-weight:800; font-size:22px; letter-spacing:-.03em;}
+  .story-body p{font-size:15.5px; line-height:1.75; color:var(--ink-2);}
+  .story-sign{font-family:var(--font-read); font-weight:700; font-size:14px; color:var(--rose-deep);}
+  .deck-arrow{border:1px solid var(--line); background:var(--paper); box-shadow:var(--shadow-sm);}
+  .dot span{background:var(--line-2);}
+  .dot[aria-current="true"] span{width:24px; background:linear-gradient(135deg, #B388EB, #F49DB1);}
+  .sec-head h2{font-family:var(--font-title); font-weight:800; letter-spacing:-.03em;}
+  .hero{
+    border-radius:26px; padding:22px 20px 20px;
+    background:linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    border:1px solid var(--line); box-shadow:var(--shadow);
+  }
+  .hero::after{background:radial-gradient(circle, rgba(244,157,177,.22), transparent 70%);}
+  .hero-label{color:var(--rose-deep); font-weight:800; letter-spacing:.02em;}
+  .hero-label::before{background:linear-gradient(90deg, #B388EB, #F49DB1);}
+  .hero-date{color:var(--ink-3);}
+  .hero blockquote{
+    font-family:var(--font-read); font-weight:800;
+    font-size:21px; line-height:1.56; letter-spacing:-.02em;
+  }
+  .hero-note{
+    background:var(--rose-soft); border:1px solid rgba(124,92,196,.16);
+    border-radius:16px; color:var(--ink-2);
+  }
+  .fav-btn{border:1px solid var(--line-2); background:var(--paper); border-radius:999px;}
+  .fav-btn[aria-pressed="true"]{background:var(--rose-soft); color:var(--rose-deep); border-color:var(--rose);}
+  .list-head h3{font-family:var(--font-title); font-weight:800; letter-spacing:-.02em;}
+  .list-toggle{border:1px solid var(--line-2); background:var(--paper); border-radius:999px;}
+  .chip{border:1px solid var(--line-2); background:var(--paper); border-radius:999px;}
+  .chip[aria-pressed="true"]{background:linear-gradient(135deg, #B388EB 0%, #F49DB1 100%); color:#FFFFFF; border-color:transparent;}
+  :root[data-theme="dark"] .chip[aria-pressed="true"]{color:#231736;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#231736;}
+  }
+  .q-item{
+    border-radius:18px; border:1px solid var(--line); box-shadow:var(--shadow-sm);
+    background:var(--paper); padding:16px 56px 16px 18px;
+  }
+  .q-item::before{display:none;}
+  .q-item .qt{font-family:var(--font-read); font-weight:700; font-size:16px; line-height:1.62; letter-spacing:-.015em;}
+  .q-item .qn{font-size:13.5px;}
+  .q-fav[aria-pressed="true"]{color:var(--rose-deep);}
+  .empty-note{font-family:var(--font-read); font-weight:600; font-size:14.5px;}
+  .saved-line b{color:var(--rose-deep);}
+  .canvas-frame{border-radius:24px; border:1px solid var(--line); box-shadow:var(--shadow);}
+  .make-hint{font-family:var(--font-read); font-weight:600; font-size:13px; color:var(--ink-3);}
+  .field-label{color:var(--rose-deep); font-weight:800; letter-spacing:.01em;}
+  .badge{border-radius:16px; border:1px solid var(--line-2); background:var(--paper);}
+  .badge[aria-pressed="true"]{background:var(--rose-soft); border-color:var(--rose); color:var(--rose-deep);}
+  textarea{border-radius:16px; border:1.5px solid var(--line-2); background:var(--paper);}
+  .stamp-stat{background:var(--paper-2); border:1px solid rgba(124,92,196,.16); border-radius:18px;}
+  .stamp-num{font-family:var(--font-title); font-weight:800; color:var(--rose-deep);}
+  .foot{color:var(--ink-3);}
+  .toast{background:var(--ink); color:#FFFFFF;}
+  @media (min-width:900px){
+    .wrap{max-width:1060px;}
+    .tabs{
+      background:color-mix(in srgb, #FFFFFF 80%, transparent);
+      border:1px solid var(--line);
+    }
+  }
+  @media (min-width:900px) and (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tabs{background:color-mix(in srgb, var(--paper) 80%, transparent);}
+  }
+  :root[data-theme="dark"] .tabs{background:color-mix(in srgb, #FFFFFF 12%, transparent);}
+  @media (min-width:900px){
+    :root[data-theme="dark"] .tabs{background:color-mix(in srgb, var(--paper) 80%, transparent);}
+  }
+
+
   /* ---------- PWA 설치 안내 배너 ---------- */
   .pwa-banner{
     display:grid;
@@ -656,9 +882,10 @@
     border-radius:18px;
     box-shadow:var(--shadow-sm);
     color:var(--ink);
+    position:relative; z-index:1;
   }
   .pwa-banner[hidden]{display:none !important}
-  .pwa-banner-icon{grid-column:1; grid-row:1; width:44px; height:44px; border-radius:12px; box-shadow:0 3px 10px rgba(60,32,24,.16); flex:none}
+  .pwa-banner-icon{grid-column:1; grid-row:1; width:44px; height:44px; border-radius:13px; box-shadow:0 4px 12px rgba(40,40,80,.14); flex:none}
   .pwa-banner-text{grid-column:2; grid-row:1; min-width:0}
   .pwa-banner-title{margin:0 0 3px; font-family:var(--font-title); font-size:14.5px; font-weight:800; line-height:1.35; color:var(--ink); letter-spacing:-.01em}
   .pwa-banner-desc{margin:0; font-family:var(--font-read); font-size:12.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all}
@@ -679,9 +906,9 @@
     grid-column:1 / -1; grid-row:2; width:100%;
     min-height:44px; padding:0 18px;
     border:0; border-radius:999px;
-    background:var(--rose); color:#FFF7F3;
+    background:var(--rose); color:#FFFFFF;
     font-family:var(--font-read); font-size:13.5px; font-weight:800; letter-spacing:-.01em;
-    box-shadow:0 8px 18px rgba(140,47,69,.24);
+    box-shadow:0 8px 18px rgba(124,92,196,.28);
     cursor:pointer; -webkit-tap-highlight-color:transparent;
     transition:transform .12s ease, filter .15s ease;
   }
@@ -788,7 +1015,7 @@
     e.preventDefault();
     deferredPrompt = e;
     if (isSafari) return;
-    if (descDefault) descDefault.textContent = "이제 아래 버튼으로 홈 화면에 앱을 바로 설치할 수 있어요.";
+    if (descDefault) descDefault.textContent = "이제 아래 버튼으로 홈 화면에 바로 설치할 수 있어요.";
     if (installBtn) installBtn.hidden = false;
   });
 
@@ -810,7 +1037,6 @@
   window.addEventListener("appinstalled", dismiss);
 })();
 </script>
-
 
     <nav class="tabs" role="tablist" aria-label="날개노트 목차">
       <button class="tab" id="tabBtn-story" role="tab" aria-selected="true" aria-controls="tab-story" data-tab="story" type="button">
@@ -1197,7 +1423,7 @@
     var dark = el.getAttribute("data-theme") === "dark" ||
       (!el.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     var meta = $("themeMeta");
-    if (meta) meta.setAttribute("content", dark ? "#1D1517" : "#FDF6EE");
+    if (meta) meta.setAttribute("content", dark ? "#15111E" : "#FFFFFF");
   }
   $("themeBtn").addEventListener("click", function(){
     var el = document.documentElement;
