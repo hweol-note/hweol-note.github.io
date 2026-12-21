@@ -496,6 +496,166 @@
   .vision-list li{position:relative; padding-left:20px; font-size:14.5px; line-height:1.55; color:var(--ink-2)}
   .vision-list li::before{content:""; position:absolute; left:3px; top:.52em; width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg, #A61E2B, #E5604A)}
 
+  /* ---------- 탭3 · 월간 캘린더 ---------- */
+  .reno-cal{margin-top:16px; padding:14px 12px 12px; border-radius:24px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+  .reno-cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+  .reno-cal-title{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums}
+  .reno-cal-nav{display:flex; align-items:center; gap:4px}
+  .reno-cal-btn{
+    min-width:44px; min-height:44px; padding:0 10px; border-radius:13px; border:1.5px solid var(--line-2); background:var(--card);
+    color:var(--ink-2); font-size:12px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;
+    transition:border-color .15s ease, color .15s ease, transform .12s ease;
+  }
+  .reno-cal-btn:hover{border-color:var(--red); color:var(--red-deep)}
+  .reno-cal-btn:active{transform:scale(.95)}
+  .reno-cal-btn svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+  .reno-cal-week{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; margin-top:8px}
+  .reno-cal-wd{padding:4px 0; text-align:center; font-size:11.5px; font-weight:800; letter-spacing:.01em; color:var(--ink-3)}
+  .reno-cal-wd.is-sun{color:var(--red-deep)}
+  .reno-cal-grid{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; margin-top:2px}
+  .reno-cal-pad{min-height:46px}
+  .reno-cal-day{
+    position:relative; min-width:0; min-height:46px; padding:3px 0 2px; border-radius:13px; border:1.5px solid transparent;
+    background:transparent; color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:1px;
+    font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15;
+    transition:background .15s ease, border-color .15s ease, transform .12s ease;
+  }
+  .reno-cal-day:active{transform:scale(.95)}
+  .reno-cal-num{display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:26px; border-radius:50%; font-weight:800}
+  .reno-cal-day.is-sun .reno-cal-num{color:var(--red-deep)}
+  .reno-cal-day.is-sat .reno-cal-num{color:var(--ink-3)}
+  .reno-cal-day.is-today .reno-cal-num{box-shadow:inset 0 0 0 1.5px var(--red); color:var(--red-deep)}
+  .reno-cal-day.has-tasks{background:var(--card-2); border-color:var(--line)}
+  .reno-cal-day.is-dday{background:var(--red-soft); border-color:var(--red)}
+  .reno-cal-day.is-dday .reno-cal-num{background:var(--red); color:var(--on-red)}
+  .reno-cal-day.is-selected{border-color:var(--red); box-shadow:0 0 0 2px var(--red-tint)}
+  .reno-cal-marks{display:flex; align-items:center; justify-content:center; gap:2px; min-height:12px; max-width:100%; flex-wrap:nowrap}
+  .reno-cal-dot{width:5px; height:5px; border-radius:50%; background:var(--red); flex:none}
+  .reno-cal-dot[data-status="doing"]{background:var(--gold)}
+  .reno-cal-dot[data-status="done"]{background:var(--ink-3)}
+  .reno-cal-dday-label{font-size:9.5px; font-weight:800; letter-spacing:-.01em; color:var(--red-deep); line-height:1}
+  .reno-cal-more{font-size:9px; font-weight:800; color:var(--ink-3); line-height:1}
+  .reno-cal-legend{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 12px; margin:9px 0 0; font-size:11.5px; font-weight:700; color:var(--ink-3)}
+  .reno-cal-legend span{display:inline-flex; align-items:center; gap:4px}
+  .reno-cal-legend i{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--red)}
+  .reno-cal-legend i.is-doing{background:var(--gold)}
+  .reno-cal-legend i.is-done{background:var(--ink-3)}
+  .reno-cal-legend i.is-dday{width:12px; height:12px; border-radius:4px}
+  .reno-cal-detail{margin-top:10px; padding:11px 12px; border-radius:16px; background:var(--red-tint); border:1.5px solid var(--red); animation:panelIn .22s ease both}
+  .reno-cal-detail-head{margin:0; font-size:13.5px; font-weight:800; color:var(--red-deep); letter-spacing:-.01em}
+  .reno-cal-list{list-style:none; margin:7px 0 0; padding:0; display:grid; gap:5px}
+  .reno-cal-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 8px; padding:6px 9px; border-radius:11px; background:var(--card); font-size:13px; color:var(--ink)}
+  .reno-cal-row.is-empty{justify-content:center; color:var(--ink-3); font-weight:600; background:transparent; padding:4px 0}
+  .reno-cal-row.is-dday .reno-cal-name{font-weight:800; color:var(--red-deep)}
+  .reno-cal-name{min-width:0; font-weight:700; line-height:1.4}
+  .reno-cal-meta{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-3); font-weight:700}
+  .reno-cal-status{padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; line-height:1.5}
+  .reno-cal-status[data-status="todo"]{background:var(--red-soft); color:var(--red-deep)}
+  .reno-cal-status[data-status="doing"]{background:var(--gold-soft); color:var(--gold)}
+  .reno-cal-status[data-status="done"]{background:var(--card-3); color:var(--ink-3)}
+  .reno-cal-tag.is-dday{padding:1px 7px; border-radius:999px; background:var(--red); color:var(--on-red); font-size:10.5px; font-weight:800; line-height:1.5}
+
+  /* ---------- 탭3 · 가격 분리(예약금 · 추가 지불) ---------- */
+  .reno-split{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; margin-top:9px}
+  .reno-split-item{margin:0; padding:8px 10px; border-radius:13px; background:var(--card-2); border:1px solid var(--line); min-width:0}
+  .reno-split-k{display:block; font-size:11px; font-weight:800; letter-spacing:-.01em; color:var(--ink-3); line-height:1.35}
+  .reno-split-item b{display:block; margin-top:2px; font-size:15px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+  .reno-split-item.is-rest b{color:var(--red-deep)}
+  .reno-total-preview{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 0; padding:9px 12px; border-radius:13px; background:var(--red-tint); border:1px dashed var(--red); font-size:12.5px; font-weight:800; color:var(--ink-2)}
+  .reno-total-preview span small{font-weight:700; color:var(--ink-3); font-size:11px}
+  .reno-total-preview b{font-size:15px; font-weight:800; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .reno-price-split{display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0}
+  .reno-ps{display:inline-flex; align-items:baseline; gap:4px; padding:3px 9px; border-radius:999px; background:var(--card-2); border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--ink-3); line-height:1.5}
+  .reno-ps b{font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+  .reno-ps.is-paid b{color:var(--red-deep)}
+  .reno-titlewrap{min-width:0; padding-top:9px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px}
+  .reno-titlewrap .reno-item-name{padding-top:0}
+  .reno-cat{flex:none; display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:11px; font-weight:800; letter-spacing:.02em; line-height:1}
+
+  /* ---------- 탭4 · 자금 · 차용증 ---------- */
+  .fund-block{margin-top:16px; padding:16px 14px 14px; border-radius:24px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+  .fund-block-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+  .fund-block-head h3{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .fund-date-chip{flex:none; padding:3px 9px; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+  .fund-date-chip.is-soft{background:var(--card-2); border-color:var(--line-2); color:var(--ink-2)}
+  .fund-total{margin-top:12px; padding:13px 14px 12px; border-radius:18px; background-color:var(--card-2); background-image:radial-gradient(300px 150px at 100% 0%, rgba(229,96,74,.12), transparent 70%); border:1px solid var(--line)}
+  .fund-total-label{margin:0; font-size:12px; font-weight:800; color:var(--ink-3)}
+  .fund-total-value{margin:3px 0 0; display:flex; align-items:baseline; gap:4px; font-size:13px; font-weight:700; color:var(--ink-2)}
+  .fund-total-value strong{font-size:28px; font-weight:800; line-height:1.1; letter-spacing:-.02em; color:var(--red-deep); font-variant-numeric:tabular-nums}
+  .fund-total-sub{margin:6px 0 0; font-size:12px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+  .fund-list{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+  .fund-row{padding:12px 13px 10px; border-radius:18px; background:var(--card-2); border:1px solid var(--line)}
+  .fund-row.is-done{background:var(--card)}
+  .fund-row-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+  .fund-row-info{min-width:0}
+  .fund-row-name{margin:0; font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35}
+  .fund-row-note{margin:3px 0 0; font-size:12px; line-height:1.5; color:var(--ink-3)}
+  .fund-pill{flex:none; min-height:44px; padding:0 13px; border-radius:999px; border:1.5px solid var(--line-2); background:var(--card); color:var(--ink-2); font-size:12.5px; font-weight:800; white-space:nowrap; transition:transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease}
+  .fund-pill:active{transform:scale(.96)}
+  .fund-pill[data-status="todo"]{background:var(--card); border-color:var(--line-2); color:var(--ink-2)}
+  .fund-pill[data-status="done"]{background:var(--red); border-color:var(--red); color:var(--on-red)}
+  .fund-row-amount{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px}
+  .fund-amount{margin:0; display:flex; align-items:baseline; gap:3px; font-size:12.5px; font-weight:700; color:var(--ink-2)}
+  .fund-amount strong{font-size:21px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums}
+  .fund-row.is-done .fund-amount strong{color:var(--red-deep)}
+  .fund-edit-form{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-2)}
+  .fund-foot-note{margin:10px 2px 0; font-size:11.5px; line-height:1.55; color:var(--ink-3)}
+  .loan-list{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+  .loan-card{padding:14px 13px 13px; border-radius:20px; background:var(--card-2); border:1px solid var(--line)}
+  .loan-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .loan-title{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .loan-badge{flex:none; padding:3px 9px; border-radius:999px; background:var(--card); border:1px solid var(--line-2); color:var(--ink-2); font-size:11px; font-weight:800; white-space:nowrap}
+  .loan-amount-row{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin-top:10px}
+  .loan-amount-box{min-width:0}
+  .loan-amount-k{display:block; font-size:11.5px; font-weight:800; color:var(--ink-3)}
+  .loan-amount{margin:2px 0 0; font-size:12.5px; font-weight:700; color:var(--ink-2)}
+  .loan-amount strong{font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--red-deep); font-variant-numeric:tabular-nums}
+  .loan-amount strong.is-pending{font-size:19px; color:var(--ink-2)}
+  .loan-amount-note{margin:4px 0 0; font-size:11.5px; line-height:1.5; color:var(--ink-3)}
+  .loan-meta{margin:10px 0 0; padding:0; border-top:1px solid var(--line)}
+  .loan-meta > div{display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--line)}
+  .loan-meta dt{flex:none; width:52px; font-size:12px; font-weight:800; color:var(--ink-3)}
+  .loan-meta dd{margin:0; min-width:0; font-size:13px; font-weight:700; color:var(--ink); line-height:1.5}
+  .loan-note{margin:9px 0 0; padding:9px 11px; border-radius:12px; background:var(--card); border:1px solid var(--line); font-size:12.5px; line-height:1.55; color:var(--ink-2)}
+  .loan-pay{margin-top:11px; padding-top:11px; border-top:1px dashed var(--line-2)}
+  .loan-pay-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 8px}
+  .loan-pay-title{margin:0; font-size:13px; font-weight:800; color:var(--ink)}
+  .loan-pay-sum{margin:0; font-size:11.5px; font-weight:700; color:var(--ink-3)}
+  .loan-pay-list{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:5px}
+  .loan-pay-empty{margin:0; padding:8px 10px; border-radius:11px; background:var(--card); border:1px dashed var(--line-2); font-size:12px; color:var(--ink-3); text-align:center}
+  .loan-pay-item{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:11px; background:var(--card); border:1px solid var(--line)}
+  .loan-pay-info{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 7px; min-width:0}
+  .loan-pay-date{font-size:11.5px; font-weight:700; color:var(--ink-3)}
+  .loan-pay-amt{font-size:14px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+  .loan-pay-note{font-size:11.5px; color:var(--ink-3); min-width:0}
+  .loan-pay-form{margin-top:9px; padding:11px 11px 10px; border-radius:14px; background:var(--card); border:1px solid var(--line)}
+  .loan-pay-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
+  .loan-pay-form .reno-label{margin:0 2px 5px}
+  .loan-pay-form .reno-input{min-height:44px; font-size:13.5px; padding:0 10px}
+  .loan-pay-form input[type="date"].reno-input{line-height:42px}
+  .loan-pay-form .reno-price-wrap{margin-top:9px}
+  .loan-pay-memo{margin-top:9px}
+  .loan-pay-confirm{display:inline-flex; gap:4px; flex:none}
+  .loan-pay-form .loan-pay-submit{width:100%; min-height:46px; margin-top:10px}
+  .tax-note{margin-top:16px; padding:16px 16px 14px; border-radius:24px; background:var(--card); border:1.5px solid var(--red); box-shadow:var(--shadow-soft)}
+  .tax-note h3{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--red-deep)}
+  .tax-note-list{list-style:none; margin:9px 0 0; padding:0; display:grid; gap:7px}
+  .tax-note-list li{position:relative; padding-left:16px; font-size:13px; line-height:1.6; color:var(--ink-2)}
+  .tax-note-list li::before{content:""; position:absolute; left:2px; top:.55em; width:6px; height:6px; border-radius:50%; background:var(--red)}
+  .tax-note-list b{font-weight:800; color:var(--ink)}
+  .extra-list{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+  .extra-row{display:flex; width:100%; align-items:flex-start; gap:10px; text-align:left; padding:12px 12px; border-radius:16px; background:var(--card-2); border:1px solid var(--line); color:var(--ink); transition:border-color .15s ease, background .15s ease, transform .12s ease}
+  .extra-row:active{transform:scale(.985)}
+  .extra-row.is-done{background:var(--card)}
+  .extra-mark{flex:none; width:24px; height:24px; border-radius:8px; border:1.5px solid var(--line-2); background:var(--card); display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--on-red); margin-top:1px}
+  .extra-row.is-done .extra-mark{background:var(--red); border-color:var(--red)}
+  .extra-body{display:block; min-width:0; flex:1}
+  .extra-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 8px}
+  .extra-title{font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--ink)}
+  .extra-row.is-done .extra-title{color:var(--ink-3); text-decoration:line-through}
+  .extra-amt{font-size:14px; font-weight:800; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .extra-note{display:block; margin-top:3px; font-size:12px; line-height:1.5; color:var(--ink-3)}
+
   /* ---------- 푸터 ---------- */
   .foot-note{
     margin:24px 4px 0; padding:11px 15px; border-radius:14px; text-align:center;
@@ -509,16 +669,17 @@
 
   /* ---------- 하단 탭바 ---------- */
   .tabbar{
-    position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(3, 1fr); gap:4px;
-    padding:8px 10px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
+    position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:3px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
     background:var(--tabbar-bg); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
   }
   .tab-btn{
-    min-height:54px; border:0; border-radius:16px; background:transparent; display:flex; flex-direction:column;
+    min-width:0; min-height:54px; border:0; border-radius:16px; background:transparent; display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:3px; color:var(--ink-3);
-    font-size:11.5px; font-weight:700; letter-spacing:-.02em; line-height:1.2; padding:4px 2px;
+    font-size:11px; font-weight:700; letter-spacing:-.04em; line-height:1.2; padding:4px 0;
     transition:background .15s ease, color .15s ease;
   }
+  .tab-btn span{white-space:nowrap; max-width:100%}
   .tab-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
   .tab-btn[aria-selected="true"]{color:var(--red-deep); background:var(--red-tint)}
   @media (min-width:640px){
@@ -716,6 +877,38 @@
         <p class="ddays-line">그날의 아침을 미리 상상하며, 오늘도 한 걸음씩 현실로 불러와요.</p>
       </article>
 
+      <section class="reno-cal" aria-label="리모델링 작업 캘린더">
+        <div class="reno-cal-head">
+          <h3 class="reno-cal-title" id="renoCalTitle" aria-live="polite">2027년 1월</h3>
+          <div class="reno-cal-nav">
+            <button type="button" class="reno-cal-btn" id="renoCalToday">오늘</button>
+            <button type="button" class="reno-cal-btn" id="renoCalPrev" aria-label="이전 달">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="reno-cal-btn" id="renoCalNext" aria-label="다음 달">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="reno-cal-week" aria-hidden="true">
+          <span class="reno-cal-wd is-sun">일</span>
+          <span class="reno-cal-wd">월</span>
+          <span class="reno-cal-wd">화</span>
+          <span class="reno-cal-wd">수</span>
+          <span class="reno-cal-wd">목</span>
+          <span class="reno-cal-wd">금</span>
+          <span class="reno-cal-wd">토</span>
+        </div>
+        <div class="reno-cal-grid" id="renoCalGrid" role="group" aria-label="2027년 1월 날짜"></div>
+        <div class="reno-cal-detail" id="renoCalDetail" aria-live="polite" hidden></div>
+        <p class="reno-cal-legend">
+          <span><i></i>작업 예정</span>
+          <span><i class="is-doing"></i>진행중</span>
+          <span><i class="is-done"></i>완료</span>
+          <span><i class="is-dday"></i>1/8 입주 · 잔금 D-day</span>
+        </p>
+      </section>
+
       <section class="reno-summary" aria-label="리모델링 작업 요약">
         <div class="reno-stat">
           <span class="reno-stat-label">전체 작업</span>
@@ -730,6 +923,16 @@
         <div class="reno-stat reno-stat-wide">
           <span class="reno-stat-label">총 예상·확정 금액</span>
           <p class="reno-stat-value"><strong id="renoSum">0</strong><span>만 원</span></p>
+          <div class="reno-split">
+            <p class="reno-split-item">
+              <span class="reno-split-k">지불 완료(예약금)</span>
+              <b id="renoSumPaid">0만 원</b>
+            </p>
+            <p class="reno-split-item is-rest">
+              <span class="reno-split-k">추가 지불 예정</span>
+              <b id="renoSumRemain">0만 원</b>
+            </p>
+          </div>
           <p class="reno-stat-sub" id="renoSumSub"></p>
         </div>
       </section>
@@ -750,11 +953,21 @@
         <label class="reno-label" for="renoDate">날짜 (선택)</label>
         <input class="reno-input" id="renoDate" type="date">
 
-        <label class="reno-label" for="renoPrice">가격 (만 원)</label>
+        <label class="reno-label" for="renoDeposit">이미 지불한 예약금 (만 원)</label>
         <div class="reno-price-wrap">
-          <input class="reno-input" id="renoPrice" type="text" inputmode="numeric" maxlength="11" placeholder="예: 307" autocomplete="off">
+          <input class="reno-input" id="renoDeposit" type="text" inputmode="numeric" maxlength="11" placeholder="예: 50" autocomplete="off">
           <span class="reno-unit" aria-hidden="true">만 원</span>
         </div>
+
+        <label class="reno-label" for="renoRemain">추가 지불할 금액 (만 원)</label>
+        <div class="reno-price-wrap">
+          <input class="reno-input" id="renoRemain" type="text" inputmode="numeric" maxlength="11" placeholder="예: 257" autocomplete="off">
+          <span class="reno-unit" aria-hidden="true">만 원</span>
+        </div>
+        <p class="reno-total-preview" aria-live="polite">
+          <span>총액 <small>(예약금 + 추가 지불)</small></span>
+          <b><strong id="renoTotalPreview">0</strong>만 원</b>
+        </p>
 
         <label class="reno-label" for="renoNote">주의점 · 체크 메모</label>
         <textarea class="reno-input" id="renoNote" rows="3" maxlength="600" placeholder="주의할 점이나 체크할 내용을 적어 주세요 (여러 줄 입력 가능)"></textarea>
@@ -789,6 +1002,53 @@
         </ul>
       </article>
     </section>
+
+    <!-- ================= 탭 4 · 자금 · 차용증 ================= -->
+    <section class="panel" id="panel-fund" role="tabpanel" aria-labelledby="tab-fund" hidden>
+      <div class="panel-head">
+        <h2>자금 · 차용증</h2>
+        <p>2027년 1월 8일 꿈의숲 잔금 준비와 차용증, 1월 부대비용을 한곳에서 체크해요.</p>
+      </div>
+
+      <section class="fund-block" aria-labelledby="fundPlanTitle">
+        <div class="fund-block-head">
+          <h3 id="fundPlanTitle">꿈의숲 잔금 조달</h3>
+          <span class="fund-date-chip">2027.01.08 잔금</span>
+        </div>
+        <div class="fund-total">
+          <p class="fund-total-label">잔금 목표</p>
+          <p class="fund-total-value"><strong>8억 7,500</strong><span>만 원</span></p>
+          <p class="fund-total-sub" id="fundPlanSummary"></p>
+        </div>
+        <div class="fund-list" id="fundPlanList"></div>
+        <p class="fund-foot-note">항목의 금액이나 상태를 눌러 바로 고칠 수 있어요. 변경 내용은 이 기기에 저장돼요.</p>
+      </section>
+
+      <section class="fund-block" aria-labelledby="loanTitle">
+        <div class="fund-block-head">
+          <h3 id="loanTitle">차용증 관리</h3>
+          <span class="fund-date-chip is-soft">무이자 2건</span>
+        </div>
+        <div class="loan-list" id="loanList"></div>
+      </section>
+
+      <article class="tax-note" aria-labelledby="taxNoteTitle">
+        <h3 id="taxNoteTitle">세법 핵심 메모</h3>
+        <ul class="tax-note-list">
+          <li>무이자 비과세 한도는 약 <b>2억 1,739만 원</b> — 연 4.6% 기준 이자이익 1,000만 원 미만</li>
+          <li>특수관계인뿐 아니라 제3자 간 차입에도 적용돼요. 1년 안에 같은 사람에게 나눠 빌리면 합산돼요.</li>
+          <li>차용증과 함께 <b>실제 계좌이체 기록</b>을 꼭 남겨 두세요.</li>
+        </ul>
+      </article>
+
+      <section class="fund-block" aria-labelledby="extraTitle">
+        <div class="fund-block-head">
+          <h3 id="extraTitle">1월 부대비용 · 현금 버퍼</h3>
+          <span class="fund-date-chip is-soft" id="extraProgress">0 / 5</span>
+        </div>
+        <div class="extra-list" id="extraList"></div>
+      </section>
+    </section>
   </main>
 
   <p class="foot-note">⚛️ 아이콘의 의미: 힘차게 도는 양자 궤도처럼, 담대한 생각과 긍정의 주파수가 현실로 퍼져 나가는 모습을 담았어요.</p>
@@ -808,6 +1068,10 @@
   <button type="button" class="tab-btn" id="tab-vision" data-tab="vision" role="tab" aria-controls="panel-vision" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 10v9.3h11.6V10"/><path d="M10 19.3v-5.2h4v5.2"/></svg>
     <span>리모델링 노트</span>
+  </button>
+  <button type="button" class="tab-btn" id="tab-fund" data-tab="fund" role="tab" aria-controls="panel-fund" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17"/><path d="M7 14.5h4"/></svg>
+    <span>자금·차용증</span>
   </button>
 </nav>
 
@@ -1903,12 +2167,16 @@
   }
 
   var RENO_PREFIX = "damdae.reno.item.";
-  var RENO_SEED_KEY = "damdae.reno.seeded.v4";
+  var RENO_SEED_KEY = "damdae.reno.seeded.v5";
   var RENO_LABEL = { todo: "예정", doing: "진행중", done: "완료" };
   var RENO_NEXT = { todo: "doing", doing: "done", done: "todo" };
   var RENO_WEIGHT = { doing: 0, todo: 1, done: 2 };
-  var RENO_CHIPS = ["벽지 (도배)", "입주청소", "이사", "줄눈", "중문", "화장실 2곳 타일 금 보수", "데코타일", "전등/전기", "시트지/필름", "화장실", "복구"];
+  var RENO_OTHER = "기타";
+  var RENO_OTHER_PLACEHOLDER = "어떤 작업인지 직접 적어 주세요 (예: 거실 조명 교체)";
+  var RENO_CHIPS = ["벽지 (도배)", "입주청소", "이사", "줄눈", "중문", "화장실 2곳 타일 금 보수", "데코타일", "전등/전기", "시트지/필름", "화장실", "복구", "누수·균열 점검", "누수·균열 보수"];
   var RENO_PRESETS = [
+    { name: "누수·균열 점검", date: "2027-01-08", note: "1/8 오후 1시 점검 예정 · 누수 맞으면 1/9 매도인 입회 요청해 재방문 (소견서·견적서 확보)" },
+    { name: "누수·균열 보수", date: "", note: "점검 후 보수 범위·일정 확정 (벽지·데코타일 시공 전 진행)" },
     { name: "벽지 (도배)", date: "2027-01-19", note: "" },
     { name: "입주청소", date: "2027-01-20", note: "" },
     { name: "이사", date: "2027-01-21", note: "" },
@@ -1922,7 +2190,9 @@
   var renoFilter = "all";
   var renoEditId = null;
   var renoFormStatus = "todo";
+  var renoFormCat = "";
   var renoDeleteId = null;
+  var renoCalY = 2027, renoCalM = 0, renoCalSel = "";
 
   function renoFmt(n) { try { return Number(n).toLocaleString("ko-KR"); } catch (e) { return String(n); } }
   function renoDigits(s) { return String(s == null ? "" : s).replace(/[^\d]/g, ""); }
@@ -1933,6 +2203,16 @@
   function renoFmtPrice(v) {
     var n = renoPriceNum(v);
     return n === null ? "" : renoFmt(n) + "만 원";
+  }
+  function renoTotalNum(it) {
+    var a = renoPriceNum(it.deposit), b = renoPriceNum(it.remain);
+    if (a === null && b === null) return null;
+    return (a || 0) + (b || 0);
+  }
+  function renoTotalDigits(deposit, remain) {
+    var a = renoPriceNum(deposit), b = renoPriceNum(remain);
+    if (a === null && b === null) return "";
+    return String((a || 0) + (b || 0));
   }
   function renoFmtDate(ds) {
     if (!ds || !/^\d{4}-\d{2}-\d{2}$/.test(ds)) return "";
@@ -1950,11 +2230,26 @@
     if (!name) return null;
     var status = RENO_LABEL[raw.status] ? raw.status : "todo";
     var date = typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : "";
-    var price = renoDigits(raw.price);
+    var deposit = "", remain = "";
+    var hasSplit = (typeof raw.deposit !== "undefined") || (typeof raw.remain !== "undefined");
+    if (hasSplit) {
+      deposit = renoDigits(raw.deposit);
+      remain = renoDigits(raw.remain);
+      if (deposit !== "") deposit = String(Number(deposit));
+      if (remain !== "") remain = String(Number(remain));
+    } else {
+      /* 기존 단일 price(총액) → 예약금·추가지불 분리 마이그레이션: 완료 항목은 예약금, 그 외는 추가 지불 */
+      var legacy = renoDigits(raw.price);
+      if (legacy !== "") {
+        if (status === "done") deposit = String(Number(legacy));
+        else remain = String(Number(legacy));
+      }
+    }
+    var cat = raw.cat === RENO_OTHER ? RENO_OTHER : "";
     var note = typeof raw.note === "string" ? raw.note : "";
     var createdAt = typeof raw.createdAt === "number" && isFinite(raw.createdAt) ? raw.createdAt : 0;
     var updatedAt = typeof raw.updatedAt === "number" && isFinite(raw.updatedAt) ? raw.updatedAt : createdAt;
-    return { id: raw.id, name: name, date: date, price: price, note: note, status: status, createdAt: createdAt, updatedAt: updatedAt };
+    return { id: raw.id, name: name, cat: cat, date: date, deposit: deposit, remain: remain, price: renoTotalDigits(deposit, remain), note: note, status: status, createdAt: createdAt, updatedAt: updatedAt };
   }
   function renoReadStore() {
     var out = [];
@@ -1963,7 +2258,10 @@
       var raw = null;
       try { raw = JSON.parse(store.get(k) || "null"); } catch (e) { raw = null; }
       var it = renoClean(raw);
-      if (it) out.push(it);
+      if (it) {
+        out.push(it);
+        if (raw && (typeof raw.deposit === "undefined") && (typeof raw.remain === "undefined") && renoDigits(raw.price) !== "") renoPersist(it);
+      }
     });
     return out;
   }
@@ -1976,7 +2274,7 @@
     var base = Date.now();
     var out = [];
     RENO_PRESETS.forEach(function (p, i) {
-      out.push({ id: "p" + base.toString(36) + i, name: p.name, date: p.date || "", price: "", note: p.note, status: "todo", createdAt: base + i, updatedAt: base + i });
+      out.push({ id: "p" + base.toString(36) + i, name: p.name, cat: "", date: p.date || "", deposit: "", remain: "", price: "", note: p.note, status: "todo", createdAt: base + i, updatedAt: base + i });
     });
     return out;
   }
@@ -2007,7 +2305,7 @@
       }
       if (!hasAnyItems) return;
       var nowTs = Date.now() + i;
-      var it = { id: renoNewId() + i, name: d.name, date: d.date || "", price: "", note: d.note || "", status: "todo", createdAt: nowTs, updatedAt: nowTs };
+      var it = { id: renoNewId() + i, name: d.name, cat: "", date: d.date || "", deposit: "", remain: "", price: "", note: d.note || "", status: "todo", createdAt: nowTs, updatedAt: nowTs };
       renoItems.push(it);
       renoPersist(it);
     });
@@ -2031,7 +2329,7 @@
     var added = 0;
     RENO_PRESETS.forEach(function (p, i) {
       if (have.indexOf(p.name) >= 0) return;
-      var it = { id: "p" + base.toString(36) + i + added, name: p.name, date: p.date || "", price: "", note: p.note, status: "todo", createdAt: base + i, updatedAt: base + i };
+      var it = { id: "p" + base.toString(36) + i + added, name: p.name, cat: "", date: p.date || "", deposit: "", remain: "", price: "", note: p.note, status: "todo", createdAt: base + i, updatedAt: base + i };
       renoItems.push(it);
       if (renoPersist(it)) added++;
     });
@@ -2053,23 +2351,27 @@
   }
   function renoRenderSummary() {
     var c = renoCounts();
-    var sum = 0, sumDone = 0, sumPlan = 0, noPrice = 0;
+    var sum = 0, paidSum = 0, restSum = 0, noPrice = 0;
     renoItems.forEach(function (it) {
-      var n = renoPriceNum(it.price);
-      if (n === null) { noPrice++; return; }
-      sum += n;
-      if (it.status === "done") sumDone += n; else sumPlan += n;
+      var t = renoTotalNum(it);
+      if (t === null) { noPrice++; return; }
+      sum += t;
+      paidSum += (renoPriceNum(it.deposit) || 0);
+      restSum += (renoPriceNum(it.remain) || 0);
     });
     $("#renoTot").textContent = String(c.all);
     $("#renoTotSub").textContent = "예정 " + c.todo + " · 진행중 " + c.doing + " · 완료 " + c.done;
     $("#renoDone").textContent = String(c.done);
     $("#renoDoneSub").textContent = "완료율 " + (c.all ? Math.round(c.done * 100 / c.all) : 0) + "%";
+    var paidEl = $("#renoSumPaid"), restEl = $("#renoSumRemain");
+    if (paidEl) paidEl.textContent = renoFmt(paidSum) + "만 원";
+    if (restEl) restEl.textContent = renoFmt(restSum) + "만 원";
     if (c.all > 0 && noPrice === c.all) {
       $("#renoSum").textContent = "0";
-      $("#renoSumSub").textContent = "가격 미정 " + noPrice + "건 · 카드의 수정을 눌러 가격을 넣어 보세요";
+      $("#renoSumSub").textContent = "가격 미정 " + noPrice + "건 · 카드의 수정을 눌러 예약금·추가지불을 넣어 보세요";
     } else {
       $("#renoSum").textContent = renoFmt(sum);
-      $("#renoSumSub").textContent = "완료(확정) " + renoFmt(sumDone) + "만 원 · 예정·진행 " + renoFmt(sumPlan) + "만 원" + (noPrice ? " · 가격 미정 " + noPrice + "건" : "");
+      $("#renoSumSub").textContent = noPrice ? "가격 미정 " + noPrice + "건 · 총 " + c.all + "건 중 " + (c.all - noPrice) + "건 입력 완료" : "전체 " + c.all + "건 입력 완료";
     }
     var names = { all: "전체", todo: "예정", doing: "진행중", done: "완료" };
     $$("[data-reno-filter]").forEach(function (b) {
@@ -2080,13 +2382,180 @@
       b.textContent = (names[k] || "전체") + " " + (c[k] || 0);
     });
   }
+
+  /* ---------- 월간 캘린더 ---------- */
+  function renoFindItemsOn(ds) {
+    return renoItems.filter(function (it) { return it.date === ds; }).sort(function (a, b) {
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+  }
+  function renoRenderCalendar() {
+    var title = $("#renoCalTitle");
+    var label = renoCalY + "년 " + (renoCalM + 1) + "월";
+    if (title) title.textContent = label;
+    var grid = $("#renoCalGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    grid.setAttribute("aria-label", label + " 날짜");
+    var first = new Date(renoCalY, renoCalM, 1);
+    var offset = first.getDay();
+    var days = new Date(renoCalY, renoCalM + 1, 0).getDate();
+    var ddStr = ymd(TARGET);
+    var total = Math.ceil((offset + days) / 7) * 7;
+    for (var i = 0; i < total; i++) {
+      var dnum = i - offset + 1;
+      if (dnum < 1 || dnum > days) {
+        var pad2 = document.createElement("span");
+        pad2.className = "reno-cal-pad";
+        pad2.setAttribute("aria-hidden", "true");
+        grid.appendChild(pad2);
+        continue;
+      }
+      var ds = renoCalY + "-" + pad(renoCalM + 1) + "-" + pad(dnum);
+      var dayItems = renoFindItemsOn(ds);
+      var isDday = ds === ddStr;
+      var dow = (offset + dnum - 1) % 7;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "reno-cal-day";
+      btn.setAttribute("data-date", ds);
+      if (dow === 0) btn.classList.add("is-sun");
+      if (dow === 6) btn.classList.add("is-sat");
+      if (ds === todayStr) btn.classList.add("is-today");
+      if (dayItems.length) btn.classList.add("has-tasks");
+      if (isDday) btn.classList.add("is-dday");
+      if (renoCalSel === ds) { btn.classList.add("is-selected"); btn.setAttribute("aria-pressed", "true"); }
+      else btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("data-dow", String(dow));
+
+      var num = document.createElement("span");
+      num.className = "reno-cal-num";
+      num.textContent = String(dnum);
+      btn.appendChild(num);
+
+      var marks = document.createElement("span");
+      marks.className = "reno-cal-marks";
+      if (isDday) {
+        var dl = document.createElement("span");
+        dl.className = "reno-cal-dday-label";
+        dl.textContent = "입주";
+        marks.appendChild(dl);
+      }
+      dayItems.slice(0, 4).forEach(function (it) {
+        var dot = document.createElement("i");
+        dot.className = "reno-cal-dot";
+        dot.setAttribute("data-status", it.status);
+        marks.appendChild(dot);
+      });
+      if (dayItems.length > 4) {
+        var more = document.createElement("span");
+        more.className = "reno-cal-more";
+        more.textContent = "+" + (dayItems.length - 4);
+        marks.appendChild(more);
+      }
+      btn.appendChild(marks);
+
+      var aria = (renoCalM + 1) + "월 " + dnum + "일 " + WD[dow] + "요일";
+      if (isDday) aria += ", 새 집 입주 잔금 D-day";
+      if (dayItems.length) aria += ", 작업 " + dayItems.length + "건: " + dayItems.map(function (x) { return x.name; }).join(", ");
+      btn.setAttribute("aria-label", aria);
+      (function (dateStr) {
+        btn.addEventListener("click", function () { renoToggleCalDate(dateStr); });
+      })(ds);
+      grid.appendChild(btn);
+    }
+    renoRenderCalDetail();
+  }
+  function renoToggleCalDate(ds) {
+    renoCalSel = renoCalSel === ds ? "" : ds;
+    renoRenderCalendar();
+  }
+  function renoRenderCalDetail() {
+    var box = $("#renoCalDetail");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!renoCalSel) { box.hidden = true; return; }
+    var ds = renoCalSel;
+    var d = parseYmd(ds);
+    var dayItems = renoFindItemsOn(ds);
+    var isDday = ds === ymd(TARGET);
+    var head = document.createElement("p");
+    head.className = "reno-cal-detail-head";
+    head.textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD_S[d.getDay()] + ")" + (isDday ? " · 입주·잔금 D-day" : "") + (dayItems.length ? " · 작업 " + dayItems.length + "건" : "");
+    box.appendChild(head);
+    var list = document.createElement("ul");
+    list.className = "reno-cal-list";
+    if (isDday) {
+      var dli = document.createElement("li");
+      dli.className = "reno-cal-row is-dday";
+      var dtag = document.createElement("span");
+      dtag.className = "reno-cal-tag is-dday";
+      dtag.textContent = "D-DAY";
+      var dnm = document.createElement("span");
+      dnm.className = "reno-cal-name";
+      dnm.textContent = "새 집 입주 · 잔금";
+      dli.appendChild(dtag);
+      dli.appendChild(dnm);
+      list.appendChild(dli);
+    }
+    dayItems.forEach(function (it) {
+      var li = document.createElement("li");
+      li.className = "reno-cal-row";
+      var nm = document.createElement("span");
+      nm.className = "reno-cal-name";
+      nm.textContent = it.name;
+      var meta = document.createElement("span");
+      meta.className = "reno-cal-meta";
+      var st = document.createElement("span");
+      st.className = "reno-cal-status";
+      st.setAttribute("data-status", it.status);
+      st.textContent = RENO_LABEL[it.status];
+      meta.appendChild(st);
+      var t = renoTotalNum(it);
+      if (t !== null) {
+        var pv = document.createElement("span");
+        pv.className = "reno-cal-price";
+        pv.textContent = "총 " + renoFmt(t) + "만 원";
+        meta.appendChild(pv);
+      }
+      li.appendChild(nm);
+      li.appendChild(meta);
+      list.appendChild(li);
+    });
+    if (!dayItems.length && !isDday) {
+      var none = document.createElement("li");
+      none.className = "reno-cal-row is-empty";
+      none.textContent = "이 날 등록된 작업이 없어요.";
+      list.appendChild(none);
+    }
+    box.appendChild(list);
+    box.hidden = false;
+  }
+  function renoCalShift(delta) {
+    var d = new Date(renoCalY, renoCalM + delta, 1);
+    renoCalY = d.getFullYear();
+    renoCalM = d.getMonth();
+    renoCalSel = "";
+    renoRenderCalendar();
+  }
   function renoSyncChips() {
     var cur = $("#renoName").value.trim();
+    var isKnown = RENO_CHIPS.indexOf(cur) >= 0;
+    if (isKnown) renoFormCat = "";
     $$("#renoChips .reno-chip").forEach(function (ch) {
-      var on = ch.getAttribute("data-chip") === cur;
+      var chip = ch.getAttribute("data-chip");
+      var on;
+      if (chip === RENO_OTHER) on = renoFormCat === RENO_OTHER || (!isKnown && cur !== "");
+      else on = cur === chip;
       ch.classList.toggle("is-on", on);
       ch.setAttribute("aria-pressed", on ? "true" : "false");
     });
+  }
+  function renoSyncTotalPreview() {
+    var el = $("#renoTotalPreview");
+    if (!el) return;
+    var total = renoTotalDigits(renoDigits($("#renoDeposit").value), renoDigits($("#renoRemain").value));
+    el.textContent = total === "" ? "0" : renoFmt(Number(total));
   }
   function renoSyncStatus() {
     $$("#renoStatus .reno-seg").forEach(function (b) {
@@ -2100,13 +2569,17 @@
     if (id) { renoItems.forEach(function (x) { if (x.id === id) it = x; }); }
     renoEditId = it ? it.id : null;
     renoFormStatus = it ? it.status : "todo";
+    renoFormCat = it && (it.cat === RENO_OTHER || RENO_CHIPS.indexOf(it.name) < 0) ? RENO_OTHER : "";
     $("#renoFormTitle").textContent = it ? "작업 수정" : "새 작업 추가";
     $("#renoSaveBtn").textContent = it ? "수정 저장" : "작업 추가";
     $("#renoName").value = it ? it.name : "";
+    $("#renoName").placeholder = renoFormCat === RENO_OTHER ? RENO_OTHER_PLACEHOLDER : "예: 벽지/도배";
     $("#renoDate").value = it ? (it.date || "") : "";
-    $("#renoPrice").value = it && it.price !== "" ? renoFmt(Number(it.price)) : "";
+    $("#renoDeposit").value = it && it.deposit !== "" ? renoFmt(Number(it.deposit)) : "";
+    $("#renoRemain").value = it && it.remain !== "" ? renoFmt(Number(it.remain)) : "";
     $("#renoNote").value = it ? (it.note || "") : "";
     renoSyncChips();
+    renoSyncTotalPreview();
     renoSyncStatus();
     $("#renoForm").hidden = false;
     $("#renoAddBtn").hidden = true;
@@ -2115,11 +2588,14 @@
   }
   function renoCloseForm() {
     renoEditId = null;
+    renoFormCat = "";
     $("#renoForm").hidden = true;
     $("#renoAddBtn").hidden = false;
     $("#renoAddBtn").setAttribute("aria-expanded", "false");
     $("#renoForm").reset();
+    $("#renoName").placeholder = "예: 벽지/도배";
     renoSyncChips();
+    renoSyncTotalPreview();
   }
   function renoRenderList() {
     var box = $("#renoList");
@@ -2160,9 +2636,18 @@
 
     var head = document.createElement("div");
     head.className = "reno-item-head";
+    var tw = document.createElement("div");
+    tw.className = "reno-titlewrap";
+    if (it.cat === RENO_OTHER && it.name !== RENO_OTHER) {
+      var catEl = document.createElement("span");
+      catEl.className = "reno-cat";
+      catEl.textContent = RENO_OTHER;
+      tw.appendChild(catEl);
+    }
     var h = document.createElement("h3");
     h.className = "reno-item-name";
     h.textContent = it.name;
+    tw.appendChild(h);
     var pill = document.createElement("button");
     pill.type = "button";
     pill.className = "reno-pill";
@@ -2170,7 +2655,7 @@
     pill.setAttribute("aria-label", it.name + " 상태: " + RENO_LABEL[it.status] + ". 눌러서 " + RENO_LABEL[RENO_NEXT[it.status]] + "로 바꾸기");
     pill.textContent = (it.status === "done" ? "✓ " : "") + RENO_LABEL[it.status];
     pill.addEventListener("click", function () { renoCycleStatus(it.id); });
-    head.appendChild(h);
+    head.appendChild(tw);
     head.appendChild(pill);
     card.appendChild(head);
 
@@ -2190,12 +2675,33 @@
     pK.className = "reno-meta-k";
     pK.textContent = "가격";
     var pV = document.createElement("b");
-    var fp = renoFmtPrice(it.price);
-    pV.textContent = fp || "미정";
-    if (!fp) pV.className = "is-unset";
+    var totalNum = renoTotalNum(it);
+    if (totalNum === null) { pV.textContent = "미정"; pV.className = "is-unset"; }
+    else { pV.textContent = "총 " + renoFmt(totalNum) + "만 원"; }
     pWrap.appendChild(pK); pWrap.appendChild(pV);
     meta.appendChild(dWrap); meta.appendChild(pWrap);
     card.appendChild(meta);
+
+    if (totalNum !== null) {
+      var ps = document.createElement("div");
+      ps.className = "reno-price-split";
+      var depN = renoPriceNum(it.deposit) || 0;
+      var remN = renoPriceNum(it.remain) || 0;
+      var p1 = document.createElement("span");
+      p1.className = "reno-ps is-paid";
+      p1.appendChild(document.createTextNode("예약금 "));
+      var b1 = document.createElement("b");
+      b1.textContent = renoFmt(depN) + "만";
+      p1.appendChild(b1);
+      var p2 = document.createElement("span");
+      p2.className = "reno-ps is-rest";
+      p2.appendChild(document.createTextNode("추가지불 "));
+      var b2 = document.createElement("b");
+      b2.textContent = renoFmt(remN) + "만";
+      p2.appendChild(b2);
+      ps.appendChild(p1); ps.appendChild(p2);
+      card.appendChild(ps);
+    }
 
     if (it.note) {
       var note = document.createElement("div");
@@ -2270,32 +2776,56 @@
   }
   function renoRenderAll() {
     renoRenderSummary();
+    renoRenderCalendar();
     renoRenderList();
   }
 
   (function buildRenoChips() {
     var box = $("#renoChips");
-    RENO_CHIPS.forEach(function (name) {
+    function addChip(chipName, isOther) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "reno-chip";
-      b.setAttribute("data-chip", name);
+      b.setAttribute("data-chip", chipName);
       b.setAttribute("aria-pressed", "false");
-      b.textContent = name;
+      b.textContent = chipName;
       b.addEventListener("click", function () {
-        $("#renoName").value = name;
-        renoSyncChips();
+        if (isOther) {
+          renoFormCat = RENO_OTHER;
+          $("#renoName").value = "";
+          $("#renoName").placeholder = RENO_OTHER_PLACEHOLDER;
+          renoSyncChips();
+          try { $("#renoName").focus(); } catch (e) {}
+        } else {
+          renoFormCat = "";
+          $("#renoName").value = chipName;
+          $("#renoName").placeholder = "예: 벽지/도배";
+          renoSyncChips();
+        }
       });
       box.appendChild(b);
-    });
+    }
+    RENO_CHIPS.forEach(function (name) { addChip(name, false); });
+    addChip(RENO_OTHER, true);
   })();
 
   $("#renoAddBtn").addEventListener("click", function () { renoDeleteId = null; renoOpenForm(null); });
   $("#renoCancelBtn").addEventListener("click", function () { renoCloseForm(); renoRenderList(); });
   $("#renoName").addEventListener("input", renoSyncChips);
-  $("#renoPrice").addEventListener("input", function () {
-    var d = this.value.replace(/[^\d]/g, "").slice(0, 9);
-    this.value = d === "" ? "" : Number(d).toLocaleString("ko-KR");
+  function renoFormatPriceInput(el) {
+    var d = el.value.replace(/[^\d]/g, "").slice(0, 9);
+    el.value = d === "" ? "" : Number(d).toLocaleString("ko-KR");
+    renoSyncTotalPreview();
+  }
+  $("#renoDeposit").addEventListener("input", function () { renoFormatPriceInput(this); });
+  $("#renoRemain").addEventListener("input", function () { renoFormatPriceInput(this); });
+  $("#renoCalPrev").addEventListener("click", function () { renoCalShift(-1); });
+  $("#renoCalNext").addEventListener("click", function () { renoCalShift(1); });
+  $("#renoCalToday").addEventListener("click", function () {
+    renoCalY = today.getFullYear();
+    renoCalM = today.getMonth();
+    renoCalSel = todayStr;
+    renoRenderCalendar();
   });
   $$("#renoStatus .reno-seg").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -2306,26 +2836,37 @@
   $("#renoForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var name = $("#renoName").value.trim();
+    if (!name && renoFormCat === RENO_OTHER) name = RENO_OTHER;
     if (!name) { toast("작업명을 적어 주세요"); try { $("#renoName").focus(); } catch (err) {} return; }
+    var cat = RENO_CHIPS.indexOf(name) >= 0 ? "" : RENO_OTHER;
     var date = $("#renoDate").value || "";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = "";
-    var price = $("#renoPrice").value.replace(/[^\d]/g, "");
-    if (price !== "") price = String(Number(price));
+    var deposit = renoDigits($("#renoDeposit").value);
+    if (deposit !== "") deposit = String(Number(deposit));
+    var remain = renoDigits($("#renoRemain").value);
+    if (remain !== "") remain = String(Number(remain));
+    var price = renoTotalDigits(deposit, remain);
     var note = $("#renoNote").value.trim();
     var nowTs = Date.now();
     if (renoEditId) {
       var it = null;
       renoItems.forEach(function (x) { if (x.id === renoEditId) it = x; });
       if (it) {
-        it.name = name; it.date = date; it.price = price; it.note = note; it.status = renoFormStatus; it.updatedAt = nowTs;
+        it.name = name; it.cat = cat; it.date = date; it.deposit = deposit; it.remain = remain; it.price = price; it.note = note; it.status = renoFormStatus; it.updatedAt = nowTs;
         renoPersist(it);
         toast("작업을 수정했어요");
       }
     } else {
-      var fresh = { id: renoNewId(), name: name, date: date, price: price, note: note, status: renoFormStatus, createdAt: nowTs, updatedAt: nowTs };
+      var fresh = { id: renoNewId(), name: name, cat: cat, date: date, deposit: deposit, remain: remain, price: price, note: note, status: renoFormStatus, createdAt: nowTs, updatedAt: nowTs };
       renoItems.push(fresh);
       renoPersist(fresh);
       toast("작업을 추가했어요");
+    }
+    if (date) {
+      var dp = date.split("-");
+      renoCalY = Number(dp[0]);
+      renoCalM = Number(dp[1]) - 1;
+      renoCalSel = date;
     }
     renoCloseForm();
     renoRenderAll();
@@ -2336,6 +2877,605 @@
       renoRenderAll();
     });
   });
+
+  /* ================= 탭 4 · 자금 · 차용증 ================= */
+  var FUND_PLAN_PREFIX = "damdae.fund.plan.";
+  var FUND_TARGET = 87500; /* 만 원 */
+  var FUND_PLAN_PRESETS = [
+    { id: "shinhan", name: "신한 주담대", note: "5년 주기형 4.61% · 월 225만 원", amount: "43800" },
+    { id: "myeonmok", name: "면목 매도자금", note: "면목삼익 매도 대금", amount: "25000" },
+    { id: "cash", name: "영민 현금", note: "남은 1,800만 원은 현금 버퍼로", amount: "200" },
+    { id: "borrow", name: "차용증 합계", note: "2027-01-05 최종 확정 · 케이뱅크 신용대출 2,500만 포함", amount: "18500" }
+  ];
+  var fundPlanEditId = null;
+  var fundPlanDraft = null;
+
+  function fundPlanRead(id) {
+    var raw = null;
+    try { raw = JSON.parse(store.get(FUND_PLAN_PREFIX + id) || "null"); } catch (e) { raw = null; }
+    return raw && typeof raw === "object" ? raw : null;
+  }
+  function fundLoadPlan() {
+    return FUND_PLAN_PRESETS.map(function (p) {
+      var raw = fundPlanRead(p.id);
+      var amount = raw && typeof raw.amount === "string" ? renoDigits(raw.amount) : p.amount;
+      if (amount !== "") amount = String(Number(amount));
+      var status = raw && raw.status === "done" ? "done" : "todo";
+      return { id: p.id, name: p.name, note: p.note, amount: amount, status: status };
+    });
+  }
+  function fundSavePlan(id, amount, status) {
+    store.set(FUND_PLAN_PREFIX + id, JSON.stringify({ amount: amount == null ? "" : String(amount), status: status === "done" ? "done" : "todo", updatedAt: Date.now() }));
+  }
+  function fundTogglePlan(id) {
+    var it = null;
+    fundLoadPlan().forEach(function (x) { if (x.id === id) it = x; });
+    if (!it) return;
+    var next = it.status === "done" ? "todo" : "done";
+    fundSavePlan(id, it.amount, next);
+    toast("「" + it.name + "」 " + (next === "done" ? "완료" : "대기") + "로 바꿨어요");
+    fundRenderPlan();
+  }
+  function fundRenderPlan() {
+    var box = $("#fundPlanList");
+    if (!box) return;
+    box.innerHTML = "";
+    var items = fundLoadPlan();
+    var sum = 0, doneSum = 0, doneCount = 0;
+    items.forEach(function (it) {
+      var n = renoPriceNum(it.amount) || 0;
+      sum += n;
+      if (it.status === "done") { doneCount++; doneSum += n; }
+    });
+    var diff = sum - FUND_TARGET;
+    var diffText = diff === 0 ? "목표와 딱 맞아요" : (diff > 0 ? "목표보다 " + renoFmt(diff) + "만 원 많아요" : "목표보다 " + renoFmt(-diff) + "만 원 부족해요");
+    var sub = $("#fundPlanSummary");
+    if (sub) sub.textContent = "합계 " + renoFmt(sum) + "만 원 · " + diffText + " · 완료 " + doneCount + "/" + items.length + (doneCount ? " (완료 금액 " + renoFmt(doneSum) + "만 원)" : "");
+
+    items.forEach(function (it) {
+      var row = document.createElement("article");
+      row.className = "fund-row" + (it.status === "done" ? " is-done" : "");
+      row.setAttribute("data-id", it.id);
+
+      var top = document.createElement("div");
+      top.className = "fund-row-top";
+      var info = document.createElement("div");
+      info.className = "fund-row-info";
+      var nm = document.createElement("h4");
+      nm.className = "fund-row-name";
+      nm.textContent = it.name;
+      var nt = document.createElement("p");
+      nt.className = "fund-row-note";
+      nt.textContent = it.note;
+      info.appendChild(nm); info.appendChild(nt);
+
+      var pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "fund-pill";
+      pill.setAttribute("data-status", it.status);
+      pill.setAttribute("aria-pressed", it.status === "done" ? "true" : "false");
+      pill.setAttribute("aria-label", it.name + " 상태: " + (it.status === "done" ? "완료" : "대기") + ". 눌러서 바꾸기");
+      pill.textContent = it.status === "done" ? "✓ 완료" : "대기";
+      pill.addEventListener("click", function () { fundTogglePlan(it.id); });
+      top.appendChild(info); top.appendChild(pill);
+      row.appendChild(top);
+
+      var amountRow = document.createElement("div");
+      amountRow.className = "fund-row-amount";
+      var av = document.createElement("p");
+      av.className = "fund-amount";
+      var an = document.createElement("strong");
+      an.textContent = it.amount !== "" ? renoFmt(Number(it.amount)) : "미정";
+      var au = document.createElement("span");
+      if (it.amount !== "") au.textContent = "만 원";
+      av.appendChild(an); av.appendChild(au);
+
+      var edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "reno-act";
+      edit.textContent = fundPlanEditId === it.id ? "닫기" : "금액 수정";
+      edit.setAttribute("aria-label", it.name + " 금액 수정");
+      edit.addEventListener("click", function () {
+        if (fundPlanEditId === it.id) { fundPlanEditId = null; fundPlanDraft = null; }
+        else { fundPlanEditId = it.id; fundPlanDraft = null; }
+        fundRenderPlan();
+      });
+      amountRow.appendChild(av); amountRow.appendChild(edit);
+      row.appendChild(amountRow);
+
+      if (fundPlanEditId === it.id) {
+        var form = document.createElement("form");
+        form.className = "fund-edit-form";
+        form.setAttribute("novalidate", "");
+        var lab = document.createElement("label");
+        lab.className = "reno-label";
+        lab.setAttribute("for", "fundPlanEditInput");
+        lab.textContent = "금액 (만 원)";
+        var wrap = document.createElement("div");
+        wrap.className = "reno-price-wrap";
+        var inp = document.createElement("input");
+        inp.className = "reno-input";
+        inp.id = "fundPlanEditInput";
+        inp.type = "text";
+        inp.inputMode = "numeric";
+        inp.maxLength = 11;
+        inp.autocomplete = "off";
+        inp.placeholder = "예: 43,800";
+        inp.value = fundPlanDraft !== null ? fundPlanDraft : (it.amount !== "" ? renoFmt(Number(it.amount)) : "");
+        inp.addEventListener("input", function () {
+          var d = this.value.replace(/[^\d]/g, "").slice(0, 9);
+          this.value = d === "" ? "" : Number(d).toLocaleString("ko-KR");
+          fundPlanDraft = this.value;
+        });
+        var unit = document.createElement("span");
+        unit.className = "reno-unit";
+        unit.setAttribute("aria-hidden", "true");
+        unit.textContent = "만 원";
+        wrap.appendChild(inp); wrap.appendChild(unit);
+        var acts = document.createElement("div");
+        acts.className = "reno-form-actions";
+        var save = document.createElement("button");
+        save.type = "submit";
+        save.className = "btn btn-primary";
+        save.textContent = "저장";
+        var cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.className = "btn btn-ghost";
+        cancel.textContent = "취소";
+        cancel.addEventListener("click", function () { fundPlanEditId = null; fundPlanDraft = null; fundRenderPlan(); });
+        acts.appendChild(save); acts.appendChild(cancel);
+        form.appendChild(lab); form.appendChild(wrap); form.appendChild(acts);
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var d = inp.value.replace(/[^\d]/g, "");
+          var amount = d === "" ? "" : String(Number(d));
+          fundSavePlan(it.id, amount, it.status);
+          fundPlanEditId = null;
+          fundPlanDraft = null;
+          toast("「" + it.name + "」 금액을 저장했어요");
+          fundRenderPlan();
+        });
+        row.appendChild(form);
+      }
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- 차용증 ---------- */
+  var LOAN_PREFIX = "damdae.loan.";
+  var LOANS = [
+    {
+      key: "yeomin",
+      title: "정민 ↔ 영민 차용증",
+      badge: "무이자",
+      amount: "",
+      pendingLabel: "1/5 확정",
+      amountNote: "2027-01-05 최종 확정 예정 · 케이뱅크 신용대출 2,500만 포함",
+      meta: [["이자", "무이자"], ["상환", "매월 원금 50만 원 분할 상환"], ["성격", "제3자 간 차입 소명용"]],
+      note: "제3자 간 차입 소명을 위해 매달 정해진 날에 계좌이체로 원금을 갚고, 그 이체 내역을 그대로 남겨 두세요.",
+      payPlaceholder: "예: 50"
+    },
+    {
+      key: "mom",
+      title: "어머니 차용증",
+      badge: "무이자",
+      amount: "9000",
+      pendingLabel: "금액 입력",
+      amountNote: "부천 매도금으로 상환 예정",
+      meta: [["이자", "무이자"], ["변제기", "2028-01-31"], ["상환 재원", "부천 매도금"]],
+      note: "부천 한라마을 매도 대금이 들어오면 변제기 전에 상환해요.",
+      payPlaceholder: "예: 1,000"
+    }
+  ];
+  var loanEditKey = null;
+  var loanEditDraft = null;
+  var loanPayDelete = null;
+  var loanDrafts = {};
+
+  function loanGetAmount(loan) {
+    var raw = store.get(LOAN_PREFIX + loan.key + ".amount");
+    if (raw === null) return loan.amount || "";
+    var d = renoDigits(raw);
+    return d === "" ? "" : String(Number(d));
+  }
+  function loanSetAmount(key, amount) {
+    store.set(LOAN_PREFIX + key + ".amount", amount == null ? "" : String(amount));
+  }
+  function loanReadPayments(key) {
+    var prefix = LOAN_PREFIX + key + ".pay.";
+    var out = [];
+    store.keys().forEach(function (k) {
+      if (k.indexOf(prefix) !== 0) return;
+      var raw = null;
+      try { raw = JSON.parse(store.get(k) || "null"); } catch (e) { raw = null; }
+      if (!raw || typeof raw.id !== "string" || !raw.id) return;
+      var amount = renoDigits(raw.amount);
+      if (amount !== "") amount = String(Number(amount));
+      var date = typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : "";
+      var note = typeof raw.note === "string" ? raw.note : "";
+      out.push({ id: raw.id, date: date, amount: amount, note: note, createdAt: typeof raw.createdAt === "number" && isFinite(raw.createdAt) ? raw.createdAt : 0 });
+    });
+    out.sort(function (a, b) {
+      var ad = a.date || "0000-00-00", bd = b.date || "0000-00-00";
+      if (ad !== bd) return ad < bd ? 1 : -1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    return out;
+  }
+  function setLoanDraft(key, field, val) {
+    if (!loanDrafts[key]) loanDrafts[key] = {};
+    loanDrafts[key][field] = val;
+  }
+  function loanDeletePayment(key, id) {
+    store.del(LOAN_PREFIX + key + ".pay." + id);
+    loanPayDelete = null;
+    toast("상환 기록을 삭제했어요");
+    loanRender();
+  }
+  function loanRender() {
+    var box = $("#loanList");
+    if (!box) return;
+    box.innerHTML = "";
+    LOANS.forEach(function (loan) {
+      var amount = loanGetAmount(loan);
+      var pays = loanReadPayments(loan.key);
+      var paidSum = 0;
+      pays.forEach(function (p) { paidSum += (renoPriceNum(p.amount) || 0); });
+      var amountNum = renoPriceNum(amount);
+
+      var card = document.createElement("article");
+      card.className = "loan-card";
+      card.setAttribute("data-loan", loan.key);
+
+      var head = document.createElement("div");
+      head.className = "loan-head";
+      var h = document.createElement("h4");
+      h.className = "loan-title";
+      h.textContent = loan.title;
+      var badge = document.createElement("span");
+      badge.className = "loan-badge";
+      badge.textContent = loan.badge;
+      head.appendChild(h); head.appendChild(badge);
+      card.appendChild(head);
+
+      var arow = document.createElement("div");
+      arow.className = "loan-amount-row";
+      var abox = document.createElement("div");
+      abox.className = "loan-amount-box";
+      var ak = document.createElement("span");
+      ak.className = "loan-amount-k";
+      ak.textContent = "대여 금액";
+      var av = document.createElement("p");
+      av.className = "loan-amount";
+      var ast = document.createElement("strong");
+      if (amount === "") { ast.textContent = loan.pendingLabel; ast.className = "is-pending"; }
+      else ast.textContent = renoFmt(Number(amount)) + "만 원";
+      av.appendChild(ast);
+      abox.appendChild(ak); abox.appendChild(av);
+
+      var aedit = document.createElement("button");
+      aedit.type = "button";
+      aedit.className = "reno-act";
+      aedit.textContent = loanEditKey === loan.key ? "닫기" : "금액 수정";
+      aedit.setAttribute("aria-label", loan.title + " 금액 수정");
+      aedit.addEventListener("click", function () {
+        if (loanEditKey === loan.key) { loanEditKey = null; loanEditDraft = null; }
+        else { loanEditKey = loan.key; loanEditDraft = null; }
+        loanRender();
+      });
+      arow.appendChild(abox); arow.appendChild(aedit);
+      card.appendChild(arow);
+
+      var anote = document.createElement("p");
+      anote.className = "loan-amount-note";
+      anote.textContent = loan.amountNote;
+      card.appendChild(anote);
+
+      if (loanEditKey === loan.key) {
+        var lform = document.createElement("form");
+        lform.className = "fund-edit-form";
+        lform.setAttribute("novalidate", "");
+        var llab = document.createElement("label");
+        llab.className = "reno-label";
+        llab.setAttribute("for", "loanAmountInput_" + loan.key);
+        llab.textContent = "대여 금액 (만 원)";
+        var lwrap = document.createElement("div");
+        lwrap.className = "reno-price-wrap";
+        var linp = document.createElement("input");
+        linp.className = "reno-input";
+        linp.id = "loanAmountInput_" + loan.key;
+        linp.type = "text";
+        linp.inputMode = "numeric";
+        linp.maxLength = 11;
+        linp.autocomplete = "off";
+        linp.placeholder = loan.key === "yeomin" ? "2027-01-05 확정 금액" : "예: 9,000";
+        linp.value = loanEditDraft !== null ? loanEditDraft : (amount !== "" ? renoFmt(Number(amount)) : "");
+        linp.addEventListener("input", function () {
+          var d = this.value.replace(/[^\d]/g, "").slice(0, 9);
+          this.value = d === "" ? "" : Number(d).toLocaleString("ko-KR");
+          loanEditDraft = this.value;
+        });
+        var lunit = document.createElement("span");
+        lunit.className = "reno-unit";
+        lunit.setAttribute("aria-hidden", "true");
+        lunit.textContent = "만 원";
+        lwrap.appendChild(linp); lwrap.appendChild(lunit);
+        var lact = document.createElement("div");
+        lact.className = "reno-form-actions";
+        var lsave = document.createElement("button");
+        lsave.type = "submit";
+        lsave.className = "btn btn-primary";
+        lsave.textContent = "저장";
+        var lcancel = document.createElement("button");
+        lcancel.type = "button";
+        lcancel.className = "btn btn-ghost";
+        lcancel.textContent = "취소";
+        lcancel.addEventListener("click", function () { loanEditKey = null; loanEditDraft = null; loanRender(); });
+        lact.appendChild(lsave); lact.appendChild(lcancel);
+        lform.appendChild(llab); lform.appendChild(lwrap); lform.appendChild(lact);
+        lform.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var d = linp.value.replace(/[^\d]/g, "");
+          loanSetAmount(loan.key, d === "" ? "" : String(Number(d)));
+          loanEditKey = null;
+          loanEditDraft = null;
+          toast("「" + loan.title + "」 금액을 저장했어요");
+          loanRender();
+        });
+        card.appendChild(lform);
+      }
+
+      var metaList = document.createElement("dl");
+      metaList.className = "loan-meta";
+      loan.meta.forEach(function (pair) {
+        var mrow = document.createElement("div");
+        var dt = document.createElement("dt");
+        dt.textContent = pair[0];
+        var dd = document.createElement("dd");
+        dd.textContent = pair[1];
+        mrow.appendChild(dt); mrow.appendChild(dd);
+        metaList.appendChild(mrow);
+      });
+      card.appendChild(metaList);
+
+      var lnote = document.createElement("p");
+      lnote.className = "loan-note";
+      lnote.textContent = loan.note;
+      card.appendChild(lnote);
+
+      var pay = document.createElement("div");
+      pay.className = "loan-pay";
+      var phead = document.createElement("div");
+      phead.className = "loan-pay-head";
+      var ptitle = document.createElement("p");
+      ptitle.className = "loan-pay-title";
+      ptitle.textContent = "상환 기록";
+      var psum = document.createElement("p");
+      psum.className = "loan-pay-sum";
+      var remainText = amountNum === null ? loan.pendingLabel : renoFmt(Math.max(0, amountNum - paidSum)) + "만 원";
+      psum.textContent = pays.length + "회 · 누계 " + renoFmt(paidSum) + "만 원 · 남은 원금 " + remainText;
+      phead.appendChild(ptitle); phead.appendChild(psum);
+      pay.appendChild(phead);
+
+      var plist = document.createElement("ul");
+      plist.className = "loan-pay-list";
+      if (!pays.length) {
+        var empt = document.createElement("li");
+        empt.className = "loan-pay-empty";
+        empt.textContent = "아직 기록한 상환이 없어요.";
+        plist.appendChild(empt);
+      } else {
+        pays.forEach(function (p) {
+          var li = document.createElement("li");
+          li.className = "loan-pay-item";
+          var pinfo = document.createElement("div");
+          pinfo.className = "loan-pay-info";
+          var pd = document.createElement("span");
+          pd.className = "loan-pay-date";
+          pd.textContent = renoFmtDate(p.date) || "날짜 없음";
+          var pa = document.createElement("strong");
+          pa.className = "loan-pay-amt";
+          pa.textContent = p.amount !== "" ? renoFmt(Number(p.amount)) + "만 원" : "금액 없음";
+          pinfo.appendChild(pd); pinfo.appendChild(pa);
+          if (p.note) {
+            var pn = document.createElement("span");
+            pn.className = "loan-pay-note";
+            pn.textContent = p.note;
+            pinfo.appendChild(pn);
+          }
+          li.appendChild(pinfo);
+          var delId = loan.key + "|" + p.id;
+          if (loanPayDelete === delId) {
+            var cwrap = document.createElement("span");
+            cwrap.className = "loan-pay-confirm";
+            var yes = document.createElement("button");
+            yes.type = "button";
+            yes.className = "reno-act reno-act-yes";
+            yes.textContent = "삭제";
+            yes.addEventListener("click", function () { loanDeletePayment(loan.key, p.id); });
+            var no = document.createElement("button");
+            no.type = "button";
+            no.className = "reno-act";
+            no.textContent = "취소";
+            no.addEventListener("click", function () { loanPayDelete = null; loanRender(); });
+            cwrap.appendChild(yes); cwrap.appendChild(no);
+            li.appendChild(cwrap);
+          } else {
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "reno-act";
+            del.textContent = "삭제";
+            del.setAttribute("aria-label", (p.date || "") + " 상환 기록 삭제");
+            del.addEventListener("click", function () { loanPayDelete = delId; loanRender(); });
+            li.appendChild(del);
+          }
+          plist.appendChild(li);
+        });
+      }
+      pay.appendChild(plist);
+
+      var dft = loanDrafts[loan.key] || {};
+      var pform = document.createElement("form");
+      pform.className = "loan-pay-form";
+      pform.setAttribute("novalidate", "");
+      var grid = document.createElement("div");
+      grid.className = "loan-pay-grid";
+
+      var f1 = document.createElement("div");
+      var l1 = document.createElement("label");
+      l1.className = "reno-label";
+      l1.setAttribute("for", "loanPayDate_" + loan.key);
+      l1.textContent = "상환일";
+      var i1 = document.createElement("input");
+      i1.className = "reno-input";
+      i1.id = "loanPayDate_" + loan.key;
+      i1.type = "date";
+      i1.value = dft.date || todayStr;
+      i1.addEventListener("input", function () { setLoanDraft(loan.key, "date", this.value); });
+      i1.addEventListener("change", function () { setLoanDraft(loan.key, "date", this.value); });
+      f1.appendChild(l1); f1.appendChild(i1);
+
+      var f2 = document.createElement("div");
+      var l2 = document.createElement("label");
+      l2.className = "reno-label";
+      l2.setAttribute("for", "loanPayAmt_" + loan.key);
+      l2.textContent = "금액 (만 원)";
+      var i2 = document.createElement("input");
+      i2.className = "reno-input";
+      i2.id = "loanPayAmt_" + loan.key;
+      i2.type = "text";
+      i2.inputMode = "numeric";
+      i2.maxLength = 11;
+      i2.autocomplete = "off";
+      i2.placeholder = loan.payPlaceholder;
+      i2.value = dft.amount !== undefined ? dft.amount : (loan.key === "yeomin" ? "50" : "");
+      i2.addEventListener("input", function () {
+        var d = this.value.replace(/[^\d]/g, "").slice(0, 9);
+        this.value = d === "" ? "" : Number(d).toLocaleString("ko-KR");
+        setLoanDraft(loan.key, "amount", this.value);
+      });
+      f2.appendChild(l2); f2.appendChild(i2);
+
+      grid.appendChild(f1); grid.appendChild(f2);
+      pform.appendChild(grid);
+
+      var memo = document.createElement("div");
+      memo.className = "loan-pay-memo";
+      var l3 = document.createElement("label");
+      l3.className = "reno-label";
+      l3.setAttribute("for", "loanPayNote_" + loan.key);
+      l3.textContent = "메모 (선택)";
+      var i3 = document.createElement("input");
+      i3.className = "reno-input";
+      i3.id = "loanPayNote_" + loan.key;
+      i3.type = "text";
+      i3.maxLength = 30;
+      i3.autocomplete = "off";
+      i3.placeholder = "예: 1월 원금 상환";
+      i3.value = dft.note !== undefined ? dft.note : "";
+      i3.addEventListener("input", function () { setLoanDraft(loan.key, "note", this.value); });
+      memo.appendChild(l3); memo.appendChild(i3);
+      pform.appendChild(memo);
+
+      var submit = document.createElement("button");
+      submit.type = "submit";
+      submit.className = "btn btn-primary loan-pay-submit";
+      submit.textContent = "상환 기록 추가";
+      pform.appendChild(submit);
+
+      pform.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var amtDigits = i2.value.replace(/[^\d]/g, "");
+        if (amtDigits === "") { toast("상환 금액을 적어 주세요"); try { i2.focus(); } catch (err) {} return; }
+        var pdate = i1.value || todayStr;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(pdate)) pdate = todayStr;
+        var rec = {
+          id: "lp" + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
+          date: pdate,
+          amount: String(Number(amtDigits)),
+          note: i3.value.trim(),
+          createdAt: Date.now()
+        };
+        store.set(LOAN_PREFIX + loan.key + ".pay." + rec.id, JSON.stringify(rec));
+        loanDrafts[loan.key] = {};
+        loanPayDelete = null;
+        toast("「" + loan.title + "」 상환 기록을 추가했어요");
+        loanRender();
+      });
+
+      pay.appendChild(pform);
+      card.appendChild(pay);
+      box.appendChild(card);
+    });
+  }
+
+  /* ---------- 1월 부대비용 · 현금 버퍼 체크 ---------- */
+  var EXTRA_PREFIX = "damdae.extra.item.";
+  var EXTRA_ITEMS = [
+    { id: "acq", title: "취득세", amount: "3,712.5만 원", note: "영민 카드 12개월 할부 · 월 약 309만 원" },
+    { id: "move", title: "등기·이사·수리비 현금", amount: "1,500만 원", note: "보유 현금에서 집행" },
+    { id: "buffer", title: "현금 버퍼", amount: "1,800만 원", note: "영민 현금 2,000만 원 중 남는 금액" },
+    { id: "credit", title: "케이뱅크 신용대출", amount: "5,210만 원", note: "6.17% · 1/5경 실행 → 2,500만 잔금 + 2,710만 4월 고시원" },
+    { id: "marriage", title: "혼인신고", amount: "", note: "1/8 잔금·등기 완료 후 ~ 3월 중순 전" }
+  ];
+  function extraIsDone(id) { return store.get(EXTRA_PREFIX + id) === "done"; }
+  function extraToggle(id) {
+    var it = null;
+    EXTRA_ITEMS.forEach(function (x) { if (x.id === id) it = x; });
+    if (!it) return;
+    var next = extraIsDone(id) ? "todo" : "done";
+    store.set(EXTRA_PREFIX + id, next);
+    toast("「" + it.title + "」 " + (next === "done" ? "완료" : "대기") + "로 바꿨어요");
+    extraRender();
+  }
+  function extraRender() {
+    var box = $("#extraList");
+    if (!box) return;
+    box.innerHTML = "";
+    var done = 0;
+    EXTRA_ITEMS.forEach(function (item) {
+      var isDone = extraIsDone(item.id);
+      if (isDone) done++;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "extra-row" + (isDone ? " is-done" : "");
+      btn.setAttribute("data-id", item.id);
+      btn.setAttribute("aria-pressed", isDone ? "true" : "false");
+      btn.setAttribute("aria-label", item.title + (item.amount ? " " + item.amount : "") + " · " + item.note + " · " + (isDone ? "완료. 눌러서 대기로 바꾸기" : "대기. 눌러서 완료로 바꾸기"));
+      var mark = document.createElement("span");
+      mark.className = "extra-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = isDone ? "✓" : "";
+      var body = document.createElement("span");
+      body.className = "extra-body";
+      var head = document.createElement("span");
+      head.className = "extra-head";
+      var t = document.createElement("span");
+      t.className = "extra-title";
+      t.textContent = item.title;
+      head.appendChild(t);
+      if (item.amount) {
+        var amt = document.createElement("strong");
+        amt.className = "extra-amt";
+        amt.textContent = item.amount;
+        head.appendChild(amt);
+      }
+      var nt = document.createElement("span");
+      nt.className = "extra-note";
+      nt.textContent = item.note;
+      body.appendChild(head); body.appendChild(nt);
+      btn.appendChild(mark); btn.appendChild(body);
+      btn.addEventListener("click", function () { extraToggle(item.id); });
+      box.appendChild(btn);
+    });
+    var prog = $("#extraProgress");
+    if (prog) prog.textContent = "완료 " + done + " / " + EXTRA_ITEMS.length;
+  }
+  function fundInit() {
+    fundRenderPlan();
+    loanRender();
+    extraRender();
+  }
 
   /* ================= PWA: 서비스 워커 + 설치 배너 ================= */
   if ("serviceWorker" in navigator) {
@@ -2409,8 +3549,9 @@
   renderCoupons();
   renderDday();
   renoInit();
+  fundInit();
   var savedTab = sess.get(K.tab);
-  showTab(savedTab === "heal" || savedTab === "vision" ? savedTab : "quantum", true);
+  showTab(savedTab === "heal" || savedTab === "vision" || savedTab === "fund" ? savedTab : "quantum", true);
 })();
 </script>
 </body>
