@@ -1,5 +1,5 @@
 /* 서울·경기 핵심 30곳 임장 정복 지도 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "seoul-imjang-v3";
+const CACHE_NAME = "seoul-imjang-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",

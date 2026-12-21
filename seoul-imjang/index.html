@@ -6,7 +6,7 @@
 <title>서울·경기 핵심 30곳 임장 정복 지도</title>
 <meta name="description" content="서울 25개구와 경기 핵심 5개 시, 총 30곳의 생활권(행정동) 조각을 체크하면 지도가 조각 단위로 색칠되는 임장 지도">
 <meta name="theme-color" content="#111214">
-<meta name="app-version" content="2026-12-21-v3">
+<meta name="app-version" content="2026-12-21-v4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -28,14 +28,17 @@
     --st0: #E5E7EB;
     --st0-stroke: #FFFFFF;
     --st0-text: #4B5563;
-    --st1: #FDE68A;
-    --st1-stroke: #D97706;
-    --st1-text: #92400E;
-    --st2: #34D399;
-    --st2-stroke: #059669;
-    --st2-text: #064E3B;
-    --amber: #D97706;
-    --green: #059669;
+    --st1: #FBCFE8;
+    --st1-stroke: #F472B6;
+    --st1-text: #831843;
+    --st2: #F472B6;
+    --st2-stroke: #DB2777;
+    --st2-text: #500724;
+    --st3: #DB2777;
+    --st3-stroke: #9D174D;
+    --st3-text: #FFFFFF;
+    --amber: #DB2777;
+    --green: #BE185D;
     --gg0: #ECF2F4;
     --gg0-stroke: #9FB4C0;
     --gg-tag: #0F766E;
@@ -43,7 +46,7 @@
     --label: #111214;
     --label-halo: rgb(255 255 255 / .88);
     --piece-line: #FFFFFF;
-    --focus-bg: #EEF2FF;
+    --focus-bg: #FDF2F8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -59,14 +62,17 @@
       --st0: #2A2D35;
       --st0-stroke: #1B1D22;
       --st0-text: #9AA0A8;
-      --st1: #B45309;
-      --st1-stroke: #FBBF24;
-      --st1-text: #FEF3C7;
-      --st2: #059669;
-      --st2-stroke: #6EE7B7;
-      --st2-text: #ECFDF5;
-      --amber: #FBBF24;
-      --green: #34D399;
+      --st1: #F9A8D4;
+      --st1-stroke: #F9A8D4;
+      --st1-text: #500724;
+      --st2: #F472B6;
+      --st2-stroke: #F472B6;
+      --st2-text: #500724;
+      --st3: #DB2777;
+      --st3-stroke: #EC4899;
+      --st3-text: #FFFFFF;
+      --amber: #F9A8D4;
+      --green: #F472B6;
       --gg0: #24343C;
       --gg0-stroke: #6E8C9C;
       --gg-tag: #5EEAD4;
@@ -74,7 +80,7 @@
       --label: #F4F5F7;
       --label-halo: rgb(16 17 20 / .86);
       --piece-line: #1B1D22;
-      --focus-bg: #23304F;
+      --focus-bg: #3A1B2C;
     }
   }
   * { box-sizing: border-box; }
@@ -190,8 +196,9 @@
     display: flex;
     margin-top: 14px;
   }
-  .bar-s2 { background: #34D399; transition: width 200ms ease-out; }
-  .bar-s1 { background: #FBBF24; transition: width 200ms ease-out; }
+  .bar-s3 { background: var(--st3); transition: width 200ms ease-out; }
+  .bar-s2 { background: var(--st2); transition: width 200ms ease-out; }
+  .bar-s1 { background: var(--st1); transition: width 200ms ease-out; }
 
   .map-head {
     display: flex;
@@ -236,6 +243,7 @@
   .dot-0 { background: var(--st0); }
   .dot-1 { background: var(--st1); border: 1.5px solid var(--st1-stroke); }
   .dot-2 { background: var(--st2); border: 1.5px solid var(--st2-stroke); }
+  .dot-3 { background: var(--st3); border: 1.5px solid var(--st3-stroke); }
   .dot-gg { background: var(--gg0); border: 1.5px dashed var(--gg0-stroke); }
 
   .map-area {
@@ -274,6 +282,7 @@
   .zone-path.gg[data-st="0"] { fill: var(--gg0); }
   .zone-path[data-st="1"] { fill: var(--st1); }
   .zone-path[data-st="2"] { fill: var(--st2); }
+  .zone-path[data-st="3"] { fill: var(--st3); }
   .zone-path.selected {
     stroke: var(--key);
     stroke-width: calc(1.8px * var(--inv, 1));
@@ -318,6 +327,11 @@
     pointer-events: none;
   }
   svg.seoul.zone-labels .zone-label { display: block; }
+  .zone-label.t3 {
+    fill: #FFFFFF;
+    stroke: rgb(17 18 20 / .88);
+    stroke-width: calc(var(--lbase, 16) * 0.17 * 1px * var(--inv, 1));
+  }
 
   .zoom-level {
     position: absolute;
@@ -458,7 +472,7 @@
   }
   .badge-0 { background: var(--card); color: var(--quiet); }
   .badge-1 { background: var(--st1); color: var(--st1-text); }
-  .badge-2 { background: var(--st2); color: var(--st2-text); }
+  .badge-2 { background: var(--st3); color: var(--st3-text); }
 
   .sheet-backdrop {
     position: fixed;
@@ -478,21 +492,50 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: 22px 22px 0 0;
-    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+    padding: 0;
     box-shadow: 0 8px 28px rgb(0 0 0 / .18);
-    display: grid;
-    gap: 14px;
-    align-content: start;
+    display: block;
   }
   @media (min-width: 600px) {
     .sheet-backdrop { align-items: center; padding: 16px; }
-    .sheet { border-radius: 22px; padding-bottom: 20px; max-height: 90vh; }
+    .sheet { border-radius: 22px; max-height: 90vh; }
+  }
+  .sheet-top {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--card);
+    border-radius: 22px 22px 0 0;
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet-body {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    padding: 14px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 600px) {
+    .sheet-body { padding-bottom: 20px; }
   }
   .sheet-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+  }
+  .sheet-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+  .save-btn.sheet-save {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 15px;
   }
   .sheet-title { font-size: 20px; font-weight: 700; margin: 0; }
   .sheet-zone { font-size: 13px; color: var(--quiet); margin-top: 2px; }
@@ -526,7 +569,7 @@
   }
   .sheet-status.st-0 { background: var(--fill); color: var(--quiet); }
   .sheet-status.st-1 { background: var(--st1); color: var(--st1-text); }
-  .sheet-status.st-2 { background: var(--st2); color: var(--st2-text); }
+  .sheet-status.st-2 { background: var(--st3); color: var(--st3-text); }
   .sheet-progress {
     font-size: 13px;
     font-weight: 600;
@@ -573,11 +616,29 @@
     border-radius: 14px;
     padding: 4px 6px 4px 4px;
     min-height: 56px;
+    scroll-margin-top: 96px;
     transition: box-shadow 120ms ease-out, background 120ms ease-out;
   }
+  .zone-row.bonus { flex-wrap: wrap; }
+  .etc-input {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 4px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    min-height: 42px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .etc-input::placeholder { color: var(--faint); }
+  .etc-input:focus { outline: 2px solid var(--key); outline-offset: 1px; }
   .zone-row.checked { box-shadow: inset 0 0 0 2px var(--st1-stroke); }
   .zone-row.twice { box-shadow: inset 0 0 0 2px var(--st2-stroke); }
-  .zone-row.bonus.checked { box-shadow: inset 0 0 0 2px var(--gg-tag); }
+  .zone-row.thrice { box-shadow: inset 0 0 0 2px var(--st3-stroke); }
   .zone-row.focus {
     background: var(--focus-bg);
     box-shadow: inset 0 0 0 2.5px var(--key);
@@ -671,9 +732,9 @@
     background: var(--st2);
     color: var(--st2-text);
   }
-  .zone-row.bonus.checked .zone-count {
-    background: var(--gg0);
-    color: var(--gg-tag);
+  .zone-row.thrice .zone-count {
+    background: var(--st3);
+    color: var(--st3-text);
   }
   .zone-step {
     display: inline-flex;
@@ -771,6 +832,521 @@
     margin: 0;
     padding: 2px 0 4px;
   }
+
+  /* ---------- 상단 세그먼트 탭 (지도·체크 / 임장 통계) ---------- */
+  .tabbar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 5px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .05);
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: background 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+  .tab-btn:active { transform: scale(.98); }
+  .tab-btn.active { background: var(--key); color: var(--on-key); }
+  .tabpanel[hidden] { display: none !important; }
+
+  /* ---------- 📊 임장 통계 탭 ---------- */
+  .stats-panel {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+  }
+  .stats-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stats-total {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .stats-sub {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 9px;
+  }
+  .stats-top {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .stats-list {
+    display: grid;
+    gap: 6px;
+    max-height: 300px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 2px;
+  }
+  .stat-row {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 8px 10px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .stat-row:active { transform: scale(.985); }
+  .stat-row:focus-visible { outline: 2px solid var(--key); outline-offset: 1px; }
+  .stat-rank {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .stat-rank.top1 { background: var(--st3); color: var(--st3-text); }
+  .stat-rank.top2 { background: var(--st2); color: var(--st2-text); }
+  .stat-rank.top3 { background: var(--st1); color: var(--st1-text); }
+  .stat-name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .stat-gu {
+    color: var(--quiet);
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .stat-count {
+    flex: none;
+    border-radius: 999px;
+    padding: 4px 9px;
+    min-width: 42px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .stat-count.tier-0 { background: var(--card); color: var(--quiet); }
+  .stat-count.tier-1 { background: var(--st1); color: var(--st1-text); }
+  .stat-count.tier-2 { background: var(--st2); color: var(--st2-text); }
+  .stat-count.tier-3 { background: var(--st3); color: var(--st3-text); }
+  .stats-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+  .stat-chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    border-radius: 999px;
+    padding: 8px 13px;
+    min-height: 38px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  .stat-chip:active { transform: scale(.97); }
+  .stat-chip.active { background: var(--key); color: var(--on-key); }
+  .stat-chip-n {
+    font-size: 11px;
+    font-weight: 800;
+    opacity: .78;
+  }
+  .stat-empty {
+    font-size: 13px;
+    color: var(--faint);
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stats-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .stats-tile {
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--fill);
+  }
+  .stats-tile-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .stats-tile-val {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .stats-tile.tile-full .stats-tile-val { color: var(--st3); }
+  .stats-tile.tile-prog .stats-tile-val { color: var(--st2); }
+  @media (prefers-color-scheme: dark) {
+    .stats-tile.tile-prog .stats-tile-val { color: var(--st1); }
+  }
+  .stats-gu-list { display: grid; gap: 6px; }
+  .stats-gu-row {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .stats-gu-row:active { transform: scale(.985); }
+  .stats-gu-left { min-width: 0; flex: 1; }
+  .stats-gu-name { font-size: 14px; font-weight: 700; }
+  .stats-gu-meta { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+
+  /* ---------- 📅 임장 로그 탭 ---------- */
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cal-title {
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .cal-nav {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transition: transform 120ms ease-out;
+  }
+  .cal-nav:active { transform: scale(.94); }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-dow {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--faint);
+    padding: 4px 0 2px;
+  }
+  .cal-day {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    border-radius: 10px;
+    min-height: 48px;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 120ms ease-out, transform 120ms ease-out;
+  }
+  .cal-day:hover { background: var(--fill); }
+  .cal-day:active { transform: scale(.95); }
+  .cal-day.blank {
+    cursor: default;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--line); }
+  .cal-day.has-log { background: var(--focus-bg); }
+  .cal-day.selected {
+    background: var(--key);
+    color: var(--on-key);
+    box-shadow: none;
+  }
+  .cal-num {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .cal-badge {
+    min-width: 18px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--st3);
+    color: var(--st3-text);
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    line-height: 1;
+  }
+  .cal-day.selected .cal-badge {
+    background: var(--st1);
+    color: var(--st1-text);
+  }
+  .log-day-box {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .log-day-box[hidden] { display: none; }
+  .log-day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .log-day-title {
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .log-day-clear {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 11px;
+    min-height: 32px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    flex: none;
+  }
+  .log-day-list { display: grid; gap: 8px; }
+  .log-search {
+    appearance: none;
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-height: 44px;
+    font-size: 13.5px;
+    font-family: inherit;
+    margin-bottom: 9px;
+  }
+  .log-search::placeholder { color: var(--faint); }
+  .log-search:focus { outline: 2px solid var(--key); outline-offset: 1px; }
+  .log-list { display: grid; gap: 8px; }
+  .log-card {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 12px;
+    display: grid;
+    gap: 6px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .log-card:active { transform: scale(.988); }
+  .log-card:focus-visible { outline: 2px solid var(--key); outline-offset: 1px; }
+  .log-day-box .log-card { background: var(--card); }
+  .log-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .log-date-pill {
+    background: var(--st1);
+    color: var(--st1-text);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .log-gu {
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .log-zones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+  .log-zone {
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .log-zone.tier-1 { background: var(--st1); color: var(--st1-text); }
+  .log-zone.tier-2 { background: var(--st2); color: var(--st2-text); }
+  .log-zone.tier-3 { background: var(--st3); color: var(--st3-text); }
+  .log-memo {
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--card);
+    border-radius: 8px;
+    padding: 7px 9px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .log-day-box .log-memo { background: var(--fill); }
+  .log-empty {
+    font-size: 13px;
+    color: var(--faint);
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  /* ---------- 💾 백업 · 복원 카드 ---------- */
+  .backup-card {
+    display: grid;
+    gap: 10px;
+  }
+  .backup-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+  }
+  .backup-desc {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--quiet);
+    margin: 0;
+  }
+  .backup-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 600px) {
+    .backup-actions { grid-template-columns: 1fr 1fr; }
+  }
+  .backup-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-height: 48px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .backup-btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+    border-color: var(--key);
+  }
+  .backup-btn:active { transform: scale(.98); }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px);
+    background: var(--key);
+    color: var(--on-key);
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgb(0 0 0 / .25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+    z-index: 80;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
   @media (min-width: 760px) {
     .chips { flex-wrap: wrap; overflow-x: visible; }
   }
@@ -787,6 +1363,7 @@
       <div class="hero-visits" id="hero-visits" aria-label="총 누적 임장 0회"><span>총 누적 임장</span> <b id="hero-visits-num">0</b> <span>회</span></div>
     </div>
     <div class="bar-track">
+      <div class="bar-s3" id="bar-s3" style="width:0%"></div>
       <div class="bar-s2" id="bar-s2" style="width:0%"></div>
       <div class="bar-s1" id="bar-s1" style="width:0%"></div>
     </div>
@@ -806,7 +1383,13 @@
     </div>
   </section>
 
-  <div class="grid-2">
+  <div class="tabbar" role="tablist" aria-label="화면 전환">
+    <button type="button" class="tab-btn active" id="tab-map" role="tab" aria-selected="true" aria-controls="tabpanel-map">🗺️ 지도·체크</button>
+    <button type="button" class="tab-btn" id="tab-stats" role="tab" aria-selected="false" aria-controls="tabpanel-stats">📊 임장 통계</button>
+    <button type="button" class="tab-btn" id="tab-log" role="tab" aria-selected="false" aria-controls="tabpanel-log">📅 임장 로그</button>
+  </div>
+
+  <div class="grid-2 tabpanel" id="tabpanel-map" role="tabpanel" aria-labelledby="tab-map">
     <section class="card map-card">
       <div class="map-head">
         <h2 class="card-title">서울·경기 30곳 생활권 지도</h2>
@@ -814,8 +1397,9 @@
       </div>
       <div class="legend">
         <span class="legend-item"><i class="dot dot-0"></i>미임장(0회)</span>
-        <span class="legend-item"><i class="dot dot-1"></i>1회 임장</span>
-        <span class="legend-item"><i class="dot dot-2"></i>2회+ 정복</span>
+        <span class="legend-item"><i class="dot dot-1"></i>1회</span>
+        <span class="legend-item"><i class="dot dot-2"></i>2회</span>
+        <span class="legend-item"><i class="dot dot-3"></i>3회+</span>
         <span class="legend-item"><i class="dot dot-gg"></i>경기 5곳 (점선)</span>
       </div>
       <div class="map-area">
@@ -840,18 +1424,86 @@
     </section>
   </div>
 
+  <section class="card stats-panel tabpanel" id="tabpanel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+    <div class="stats-head">
+      <h2 class="card-title">📊 내 임장 통계</h2>
+      <span class="stats-total" id="stats-total">기록 0곳</span>
+    </div>
+    <div class="stats-section">
+      <h3 class="stats-sub">🏆 제일 많이 간 곳 TOP 5</h3>
+      <ol class="stats-top" id="stats-top"></ol>
+    </div>
+    <div class="stats-section">
+      <h3 class="stats-sub">🔥 횟수별 모아보기</h3>
+      <div class="stats-chips" id="stats-chips"></div>
+      <div class="stats-list" id="stats-list"></div>
+    </div>
+    <div class="stats-section">
+      <h3 class="stats-sub">📍 지역별 진행 요약</h3>
+      <div class="stats-tiles" id="stats-tiles"></div>
+      <div class="stats-gu-list" id="stats-gu-list"></div>
+    </div>
+    <p class="zone-note">통계의 생활권을 누르면 해당 구/시 바텀시트가 열려 바로 수정할 수 있어요.</p>
+  </section>
+
+  <section class="card stats-panel tabpanel" id="tabpanel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+    <div class="stats-head">
+      <h2 class="card-title">📅 임장 로그</h2>
+      <span class="stats-total" id="log-total">기록 0일</span>
+    </div>
+    <div class="stats-section">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+        <div class="cal-title" id="cal-title">2026년 12월</div>
+        <button type="button" class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-grid" id="cal-grid" role="grid" aria-label="월간 임장 캘린더"></div>
+    </div>
+    <div class="log-day-box" id="log-day-box" hidden>
+      <div class="log-day-head">
+        <span class="log-day-title" id="log-day-title"></span>
+        <button type="button" class="log-day-clear" id="log-day-clear">전체 보기</button>
+      </div>
+      <div class="log-day-list" id="log-day-list"></div>
+    </div>
+    <div class="stats-section">
+      <h3 class="stats-sub">🗓️ 최신순 임장 타임라인</h3>
+      <input type="search" class="log-search" id="log-search" placeholder="구/시 · 키워드 검색 (예: 강남구, 수유동, 메모)" autocomplete="off" aria-label="임장 로그 검색">
+      <div class="log-list" id="log-list"></div>
+    </div>
+    <p class="zone-note">타임라인 카드나 캘린더의 날짜를 누르면 해당 구/시 바텀시트가 열려 바로 수정할 수 있어요.</p>
+  </section>
+
   <p class="foot-note">홈 화면에 추가하면 앱처럼 쓸 수 있어요</p>
+
+  <section class="card backup-card" id="backup-card">
+    <h2 class="backup-title">💾 내 임장 기록 백업·복원</h2>
+    <p class="backup-desc">같은 앱 안에서는 자동으로 저장돼요. 새 폰으로 바꾸거나, 브라우저 캐시를 지우거나, 카톡 창에서 크롬·사파리로 옮기기 전에 백업 파일로 저장해 두시면 기록을 100% 그대로 복구할 수 있어요.</p>
+    <div class="backup-actions">
+      <button type="button" class="backup-btn primary" id="btn-backup">💾 기록 백업 (내보내기)</button>
+      <button type="button" class="backup-btn" id="btn-restore">📂 기록 불러오기 (복원)</button>
+    </div>
+    <input type="file" id="restore-file" accept="application/json,.json" hidden aria-hidden="true" tabindex="-1">
+  </section>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="sheet-backdrop" id="sheet-backdrop">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
-    <div class="sheet-head">
-      <div>
-        <h3 class="sheet-title" id="sh-title">강남구</h3>
-        <div class="sheet-zone" id="sh-zone">동남권</div>
+    <div class="sheet-top">
+      <div class="sheet-head">
+        <div>
+          <h3 class="sheet-title" id="sh-title">강남구</h3>
+          <div class="sheet-zone" id="sh-zone">동남권</div>
+        </div>
+        <div class="sheet-head-actions">
+          <button type="button" class="save-btn sheet-save" id="sh-save-top">저장</button>
+          <button type="button" class="icon-btn" id="sh-close" aria-label="닫기">✕</button>
+        </div>
       </div>
-      <button type="button" class="icon-btn" id="sh-close" aria-label="닫기">✕</button>
     </div>
+    <div class="sheet-body">
     <div class="sheet-summary">
       <span class="sheet-status st-0" id="sh-status">미임장</span>
       <span class="sheet-progress" id="sh-progress">핵심 0 / 0 생활권 · 총 0회 임장</span>
@@ -865,7 +1517,7 @@
         </span>
       </div>
       <div class="zone-list" id="sh-zones"></div>
-      <p class="zone-note">‘기타’는 보너스 항목이에요. 생활권을 1회 체크하면 지도에서 그 조각이 노랑, 2회 이상 체크하면 초록으로 칠해집니다. ‘완전 정복 구’는 기타를 뺀 핵심 생활권을 모두 1회 이상 체크한 구예요.</p>
+      <p class="zone-note">‘기타’는 보너스 항목이에요. 생활권을 1회 체크하면 지도에서 그 조각이 연분홍, 2회 체크하면 분홍, 3회 이상 체크하면 진분홍으로 칠해집니다. ‘완전 정복 구’는 기타를 뺀 핵심 생활권을 모두 1회 이상 체크한 구예요.</p>
     </div>
     <div>
       <label class="field-label" for="sh-date">최근 임장일</label>
@@ -879,6 +1531,7 @@
       <textarea id="sh-memo" placeholder="분위기, 경사도, 학군, 상권, 핵심 단지 호가 등을 적어두세요"></textarea>
     </div>
     <button type="button" class="save-btn" id="sh-save">저장하기</button>
+    </div>
   </div>
 </div>
 
@@ -1076,12 +1729,14 @@ const STORE_PREFIX = "seoul_imjang_gu_";
 const STORE_VERSION = 2;
 const BONUS_ZONE = "기타";
 const MAX_COUNT = 99;
+const ETC_MAX = 40;
 
 let activeZone = "전체";
 let editingGu = null;
 let tappedZone = null;
 let draftZones = {};
 let draftLegacySt = 0;
+let draftEtcLabel = "";
 
 /* ---------- 저장 구조 호환 (boolean/숫자/구버전 st 모두 안전 변환) ---------- */
 function zoneList(name) {
@@ -1115,10 +1770,12 @@ function getGuData(name) {
   if (raw) {
     try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
   }
-  const data = { zones: emptyZones(name), date: "", memo: "", legacySt: 0 };
+  const data = { zones: emptyZones(name), date: "", memo: "", etcLabel: "", legacySt: 0 };
   if (!parsed || typeof parsed !== "object") return data;
   data.date = typeof parsed.date === "string" ? parsed.date : "";
   data.memo = typeof parsed.memo === "string" ? parsed.memo : "";
+  const rawEtc = parsed.etcLabel !== undefined && parsed.etcLabel !== null ? parsed.etcLabel : parsed.etcName;
+  data.etcLabel = typeof rawEtc === "string" ? rawEtc : "";
 
   let zsrc = null;
   if (parsed.zones && typeof parsed.zones === "object") zsrc = parsed.zones;
@@ -1149,7 +1806,8 @@ function setGuData(name, obj) {
     v: STORE_VERSION,
     zones: zones,
     date: obj.date || "",
-    memo: (obj.memo || "").trim()
+    memo: (obj.memo || "").trim(),
+    etcLabel: (obj.etcLabel || "").trim().slice(0, ETC_MAX)
   };
   if (!anyCount && obj.legacySt) clean.st = Math.max(0, Math.min(2, Math.floor(obj.legacySt)));
   localStorage.setItem(STORE_PREFIX + name, JSON.stringify(clean));
@@ -1183,7 +1841,7 @@ function todayStr() {
 }
 
 function renderStats() {
-  let coreChecked = 0, coreTwice = 0, full = 0, prog = 0, totalVisits = 0;
+  let coreChecked = 0, coreTwice = 0, coreThrice = 0, full = 0, prog = 0, totalVisits = 0;
   GU_GEO.forEach(g => {
     const d = getGuData(g.name);
     const s = guStats(g.name, d);
@@ -1191,6 +1849,7 @@ function renderStats() {
       const c = toCount(d.zones[k]);
       if (c >= 1) coreChecked++;
       if (c >= 2) coreTwice++;
+      if (c >= 3) coreThrice++;
     });
     if (s.st === 2) full++;
     else if (s.visits >= 1) prog++;
@@ -1204,7 +1863,8 @@ function renderStats() {
   document.getElementById("cnt-full").textContent = `${full} / ${TOTAL}`;
   document.getElementById("cnt-prog").textContent = `${prog} / ${TOTAL}`;
   document.getElementById("cnt-zones").textContent = `${coreChecked} / ${CORE_TOTAL}`;
-  document.getElementById("bar-s2").style.width = `${CORE_TOTAL ? (coreTwice / CORE_TOTAL) * 100 : 0}%`;
+  document.getElementById("bar-s3").style.width = `${CORE_TOTAL ? (coreThrice / CORE_TOTAL) * 100 : 0}%`;
+  document.getElementById("bar-s2").style.width = `${CORE_TOTAL ? ((coreTwice - coreThrice) / CORE_TOTAL) * 100 : 0}%`;
   document.getElementById("bar-s1").style.width = `${CORE_TOTAL ? ((coreChecked - coreTwice) / CORE_TOTAL) * 100 : 0}%`;
 }
 
@@ -1296,6 +1956,8 @@ function buildMap() {
     t.setAttribute("x", z.lx);
     t.setAttribute("y", z.ly);
     t.setAttribute("class", "zone-label" + (z.region === "gyeonggi" ? " gg" : ""));
+    t.setAttribute("data-gu", z.gu);
+    t.setAttribute("data-zone", z.zone);
     t.textContent = z.zone;
     zoneLabelLayer.appendChild(t);
   });
@@ -1310,12 +1972,18 @@ function updateMap() {
     const gu = p.dataset.gu, zone = p.dataset.zone;
     const d = gd(gu);
     const c = toCount(d.zones[zone]);
-    const st = c >= 2 ? 2 : (c >= 1 ? 1 : 0);
+    const st = c >= 3 ? 3 : c;
     p.setAttribute("data-st", String(st));
     p.setAttribute("data-count", String(c));
     p.classList.toggle("selected", editingGu === gu && tappedZone === zone);
     p.setAttribute("aria-label", `${gu} ${zone} 생활권 ${c}회 임장, 눌러서 체크`);
   });
+  if (zoneLabelLayer) {
+    zoneLabelLayer.querySelectorAll(".zone-label").forEach(t => {
+      const c = toCount(gd(t.dataset.gu).zones[t.dataset.zone]);
+      t.classList.toggle("t3", c >= 3);
+    });
+  }
 }
 
 /* ---------- 줌 / 팬 ---------- */
@@ -1542,12 +2210,15 @@ function openSheet(name, zone) {
   const d = getGuData(name);
   draftZones = normalizeZones(name, d.zones);
   draftLegacySt = d.legacySt || 0;
+  draftEtcLabel = d.etcLabel || "";
   document.getElementById("sh-title").textContent = name;
   document.getElementById("sh-zone").textContent = ZONES[name] || "";
   document.getElementById("sh-date").value = d.date || "";
   document.getElementById("sh-memo").value = d.memo || "";
   renderSheetZones();
   document.getElementById("sheet-backdrop").classList.add("open");
+  const sheetEl = document.querySelector(".sheet");
+  if (sheetEl) sheetEl.scrollTop = 0;
   updateMap();
   requestAnimationFrame(() => {
     const f = document.querySelector("#sh-zones .zone-row.focus");
@@ -1587,7 +2258,7 @@ function renderSheetZones() {
     const isBonus = z === BONUS_ZONE;
     const isFocus = z === tappedZone;
     const row = document.createElement("div");
-    row.className = "zone-row" + (count >= 1 ? " checked" : "") + (count >= 2 ? " twice" : "") + (isBonus ? " bonus" : "") + (isFocus ? " focus" : "");
+    row.className = "zone-row" + (count >= 1 ? " checked" : "") + (count >= 2 ? " twice" : "") + (count >= 3 ? " thrice" : "") + (isBonus ? " bonus" : "") + (isFocus ? " focus" : "");
     row.dataset.zone = z;
     row.dataset.count = String(count);
 
@@ -1650,6 +2321,29 @@ function renderSheetZones() {
 
     row.appendChild(main);
     row.appendChild(step);
+    if (isBonus) {
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.id = "sh-etc-input";
+      inp.className = "etc-input";
+      inp.maxLength = ETC_MAX;
+      inp.autocomplete = "off";
+      inp.enterKeyHint = "done";
+      inp.placeholder = "직접 입력 (예: 수유동, 미아사거리 등)";
+      inp.value = draftEtcLabel;
+      inp.setAttribute("aria-label", "기타 생활권 직접 입력 (선택)");
+      const stop = (e) => e.stopPropagation();
+      inp.addEventListener("click", stop);
+      inp.addEventListener("focus", stop);
+      inp.addEventListener("pointerdown", stop);
+      inp.addEventListener("touchstart", stop, { passive: true });
+      inp.addEventListener("input", () => { draftEtcLabel = inp.value; });
+      inp.addEventListener("change", () => { draftEtcLabel = inp.value; });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); inp.blur(); }
+      });
+      row.appendChild(inp);
+    }
     box.appendChild(row);
   });
   updateSheetSummary();
@@ -1689,25 +2383,550 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && editingGu) closeSheet();
 });
 
-document.getElementById("sh-save").addEventListener("click", () => {
+function saveSheet() {
   if (!editingGu) return;
   const any = zoneList(editingGu).some(z => toCount(draftZones[z]) > 0);
   const dateEl = document.getElementById("sh-date");
   if (any && !dateEl.value) dateEl.value = todayStr();
+  const etcEl = document.getElementById("sh-etc-input");
+  const etcLabel = (etcEl ? etcEl.value : draftEtcLabel || "").trim().slice(0, ETC_MAX);
+  draftEtcLabel = etcLabel;
   setGuData(editingGu, {
     zones: draftZones,
     date: dateEl.value,
     memo: document.getElementById("sh-memo").value,
+    etcLabel: etcLabel,
     legacySt: any ? 0 : draftLegacySt
   });
   closeSheet();
   refresh();
+}
+
+document.getElementById("sh-save-top").addEventListener("click", saveSheet);
+document.getElementById("sh-save").addEventListener("click", saveSheet);
+
+/* ---------- 📊 임장 통계 탭 ---------- */
+const STAT_BANDS = ["4회+", "3회", "2회", "1회"];
+let statBand = "4회+";
+let activeTab = "map";
+
+function tierOf(c) { return c >= 3 ? 3 : (c >= 1 ? c : 0); }
+
+function bandMatch(band, c) {
+  if (band === "4회+") return c >= 4;
+  if (band === "3회") return c === 3;
+  if (band === "2회") return c === 2;
+  if (band === "1회") return c === 1;
+  return false;
+}
+
+function zoneStatName(gu, zone, etcLabel) {
+  if (zone === BONUS_ZONE && etcLabel) return `기타 (${etcLabel})`;
+  return zone;
+}
+
+function collectEntries() {
+  const out = [];
+  GU_GEO.forEach((g, gi) => {
+    const d = getGuData(g.name);
+    zoneList(g.name).forEach((z, zi) => {
+      const c = toCount(d.zones[z]);
+      if (c > 0) out.push({ gu: g.name, gi: gi, zi: zi, zone: z, count: c, name: zoneStatName(g.name, z, d.etcLabel) });
+    });
+  });
+  return out;
+}
+
+function makeStatRow(e, opts) {
+  const isButton = !(opts && opts.button === false);
+  const el = document.createElement(isButton ? "button" : "div");
+  if (isButton) el.type = "button";
+  el.className = "stat-row";
+  if (opts && opts.rank) {
+    const rank = document.createElement("span");
+    rank.className = "stat-rank" + (opts.rank <= 3 ? ` top${opts.rank}` : "");
+    rank.textContent = String(opts.rank);
+    el.appendChild(rank);
+  }
+  const nm = document.createElement("span");
+  nm.className = "stat-name";
+  nm.textContent = e.name + " ";
+  const gu = document.createElement("span");
+  gu.className = "stat-gu";
+  gu.textContent = `(${e.gu})`;
+  nm.appendChild(gu);
+  const cnt = document.createElement("span");
+  cnt.className = `stat-count tier-${tierOf(e.count)}`;
+  cnt.textContent = `${e.count}회`;
+  el.appendChild(nm);
+  el.appendChild(cnt);
+  if (isButton) {
+    el.dataset.gu = e.gu;
+    el.dataset.zone = e.zone;
+    el.setAttribute("aria-label", `${e.gu} ${e.name} ${e.count}회 임장, 눌러서 수정`);
+    el.addEventListener("click", () => openSheet(e.gu, e.zone));
+  }
+  return el;
+}
+
+function renderStatsTab() {
+  const entries = collectEntries();
+  entries.sort((a, b) => b.count - a.count || a.gi - b.gi || a.zi - b.zi);
+
+  const totalVisits = entries.reduce((a, e) => a + e.count, 0);
+  document.getElementById("stats-total").textContent = `기록 ${entries.length}곳 · 총 ${totalVisits}회`;
+
+  // 🏆 제일 많이 간 곳 TOP 5
+  const topBox = document.getElementById("stats-top");
+  topBox.innerHTML = "";
+  if (!entries.length) {
+    const li = document.createElement("li");
+    li.className = "stat-empty";
+    li.textContent = "아직 기록이 없어요";
+    topBox.appendChild(li);
+  } else {
+    entries.slice(0, 5).forEach((e, i) => {
+      const li = document.createElement("li");
+      li.appendChild(makeStatRow(e, { rank: i + 1 }));
+      topBox.appendChild(li);
+    });
+  }
+
+  // 🔥 횟수별 모아보기
+  const chipBox = document.getElementById("stats-chips");
+  chipBox.innerHTML = "";
+  STAT_BANDS.forEach(band => {
+    const n = entries.filter(e => bandMatch(band, e.count)).length;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "stat-chip" + (statBand === band ? " active" : "");
+    b.dataset.band = band;
+    b.setAttribute("aria-pressed", statBand === band ? "true" : "false");
+    const t = document.createElement("span");
+    t.textContent = band;
+    const bn = document.createElement("span");
+    bn.className = "stat-chip-n";
+    bn.textContent = String(n);
+    b.appendChild(t);
+    b.appendChild(bn);
+    b.addEventListener("click", () => { statBand = band; renderStatsTab(); });
+    chipBox.appendChild(b);
+  });
+  const listBox = document.getElementById("stats-list");
+  listBox.innerHTML = "";
+  const bandEntries = entries.filter(e => bandMatch(statBand, e.count));
+  if (!bandEntries.length) {
+    const empty = document.createElement("div");
+    empty.className = "stat-empty";
+    empty.textContent = "아직 기록이 없어요";
+    listBox.appendChild(empty);
+  } else {
+    bandEntries.forEach(e => listBox.appendChild(makeStatRow(e, {})));
+  }
+
+  // 📍 지역별 진행 요약
+  const guRows = GU_GEO.map(g => {
+    const d = getGuData(g.name);
+    return { g: g, d: d, s: guStats(g.name, d) };
+  });
+  const full = guRows.filter(x => x.s.st === 2).length;
+  const prog = guRows.filter(x => x.s.st === 1).length;
+  const tiles = document.getElementById("stats-tiles");
+  tiles.innerHTML = "";
+  [
+    { cls: "tile-full", label: "완전 정복 구", val: full },
+    { cls: "tile-prog", label: "진행 중 구", val: prog },
+    { cls: "tile-none", label: "미임장 구", val: TOTAL - full - prog }
+  ].forEach(t => {
+    const d = document.createElement("div");
+    d.className = `stats-tile ${t.cls}`;
+    const l = document.createElement("div");
+    l.className = "stats-tile-label";
+    l.textContent = t.label;
+    const v = document.createElement("div");
+    v.className = "stats-tile-val";
+    v.textContent = `${t.val}곳`;
+    d.appendChild(l);
+    d.appendChild(v);
+    tiles.appendChild(d);
+  });
+  const activeGus = guRows
+    .filter(x => x.s.st > 0)
+    .sort((a, b) => {
+      if (b.s.st !== a.s.st) return b.s.st - a.s.st;
+      const ra = a.s.checkedCore / Math.max(1, a.s.coreCount);
+      const rb = b.s.checkedCore / Math.max(1, b.s.coreCount);
+      if (rb !== ra) return rb - ra;
+      if (b.s.visits !== a.s.visits) return b.s.visits - a.s.visits;
+      return a.g.name.localeCompare(b.g.name, "ko");
+    });
+  const guBox = document.getElementById("stats-gu-list");
+  guBox.innerHTML = "";
+  if (!activeGus.length) {
+    const empty = document.createElement("div");
+    empty.className = "stat-empty";
+    empty.textContent = "아직 기록이 없어요";
+    guBox.appendChild(empty);
+  } else {
+    activeGus.forEach(({ g, d, s }) => {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "stats-gu-row";
+      row.dataset.name = g.name;
+      const left = document.createElement("div");
+      left.className = "stats-gu-left";
+      const nm = document.createElement("div");
+      nm.className = "stats-gu-name";
+      nm.textContent = g.name;
+      const meta = document.createElement("div");
+      meta.className = "stats-gu-meta";
+      meta.textContent = `핵심 ${s.checkedCore} / ${s.coreCount} 생활권 · 총 ${s.visits}회 임장`
+        + (d.date ? ` · ${d.date}` : "")
+        + (d.etcLabel ? ` · 기타 (${d.etcLabel})` : "");
+      left.appendChild(nm);
+      left.appendChild(meta);
+      const badge = document.createElement("span");
+      badge.className = `badge badge-${s.st}`;
+      badge.textContent = STAGE_NAME[s.st];
+      row.appendChild(left);
+      row.appendChild(badge);
+      row.addEventListener("click", () => openSheet(g.name));
+      guBox.appendChild(row);
+    });
+  }
+}
+
+/* ---------- 📅 임장 로그 탭 ---------- */
+const todayInit = new Date();
+let calYear = todayInit.getFullYear();
+let calMonth = todayInit.getMonth();
+let calSelected = null;
+let logQuery = "";
+
+const DOW_KO = ["일", "월", "화", "수", "목", "금", "토"];
+const pad2 = v => String(v).padStart(2, "0");
+const isoOf = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+
+function collectLogEntries() {
+  const out = [];
+  GU_GEO.forEach((g, gi) => {
+    const d = getGuData(g.name);
+    const zones = [];
+    let visits = 0;
+    zoneList(g.name).forEach(z => {
+      const c = toCount(d.zones[z]);
+      if (c > 0) { visits += c; zones.push({ zone: z, name: zoneStatName(g.name, z, d.etcLabel), count: c }); }
+    });
+    if (!d.date && visits === 0 && !d.memo) return;
+    out.push({ gu: g.name, gi: gi, date: d.date || "", memo: d.memo || "", etcLabel: d.etcLabel || "", zones: zones, visits: visits });
+  });
+  return out;
+}
+
+function logDateLabel(iso) {
+  if (!iso) return "날짜 미기록";
+  const parts = iso.split("-").map(Number);
+  if (parts.length !== 3 || !isFinite(parts[0])) return iso;
+  const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+  return `${iso} (${DOW_KO[dt.getDay()]})`;
+}
+
+function makeLogCard(e, showDate) {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "log-card";
+  card.dataset.gu = e.gu;
+  card.dataset.date = e.date;
+  const top = document.createElement("div");
+  top.className = "log-card-top";
+  if (showDate) {
+    const dp = document.createElement("span");
+    dp.className = "log-date-pill";
+    dp.textContent = logDateLabel(e.date);
+    top.appendChild(dp);
+  }
+  const gu = document.createElement("span");
+  gu.className = "log-gu";
+  gu.textContent = e.gu;
+  top.appendChild(gu);
+  card.appendChild(top);
+
+  const zl = document.createElement("div");
+  zl.className = "log-zones";
+  if (e.zones.length) {
+    const lb = document.createElement("span");
+    lb.textContent = "생활권";
+    zl.appendChild(lb);
+    e.zones.forEach(z => {
+      const pill = document.createElement("span");
+      pill.className = `log-zone tier-${tierOf(z.count)}`;
+      pill.textContent = `${z.name} ${z.count}회`;
+      zl.appendChild(pill);
+    });
+  } else {
+    zl.textContent = "체크한 생활권 없음";
+  }
+  card.appendChild(zl);
+
+  if (e.memo) {
+    const memo = document.createElement("div");
+    memo.className = "log-memo";
+    memo.textContent = e.memo;
+    card.appendChild(memo);
+  }
+  card.setAttribute("aria-label", `${e.gu} ${logDateLabel(e.date)} 임장 기록, 눌러서 수정`);
+  card.addEventListener("click", () => openSheet(e.gu));
+  return card;
+}
+
+function renderLogTab() {
+  const entries = collectLogEntries();
+  const dated = entries.filter(e => e.date);
+  const dayCount = {};
+  dated.forEach(e => { dayCount[e.date] = (dayCount[e.date] || 0) + 1; });
+  const dates = Object.keys(dayCount);
+  document.getElementById("log-total").textContent = `기록 ${dates.length}일 · ${entries.length}곳`;
+
+  // 월간 캘린더
+  document.getElementById("cal-title").textContent = `${calYear}년 ${calMonth + 1}월`;
+  const grid = document.getElementById("cal-grid");
+  grid.innerHTML = "";
+  DOW_KO.forEach(dw => {
+    const el = document.createElement("div");
+    el.className = "cal-dow";
+    el.textContent = dw;
+    grid.appendChild(el);
+  });
+  const firstDow = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  for (let i = 0; i < firstDow; i++) {
+    const blank = document.createElement("div");
+    blank.className = "cal-day blank";
+    blank.setAttribute("aria-hidden", "true");
+    grid.appendChild(blank);
+  }
+  const todayIso = todayStr();
+  for (let day = 1; day <= daysInMonth; day++) {
+    const iso = isoOf(calYear, calMonth, day);
+    const n = dayCount[iso] || 0;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cal-day" + (n ? " has-log" : "") + (iso === todayIso ? " today" : "") + (calSelected === iso ? " selected" : "");
+    btn.dataset.date = iso;
+    btn.dataset.count = String(n);
+    const num = document.createElement("span");
+    num.className = "cal-num";
+    num.textContent = String(day);
+    btn.appendChild(num);
+    if (n) {
+      const badge = document.createElement("span");
+      badge.className = "cal-badge";
+      badge.textContent = String(n);
+      btn.appendChild(badge);
+    }
+    btn.setAttribute("aria-label", `${calYear}년 ${calMonth + 1}월 ${day}일${n ? `, 임장 ${n}건` : ""}`);
+    btn.addEventListener("click", () => {
+      calSelected = calSelected === iso ? null : iso;
+      renderLogTab();
+    });
+    grid.appendChild(btn);
+  }
+
+  // 선택 날짜 필터
+  const dayBox = document.getElementById("log-day-box");
+  const dayList = document.getElementById("log-day-list");
+  dayList.innerHTML = "";
+  if (calSelected) {
+    dayBox.hidden = false;
+    const dayEntries = dated.filter(e => e.date === calSelected).sort((a, b) => a.gi - b.gi);
+    document.getElementById("log-day-title").textContent = `${logDateLabel(calSelected)} · ${dayEntries.length}곳 임장`;
+    if (!dayEntries.length) {
+      const empty = document.createElement("div");
+      empty.className = "log-empty";
+      empty.textContent = "이 날짜에는 기록이 없어요";
+      dayList.appendChild(empty);
+    } else {
+      dayEntries.forEach(e => dayList.appendChild(makeLogCard(e, false)));
+    }
+  } else {
+    dayBox.hidden = true;
+  }
+
+  // 최신순 타임라인
+  const q = (logQuery || "").trim().toLowerCase();
+  const sorted = entries.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.gi - b.gi);
+  const filtered = !q ? sorted : sorted.filter(e => {
+    const hay = [e.gu, e.date, e.memo, e.etcLabel].concat(e.zones.map(z => z.name)).join(" ").toLowerCase();
+    return q.split(/\s+/).every(tok => hay.includes(tok));
+  });
+  const listBox = document.getElementById("log-list");
+  listBox.innerHTML = "";
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "log-empty";
+    empty.textContent = q ? "검색 결과가 없어요" : "아직 기록이 없어요";
+    listBox.appendChild(empty);
+  } else {
+    filtered.forEach(e => listBox.appendChild(makeLogCard(e, true)));
+  }
+}
+
+document.getElementById("cal-prev").addEventListener("click", () => {
+  calMonth -= 1;
+  if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+  calSelected = null;
+  renderLogTab();
 });
+document.getElementById("cal-next").addEventListener("click", () => {
+  calMonth += 1;
+  if (calMonth > 11) { calMonth = 0; calYear += 1; }
+  calSelected = null;
+  renderLogTab();
+});
+document.getElementById("log-day-clear").addEventListener("click", () => {
+  calSelected = null;
+  renderLogTab();
+});
+document.getElementById("log-search").addEventListener("input", (e) => {
+  logQuery = e.target.value || "";
+  renderLogTab();
+});
+
+/* ---------- 💾 기록 백업 · 복원 ---------- */
+const BACKUP_APP = "seoul-imjang";
+const BACKUP_VERSION = 4;
+let toastTimer = null;
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+function backupDateStamp() {
+  const n = new Date();
+  return `${n.getFullYear()}-${pad2(n.getMonth() + 1)}-${pad2(n.getDate())}`;
+}
+
+function collectBackupRecords() {
+  const records = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k.indexOf(STORE_PREFIX) !== 0) continue;
+    const gu = k.slice(STORE_PREFIX.length);
+    try {
+      const obj = JSON.parse(localStorage.getItem(k));
+      if (obj && typeof obj === "object") records[gu] = obj;
+    } catch (e) { /* 손상된 항목은 건너뜀 */ }
+  }
+  return records;
+}
+
+function exportBackup() {
+  const records = collectBackupRecords();
+  const payload = {
+    app: BACKUP_APP,
+    version: BACKUP_VERSION,
+    exportedAt: new Date().toISOString(),
+    records: records
+  };
+  const json = JSON.stringify(payload, null, 2);
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `seoul-imjang-backup-${backupDateStamp()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+  showToast(`백업 파일을 저장했어요 · ${Object.keys(records).length}곳 기록`);
+  return payload;
+}
+
+function validateBackup(obj) {
+  if (!obj || typeof obj !== "object") return { ok: false, msg: "백업 파일을 읽을 수 없어요" };
+  if (obj.app !== BACKUP_APP) return { ok: false, msg: "서울·경기 임장 지도 백업 파일이 아니에요" };
+  if (!obj.records || typeof obj.records !== "object" || Array.isArray(obj.records)) {
+    return { ok: false, msg: "복구할 기록이 없어요" };
+  }
+  const names = GU_GEO.map(g => g.name);
+  const recs = {};
+  let skipped = 0;
+  Object.keys(obj.records).forEach(gu => {
+    const raw = obj.records[gu];
+    if (names.indexOf(gu) < 0 || !raw || typeof raw !== "object") { skipped++; return; }
+    recs[gu] = raw;
+  });
+  return { ok: true, records: recs, skipped: skipped };
+}
+
+function applyRestore(obj) {
+  const v = validateBackup(obj);
+  if (!v.ok) { showToast(v.msg); return false; }
+  const keys = Object.keys(v.records);
+  if (!keys.length) { showToast("복구할 기록이 없어요"); return false; }
+  const existing = Object.keys(collectBackupRecords());
+  if (existing.length && !window.confirm(`지금 저장된 ${existing.length}곳의 기록을 백업 파일(${keys.length}곳)로 덮어쓸까요?`)) {
+    return false;
+  }
+  existing.forEach(gu => localStorage.removeItem(STORE_PREFIX + gu));
+  keys.forEach(gu => {
+    localStorage.setItem(STORE_PREFIX + gu, JSON.stringify(v.records[gu]));
+    const d = getGuData(gu);
+    setGuData(gu, d);
+  });
+  refresh();
+  showToast(`기록 ${keys.length}곳을 복원했어요` + (v.skipped ? ` · 알 수 없는 항목 ${v.skipped}개는 건너뜀` : ""));
+  return true;
+}
+
+document.getElementById("btn-backup").addEventListener("click", () => { exportBackup(); });
+document.getElementById("btn-restore").addEventListener("click", () => {
+  const input = document.getElementById("restore-file");
+  input.value = "";
+  input.click();
+});
+document.getElementById("restore-file").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let obj = null;
+    try { obj = JSON.parse(String(reader.result)); } catch (err) { obj = null; }
+    if (!obj) { showToast("JSON 파일을 읽을 수 없어요"); e.target.value = ""; return; }
+    applyRestore(obj);
+    e.target.value = "";
+  };
+  reader.onerror = () => { showToast("파일을 읽지 못했어요"); e.target.value = ""; };
+  reader.readAsText(file);
+});
+
+function switchTab(tab) {
+  activeTab = tab === "stats" ? "stats" : (tab === "log" ? "log" : "map");
+  const panels = { map: "tabpanel-map", stats: "tabpanel-stats", log: "tabpanel-log" };
+  Object.keys(panels).forEach(k => {
+    document.getElementById(panels[k]).hidden = k !== activeTab;
+    const btn = document.getElementById("tab-" + k);
+    btn.classList.toggle("active", k === activeTab);
+    btn.setAttribute("aria-selected", String(k === activeTab));
+  });
+  if (activeTab === "stats") renderStatsTab();
+  else if (activeTab === "log") renderLogTab();
+  else applyVB();
+}
+document.getElementById("tab-map").addEventListener("click", () => switchTab("map"));
+document.getElementById("tab-stats").addEventListener("click", () => switchTab("stats"));
+document.getElementById("tab-log").addEventListener("click", () => switchTab("log"));
 
 function refresh() {
   renderStats();
   updateMap();
   renderList();
+  renderStatsTab();
+  renderLogTab();
 }
 
 /* ---------- 시작 ---------- */
