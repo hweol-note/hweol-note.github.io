@@ -1,0 +1,27 @@
+{
+  "name": "서울·경기 핵심 30곳 임장 정복 지도",
+  "short_name": "수도권임장지도",
+  "description": "서울 25개구와 경기 핵심 5개 시, 총 30곳의 임장 정복 현황을 지도에 색칠하며 기록하는 앱",
+  "lang": "ko",
+  "id": "/seoul-imjang/",
+  "start_url": "/seoul-imjang/",
+  "scope": "/seoul-imjang/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F7F9",
+  "theme_color": "#111214",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
