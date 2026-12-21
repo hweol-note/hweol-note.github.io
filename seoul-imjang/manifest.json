@@ -1,7 +1,8 @@
 {
   "name": "서울·경기 핵심 30곳 임장 정복 지도",
   "short_name": "수도권임장지도",
-  "description": "서울 25개구와 경기 핵심 5개 시, 총 30곳의 임장 정복 현황을 지도에 색칠하며 기록하는 앱",
+  "description": "서울 25개구와 경기 핵심 5개 시, 총 30곳의 핵심 생활권을 체크하면 지도가 자동으로 색칠되는 임장 노트",
+  "version": "2",
   "lang": "ko",
   "id": "/seoul-imjang/",
   "start_url": "/seoul-imjang/",

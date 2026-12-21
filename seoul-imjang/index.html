@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서울·경기 핵심 30곳 임장 정복 지도</title>
-<meta name="description" content="서울 25개구와 경기 핵심 5개 시, 총 30곳의 임장 정복 현황을 지도에 색칠하며 기록하는 앱">
+<meta name="description" content="서울 25개구와 경기 핵심 5개 시, 총 30곳의 핵심 생활권을 체크하면 지도가 자동으로 색칠되는 임장 지도">
 <meta name="theme-color" content="#111214">
+<meta name="app-version" content="2026-12-21-v2">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -110,6 +111,7 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 12px;
+    flex-wrap: wrap;
   }
   .hero-num {
     font-size: 36px;
@@ -127,6 +129,22 @@
     font-size: 13px;
     color: rgb(255 255 255 / .76);
     margin-top: 4px;
+  }
+  .hero-visits {
+    background: rgb(255 255 255 / .14);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: rgb(255 255 255 / .82);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .hero-visits b {
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
   }
   .hero-stats {
     display: grid;
@@ -171,33 +189,18 @@
     font-weight: 700;
     margin: 0;
   }
-  .mode-btn {
-    appearance: none;
-    border: 0;
-    background: var(--fill);
-    color: var(--text);
-    border-radius: 999px;
-    padding: 8px 13px;
-    min-height: 36px;
-    font-size: 13px;
+  .map-hint {
+    font-size: 11.5px;
     font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: transform 120ms ease-out, background 150ms ease-out;
+    color: var(--quiet);
+    text-align: right;
+    line-height: 1.35;
   }
-  .mode-btn.on {
-    background: var(--key);
-    color: var(--on-key);
-  }
-  .mode-btn:active { transform: scale(.97); }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px 12px;
     font-size: 12px;
     color: var(--quiet);
     margin-bottom: 8px;
@@ -212,6 +215,7 @@
     height: 10px;
     border-radius: 999px;
     display: inline-block;
+    flex: none;
   }
   .dot-0 { background: var(--st0); }
   .dot-1 { background: var(--st1); border: 1.5px solid var(--st1-stroke); }
@@ -237,6 +241,7 @@
     stroke-linejoin: round;
     transition: opacity 120ms ease-out, filter 120ms ease-out;
   }
+  .gu-path:focus { outline: none; filter: brightness(1.04); }
   .gu-path[data-st="0"] { fill: var(--st0); stroke: var(--st0-stroke); }
   .gu-path[data-st="1"] { fill: var(--st1); stroke: var(--st1-stroke); }
   .gu-path[data-st="2"] { fill: var(--st2); stroke: var(--st2-stroke); }
@@ -304,6 +309,7 @@
     transition: transform 120ms ease-out;
   }
   .gu-row:active { transform: scale(.985); }
+  .gu-row:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   .gu-row-left { min-width: 0; flex: 1; }
   .gu-row-name {
     font-size: 15px;
@@ -322,10 +328,17 @@
     line-height: 1.45;
     flex: none;
   }
+  .gu-row-progress {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
   .gu-row-meta {
     font-size: 12px;
     color: var(--quiet);
-    margin-top: 3px;
+    margin-top: 2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -337,8 +350,7 @@
     font-weight: 700;
     white-space: nowrap;
     border: 0;
-    cursor: pointer;
-    font-family: inherit;
+    flex: none;
   }
   .badge-0 { background: var(--card); color: var(--quiet); }
   .badge-1 { background: var(--st1); color: var(--st1-text); }
@@ -358,20 +370,25 @@
     background: var(--card);
     width: 100%;
     max-width: 560px;
+    max-height: 92vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border-radius: 22px 22px 0 0;
     padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
     box-shadow: 0 8px 28px rgb(0 0 0 / .18);
     display: grid;
     gap: 14px;
+    align-content: start;
   }
   @media (min-width: 600px) {
     .sheet-backdrop { align-items: center; padding: 16px; }
-    .sheet { border-radius: 22px; padding-bottom: 20px; }
+    .sheet { border-radius: 22px; padding-bottom: 20px; max-height: 90vh; }
   }
   .sheet-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
   }
   .sheet-title { font-size: 20px; font-weight: 700; margin: 0; }
   .sheet-zone { font-size: 13px; color: var(--quiet); margin-top: 2px; }
@@ -380,38 +397,190 @@
     border: 0;
     background: var(--fill);
     color: var(--text);
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 999px;
     font-size: 18px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: none;
   }
-  .stage-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+  .sheet-summary {
+    display: flex;
+    align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
-  .stage-opt {
+  .sheet-status {
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sheet-status.st-0 { background: var(--fill); color: var(--quiet); }
+  .sheet-status.st-1 { background: var(--st1); color: var(--st1-text); }
+  .sheet-status.st-2 { background: var(--st2); color: var(--st2-text); }
+  .sheet-progress {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .field-row .field-label { margin-bottom: 0; }
+  .zone-actions {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .mini-btn {
     appearance: none;
     border: 0;
     background: var(--fill);
-    color: var(--quiet);
-    border-radius: 12px;
-    padding: 12px 8px;
-    min-height: 46px;
-    font-size: 13px;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0 12px;
+    min-height: 44px;
+    font-size: 12px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
+    white-space: nowrap;
     transition: transform 120ms ease-out;
   }
-  .stage-opt:active { transform: scale(.97); }
-  .stage-opt.active[data-v="0"] { background: var(--key); color: var(--on-key); }
-  .stage-opt.active[data-v="1"] { background: var(--st1); color: var(--st1-text); }
-  .stage-opt.active[data-v="2"] { background: var(--st2); color: var(--st2-text); }
+  .mini-btn:active { transform: scale(.96); }
+  .zone-list {
+    display: grid;
+    gap: 8px;
+  }
+  .zone-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 4px 6px 4px 4px;
+    min-height: 56px;
+    transition: box-shadow 120ms ease-out;
+  }
+  .zone-row.checked { box-shadow: inset 0 0 0 2px var(--st1-stroke); }
+  .zone-row.bonus.checked { box-shadow: inset 0 0 0 2px var(--gg-tag); }
+  .zone-main {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .zone-main:active { transform: scale(.985); }
+  .zone-main:focus-visible { outline: 2px solid var(--key); outline-offset: 1px; }
+  .zone-check {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 2px solid var(--faint);
+    background: var(--card);
+    color: var(--on-key);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .zone-row.checked .zone-check {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .zone-name {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .bonus-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gg-tag);
+    border: 1.2px dashed var(--gg-tag);
+    border-radius: 999px;
+    padding: 1px 6px;
+    margin-left: 5px;
+    white-space: nowrap;
+    vertical-align: 1px;
+  }
+  .zone-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    background: var(--card);
+    border-radius: 999px;
+    padding: 4px 8px;
+    min-width: 40px;
+    text-align: center;
+    white-space: nowrap;
+    flex: none;
+  }
+  .zone-row.checked .zone-count {
+    background: var(--st1);
+    color: var(--st1-text);
+  }
+  .zone-row.bonus.checked .zone-count {
+    background: var(--gg0);
+    color: var(--gg-tag);
+  }
+  .zone-step {
+    display: inline-flex;
+    gap: 6px;
+    flex: none;
+  }
+  .step-btn {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: inherit;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .step-btn:active { transform: scale(.94); }
+  .step-btn:disabled { opacity: .32; cursor: default; }
+  .zone-note {
+    font-size: 11.5px;
+    color: var(--faint);
+    margin: 8px 2px 0;
+    line-height: 1.45;
+  }
 
   .field-label {
     font-size: 12px;
@@ -436,6 +605,7 @@
     font-size: 14px;
     font-family: inherit;
   }
+  input[type="date"] { min-height: 44px; }
   input[type="date"]:focus, textarea:focus {
     outline: 2px solid var(--key);
   }
@@ -447,7 +617,7 @@
     color: var(--text);
     border-radius: 12px;
     padding: 11px 14px;
-    min-height: 42px;
+    min-height: 44px;
     font-size: 13px;
     font-weight: 600;
     font-family: inherit;
@@ -489,6 +659,7 @@
         <div class="hero-num" id="hero-pct">0<span>%</span></div>
         <div class="hero-sub" id="hero-sub">서울·경기 핵심 30곳 임장 정복 현황</div>
       </div>
+      <div class="hero-visits" id="hero-visits" aria-label="총 누적 임장 0회"><span>총 누적 임장</span> <b id="hero-visits-num">0</b> <span>회</span></div>
     </div>
     <div class="bar-track">
       <div class="bar-s2" id="bar-s2" style="width:0%"></div>
@@ -500,7 +671,7 @@
         <div class="hero-stat-val" id="cnt-2">0 / 30</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-label">1차 임장 완료</div>
+        <div class="hero-stat-label">1차 진행</div>
         <div class="hero-stat-val" id="cnt-1">0 / 30</div>
       </div>
       <div class="hero-stat">
@@ -514,12 +685,12 @@
     <section class="card">
       <div class="map-head">
         <h2 class="card-title">서울·경기 30곳 지도</h2>
-        <button type="button" class="mode-btn" id="quick-toggle">빠른 색칠 OFF</button>
+        <span class="map-hint">구를 눌러 생활권 체크<br>→ 자동 색칠</span>
       </div>
       <div class="legend">
         <span class="legend-item"><i class="dot dot-0"></i>미임장</span>
-        <span class="legend-item"><i class="dot dot-1"></i>1차 임장 (분위기·동선)</span>
-        <span class="legend-item"><i class="dot dot-2"></i>2차 정복 (단지·시세 완료)</span>
+        <span class="legend-item"><i class="dot dot-1"></i>1차 진행 (생활권 1개+ 체크)</span>
+        <span class="legend-item"><i class="dot dot-2"></i>2차 완전 정복 (핵심 생활권 모두 체크)</span>
         <span class="legend-item"><i class="dot dot-gg"></i>경기 5곳 (점선)</span>
       </div>
       <div class="svg-box">
@@ -529,7 +700,7 @@
 
     <section class="card">
       <div class="map-head">
-        <h2 class="card-title">지역별 임장 노트</h2>
+        <h2 class="card-title">지역별 생활권 체크</h2>
       </div>
       <div class="chips" id="zone-chips"></div>
       <div class="gu-list" id="gu-list"></div>
@@ -540,7 +711,7 @@
 </div>
 
 <div class="sheet-backdrop" id="sheet-backdrop">
-  <div class="sheet" role="dialog" aria-modal="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
     <div class="sheet-head">
       <div>
         <h3 class="sheet-title" id="sh-title">강남구</h3>
@@ -548,13 +719,20 @@
       </div>
       <button type="button" class="icon-btn" id="sh-close" aria-label="닫기">✕</button>
     </div>
+    <div class="sheet-summary">
+      <span class="sheet-status st-0" id="sh-status">미임장</span>
+      <span class="sheet-progress" id="sh-progress">핵심 0 / 0 생활권 · 총 0회 임장</span>
+    </div>
     <div>
-      <span class="field-label">임장 단계</span>
-      <div class="stage-grid" id="stage-grid">
-        <button type="button" class="stage-opt" data-v="0">미임장</button>
-        <button type="button" class="stage-opt" data-v="1">1차 임장</button>
-        <button type="button" class="stage-opt" data-v="2">2차 정복</button>
+      <div class="field-row">
+        <span class="field-label">생활권 체크 (탭하면 +1회 · −/+ 로 횟수 조절)</span>
+        <span class="zone-actions">
+          <button type="button" class="mini-btn" id="sh-all">핵심 전체 체크</button>
+          <button type="button" class="mini-btn" id="sh-reset">전체 해제</button>
+        </span>
       </div>
+      <div class="zone-list" id="sh-zones"></div>
+      <p class="zone-note">‘기타’는 보너스 항목이에요. 체크하면 1차 진행(노랑)에 반영되고, ‘2차 완전 정복’(초록)은 핵심 생활권을 모두 1회 이상 체크하면 기타와 상관없이 바뀝니다.</p>
     </div>
     <div>
       <label class="field-label" for="sh-date">최근 임장일</label>
@@ -583,42 +761,168 @@ const ZONES = {
   "과천시": "경기 5곳", "하남시": "경기 5곳", "안양시": "경기 5곳", "성남시": "경기 5곳", "광명시": "경기 5곳"
 };
 
+// 서울 25개구 + 경기 5개 시의 핵심 생활권 (마지막 항목은 항상 보너스 '기타')
+const LIVING = {
+  "강남구": ["압구정·청담", "대치·도곡", "개포", "삼성·역삼", "수서·일원·자곡", "기타"],
+  "강동구": ["고덕·상일", "둔촌동", "천호·성내", "명일·암사", "기타"],
+  "강서구": ["마곡", "가양·등촌·염창", "화곡(우장산)", "방화(방화뉴타운)", "기타"],
+  "관악구": ["봉천동", "신림동", "남현·낙성대", "난곡·난향", "기타"],
+  "광진구": ["자양", "구의", "광장", "화양", "중곡·능동·군자", "기타"],
+  "구로구": ["신도림", "구로동", "고척·개봉", "오류·천왕·항동", "기타"],
+  "금천구": ["가산동", "독산동", "시흥동", "안양천 건너 광명(하안·철산)", "기타"],
+  "은평구": ["수색·증산", "은평뉴타운", "녹번 신축벨트", "백련산", "불광동(정비)", "기타"],
+  "중구": ["명동·을지로·서울", "신당·황학", "약수·청구·다산", "중림·만리", "기타"],
+  "종로구": ["사직·교남", "평창·부암·삼청", "혜화·이화", "청신·숭인", "기타"],
+  "중랑구": ["면목·사가정", "상봉·망우", "중화", "신내·묵동", "양원지구", "기타"],
+  "노원구": ["상계동", "중계동", "하계·공릉동", "월계동", "기타"],
+  "도봉구": ["창동", "쌍문", "방학", "도봉·도봉산", "기타"],
+  "강북구": ["미아", "수유", "번동", "우이", "기타"],
+  "동대문구": ["청량리 역세권", "전농·답십리", "이문·휘경", "제기·용두", "장안·신설", "기타"],
+  "동작구": ["흑석동", "노량진동", "상도·대방", "사당·이수", "기타"],
+  "마포구": ["아현·공덕", "서강대 인근(대흥·염리)", "용강·도화", "합정·망원·서교", "상암·성산", "기타"],
+  "서대문구": ["북아현", "가재울", "홍제·홍은", "신촌·연희", "기타"],
+  "서초구": ["반포동", "잠원동", "서초·교대", "방배동", "양재·우면", "기타"],
+  "성동구": ["성수", "옥수·금호", "왕십리·행당", "응봉", "마장·사근", "기타"],
+  "성북구": ["길음", "장위", "돈암·종암", "정릉·월곡", "삼선·보문", "기타"],
+  "송파구": ["잠실", "신천·방이", "가락·문정", "위례·거여·마천", "기타"],
+  "양천구": ["목동 신시가지(1~7단지)", "신정동(8~14단지)", "신월동", "목동역·오목교", "기타"],
+  "영등포구": ["여의도", "당산·양평", "영등포·문래", "신길·대림", "기타"],
+  "용산구": ["한남동", "이촌동", "용산역·한강로", "효창·원효·청파", "기타"],
+  "과천시": ["중앙·원문(과천역)", "별양·부림(정부과천청사)", "갈현(지식정보타운)", "문원·과천동(3기·주암)", "기타"],
+  "하남시": ["미사강변", "위례(학암·감일)", "덕풍·신장(원도심)", "교산·풍산", "기타"],
+  "안양시": ["평촌(범계·평촌역)", "인덕원·관양", "안양역·비산", "만안(명학·석수)", "기타"],
+  "성남시": ["분당(정자·서현·수내·판교)", "판교·백현·운중", "위례·수정(산성·태평)", "중원(모란·단대오거리·금광)", "기타"],
+  "광명시": ["철산(철산역·재건축)", "하안(하안주공)", "광명뉴타운(광명사거리)", "일직(광명역세권)", "기타"]
+};
+
 const DEFAULTS = {};
 
 const ZONE_ORDER = ["전체", "동남권", "도심·성동", "동북권", "서북권", "서남권", "경기 5곳"];
-const STAGE_NAME = ["미임장", "1차 임장", "2차 정복"];
+const STAGE_NAME = ["미임장", "1차 진행", "2차 정복"];
 const TOTAL = GU_GEO.length;
 const STORE_PREFIX = "seoul_imjang_gu_";
+const STORE_VERSION = 2;
+const BONUS_ZONE = "기타";
+const MAX_COUNT = 99;
 
-let quickMode = false;
 let activeZone = "전체";
 let editingGu = null;
-let draftSt = 0;
+let draftZones = {};
+let draftLegacySt = 0;
 
+/* ---------- 저장 구조 호환 (boolean/숫자/구버전 st 모두 안전 변환) ---------- */
+function zoneList(name) {
+  return LIVING[name] ? LIVING[name].slice() : [BONUS_ZONE];
+}
+function coreZones(name) {
+  return zoneList(name).filter(z => z !== BONUS_ZONE);
+}
+function toCount(v) {
+  if (v === true) return 1;
+  if (v === false || v === null || v === undefined) return 0;
+  const n = Number(v);
+  if (!isFinite(n) || n <= 0) return 0;
+  return Math.min(MAX_COUNT, Math.floor(n));
+}
+function emptyZones(name) {
+  const z = {};
+  zoneList(name).forEach(k => { z[k] = 0; });
+  return z;
+}
+function normalizeZones(name, src) {
+  const out = emptyZones(name);
+  if (src && typeof src === "object") {
+    Object.keys(out).forEach(k => { out[k] = toCount(src[k]); });
+  }
+  return out;
+}
 function getGuData(name) {
+  let parsed = null;
   const raw = localStorage.getItem(STORE_PREFIX + name);
   if (raw) {
-    try { return JSON.parse(raw); } catch (e) {}
+    try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
   }
-  return DEFAULTS[name] ? { ...DEFAULTS[name] } : { st: 0, date: "", memo: "" };
+  const data = { zones: emptyZones(name), date: "", memo: "", legacySt: 0 };
+  if (!parsed || typeof parsed !== "object") return data;
+  data.date = typeof parsed.date === "string" ? parsed.date : "";
+  data.memo = typeof parsed.memo === "string" ? parsed.memo : "";
+
+  let zsrc = null;
+  if (parsed.zones && typeof parsed.zones === "object") zsrc = parsed.zones;
+  else if (parsed.checks && typeof parsed.checks === "object") zsrc = parsed.checks;
+  else {
+    // 생활권 이름이 최상위 키로 boolean/숫자 저장된 경우까지 허용
+    const flat = {};
+    let found = false;
+    zoneList(name).forEach(k => {
+      if (Object.prototype.hasOwnProperty.call(parsed, k)) { flat[k] = parsed[k]; found = true; }
+    });
+    if (found) zsrc = flat;
+  }
+  if (zsrc) data.zones = normalizeZones(name, zsrc);
+
+  const anyCount = zoneList(name).some(k => data.zones[k] > 0);
+  if (!anyCount && parsed.st !== undefined && parsed.st !== null) {
+    // 구버전 v1 { st: 0|1|2 } 레코드는 생활권을 건드리기 전까지 상태만 안전하게 보존
+    const st = Number(parsed.st);
+    if (isFinite(st)) data.legacySt = Math.max(0, Math.min(2, Math.floor(st)));
+  }
+  return data;
+}
+function setGuData(name, obj) {
+  const zones = normalizeZones(name, obj.zones);
+  const anyCount = zoneList(name).some(k => zones[k] > 0);
+  const clean = {
+    v: STORE_VERSION,
+    zones: zones,
+    date: obj.date || "",
+    memo: (obj.memo || "").trim()
+  };
+  if (!anyCount && obj.legacySt) clean.st = Math.max(0, Math.min(2, Math.floor(obj.legacySt)));
+  localStorage.setItem(STORE_PREFIX + name, JSON.stringify(clean));
 }
 
-function setGuData(name, obj) {
-  localStorage.setItem(STORE_PREFIX + name, JSON.stringify(obj));
+/* ---------- 자동 색칠 규칙 ---------- */
+function guStats(name, d) {
+  const core = coreZones(name);
+  const z = d.zones || {};
+  let checkedCore = 0;
+  let visits = 0;
+  zoneList(name).forEach(k => {
+    const c = toCount(z[k]);
+    visits += c;
+    if (k !== BONUS_ZONE && c >= 1) checkedCore++;
+  });
+  let st;
+  if (core.length > 0 && checkedCore === core.length) st = 2;
+  else if (visits >= 1) st = 1;
+  else st = 0;
+  if (st === 0 && d.legacySt) st = d.legacySt;
+  return { st: st, checkedCore: checkedCore, coreCount: core.length, visits: visits };
+}
+
+function todayStr() {
+  const n = new Date();
+  const p = v => String(v).padStart(2, "0");
+  return `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`;
 }
 
 function renderStats() {
-  let c0 = 0, c1 = 0, c2 = 0;
+  let c0 = 0, c1 = 0, c2 = 0, totalVisits = 0;
   GU_GEO.forEach(g => {
-    const st = getGuData(g.name).st || 0;
-    if (st === 2) c2++;
-    else if (st === 1) c1++;
+    const d = getGuData(g.name);
+    const s = guStats(g.name, d);
+    if (s.st === 2) c2++;
+    else if (s.st === 1) c1++;
     else c0++;
+    totalVisits += s.visits;
   });
-  // 2차 정복 = 1점, 1차 임장 = 0.5점 기준 정복률
+  // 2차 정복 = 1점, 1차 진행 = 0.5점 기준 정복률
   const pct = Math.round(((c2 + c1 * 0.5) / TOTAL) * 100);
   document.getElementById("hero-pct").innerHTML = `${pct}<span>%</span>`;
-  document.getElementById("hero-sub").textContent = `서울·경기 핵심 30곳 중 ${c1 + c2}곳 방문 · 완전 정복 ${c2}곳`;
+  document.getElementById("hero-sub").textContent = `서울·경기 핵심 30곳 중 ${c1 + c2}곳 방문 · 완전 정복 ${c2}곳 · 총 누적 임장 ${totalVisits}회`;
+  document.getElementById("hero-visits-num").textContent = String(totalVisits);
+  document.getElementById("hero-visits").setAttribute("aria-label", `총 누적 임장 ${totalVisits}회`);
   document.getElementById("cnt-2").textContent = `${c2} / ${TOTAL}`;
   document.getElementById("cnt-1").textContent = `${c1} / ${TOTAL}`;
   document.getElementById("cnt-0").textContent = `${c0} / ${TOTAL}`;
@@ -631,21 +935,31 @@ function renderMap() {
   svg.innerHTML = "";
   GU_GEO.forEach(g => {
     const d = getGuData(g.name);
-    const st = d.st || 0;
+    const s = guStats(g.name, d);
     const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
     p.setAttribute("d", g.d);
     p.setAttribute("class", "gu-path" + (g.region === "gyeonggi" ? " gg" : "") + (editingGu === g.name ? " selected" : ""));
-    p.setAttribute("data-st", String(st));
+    p.setAttribute("data-st", String(s.st));
+    p.setAttribute("data-name", g.name);
+    p.setAttribute("data-visits", String(s.visits));
+    p.setAttribute("data-core", `${s.checkedCore}/${s.coreCount}`);
+    p.setAttribute("role", "button");
+    p.setAttribute("tabindex", "0");
+    p.setAttribute("aria-label", `${g.name} ${STAGE_NAME[s.st]} · 핵심 ${s.checkedCore}/${s.coreCount} 생활권 · 총 ${s.visits}회 임장`);
     p.addEventListener("click", () => onGuClick(g.name));
+    p.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onGuClick(g.name); }
+    });
     svg.appendChild(p);
   });
   GU_GEO.forEach(g => {
-    const st = getGuData(g.name).st || 0;
+    const s = guStats(g.name, getGuData(g.name));
     const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
     t.setAttribute("x", g.cx);
     t.setAttribute("y", g.cy);
     t.setAttribute("class", "gu-label" + (g.region === "gyeonggi" ? " gg" : ""));
-    t.setAttribute("data-st", String(st));
+    t.setAttribute("data-st", String(s.st));
+    t.setAttribute("data-name", g.name);
     t.textContent = g.short;
     svg.appendChild(t);
   });
@@ -671,47 +985,58 @@ function renderChips() {
 function renderList() {
   const box = document.getElementById("gu-list");
   box.innerHTML = "";
-  const items = GU_GEO
-    .filter(g => activeZone === "전체" || ZONES[g.name] === activeZone)
+  const rows = GU_GEO
+    .map(g => {
+      const d = getGuData(g.name);
+      return { g: g, d: d, s: guStats(g.name, d) };
+    })
+    .filter(x => activeZone === "전체" || ZONES[x.g.name] === activeZone)
     .sort((a, b) => {
-      const sa = getGuData(a.name).st || 0;
-      const sb = getGuData(b.name).st || 0;
-      if (sb !== sa) return sb - sa;
-      return a.name.localeCompare(b.name, "ko");
+      if (b.s.st !== a.s.st) return b.s.st - a.s.st;
+      const ra = a.s.checkedCore / Math.max(1, a.s.coreCount);
+      const rb = b.s.checkedCore / Math.max(1, b.s.coreCount);
+      if (rb !== ra) return rb - ra;
+      if (b.s.visits !== a.s.visits) return b.s.visits - a.s.visits;
+      return a.g.name.localeCompare(b.g.name, "ko");
     });
 
-  items.forEach(g => {
-    const d = getGuData(g.name);
-    const st = d.st || 0;
+  rows.forEach(({ g, d, s }) => {
     const row = document.createElement("div");
     row.className = "gu-row";
+    row.dataset.name = g.name;
+    row.setAttribute("role", "button");
+    row.setAttribute("tabindex", "0");
     row.addEventListener("click", () => openSheet(g.name));
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(g.name); }
+    });
 
     const left = document.createElement("div");
     left.className = "gu-row-left";
     const nameEl = document.createElement("div");
     nameEl.className = "gu-row-name";
-    nameEl.textContent = g.name + (d.date ? ` · ${d.date}` : "");
+    nameEl.textContent = g.name;
     if (g.region === "gyeonggi") {
       const tag = document.createElement("span");
       tag.className = "region-tag";
       tag.textContent = "경기";
       nameEl.appendChild(tag);
     }
-    const metaEl = document.createElement("div");
-    metaEl.className = "gu-row-meta";
-    metaEl.textContent = d.memo || `${ZONES[g.name]} · 탭해서 임장 메모 남기기`;
+    const progEl = document.createElement("div");
+    progEl.className = "gu-row-progress";
+    progEl.textContent = `${s.checkedCore} / ${s.coreCount} 생활권 · 총 ${s.visits}회 임장` + (d.date ? ` · ${d.date}` : "");
     left.appendChild(nameEl);
-    left.appendChild(metaEl);
+    left.appendChild(progEl);
+    if (d.memo) {
+      const metaEl = document.createElement("div");
+      metaEl.className = "gu-row-meta";
+      metaEl.textContent = d.memo;
+      left.appendChild(metaEl);
+    }
 
-    const badge = document.createElement("button");
-    badge.type = "button";
-    badge.className = `badge badge-${st}`;
-    badge.textContent = STAGE_NAME[st];
-    badge.addEventListener("click", (e) => {
-      e.stopPropagation();
-      cycleGu(g.name);
-    });
+    const badge = document.createElement("span");
+    badge.className = `badge badge-${s.st}`;
+    badge.textContent = STAGE_NAME[s.st];
 
     row.appendChild(left);
     row.appendChild(badge);
@@ -719,33 +1044,20 @@ function renderList() {
   });
 }
 
-function cycleGu(name) {
-  const d = getGuData(name);
-  d.st = ((d.st || 0) + 1) % 3;
-  if (d.st > 0 && !d.date) {
-    d.date = new Date().toISOString().slice(0, 10);
-  }
-  setGuData(name, d);
-  refresh();
-}
-
 function onGuClick(name) {
-  if (quickMode) {
-    cycleGu(name);
-  } else {
-    openSheet(name);
-  }
+  openSheet(name);
 }
 
 function openSheet(name) {
   editingGu = name;
   const d = getGuData(name);
-  draftSt = d.st || 0;
+  draftZones = normalizeZones(name, d.zones);
+  draftLegacySt = d.legacySt || 0;
   document.getElementById("sh-title").textContent = name;
   document.getElementById("sh-zone").textContent = ZONES[name] || "";
   document.getElementById("sh-date").value = d.date || "";
   document.getElementById("sh-memo").value = d.memo || "";
-  updateStageButtons();
+  renderSheetZones();
   document.getElementById("sheet-backdrop").classList.add("open");
   renderMap();
 }
@@ -756,43 +1068,134 @@ function closeSheet() {
   renderMap();
 }
 
-function updateStageButtons() {
-  document.querySelectorAll("#stage-grid .stage-opt").forEach(btn => {
-    btn.classList.toggle("active", Number(btn.dataset.v) === draftSt);
-  });
+function draftStats() {
+  return guStats(editingGu, { zones: draftZones, legacySt: draftLegacySt });
 }
 
-document.getElementById("quick-toggle").addEventListener("click", (e) => {
-  quickMode = !quickMode;
-  e.target.classList.toggle("on", quickMode);
-  e.target.textContent = quickMode ? "빠른 색칠 ON" : "빠른 색칠 OFF";
+function bumpZone(z, delta) {
+  if (!editingGu) return;
+  const cur = toCount(draftZones[z]);
+  const next = Math.max(0, Math.min(MAX_COUNT, cur + delta));
+  draftZones[z] = next;
+  if (next > 0) draftLegacySt = 0;
+  renderSheetZones();
+}
+
+function renderSheetZones() {
+  const name = editingGu;
+  const list = zoneList(name);
+  const box = document.getElementById("sh-zones");
+  box.innerHTML = "";
+  list.forEach(z => {
+    const count = toCount(draftZones[z]);
+    const isBonus = z === BONUS_ZONE;
+    const row = document.createElement("div");
+    row.className = "zone-row" + (count >= 1 ? " checked" : "") + (isBonus ? " bonus" : "");
+    row.dataset.zone = z;
+    row.dataset.count = String(count);
+
+    const main = document.createElement("button");
+    main.type = "button";
+    main.className = "zone-main";
+    main.setAttribute("aria-pressed", count >= 1 ? "true" : "false");
+    main.setAttribute("aria-label", `${z} 임장 ${count}회, 누르면 1회 추가`);
+
+    const chk = document.createElement("span");
+    chk.className = "zone-check";
+    chk.setAttribute("aria-hidden", "true");
+    chk.textContent = count >= 1 ? "✓" : "";
+
+    const nm = document.createElement("span");
+    nm.className = "zone-name";
+    nm.textContent = z;
+    if (isBonus) {
+      const btag = document.createElement("span");
+      btag.className = "bonus-tag";
+      btag.textContent = "보너스";
+      nm.appendChild(btag);
+    }
+
+    const cnt = document.createElement("span");
+    cnt.className = "zone-count";
+    cnt.textContent = `${count}회`;
+
+    main.appendChild(chk);
+    main.appendChild(nm);
+    main.appendChild(cnt);
+    main.addEventListener("click", () => bumpZone(z, 1));
+
+    const step = document.createElement("div");
+    step.className = "zone-step";
+    const minus = document.createElement("button");
+    minus.type = "button";
+    minus.className = "step-btn";
+    minus.dataset.step = "-1";
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", `${z} 횟수 줄이기`);
+    minus.disabled = count <= 0;
+    minus.addEventListener("click", () => bumpZone(z, -1));
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.className = "step-btn";
+    plus.dataset.step = "1";
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", `${z} 횟수 늘리기`);
+    plus.disabled = count >= MAX_COUNT;
+    plus.addEventListener("click", () => bumpZone(z, 1));
+    step.appendChild(minus);
+    step.appendChild(plus);
+
+    row.appendChild(main);
+    row.appendChild(step);
+    box.appendChild(row);
+  });
+  updateSheetSummary();
+}
+
+function updateSheetSummary() {
+  const s = draftStats();
+  const stEl = document.getElementById("sh-status");
+  stEl.className = `sheet-status st-${s.st}`;
+  stEl.textContent = STAGE_NAME[s.st];
+  document.getElementById("sh-progress").textContent = `핵심 ${s.checkedCore} / ${s.coreCount} 생활권 · 총 ${s.visits}회 임장`;
+}
+
+document.getElementById("sh-all").addEventListener("click", () => {
+  if (!editingGu) return;
+  coreZones(editingGu).forEach(z => { draftZones[z] = Math.max(1, toCount(draftZones[z])); });
+  draftLegacySt = 0;
+  renderSheetZones();
 });
 
-document.querySelectorAll("#stage-grid .stage-opt").forEach(btn => {
-  btn.addEventListener("click", () => {
-    draftSt = Number(btn.dataset.v);
-    if (draftSt > 0 && !document.getElementById("sh-date").value) {
-      document.getElementById("sh-date").value = new Date().toISOString().slice(0, 10);
-    }
-    updateStageButtons();
-  });
+document.getElementById("sh-reset").addEventListener("click", () => {
+  if (!editingGu) return;
+  zoneList(editingGu).forEach(z => { draftZones[z] = 0; });
+  draftLegacySt = 0;
+  renderSheetZones();
 });
 
 document.getElementById("sh-today").addEventListener("click", () => {
-  document.getElementById("sh-date").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("sh-date").value = todayStr();
 });
 
 document.getElementById("sh-close").addEventListener("click", closeSheet);
 document.getElementById("sheet-backdrop").addEventListener("click", (e) => {
   if (e.target.id === "sheet-backdrop") closeSheet();
 });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && editingGu) closeSheet();
+});
 
 document.getElementById("sh-save").addEventListener("click", () => {
   if (!editingGu) return;
+  const any = zoneList(editingGu).some(z => toCount(draftZones[z]) > 0);
+  const dateEl = document.getElementById("sh-date");
+  if (any && !dateEl.value) dateEl.value = todayStr();
   setGuData(editingGu, {
-    st: draftSt,
-    date: document.getElementById("sh-date").value,
-    memo: document.getElementById("sh-memo").value.trim()
+    zones: draftZones,
+    date: dateEl.value,
+    memo: document.getElementById("sh-memo").value,
+    legacySt: any ? 0 : draftLegacySt
   });
   closeSheet();
   refresh();
