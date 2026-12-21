@@ -578,6 +578,7 @@
   .fund-block-head h3{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
   .fund-date-chip{flex:none; padding:3px 9px; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
   .fund-date-chip.is-soft{background:var(--card-2); border-color:var(--line-2); color:var(--ink-2)}
+  .fund-date-chip.is-wrap{white-space:normal; line-height:1.35; text-align:right}
   .fund-total{margin-top:12px; padding:13px 14px 12px; border-radius:18px; background-color:var(--card-2); background-image:radial-gradient(300px 150px at 100% 0%, rgba(229,96,74,.12), transparent 70%); border:1px solid var(--line)}
   .fund-total-label{margin:0; font-size:12px; font-weight:800; color:var(--ink-3)}
   .fund-total-value{margin:3px 0 0; display:flex; align-items:baseline; gap:4px; font-size:13px; font-weight:700; color:var(--ink-2)}
@@ -1027,7 +1028,7 @@
       <section class="fund-block" aria-labelledby="loanTitle">
         <div class="fund-block-head">
           <h3 id="loanTitle">차용증 관리</h3>
-          <span class="fund-date-chip is-soft">무이자 2건</span>
+          <span class="fund-date-chip is-soft is-wrap">정민↔영민 무이자 · 어머니 예금+0.5%</span>
         </div>
         <div class="loan-list" id="loanList"></div>
       </section>
@@ -2884,9 +2885,11 @@
   var FUND_PLAN_PRESETS = [
     { id: "shinhan", name: "신한 주담대", note: "5년 주기형 4.61% · 월 225만 원", amount: "43800" },
     { id: "myeonmok", name: "면목 매도자금", note: "면목삼익 매도 대금", amount: "25000" },
-    { id: "cash", name: "영민 현금", note: "남은 1,800만 원은 현금 버퍼로", amount: "200" },
-    { id: "borrow", name: "차용증 합계", note: "2027-01-05 최종 확정 · 케이뱅크 신용대출 2,500만 포함", amount: "18500" }
+    { id: "cash", name: "영민 현금", note: "2,000만 원 전액 취득세·생활비 버퍼 유지", amount: "0" },
+    { id: "borrow", name: "차용증 합계", note: "엄마 9,000 + 공제회 6,000 + 부천 전세 900 + 신용대출 2,800 · 1/5 확정", amount: "18700" }
   ];
+  var FUND_SEED_KEY = "damdae.fund.seeded.v6";
+  var FUND_V5_AMOUNTS = { shinhan: "43800", myeonmok: "25000", cash: "200", borrow: "18500" };
   var fundPlanEditId = null;
   var fundPlanDraft = null;
 
@@ -2906,6 +2909,32 @@
   }
   function fundSavePlan(id, amount, status) {
     store.set(FUND_PLAN_PREFIX + id, JSON.stringify({ amount: amount == null ? "" : String(amount), status: status === "done" ? "done" : "todo", updatedAt: Date.now() }));
+  }
+  /* v5 기본값이 저장돼 있어도 v6 확정값이 보이도록 시드 키를 올려 한 번만 맞춘다 (완료 상태·직접 고친 금액은 유지) */
+  function fundMigrate() {
+    if (store.get(FUND_SEED_KEY)) return;
+    FUND_PLAN_PRESETS.forEach(function (p) {
+      var raw = fundPlanRead(p.id);
+      if (!raw) return;
+      var d = renoDigits(raw.amount);
+      var old = FUND_V5_AMOUNTS[p.id];
+      if (d === "" || (old !== undefined && String(Number(d)) === old && old !== p.amount)) {
+        raw.amount = p.amount;
+        raw.updatedAt = Date.now();
+        store.set(FUND_PLAN_PREFIX + p.id, JSON.stringify(raw));
+      }
+    });
+    var yRaw = store.get(LOAN_PREFIX + "yeomin.amount");
+    if (yRaw !== null) {
+      var yd = renoDigits(yRaw);
+      if (yd === "" || yd === "18500") loanSetAmount("yeomin", "18700");
+    }
+    var mRaw = store.get(LOAN_PREFIX + "mom.amount");
+    if (mRaw !== null) {
+      var md = renoDigits(mRaw);
+      if (md === "") loanSetAmount("mom", "9000");
+    }
+    store.set(FUND_SEED_KEY, "1");
   }
   function fundTogglePlan(id) {
     var it = null;
@@ -3048,9 +3077,9 @@
       key: "yeomin",
       title: "정민 ↔ 영민 차용증",
       badge: "무이자",
-      amount: "",
+      amount: "18700",
       pendingLabel: "1/5 확정",
-      amountNote: "2027-01-05 최종 확정 예정 · 케이뱅크 신용대출 2,500만 포함",
+      amountNote: "1/5 확정 · 출처: 엄마 9,000만 + 공제회 6,000만 + 부천 전세금 900만 + 케이뱅크 신용대출 2,800만 (보유 저축 1,000만 쓰면 신용 1,800만)",
       meta: [["이자", "무이자"], ["상환", "매월 원금 50만 원 분할 상환"], ["성격", "제3자 간 차입 소명용"]],
       note: "제3자 간 차입 소명을 위해 매달 정해진 날에 계좌이체로 원금을 갚고, 그 이체 내역을 그대로 남겨 두세요.",
       payPlaceholder: "예: 50"
@@ -3058,12 +3087,12 @@
     {
       key: "mom",
       title: "어머니 차용증",
-      badge: "무이자",
+      badge: "예금금리+0.5%",
       amount: "9000",
       pendingLabel: "금액 입력",
-      amountNote: "부천 매도금으로 상환 예정",
-      meta: [["이자", "무이자"], ["변제기", "2028-01-31"], ["상환 재원", "부천 매도금"]],
-      note: "부천 한라마을 매도 대금이 들어오면 변제기 전에 상환해요.",
+      amountNote: "부천 매도 시 상환 · 변제기 2029-01-31",
+      meta: [["이자", "연 1회 (매년 12월 SC제일은행 예금금리 + 0.5%)"], ["변제기", "2029-01-31"], ["상환 재원", "부천 매도 시 상환 (부천 매도금)"]],
+      note: "12월 연 1회 이자 지급 대신 1월부터 어머님 용돈 월 10만 원으로 축소해요. 부천 한라마을 매도 대금이 들어오면 변제기 전에 상환해요.",
       payPlaceholder: "예: 1,000"
     }
   ];
@@ -3414,8 +3443,8 @@
   var EXTRA_ITEMS = [
     { id: "acq", title: "취득세", amount: "3,712.5만 원", note: "영민 카드 12개월 할부 · 월 약 309만 원" },
     { id: "move", title: "등기·이사·수리비 현금", amount: "1,500만 원", note: "보유 현금에서 집행" },
-    { id: "buffer", title: "현금 버퍼", amount: "1,800만 원", note: "영민 현금 2,000만 원 중 남는 금액" },
-    { id: "credit", title: "케이뱅크 신용대출", amount: "5,210만 원", note: "6.17% · 1/5경 실행 → 2,500만 잔금 + 2,710만 4월 고시원" },
+    { id: "buffer", title: "현금 버퍼", amount: "2,000만 원", note: "영민 현금 2,000만 원 전액 버퍼 유지" },
+    { id: "credit", title: "케이뱅크 신용대출", amount: "5,210만 원", note: "6.17% · 1/5경 실행 → 2,800만 잔금 + 2,410만 4월 고시원" },
     { id: "marriage", title: "혼인신고", amount: "", note: "1/8 잔금·등기 완료 후 ~ 3월 중순 전" }
   ];
   function extraIsDone(id) { return store.get(EXTRA_PREFIX + id) === "done"; }
@@ -3472,6 +3501,7 @@
     if (prog) prog.textContent = "완료 " + done + " / " + EXTRA_ITEMS.length;
   }
   function fundInit() {
+    fundMigrate();
     fundRenderPlan();
     loanRender();
     extraRender();
