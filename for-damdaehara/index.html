@@ -922,7 +922,7 @@
           <p class="reno-stat-sub" id="renoDoneSub">완료율 0%</p>
         </div>
         <div class="reno-stat reno-stat-wide">
-          <span class="reno-stat-label">총 예상·확정 금액</span>
+          <span class="reno-stat-label">리모델링 예상·확정 금액 (이사비 별도)</span>
           <p class="reno-stat-value"><strong id="renoSum">0</strong><span>만 원</span></p>
           <div class="reno-split">
             <p class="reno-split-item">
@@ -2365,15 +2365,26 @@
     renoItems.forEach(function (it) { c[it.status] = (c[it.status] || 0) + 1; });
     return c;
   }
+  function renoIsMoving(it) {
+    return !!(it && it.name && it.name.indexOf("이사") >= 0);
+  }
   function renoRenderSummary() {
     var c = renoCounts();
-    var sum = 0, paidSum = 0, restSum = 0, noPrice = 0;
+    var sum = 0, paidSum = 0, restSum = 0, noPrice = 0, renoPriced = 0;
+    var moveSum = 0, movePaid = 0, moveRest = 0;
     renoItems.forEach(function (it) {
       var t = renoTotalNum(it);
+      var dep = renoPriceNum(it.deposit) || 0;
+      var rem = renoPriceNum(it.remain) || 0;
+      if (renoIsMoving(it)) {
+        if (t !== null) { moveSum += t; movePaid += dep; moveRest += rem; }
+        return;
+      }
       if (t === null) { noPrice++; return; }
+      renoPriced++;
       sum += t;
-      paidSum += (renoPriceNum(it.deposit) || 0);
-      restSum += (renoPriceNum(it.remain) || 0);
+      paidSum += dep;
+      restSum += rem;
     });
     $("#renoTot").textContent = String(c.all);
     $("#renoTotSub").textContent = "예정 " + c.todo + " · 진행중 " + c.doing + " · 완료 " + c.done;
@@ -2382,12 +2393,16 @@
     var paidEl = $("#renoSumPaid"), restEl = $("#renoSumRemain");
     if (paidEl) paidEl.textContent = renoFmt(paidSum) + "만 원";
     if (restEl) restEl.textContent = renoFmt(restSum) + "만 원";
-    if (c.all > 0 && noPrice === c.all) {
+    var moveLine = moveSum > 0
+      ? "이사비 별도 " + renoFmt(moveSum) + "만 원 (예약금 " + renoFmt(movePaid) + "만 · 추가 " + renoFmt(moveRest) + "만) · 합산 " + renoFmt(sum + moveSum) + "만 원"
+      : "";
+    if (c.all > 0 && renoPriced === 0) {
       $("#renoSum").textContent = "0";
-      $("#renoSumSub").textContent = "가격 미정 " + noPrice + "건 · 카드의 수정을 눌러 예약금·추가지불을 넣어 보세요";
+      $("#renoSumSub").textContent = (moveLine ? moveLine + " · " : "") + "리모델링 가격 미정 " + noPrice + "건";
     } else {
       $("#renoSum").textContent = renoFmt(sum);
-      $("#renoSumSub").textContent = noPrice ? "가격 미정 " + noPrice + "건 · 총 " + c.all + "건 중 " + (c.all - noPrice) + "건 입력 완료" : "전체 " + c.all + "건 입력 완료";
+      var baseSub = noPrice ? "리모델링 가격 미정 " + noPrice + "건 · 입력 완료 " + renoPriced + "건" : "리모델링 " + renoPriced + "건 입력 완료";
+      $("#renoSumSub").textContent = moveLine ? moveLine + " · " + baseSub : baseSub;
     }
     var names = { all: "전체", todo: "예정", doing: "진행중", done: "완료" };
     $$("[data-reno-filter]").forEach(function (b) {
