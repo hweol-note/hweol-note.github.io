@@ -2168,7 +2168,7 @@
   }
 
   var RENO_PREFIX = "damdae.reno.item.";
-  var RENO_SEED_KEY = "damdae.reno.seeded.v7";
+  var RENO_SEED_KEY = "damdae.reno.seeded.v8";
   var RENO_LABEL = { todo: "예정", doing: "진행중", done: "완료" };
   var RENO_NEXT = { todo: "doing", doing: "done", done: "todo" };
   var RENO_WEIGHT = { doing: 0, todo: 1, done: 2 };
@@ -2178,7 +2178,7 @@
   var RENO_PRESETS = [
     { name: "이사 (가는 날 · 삼익)", date: "2027-01-05", deposit: "", remain: "", note: "로젠 (010-9961-2479) · 계약서 1차: 삼익 이사 자체만" },
     { name: "누수·균열 점검", date: "2027-01-08", deposit: "", remain: "", note: "14:00 누수뚝 (010-4663-1345) / 16:00 도장의정석 (010-7704-5812) · 법원 제출용 소견서 작성 가능" },
-    { name: "타일복구", date: "2027-01-08", deposit: "", remain: "", note: "누수뚝 (010-4663-1345) · 화장실·데코타일" },
+    { name: "타일복구", date: "2027-01-08", deposit: "", remain: "", note: "누수뚝 (010-4663-1345) vs 여성 복구 전문가(하우스리터치 등) 중 결정 필요 · 화장실·데코타일" },
     { name: "시트지/필름 (1차)", date: "2027-01-09", deposit: "52", remain: "140", note: "나오상사 (02-2277-7417) · 주말(토) 출입 관리사무소 확인 필요 · 신발장·주방·냉장고장·방1·방2·거실장식장 (인부 5명×28만=140만, 자재 50만+본드 2만, 남으면 환불)" },
     { name: "시트지/필름 (2차)", date: "2027-01-10", deposit: "", remain: "", note: "나오상사 (02-2277-7417) · 주말(일) 출입 관리사무소 확인 필요 · 1차와 합계 192만(예약금 52만 포함)" },
     { name: "전등/전기 (1차)", date: "2027-01-11", deposit: "10", remain: "65", note: "포커스조명 이석한 실장 (010-9111-7814 / 02-2266-1273) · 1차 2명 · 커튼/화장실 콘센트, 매립등(거실6·주방3·장식장1), 전등(미포함/직접설치 예정) · 인부 3명×25만=75만 + 전선자재 2~50만 별도" },
@@ -2296,7 +2296,7 @@
         if (d.date && found.date !== d.date) { found.date = d.date; changed = true; }
         if (d.deposit && (!found.deposit || (d.name === "이사 (오는 날 · 짐 보관+이사)" && found.remain === "307"))) { found.deposit = d.deposit; found.remain = d.remain; changed = true; }
         if (d.remain && !found.remain) { found.remain = d.remain; changed = true; }
-        if (d.note && (!found.note || found.note.indexOf("1/8 오후 1시 점검 예정") === 0 || found.note.indexOf("네이버·숨고") === 0 || found.note.indexOf("업체·견적 미정") === 0)) {
+        if (d.note && (!found.note || found.note.indexOf("1/8 오후 1시 점검 예정") === 0 || found.note.indexOf("네이버·숨고") === 0 || found.note.indexOf("업체·견적 미정") === 0 || found.name === "타일복구")) {
           found.note = d.note; changed = true;
         }
         if (changed) {
