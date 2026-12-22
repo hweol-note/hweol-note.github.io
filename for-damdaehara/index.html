@@ -2168,7 +2168,7 @@
   }
 
   var RENO_PREFIX = "damdae.reno.item.";
-  var RENO_SEED_KEY = "damdae.reno.seeded.v6";
+  var RENO_SEED_KEY = "damdae.reno.seeded.v7";
   var RENO_LABEL = { todo: "예정", doing: "진행중", done: "완료" };
   var RENO_NEXT = { todo: "doing", doing: "done", done: "todo" };
   var RENO_WEIGHT = { doing: 0, todo: 1, done: 2 };
@@ -2187,7 +2187,7 @@
     { name: "줄눈", date: "2027-01-15", deposit: "", remain: "", note: "신발장·화장실1·화장실2·주방·베란다 (업체·견적 미정)" },
     { name: "전등/전기 (2차)", date: "2027-01-15", deposit: "", remain: "", note: "포커스조명 이석한 실장 (010-9111-7814) · 2차 1명(직접 마무리 고려) · 비용은 1차에 합산" },
     { name: "입주청소", date: "2027-01-16", deposit: "5", remain: "45", note: "삐까뻔쩍 (010-8452-9174) · 주말(토) 출입 관리사무소 확인 필요 · 전체청소 25만 + 에어컨 완전분해 25만 · 미흡 시 AS" },
-    { name: "이사 (오는 날 · 짐 보관+이사)", date: "2027-01-18", deposit: "", remain: "307", note: "로젠 (010-9961-2479) · 계약서 2차: 1/5~1/18 짐 보관료 + 이사짐 합계 307만 원" },
+    { name: "이사 (오는 날 · 짐 보관+이사)", date: "2027-01-18", deposit: "30", remain: "277", note: "로젠 (010-9961-2479) · 계약서 2차: 1/5~1/18 짐 보관료 + 이사짐 합계 307만 원 (예약금 30만 입금 완료)" },
     { name: "중문", date: "2027-01-19", deposit: "", remain: "", note: "업체·견적 미정 (달력 기준 1/19 화요일)" }
   ];
 
@@ -2294,7 +2294,7 @@
       if (found) {
         var changed = false;
         if (d.date && found.date !== d.date) { found.date = d.date; changed = true; }
-        if (d.deposit && !found.deposit) { found.deposit = d.deposit; changed = true; }
+        if (d.deposit && (!found.deposit || (d.name === "이사 (오는 날 · 짐 보관+이사)" && found.remain === "307"))) { found.deposit = d.deposit; found.remain = d.remain; changed = true; }
         if (d.remain && !found.remain) { found.remain = d.remain; changed = true; }
         if (d.note && (!found.note || found.note.indexOf("1/8 오후 1시 점검 예정") === 0 || found.note.indexOf("네이버·숨고") === 0 || found.note.indexOf("업체·견적 미정") === 0)) {
           found.note = d.note; changed = true;
