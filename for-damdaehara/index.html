@@ -657,6 +657,36 @@
   .extra-amt{font-size:14px; font-weight:800; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
   .extra-note{display:block; margin-top:3px; font-size:12px; line-height:1.5; color:var(--ink-3)}
 
+  /* ---------- 탭4 · 법무·취득세 비용 정리 ---------- */
+  .legal-sub{margin:5px 2px 0; font-size:12px; font-weight:700; line-height:1.55; color:var(--ink-3)}
+  .legal-sec-label{margin:14px 2px 6px; font-size:12px; font-weight:800; letter-spacing:-.01em; color:var(--ink-3)}
+  .legal-tag{display:inline-block; margin-left:3px; padding:1px 6px 0; border-radius:999px; background:var(--card); border:1px solid var(--line-2); font-size:10.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink-3); white-space:nowrap; vertical-align:1px}
+  .legal-table{margin:0; padding:2px 12px; border-radius:18px; background:var(--card-2); border:1px solid var(--line)}
+  .legal-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line)}
+  .legal-row:last-child{border-bottom:0}
+  .legal-row dt{min-width:0; font-size:13px; font-weight:700; line-height:1.45; color:var(--ink-2)}
+  .legal-row dd{flex:none; margin:0; font-size:13.5px; font-weight:800; line-height:1.45; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
+  .legal-row.is-rule{border-bottom:1.5px solid var(--line-2)}
+  .legal-row.is-sum dt, .legal-row.is-sum dd{font-weight:800; color:var(--ink)}
+  .legal-row.is-minus dd{color:var(--red-deep)}
+  .legal-row.is-final{padding:10px 0 11px}
+  .legal-row.is-final dt{font-weight:800; color:var(--ink)}
+  .legal-row.is-final dd{font-size:15.5px; color:var(--red-deep)}
+  .legal-info{display:flex; flex-direction:column; gap:8px}
+  .legal-info-item{padding:10px 12px 9px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .legal-info-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 8px}
+  .legal-info-title{margin:0; min-width:0; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.45; color:var(--ink)}
+  .legal-info-amt{flex:none; font-size:15px; font-weight:800; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .legal-info-note{margin:3px 0 0; font-size:11.5px; line-height:1.5; color:var(--ink-3)}
+  .legal-grand{margin-top:12px; padding:13px 14px 12px; border-radius:18px; background-color:var(--card-2); background-image:radial-gradient(300px 150px at 100% 0%, rgba(229,96,74,.12), transparent 70%); border:1.5px solid var(--red)}
+  .legal-grand-label{margin:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 6px; font-size:12px; font-weight:800; color:var(--ink-3)}
+  .legal-grand-label span{font-size:11px; font-weight:700; color:var(--ink-3)}
+  .legal-grand-value{margin:3px 0 0; display:flex; align-items:baseline; gap:4px; font-size:13px; font-weight:700; color:var(--ink-2)}
+  .legal-grand-value strong{font-size:28px; font-weight:800; line-height:1.1; letter-spacing:-.02em; color:var(--red-deep); font-variant-numeric:tabular-nums}
+  .legal-grand-sub{margin:6px 0 0; font-size:12px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+  .legal-note{margin:10px 0 0; padding:9px 11px; border-radius:12px; background:var(--red-tint); border:1px dashed var(--line-2); font-size:11.5px; line-height:1.55; color:var(--ink-2)}
+  .legal-note b{font-weight:800; color:var(--ink)}
+
   /* ---------- 푸터 ---------- */
   .foot-note{
     margin:24px 4px 0; padding:11px 15px; border-radius:14px; text-align:center;
@@ -1023,6 +1053,58 @@
         </div>
         <div class="fund-list" id="fundPlanList"></div>
         <p class="fund-foot-note">항목의 금액이나 상태를 눌러 바로 고칠 수 있어요. 변경 내용은 이 기기에 저장돼요.</p>
+      </section>
+
+      <section class="fund-block legal-block" aria-labelledby="legalTitle">
+        <div class="fund-block-head">
+          <h3 id="legalTitle">📑 법무·취득세 비용 정리</h3>
+          <span class="fund-date-chip">2026.12.23 계산서</span>
+        </div>
+        <p class="legal-sub">부천 서태석 법무사 · 리모델링 별도 · 2026-12-23 기준<br>실거래가 11억 2,500만 원 · 과세시가표준액 5억 9,500만 원</p>
+
+        <div class="fund-total">
+          <p class="fund-total-label">잔금일 법무사 측 추가 지급</p>
+          <p class="fund-total-value"><strong>2,701,710</strong><span>원</span></p>
+          <p class="fund-total-sub">계산서 합계 2,751,710원 − 이미 낸 예약금 50,000원</p>
+        </div>
+
+        <p class="legal-sec-label">계산서 세부 항목</p>
+        <dl class="legal-table">
+          <div class="legal-row"><dt>기본보수</dt><dd>227,000원</dd></div>
+          <div class="legal-row"><dt>출장비</dt><dd>100,000원</dd></div>
+          <div class="legal-row"><dt>우송료</dt><dd>10,000원</dd></div>
+          <div class="legal-row"><dt>부가세</dt><dd>22,700원</dd></div>
+          <div class="legal-row"><dt>증지대</dt><dd>15,000원</dd></div>
+          <div class="legal-row"><dt>인지대</dt><dd>350,000원</dd></div>
+          <div class="legal-row is-rule"><dt>채권할인<span class="legal-tag">이전용 · 변동</span></dt><dd>2,027,010원</dd></div>
+          <div class="legal-row is-sum"><dt>계산서 합계</dt><dd>2,751,710원</dd></div>
+          <div class="legal-row is-minus"><dt>이미 낸 예약금</dt><dd>−50,000원</dd></div>
+          <div class="legal-row is-final"><dt>잔금일 법무사 측 추가 지급</dt><dd>2,701,710원</dd></div>
+        </dl>
+
+        <p class="legal-sec-label">추가 안내</p>
+        <div class="legal-info">
+          <div class="legal-info-item">
+            <div class="legal-info-head"><p class="legal-info-title">순수 보수+부가세 잔액</p><strong class="legal-info-amt">309,700원</strong></div>
+            <p class="legal-info-note">보수·출장·우송·부가세 359,700원 중 이미 낸 예약금 50,000원 차감</p>
+          </div>
+          <div class="legal-info-item">
+            <div class="legal-info-head"><p class="legal-info-title">취득세 <span class="legal-tag">별도 · 카드 12개월 할부 예정</span></p><strong class="legal-info-amt">37,125,000원</strong></div>
+            <p class="legal-info-note">취득세 33,750,000원 + 지방교육세 3,375,000원</p>
+          </div>
+          <div class="legal-info-item">
+            <div class="legal-info-head"><p class="legal-info-title">신한 주담대 근저당 채권할인 <span class="legal-tag">계산서 외</span></p><strong class="legal-info-amt">약 645,000원</strong></div>
+            <p class="legal-info-note">근저당 설정 별도 예상 · 1/8 잔금일 당일 확정 · 아래 총액에는 넣지 않았어요</p>
+          </div>
+        </div>
+
+        <div class="legal-grand" role="group" aria-label="앞으로 나갈 총액">
+          <p class="legal-grand-label">앞으로 나갈 총액 <span>취득세 포함 · 근저당 채권 제외</span></p>
+          <p class="legal-grand-value"><strong>39,826,710</strong><span>원</span></p>
+          <p class="legal-grand-sub">잔금일 법무사 지급 2,701,710원 + 취득세 37,125,000원</p>
+        </div>
+
+        <p class="legal-note"><b>변동 안내</b> · 국민주택채권 할인액(2,027,010원)은 <b>2027-01-08</b> 잔금일 당일 고시 할인율로 소폭 변동돼요. 취득세는 아래 ‘1월 부대비용’의 취득세(3,712.5만 원)와 같은 금액이에요.</p>
       </section>
 
       <section class="fund-block" aria-labelledby="loanTitle">
