@@ -572,6 +572,36 @@
   .reno-titlewrap .reno-item-name{padding-top:0}
   .reno-cat{flex:none; display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:11px; font-weight:800; letter-spacing:.02em; line-height:1}
 
+  /* ---------- 탭3 · 보관이사 준비 체크리스트 (접이식) ---------- */
+  .move-check{margin-top:14px; border-radius:24px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft); overflow:hidden}
+  .move-check-summary{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent}
+  .move-check-summary::-webkit-details-marker{display:none}
+  .move-check-summary:focus-visible{outline:2.5px solid var(--red); outline-offset:-3px; border-radius:24px}
+  .move-check-title{min-width:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; color:var(--ink)}
+  .move-check-meta{flex:none; display:inline-flex; align-items:center; gap:6px}
+  .move-check-count{padding:3px 10px 2px; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:11.5px; font-weight:800; letter-spacing:-.01em; line-height:1.5; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .move-check-count.is-all{background:var(--red); border-color:var(--red); color:var(--on-red)}
+  .move-check-caret{width:18px; height:18px; fill:none; stroke:var(--ink-3); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease}
+  .move-check[open] .move-check-caret{transform:rotate(180deg)}
+  .move-check-body{padding:0 14px 14px; border-top:1px solid var(--line)}
+  .move-check-progress{height:6px; margin:12px 2px 0; border-radius:999px; background:var(--card-3); overflow:hidden}
+  .move-check-progress span{display:block; width:0; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--red), var(--coral)); transition:width .25s ease}
+  .move-group{margin-top:14px}
+  .move-group-title{margin:0 2px 7px; display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 6px; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.4; color:var(--ink); font-variant-numeric:tabular-nums}
+  .move-group-title span{font-size:11.5px; font-weight:700; color:var(--ink-3)}
+  .move-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .move-row{display:flex; width:100%; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:15px; background:var(--card-2); border:1px solid var(--line); color:var(--ink); text-align:left; transition:background .15s ease, border-color .15s ease, transform .12s ease}
+  .move-row:active{transform:scale(.99)}
+  .move-row.is-done{background:var(--card)}
+  .move-mark{flex:none; width:24px; height:24px; border-radius:8px; border:1.5px solid var(--line-2); background:var(--card); display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; line-height:1; color:var(--on-red)}
+  .move-row.is-done .move-mark{background:var(--red); border-color:var(--red)}
+  .move-text{display:block; flex:1; min-width:0; font-size:13.5px; font-weight:700; letter-spacing:-.01em; line-height:1.5; color:var(--ink)}
+  .move-text b{font-weight:800; color:var(--red-deep)}
+  .move-row.is-done .move-text{color:var(--ink-3); text-decoration:line-through}
+  .move-row.is-done .move-text b{color:var(--ink-3)}
+  .move-check-notes{margin-top:14px; padding:10px 12px 9px; border-radius:14px; background:var(--red-tint); border:1px dashed var(--line-2); display:grid; gap:3px}
+  .move-check-notes p{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+
   /* ---------- 탭4 · 자금 · 차용증 ---------- */
   .fund-block{margin-top:16px; padding:16px 14px 14px; border-radius:24px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
   .fund-block-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
@@ -889,6 +919,24 @@
         <h2>리모델링 작업 노트</h2>
         <p>벽지·전등·줄눈… 할 작업과 날짜, 가격, 주의점을 함께 적어 두는 우리 집 작업 기록장.</p>
       </div>
+
+      <details class="move-check" id="moveCheck">
+        <summary class="move-check-summary">
+          <span class="move-check-title">🚚 보관이사 준비 체크리스트</span>
+          <span class="move-check-meta">
+            <span class="move-check-count" id="moveCheckCount">0 / 16 완료</span>
+            <svg class="move-check-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <div class="move-check-body">
+          <div class="move-check-progress" aria-hidden="true"><span id="moveCheckBar"></span></div>
+          <div id="moveCheckGroups"></div>
+          <div class="move-check-notes">
+            <p>결제: 평일 기준 · 현금영수증/카드 시 부가세 별도 · 계좌이체 증빙 보관</p>
+            <p>냉장고 냉기 복원 최소 이틀×2회 소요</p>
+          </div>
+        </div>
+      </details>
 
       <article class="ddays">
         <svg class="ddays-orbit" viewBox="0 0 340 200" aria-hidden="true">
@@ -2991,6 +3039,116 @@
     });
   });
 
+  /* ---------- 탭 3 · 보관이사 준비 체크리스트 ---------- */
+  var MOVE_KEY = "damdaehara_move_checklist_v1";
+  var MOVE_GROUPS = [
+    { title: "📅 1/3(일) · D-2", sub: "(미리 물 빼기·말리기)", items: [
+      { id: "d2-1", text: "냉장고 음식물 비우기 & 개봉 식품 정리" },
+      { id: "d2-2", text: "세탁기·건조기 세제통·배수구 비우고 문 열어 말리기" },
+      { id: "d2-3", text: "정수기 정수조 물 완전 배수 & 필터 탈거 (겨울철 동파 방지)" },
+      { id: "d2-4", text: "스팀다리미·스타일러·제습기·로봇청소기 물통 비우고 말리기" },
+      { id: "d2-5", text: "출발지 관리사무소 `1/5 오전 주차공간 확보` 요청" }
+    ] },
+    { title: "📅 1/4(월) · D-1", sub: "(최종 정리)", items: [
+      { id: "d1-1", text: "냉장고 코드 뽑고 문 꼭 열어 두기" },
+      { id: "d1-2", text: "분리수거·잔짐 처분 끝내기 / 대형폐기물 스티커 준비 (당일 분리수거 불가)" },
+      { id: "d1-3", text: "`20L 쓰레기봉투 2~3장` 준비 (출발지용)" },
+      { id: "d1-4", text: "매트리스·소파 하루 정도 사용 자제 (습기 방지)" },
+      { id: "d1-5", text: "5톤 이내 잔짐 정리 확인 (초과 시 추가요금)" },
+      { id: "d1-6", text: "따로 챙길 짐 빼기: 현금·귀중품·부동산 계약서·임시 거처용 이불·베개·전기매트·옷 (보관이사 중 중간 출고 불가)" }
+    ] },
+    { title: "📅 1/5(화) · 보관이사 당일", sub: "", items: [
+      { id: "day-1", text: "`08:00 전후` 도착 (±30분, 약 3시간 소요) 확인" },
+      { id: "day-2", text: "이사 전 가구·가전 사진 찍어 두기 (파손 대비)" }
+    ] },
+    { title: "📅 1/18(월) · 입주 당일", sub: "", items: [
+      { id: "in-1", text: "도착지 관리사무소 `1/18 오전 주차공간 확보` 사전 요청" },
+      { id: "in-2", text: "`75L 쓰레기봉투 2~3장` 준비 (도착지용)" },
+      { id: "in-3", text: "`10:00 전후` 도착 (±30분, 약 3시간 소요) 확인" }
+    ] }
+  ];
+  function moveLoad() {
+    var raw = null;
+    try { raw = JSON.parse(store.get(MOVE_KEY) || "[]"); } catch (e) { raw = []; }
+    var map = {};
+    if (Array.isArray(raw)) raw.forEach(function (id) { if (typeof id === "string") map[id] = true; });
+    return map;
+  }
+  function moveSave(map) {
+    var arr = [];
+    MOVE_GROUPS.forEach(function (g) { g.items.forEach(function (it) { if (map[it.id]) arr.push(it.id); }); });
+    store.set(MOVE_KEY, JSON.stringify(arr));
+  }
+  function moveToggle(id) {
+    var map = moveLoad();
+    if (map[id]) delete map[id]; else map[id] = true;
+    moveSave(map);
+    moveRender();
+  }
+  function movePaintText(el, text) {
+    el.textContent = "";
+    String(text).split("`").forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2 === 1) {
+        var b = document.createElement("b");
+        b.textContent = part;
+        el.appendChild(b);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+  function moveRender() {
+    var box = $("#moveCheckGroups");
+    if (!box) return;
+    var map = moveLoad();
+    box.innerHTML = "";
+    var total = 0, done = 0;
+    MOVE_GROUPS.forEach(function (g) {
+      var sec = document.createElement("div");
+      sec.className = "move-group";
+      var h = document.createElement("h4");
+      h.className = "move-group-title";
+      h.appendChild(document.createTextNode(g.title));
+      if (g.sub) { var sp = document.createElement("span"); sp.textContent = g.sub; h.appendChild(sp); }
+      sec.appendChild(h);
+      var ul = document.createElement("ul");
+      ul.className = "move-list";
+      g.items.forEach(function (it) {
+        total++;
+        var on = !!map[it.id];
+        if (on) done++;
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "move-row" + (on ? " is-done" : "");
+        btn.setAttribute("data-id", it.id);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.setAttribute("aria-label", it.text.replace(/`/g, "") + (on ? " · 완료. 눌러서 해제하기" : " · 미완료. 눌러서 완료하기"));
+        var mark = document.createElement("span");
+        mark.className = "move-mark";
+        mark.setAttribute("aria-hidden", "true");
+        mark.textContent = on ? "✓" : "";
+        var tx = document.createElement("span");
+        tx.className = "move-text";
+        movePaintText(tx, it.text);
+        btn.appendChild(mark); btn.appendChild(tx);
+        btn.addEventListener("click", function () { moveToggle(it.id); });
+        li.appendChild(btn); ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      box.appendChild(sec);
+    });
+    var count = $("#moveCheckCount");
+    if (count) {
+      count.textContent = done + " / " + total + " 완료";
+      if (total > 0 && done === total) count.classList.add("is-all"); else count.classList.remove("is-all");
+    }
+    var bar = $("#moveCheckBar");
+    if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+  }
+  function moveCheckInit() { moveRender(); }
+
   /* ================= 탭 4 · 자금 · 차용증 ================= */
   var FUND_PLAN_PREFIX = "damdae.fund.plan.";
   var FUND_TARGET = 87500; /* 만 원 */
@@ -3691,6 +3849,7 @@
   renderCoupons();
   renderDday();
   renoInit();
+  moveCheckInit();
   fundInit();
   var savedTab = sess.get(K.tab);
   showTab(savedTab === "heal" || savedTab === "vision" || savedTab === "fund" ? savedTab : "quantum", true);
