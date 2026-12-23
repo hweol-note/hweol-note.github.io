@@ -240,6 +240,92 @@
   .tune-btn:disabled{opacity:.72}
   .tune-btn:focus-visible{outline-color:#FFF8F4}
 
+  /* 4-7-8 심호흡 타이머 */
+  .breath-card{
+    position:relative; overflow:hidden; margin-top:16px; padding:20px 18px 18px; border-radius:26px;
+    background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+  }
+  .breath-card::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(340px 220px at 100% 0%, rgba(229,96,74,.10), transparent 70%);
+  }
+  .breath-card h2{position:relative; margin:0; font-size:18px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .breath-sub{position:relative; margin:4px 0 0; font-size:13px; line-height:1.55; color:var(--ink-2)}
+  .breath-steps{position:relative; list-style:none; margin:14px 0 0; padding:0; display:grid; gap:8px}
+  .breath-step{
+    display:flex; align-items:center; gap:12px; margin:0; padding:9px 13px 9px 10px; border-radius:16px;
+    background:var(--card-2); border:1px solid var(--line);
+  }
+  .breath-sec{
+    flex:none; display:inline-block; min-width:72px; text-align:center;
+    padding:5px 10px 6px; border-radius:12px; background:var(--red-soft); color:var(--red-deep);
+    font-size:12px; font-weight:800; line-height:1.15; letter-spacing:-.01em; white-space:nowrap;
+  }
+  .breath-sec b{font-size:22px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+  .breath-step-hold .breath-sec{background:var(--gold-soft); color:var(--gold)}
+  .breath-step-out .breath-sec{background:var(--red); color:var(--on-red)}
+  .breath-step-txt{font-size:15px; font-weight:800; line-height:1.42; letter-spacing:-.01em; color:var(--ink)}
+  .breath-step-txt em{font-style:normal; font-weight:800; color:var(--red-deep); white-space:nowrap}
+  .breath-note{
+    position:relative; margin:13px 0 0; padding:11px 13px 12px; border-radius:15px;
+    background:var(--red-tint); border:1px solid var(--line); font-size:13px; line-height:1.62; color:var(--ink-2);
+  }
+  .breath-warn{position:relative; margin:8px 2px 0; font-size:12px; line-height:1.55; color:var(--ink-3)}
+  .breath-stage{
+    position:relative; height:264px; margin:14px 0 12px; border-radius:20px; overflow:hidden;
+    background:radial-gradient(210px 190px at 50% 50%, rgba(229,96,74,.13), transparent 72%), var(--card-2);
+    border:1px solid var(--line);
+  }
+  .breath-orbit{position:absolute; inset:0; width:100%; height:100%; color:var(--red); pointer-events:none}
+  .breath-orb{
+    position:absolute; left:50%; top:50%; width:168px; height:168px; margin:-84px 0 0 -84px; border-radius:50%;
+    background:radial-gradient(circle at 40% 34%, #FFB199 0%, var(--coral) 30%, var(--red) 66%, var(--red-deep) 100%);
+    box-shadow:
+      0 0 0 12px rgba(196,54,50,.10), 0 0 0 28px rgba(196,54,50,.05),
+      0 18px 42px rgba(156,34,38,.32), inset 0 0 0 1px rgba(255,255,255,.26);
+    transform:scale(.58); will-change:transform; pointer-events:none;
+    transition:filter .4s ease;
+  }
+  .breath-orb.is-in{filter:brightness(1.07) saturate(1.06)}
+  .breath-orb.is-hold{filter:saturate(.9) brightness(.99)}
+  .breath-orb.is-out{filter:brightness(.95) saturate(.96)}
+  .breath-phase{
+    position:absolute; left:0; right:0; top:16px; margin:0; padding:0 12px; text-align:center;
+    font-size:14.5px; font-weight:800; letter-spacing:.01em; line-height:1.4; color:var(--red-deep);
+  }
+  .breath-count{
+    position:absolute; left:0; right:0; top:calc(50% - 44px); height:88px; margin:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:58px; font-weight:800; line-height:1; letter-spacing:-.02em;
+    color:#FFF8F4; text-shadow:0 4px 16px rgba(60,8,14,.42); font-variant-numeric:tabular-nums;
+    pointer-events:none; animation:countPulse .5s ease both;
+  }
+  @media (prefers-color-scheme: dark){
+    .breath-count{color:#2A0E0C; text-shadow:0 2px 10px rgba(255,236,230,.28)}
+  }
+  .breath-set{
+    position:absolute; left:50%; bottom:13px; transform:translateX(-50%); margin:0; padding:4px 12px 3px;
+    border-radius:999px; background:var(--card); border:1px solid var(--red); color:var(--red-deep);
+    font-size:12px; font-weight:800; letter-spacing:.01em; line-height:1.5; white-space:nowrap;
+    font-variant-numeric:tabular-nums; box-shadow:var(--shadow-soft);
+  }
+  .breath-controls{position:relative; display:grid; grid-template-columns:1.15fr 1fr; gap:8px}
+  .breath-btn{
+    min-height:50px; padding:0 16px; border-radius:999px; border:0;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    font-size:15px; font-weight:800; letter-spacing:-.01em;
+    transition:transform .12s ease, opacity .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .breath-btn svg{width:16px; height:16px; flex:none}
+  .breath-btn:active:not(:disabled){transform:scale(.98)}
+  .breath-btn:disabled{opacity:.42; cursor:default}
+  .breath-btn-start{background:var(--red); color:var(--on-red); box-shadow:0 10px 22px rgba(196,54,50,.24)}
+  .breath-btn-start:hover:not(:disabled){filter:brightness(1.05)}
+  .breath-btn-stop{background:var(--card-2); color:var(--ink-2); border:1px solid var(--line-2)}
+  .breath-btn-stop:hover:not(:disabled){border-color:var(--red); color:var(--red-deep)}
+  .breath-status{position:relative; margin:10px 2px 0; font-size:12.5px; font-weight:700; line-height:1.55; color:var(--ink-2); text-align:center}
+  .breath-status:empty{display:none}
+
   /* 즐겨찾기 */
   .favs{margin-top:22px}
   .fav-list{display:flex; flex-direction:column}
@@ -851,6 +937,57 @@
           </div>
         </div>
         <button type="button" class="tune-btn" id="tuneBtn">3초 주파수 튜닝 시작</button>
+      </section>
+
+      <section class="breath-card" aria-labelledby="breathTitle">
+        <h2 id="breathTitle">4-7-8 심호흡 · 심박수 내리기</h2>
+        <p class="breath-sub">열이 오를 때, 숨을 길게 빼며 심박수를 천천히 내려봐.</p>
+        <ol class="breath-steps">
+          <li class="breath-step breath-step-in">
+            <span class="breath-sec"><b>4</b>초</span>
+            <span class="breath-step-txt">코로 천천히 들이마시기</span>
+          </li>
+          <li class="breath-step breath-step-hold">
+            <span class="breath-sec"><b>7</b>초</span>
+            <span class="breath-step-txt">숨 부드럽게 참기</span>
+          </li>
+          <li class="breath-step breath-step-out">
+            <span class="breath-sec"><b>8</b>초</span>
+            <span class="breath-step-txt">입으로 길~게 내뱉기 <em>(후—)</em></span>
+          </li>
+        </ol>
+        <p class="breath-note">내뱉는 시간(8초)을 들이마시는 시간보다 길게 두면 부교감신경(미주신경)이 활성화되어 실제로 심장박동과 흥분을 가라앉히는 데 도움이 돼요. 열받을 때 3~4세트만 따라 해 보세요.</p>
+        <p class="breath-warn">어지러우면 억지로 7초를 채우지 말고 편한 길이로 조절하세요.</p>
+
+        <div class="breath-stage" id="breathStage" role="group" aria-label="4-7-8 심호흡 타이머">
+          <svg class="breath-orbit" viewBox="0 0 340 264" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.3" opacity=".2">
+              <ellipse cx="170" cy="132" rx="146" ry="56"/>
+              <ellipse cx="170" cy="132" rx="146" ry="56" transform="rotate(58 170 132)"/>
+              <ellipse cx="170" cy="132" rx="146" ry="56" transform="rotate(-58 170 132)"/>
+            </g>
+            <g fill="currentColor" opacity=".42">
+              <circle cx="40" cy="88" r="1.7"/><circle cx="300" cy="74" r="1.5"/><circle cx="306" cy="182" r="1.9"/>
+              <circle cx="54" cy="196" r="1.5"/><circle cx="232" cy="34" r="1.3"/><circle cx="98" cy="28" r="1.3"/>
+            </g>
+          </svg>
+          <div class="breath-orb" id="breathOrb" aria-hidden="true"></div>
+          <p class="breath-phase" id="breathPhase">숨을 고르는 시간</p>
+          <p class="breath-count" id="breathCount" hidden aria-hidden="true">4</p>
+          <p class="breath-set" id="breathSet">세트 1/4</p>
+        </div>
+
+        <div class="breath-controls">
+          <button type="button" class="breath-btn breath-btn-start" id="breathStart">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span>시작</span>
+          </button>
+          <button type="button" class="breath-btn breath-btn-stop" id="breathStop" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            <span>멈춤</span>
+          </button>
+        </div>
+        <p class="breath-status" id="breathStatus" role="status" aria-live="polite"></p>
       </section>
 
       <section class="favs" aria-labelledby="favTitle">
@@ -1535,7 +1672,7 @@
     });
     panels.forEach(function (p) { p.hidden = p.id !== "panel-" + name; });
     sess.set(K.tab, name);
-    if (name === "quantum") startTuneLoop(); else stopTuneLoop();
+    if (name === "quantum") startTuneLoop(); else { stopTuneLoop(); stopBreath(true); }
     if (!keepScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
   }
   tabBtns.forEach(function (b, i) {
@@ -1904,7 +2041,7 @@
     if (reduceMotion) drawTuneFrame(performance.now());
   });
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stopTuneLoop();
+    if (document.hidden) { stopTuneLoop(); stopBreath(true); }
     else if (!$("#panel-quantum").hidden) startTuneLoop();
   });
 
@@ -1948,6 +2085,127 @@
     }, 3000));
   }
   $("#tuneBtn").addEventListener("click", startTune);
+
+  /* ----- 4-7-8 심호흡 타이머 ----- */
+  var breathOrb = $("#breathOrb");
+  var breathPhaseEl = $("#breathPhase");
+  var breathCountEl = $("#breathCount");
+  var breathSetEl = $("#breathSet");
+  var breathStartBtn = $("#breathStart");
+  var breathStopBtn = $("#breathStop");
+  var breathStatusEl = $("#breathStatus");
+  var BREATH_SETS = 4;
+  var BREATH_PHASES = [
+    { key: "in", label: "들이마시기", dur: 4000 },
+    { key: "hold", label: "참기", dur: 7000 },
+    { key: "out", label: "내뱉기 (후—)", dur: 8000 }
+  ];
+  var BREATH_CYCLE = 19000;
+  var BREATH_TOTAL = BREATH_CYCLE * BREATH_SETS;
+  var BREATH_REST = 0.58;
+  var breathState = { running: false, start: 0, raf: 0, lastPhase: "", lastCount: "", lastSet: "" };
+
+  function breathEase(t) {
+    t = Math.max(0, Math.min(1, t));
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+  function setBreathOrb(scale) {
+    if (breathOrb) breathOrb.style.transform = "scale(" + scale.toFixed(3) + ")";
+  }
+  function setBreathPhaseClass(key) {
+    if (!breathOrb) return;
+    breathOrb.classList.toggle("is-in", key === "in");
+    breathOrb.classList.toggle("is-hold", key === "hold");
+    breathOrb.classList.toggle("is-out", key === "out");
+  }
+  function setBreathText(el, text, cacheKey) {
+    if (!el || breathState[cacheKey] === text) return;
+    breathState[cacheKey] = text;
+    el.textContent = text;
+  }
+  function breathSetCountdown(n) {
+    if (!breathCountEl) return;
+    var txt = String(n);
+    if (breathState.lastCount === txt) return;
+    breathState.lastCount = txt;
+    breathCountEl.textContent = txt;
+    breathCountEl.style.animation = "none";
+    void breathCountEl.offsetWidth;
+    breathCountEl.style.animation = "";
+  }
+  function breathResetUI(msg) {
+    breathState.lastPhase = ""; breathState.lastCount = ""; breathState.lastSet = "";
+    if (breathPhaseEl) breathPhaseEl.textContent = "숨을 고르는 시간";
+    if (breathCountEl) { breathCountEl.hidden = true; breathCountEl.textContent = "4"; }
+    if (breathSetEl) breathSetEl.textContent = "세트 1/" + BREATH_SETS;
+    if (breathStatusEl) breathStatusEl.textContent = msg || "";
+    setBreathPhaseClass("");
+    setBreathOrb(BREATH_REST);
+    if (breathStartBtn) breathStartBtn.disabled = false;
+    if (breathStopBtn) breathStopBtn.disabled = true;
+  }
+  function breathFinish() {
+    breathState.running = false;
+    if (breathState.raf) { cancelAnimationFrame(breathState.raf); breathState.raf = 0; }
+    breathState.lastPhase = ""; breathState.lastCount = ""; breathState.lastSet = "";
+    if (breathPhaseEl) breathPhaseEl.textContent = "다 했어요";
+    if (breathCountEl) breathCountEl.hidden = true;
+    if (breathSetEl) breathSetEl.textContent = "세트 " + BREATH_SETS + "/" + BREATH_SETS;
+    if (breathStatusEl) breathStatusEl.textContent = "4세트 완료! 어깨 힘 빼고, 숨이 한결 잔잔해졌나요?";
+    setBreathPhaseClass("");
+    setBreathOrb(BREATH_REST);
+    if (breathStartBtn) breathStartBtn.disabled = false;
+    if (breathStopBtn) breathStopBtn.disabled = true;
+    try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {}
+  }
+  function breathTick() {
+    if (!breathState.running) return;
+    var elapsed = performance.now() - breathState.start;
+    if (elapsed >= BREATH_TOTAL) { breathFinish(); return; }
+    var setIdx = Math.floor(elapsed / BREATH_CYCLE) + 1;
+    var within = elapsed % BREATH_CYCLE;
+    var phase, lp;
+    if (within < 4000) { phase = BREATH_PHASES[0]; lp = within; }
+    else if (within < 11000) { phase = BREATH_PHASES[1]; lp = within - 4000; }
+    else { phase = BREATH_PHASES[2]; lp = within - 11000; }
+    var remaining = Math.max(1, Math.ceil((phase.dur - lp) / 1000));
+    setBreathText(breathPhaseEl, phase.label, "lastPhase");
+    setBreathText(breathSetEl, "세트 " + setIdx + "/" + BREATH_SETS, "lastSet");
+    if (breathCountEl) breathCountEl.hidden = false;
+    breathSetCountdown(remaining);
+    setBreathPhaseClass(phase.key);
+    var t = lp / phase.dur;
+    if (!reduceMotion) {
+      var sc;
+      if (phase.key === "in") sc = BREATH_REST + (1 - BREATH_REST) * breathEase(t);
+      else if (phase.key === "out") sc = 1 - (1 - BREATH_REST) * breathEase(t);
+      else sc = 1 + Math.sin((lp / 1000) * Math.PI * 0.8) * 0.012;
+      setBreathOrb(sc);
+    } else {
+      setBreathOrb(phase.key === "in" ? 0.86 : phase.key === "hold" ? 1 : 0.7);
+    }
+    breathState.raf = requestAnimationFrame(breathTick);
+  }
+  function startBreath() {
+    if (breathState.running) return;
+    breathState.running = true;
+    breathState.start = performance.now();
+    breathState.lastPhase = ""; breathState.lastCount = ""; breathState.lastSet = "";
+    if (breathState.raf) { cancelAnimationFrame(breathState.raf); breathState.raf = 0; }
+    if (breathStartBtn) breathStartBtn.disabled = true;
+    if (breathStopBtn) breathStopBtn.disabled = false;
+    if (breathStatusEl) breathStatusEl.textContent = "시작! 어깨 힘을 빼고 천천히 따라와 보세요.";
+    if (breathCountEl) breathCountEl.hidden = false;
+    breathTick();
+  }
+  function stopBreath(quiet) {
+    var wasRunning = breathState.running;
+    breathState.running = false;
+    if (breathState.raf) { cancelAnimationFrame(breathState.raf); breathState.raf = 0; }
+    breathResetUI(quiet ? "" : (wasRunning ? "멈췄어요. 시작을 누르면 1세트부터 다시 시작해요." : ""));
+  }
+  if (breathStartBtn) breathStartBtn.addEventListener("click", startBreath);
+  if (breathStopBtn) breathStopBtn.addEventListener("click", function () { stopBreath(false); });
 
   /* ================= 탭 2 · 정민의 응원 ================= */
   var loveIdx = 0;

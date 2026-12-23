@@ -1,5 +1,5 @@
 /* 담대하라 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "damdaehara-v12";
+const CACHE_NAME = "damdaehara-v13";
 const CORE_ASSETS = [
   "./",
   "./index.html",
