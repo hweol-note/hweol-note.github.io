@@ -803,6 +803,39 @@
   .legal-note{margin:10px 0 0; padding:9px 11px; border-radius:12px; background:var(--red-tint); border:1px dashed var(--line-2); font-size:11.5px; line-height:1.55; color:var(--ink-2)}
   .legal-note b{font-weight:800; color:var(--ink)}
 
+  /* ---------- 탭4 · 신한은행 주담대 조건 메모 ---------- */
+  .loan-memo-block{border:1.5px solid var(--red)}
+  .loan-memo-block .fund-block-head{flex-wrap:wrap; align-items:flex-start; row-gap:6px}
+  .loan-memo-block .fund-date-chip{white-space:normal; line-height:1.35}
+  .memo-hero{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+  .memo-kv{padding:11px 13px 10px; border-radius:16px; background:var(--card-2); border:1px solid var(--line); min-width:0}
+  .memo-kv.is-rate{background-color:var(--card-2); background-image:radial-gradient(240px 130px at 100% 0%, rgba(229,96,74,.14), transparent 70%); border-color:var(--line-2)}
+  .memo-k{display:flex; align-items:baseline; flex-wrap:wrap; gap:1px 6px; margin:0; font-size:12px; font-weight:800; letter-spacing:-.01em; line-height:1.4; color:var(--ink-3)}
+  .memo-k small{font-size:11px; font-weight:700; color:var(--ink-3)}
+  .memo-v{display:block; margin-top:2px; font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums}
+  .memo-kv.is-rate .memo-v{font-size:28px; color:var(--red-deep)}
+  .memo-diff{margin:8px 0 0; padding:8px 11px; border-radius:12px; background:var(--red-tint); border:1px dashed var(--line-2); font-size:12px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+  .memo-diff b{font-weight:800; color:var(--red-deep); font-variant-numeric:tabular-nums}
+  .memo-diff span{display:block; font-size:11.5px; font-weight:700; color:var(--ink-3)}
+  .memo-checks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .memo-check{display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:15px; background:var(--card-2); border:1px solid var(--line)}
+  .memo-check-mark{flex:none; width:22px; height:22px; margin-top:1px; border-radius:7px; background:var(--red); border:1.5px solid var(--red); color:var(--on-red); display:inline-flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:800; line-height:1}
+  .memo-check-body{min-width:0; flex:1}
+  .memo-check-title{margin:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 6px; font-size:13.5px; font-weight:700; line-height:1.45; color:var(--ink)}
+  .memo-check-title b{font-weight:800}
+  .memo-check-sub{margin:3px 0 0; font-size:12px; font-weight:600; line-height:1.5; color:var(--ink-2)}
+  .memo-check-sub b{font-weight:800; color:var(--red-deep)}
+  .memo-pill{display:inline-block; padding:1px 8px 0; border-radius:999px; background:var(--card); border:1px solid var(--line-2); font-size:11px; font-weight:800; line-height:1.55; color:var(--red-deep); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .memo-fee{padding:11px 9px 10px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .memo-fee-row{display:flex; align-items:center; justify-content:space-between; gap:2px; flex-wrap:wrap}
+  .memo-fee-step{display:flex; flex-direction:column; align-items:center; min-width:0; padding:3px 4px 2px}
+  .memo-fee-step small{font-size:10.5px; font-weight:800; line-height:1.3; color:var(--ink-3); white-space:nowrap}
+  .memo-fee-step b{font-size:16px; font-weight:800; line-height:1.25; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .memo-fee-step.is-zero b{color:var(--red-deep)}
+  .memo-fee-arrow{flex:none; font-size:12.5px; font-weight:800; color:var(--ink-3); line-height:1}
+  .memo-fee-free{margin:7px 2px 0; padding-top:7px; border-top:1px dashed var(--line-2); font-size:12px; font-weight:700; line-height:1.45; color:var(--ink-2)}
+  .memo-fee-free b{font-weight:800; color:var(--ink)}
+
   /* ---------- 푸터 ---------- */
   .foot-note{
     margin:24px 4px 0; padding:11px 15px; border-radius:14px; text-align:center;
@@ -1238,6 +1271,72 @@
         </div>
         <div class="fund-list" id="fundPlanList"></div>
         <p class="fund-foot-note">항목의 금액이나 상태를 눌러 바로 고칠 수 있어요. 변경 내용은 이 기기에 저장돼요.</p>
+      </section>
+
+      <section class="fund-block loan-memo-block" aria-labelledby="loanMemoTitle">
+        <div class="fund-block-head">
+          <h3 id="loanMemoTitle">🏦 신한은행 주담대 조건 메모</h3>
+          <span class="fund-date-chip">2026-12-24 지점 손글씨 확인</span>
+        </div>
+        <p class="legal-sub">신한은행 지점 손글씨 메모 기준 · 12/18 안내와 다른 부분은 아래에 함께 표시했어요.</p>
+
+        <div class="memo-hero">
+          <div class="memo-kv">
+            <p class="memo-k">한도 <small>KB시세 10.95억 × 40%</small></p>
+            <strong class="memo-v">4억 3,800만 원</strong>
+          </div>
+          <div class="memo-kv is-rate">
+            <p class="memo-k">금리 <small>30년 원리금균등 기준 월 약 2,311,290원</small></p>
+            <strong class="memo-v">4.85%</strong>
+          </div>
+        </div>
+        <p class="memo-diff">12/18 안내 <b>4.61%</b> → 12/24 메모 <b>4.85%</b><span>+0.24%p · 월 +6.3만 원 · 확인 중</span></p>
+
+        <p class="legal-sec-label">우대금리 3가지 조건 + 체크카드</p>
+        <ul class="memo-checks">
+          <li class="memo-check">
+            <span class="memo-check-mark" aria-hidden="true">✓</span>
+            <div class="memo-check-body">
+              <p class="memo-check-title"><b>급여이체</b> 국민 → 신한 <span class="memo-pill">월 50만 원 이상</span></p>
+            </div>
+          </li>
+          <li class="memo-check">
+            <span class="memo-check-mark" aria-hidden="true">✓</span>
+            <div class="memo-check-body">
+              <p class="memo-check-title"><b>신한 신용카드</b> <span class="memo-pill">연회비 1.5만 원</span></p>
+              <p class="memo-check-sub"><b>3개월 합산 50만 원 (월 17만 원 이상)</b> 사용 시 우대 충족</p>
+              <p class="memo-check-sub">참고 · 관리비 5,000원 할인 혜택까지 받으려면 월 <b>30만 원 이상</b> 사용</p>
+            </div>
+          </li>
+          <li class="memo-check">
+            <span class="memo-check-mark" aria-hidden="true">✓</span>
+            <div class="memo-check-body">
+              <p class="memo-check-title"><b>주택청약</b> <span class="memo-pill">월 10만 원</span></p>
+            </div>
+          </li>
+          <li class="memo-check">
+            <span class="memo-check-mark" aria-hidden="true">✓</span>
+            <div class="memo-check-body">
+              <p class="memo-check-title"><b>체크카드</b> <span class="memo-pill">1개 만들기</span></p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="legal-sec-label">중도상환수수료</p>
+        <div class="memo-fee">
+          <div class="memo-fee-row">
+            <span class="memo-fee-step"><small>시작</small><b>0.69%</b></span>
+            <span class="memo-fee-arrow" aria-hidden="true">→</span>
+            <span class="memo-fee-step"><small>1년 후</small><b>0.46%</b></span>
+            <span class="memo-fee-arrow" aria-hidden="true">→</span>
+            <span class="memo-fee-step"><small>2년 후</small><b>0.23%</b></span>
+            <span class="memo-fee-arrow" aria-hidden="true">→</span>
+            <span class="memo-fee-step is-zero"><small>3년 후</small><b>0%</b></span>
+          </div>
+          <p class="memo-fee-free"><b>매년 원금의 10%까지</b> 중도상환수수료 면제</p>
+        </div>
+
+        <p class="legal-note"><b>확인 메모</b> · MCI(방공제 5,500만 면제) 포함 4.38억 여부 · 4.85% 우대금리 적용 후 최종 여부 재확인</p>
       </section>
 
       <section class="fund-block legal-block" aria-labelledby="legalTitle">
@@ -3411,7 +3510,7 @@
   var FUND_PLAN_PREFIX = "damdae.fund.plan.";
   var FUND_TARGET = 87500; /* 만 원 */
   var FUND_PLAN_PRESETS = [
-    { id: "shinhan", name: "신한 주담대", note: "5년 주기형 4.61% · 월 225만 원", amount: "43800" },
+    { id: "shinhan", name: "신한 주담대", note: "5년 주기형 · 12/18 안내 4.61% → 12/24 메모 4.85% (+0.24%p 확인 중) · 월 225만 → 231만 원", amount: "43800" },
     { id: "myeonmok", name: "면목 매도자금", note: "면목삼익 매도 대금", amount: "25000" },
     { id: "cash", name: "영민 현금", note: "2,000만 원 전액 취득세·생활비 버퍼 유지", amount: "0" },
     { id: "borrow", name: "차용증 합계", note: "엄마 9,000 + 공제회 6,000 + 부천 전세 900 + 신용대출 2,800 · 1/5 확정", amount: "18700" }
