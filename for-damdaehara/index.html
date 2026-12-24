@@ -688,6 +688,37 @@
   .move-check-notes{margin-top:14px; padding:10px 12px 9px; border-radius:14px; background:var(--red-tint); border:1px dashed var(--line-2); display:grid; gap:3px}
   .move-check-notes p{margin:0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-2)}
 
+  /* ---------- 탭3 · 임시숙소(아르코 하우스 102호) ---------- */
+  .arco-stay{margin-top:14px; padding:15px 14px 14px; border-radius:24px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+  .arco-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:0 2px}
+  .arco-title{margin:0; min-width:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; color:var(--ink)}
+  .arco-badge{flex:none; padding:3px 9px; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .arco-info{margin:10px 0 0; padding:0; border-top:1px solid var(--line)}
+  .arco-row{display:flex; gap:10px; padding:8px 2px; border-bottom:1px solid var(--line)}
+  .arco-row dt{flex:none; width:50px; padding-top:1px; font-size:12px; font-weight:800; color:var(--ink-3)}
+  .arco-row dd{flex:1; min-width:0; margin:0; font-size:13.5px; font-weight:700; line-height:1.5; color:var(--ink)}
+  .arco-row dd b{font-weight:800}
+  .arco-until{white-space:nowrap}
+  .arco-sub{display:block; margin-top:1px; font-size:11.5px; font-weight:700; line-height:1.45; color:var(--ink-3)}
+  .arco-tel{display:inline-flex; align-items:center; min-height:36px; margin:-5px 0; padding:0 12px; border-radius:999px; background:var(--red-tint); border:1.5px solid var(--red); color:var(--red-deep); font-size:13.5px; font-weight:800; letter-spacing:.01em; text-decoration:none; font-variant-numeric:tabular-nums; -webkit-tap-highlight-color:transparent; transition:transform .12s ease}
+  .arco-tel:active{transform:scale(.97)}
+  .arco-pay{margin-top:11px; padding:10px 11px 10px; border-radius:18px; background:var(--card-2); border:1px solid var(--line)}
+  .arco-pay-label{margin:0 2px 6px; font-size:11.5px; font-weight:800; letter-spacing:.02em; color:var(--ink-3)}
+  .arco-pay-list{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+  .arco-pay-item{padding:9px 10px 8px; border-radius:13px; background:var(--card); border:1px solid var(--line)}
+  .arco-pay-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .arco-pay-top b{min-width:0; font-size:12.5px; font-weight:800; line-height:1.4; color:var(--ink)}
+  .arco-pay-top strong{flex:none; font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .arco-pay-item p{margin:3px 0 0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+  .arco-pay-item p b{font-weight:800; color:var(--ink)}
+  .arco-total{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:8px 2px 0; padding-top:8px; border-top:1px dashed var(--line-2); font-size:12.5px; font-weight:800; color:var(--ink-2)}
+  .arco-total b{font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .arco-notes{margin-top:10px; padding:9px 12px 8px; border-radius:14px; background:var(--red-tint); border:1px dashed var(--line-2); display:grid; gap:4px}
+  .arco-note{margin:0; font-size:12px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+  .arco-note b{font-weight:800; color:var(--ink)}
+  .arco-note span{color:var(--ink-3)}
+  .arco-note.is-cancel b{color:var(--red-deep)}
+
   /* ---------- 탭4 · 자금 · 차용증 ---------- */
   .fund-block{margin-top:16px; padding:16px 14px 14px; border-radius:24px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
   .fund-block-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
@@ -1094,6 +1125,45 @@
         <h2>리모델링 작업 노트</h2>
         <p>벽지·전등·줄눈… 할 작업과 날짜, 가격, 주의점을 함께 적어 두는 우리 집 작업 기록장.</p>
       </div>
+
+      <article class="arco-stay" aria-labelledby="arcoTitle">
+        <div class="arco-head">
+          <h3 class="arco-title" id="arcoTitle">🏠 임시숙소 · 아르코 하우스 102호</h3>
+          <span class="arco-badge">1/5 ~ 1/18 확정</span>
+        </div>
+        <dl class="arco-info">
+          <div class="arco-row">
+            <dt>입·퇴실</dt>
+            <dd><b>2027-01-05(화) 15:00 입실</b><span class="arco-until"> ~ <b>2027-01-18(월) 11:00 퇴실</b></span><span class="arco-sub">총 13박</span></dd>
+          </div>
+          <div class="arco-row">
+            <dt>주소</dt>
+            <dd>서울 강북구 도봉로20가길 5 아르코 하우스 102호<span class="arco-sub">꿈의숲롯데캐슬 정문 도보 약 16분</span></dd>
+          </div>
+          <div class="arco-row">
+            <dt>호스트</dt>
+            <dd><a class="arco-tel" href="tel:01097611414" aria-label="호스트에게 전화 걸기 010-9761-1414">📞 010-9761-1414</a></dd>
+          </div>
+        </dl>
+        <div class="arco-pay">
+          <p class="arco-pay-label">결제 요약</p>
+          <ul class="arco-pay-list">
+            <li class="arco-pay-item">
+              <div class="arco-pay-top"><b>1/5~1/7 (3박)</b><strong>60,000원</strong></div>
+              <p>계좌이체 완료 · <b>1/5~7</b> 102호 동일 여부·달력 마감 확인</p>
+            </li>
+            <li class="arco-pay-item">
+              <div class="arco-pay-top"><b>1/8~1/18 (10박 11일)</b><strong>457,175원</strong></div>
+              <p>리브애니웨어 카드 (국민 3개월) · 실 이용 <b>357,175원</b> 소액심판 증빙 / 보증금 <b>100,000원</b> 퇴실 후 반환</p>
+            </li>
+          </ul>
+          <p class="arco-total"><span>총 실 이용 합계</span><b>417,175원</b></p>
+        </div>
+        <div class="arco-notes">
+          <p class="arco-note">🛏️ <b>준비물 메모</b> · 여분 이불·베개 1세트 + 전기매트 챙기기 <span>(호스트 침구류 1인분만 제공)</span></p>
+          <p class="arco-note is-cancel">⏰ <b>무료 취소 기한</b> · 2026-12-25(금) 12:29 KST까지</p>
+        </div>
+      </article>
 
       <details class="move-check" id="moveCheck">
         <summary class="move-check-summary">
