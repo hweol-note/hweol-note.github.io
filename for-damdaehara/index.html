@@ -783,6 +783,11 @@
   .legal-row dt{min-width:0; font-size:13px; font-weight:700; line-height:1.45; color:var(--ink-2)}
   .legal-row dd{flex:none; margin:0; font-size:13.5px; font-weight:800; line-height:1.45; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
   .legal-row.is-rule{border-bottom:1.5px solid var(--line-2)}
+  .legal-row.is-discount{margin:4px -6px 0; padding:8px 6px; border-bottom:0; border-radius:10px; background:var(--gold-soft)}
+  .legal-row.is-discount dt{color:var(--ink-2)}
+  .legal-row.is-discount dd{color:var(--ink); font-weight:800}
+  .legal-discount-note{margin:8px 0 0; padding:7px 11px 6px; border-radius:12px; background:var(--gold-soft); font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+  .legal-discount-note b{font-weight:800; color:var(--ink)}
   .legal-row.is-sum dt, .legal-row.is-sum dd{font-weight:800; color:var(--ink)}
   .legal-row.is-minus dd{color:var(--red-deep)}
   .legal-row.is-final{padding:10px 0 11px}
@@ -1348,8 +1353,8 @@
 
         <div class="fund-total">
           <p class="fund-total-label">잔금일 법무사 측 추가 지급</p>
-          <p class="fund-total-value"><strong>2,701,710</strong><span>원</span></p>
-          <p class="fund-total-sub">계산서 합계 2,751,710원 − 이미 낸 예약금 50,000원</p>
+          <p class="fund-total-value"><strong>2,671,710</strong><span>원</span></p>
+          <p class="fund-total-sub">계산서 합계 2,721,710원 − 이미 낸 예약금 50,000원</p>
         </div>
 
         <p class="legal-sec-label">계산서 세부 항목</p>
@@ -1361,16 +1366,18 @@
           <div class="legal-row"><dt>증지대</dt><dd>15,000원</dd></div>
           <div class="legal-row"><dt>인지대</dt><dd>350,000원</dd></div>
           <div class="legal-row is-rule"><dt>채권할인<span class="legal-tag">이전용 · 변동</span></dt><dd>2,027,010원</dd></div>
-          <div class="legal-row is-sum"><dt>계산서 합계</dt><dd>2,751,710원</dd></div>
+          <div class="legal-row is-discount"><dt>가격 조정 할인<span class="legal-tag">12/24 확정</span></dt><dd>−30,000원</dd></div>
+          <div class="legal-row is-sum"><dt>계산서 합계</dt><dd>2,721,710원</dd></div>
           <div class="legal-row is-minus"><dt>이미 낸 예약금</dt><dd>−50,000원</dd></div>
-          <div class="legal-row is-final"><dt>잔금일 법무사 측 추가 지급</dt><dd>2,701,710원</dd></div>
+          <div class="legal-row is-final"><dt>잔금일 법무사 측 추가 지급</dt><dd>2,671,710원</dd></div>
         </dl>
+        <p class="legal-discount-note">법무사님 가격 조정 할인 <b>-30,000원</b> (12/24 확정) 반영</p>
 
         <p class="legal-sec-label">추가 안내</p>
         <div class="legal-info">
           <div class="legal-info-item">
-            <div class="legal-info-head"><p class="legal-info-title">순수 보수+부가세 잔액</p><strong class="legal-info-amt">309,700원</strong></div>
-            <p class="legal-info-note">보수·출장·우송·부가세 359,700원 중 이미 낸 예약금 50,000원 차감</p>
+            <div class="legal-info-head"><p class="legal-info-title">순수 보수+부가세 잔액</p><strong class="legal-info-amt">279,700원</strong></div>
+            <p class="legal-info-note">보수·출장·우송·부가세 359,700원 − 가격 조정 할인 30,000원 = 329,700원 · 이미 낸 예약금 50,000원 차감</p>
           </div>
           <div class="legal-info-item">
             <div class="legal-info-head"><p class="legal-info-title">취득세 <span class="legal-tag">별도 · 카드 12개월 할부 예정</span></p><strong class="legal-info-amt">37,125,000원</strong></div>
@@ -1384,8 +1391,8 @@
 
         <div class="legal-grand" role="group" aria-label="앞으로 나갈 총액">
           <p class="legal-grand-label">앞으로 나갈 총액 <span>취득세 포함 · 근저당 채권 제외</span></p>
-          <p class="legal-grand-value"><strong>39,826,710</strong><span>원</span></p>
-          <p class="legal-grand-sub">잔금일 법무사 지급 2,701,710원 + 취득세 37,125,000원</p>
+          <p class="legal-grand-value"><strong>39,796,710</strong><span>원</span></p>
+          <p class="legal-grand-sub">잔금일 법무사 지급 2,671,710원 + 취득세 37,125,000원</p>
         </div>
 
         <p class="legal-note"><b>변동 안내</b> · 국민주택채권 할인액(2,027,010원)은 <b>2027-01-08</b> 잔금일 당일 고시 할인율로 소폭 변동돼요. 취득세는 아래 ‘1월 부대비용’의 취득세(3,712.5만 원)와 같은 금액이에요.</p>
