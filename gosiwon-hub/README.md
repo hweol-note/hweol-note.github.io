@@ -189,3 +189,4 @@
 - 캐시 갱신: `sw.js`의 `CACHE_NAME`을 `gosiwon-hub-v2.1`로 올림 (네트워크 우선이라 보통 자동 반영)
 - 배포 확인(2026-12-27, v2.1 최초): `https://hweol-note.github.io/gosiwon-hub/` HTTP 200 — `index.html` 144,414 B(9,357건 표시)·`manifest.json` version 2.1·`sw.js` 캐시명 `gosiwon-hub-v2.1`·`data/listings.json` 1,220,806 B. 헤드리스 Chromium으로 라이브 접속해 전체 매물 9,357건·상세 탭 38건·안내 문구 확인(콘솔 에러 0) — 스크린샷 `verify_12_live_deployed.png`. 커밋 `a30db3e`.
 - 배포 확인(2026-12-27, 상세 배치1 병합): `data/listings.json` 1,402,525 B(상세 136 · 목록 9,221 · 전체 9,357). 헤드리스 Chromium으로 라이브 접속해 상태 `9,357개 매물 · 상세 136 · 목록 9,221`·상세 탭 안내 `현재 상세 조회 완료 136건`·상세 카드 24장·검색 `642729` 1건·콘솔 에러 0 확인 — 스크린샷 `verify_12_live_deployed.png`. 커밋 `0c591fa`.
+- 배포 확인(2026-12-27, 상세 배치2 완료 병합 — 강서·중구·서대문): `data/listings.json` 1,938,725 B(상세 407 · 목록 8,945 · 전체 9,352). 헤드리스 Chromium으로 라이브 접속해 HTTP 200·상태 `9,352개 매물 · 상세 407 · 목록 8,945`·상세 탭 안내 `현재 상세 조회 완료 407건`·검색 `644866` 1건·콘솔/페이지/실패 요청 0 확인 — 스크린샷 `verify_12_live_deployed.png`. 커밋 `4a71c94`.
