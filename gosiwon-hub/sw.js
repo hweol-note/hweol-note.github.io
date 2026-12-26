@@ -1,5 +1,5 @@
 /* 서울 고시원 올인원 허브 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "gosiwon-hub-v2.3";
+const CACHE_NAME = "gosiwon-hub-v2.4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
