@@ -2,7 +2,7 @@
   "meta": {
     "status": "pending",
     "title": "입실자 모드 임장 체크리스트",
-    "note": "교재 사진을 받아 categories[].items에 {\"id\":\"...\",\"text\":\"...\"} 항목을 채워 넣으면 임장 기록장에 분야별 체크리스트로 자동 표시됩니다.",
+    "note": "분야별 상세 체크 항목은 추후 업데이트 예정입니다.",
     "updatedAt": null
   },
   "categories": [
