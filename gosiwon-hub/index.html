@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서울 고시원 올인원 허브</title>
-<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 6,114건(심층 분석 38 + 목록 요약 6,076) 분석·보수적 순수익 계산기 · 추천 부동산 · 12/31 입실자 모드 임장 기록장">
+<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,357건(전체 매물 목록 + 2.5~4.5억 상세 38) 분석·보수적 순수익 계산기 · 추천 부동산 · 현장 임장 기록장">
 <meta name="theme-color" content="#F6A98E">
 <meta name="app-version" content="2026-12-27-v2">
 <link rel="manifest" href="manifest.json">
@@ -288,8 +288,6 @@
   .gu-row.active .gu-label { color: var(--peach-strong); }
   .gu-track { height: 12px; border-radius: 999px; background: var(--bg2); overflow: hidden; }
   .gu-fill { display: block; height: 100%; border-radius: 999px; background: #E7D4C8; transition: width .35s ease; }
-  .gu-row.gangnam .gu-fill { background: var(--peach); }
-  .gu-row.focus .gu-fill { background: var(--lav); }
   .gu-row.active .gu-fill { background: var(--peach-strong); }
   .gu-count { text-align: right; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
   .chart-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
@@ -376,16 +374,12 @@
   .badge.mixed { background: var(--gold-soft); color: var(--warn); }
   .badge.base { background: var(--lav-soft); color: #6E5AB0; }
   .badge.unk { background: var(--bg2); color: var(--muted); }
-  .badge.group-a { background: var(--peach-soft); color: #A8573A; }
-  .badge.group-b { background: var(--lav-soft); color: #6E5AB0; }
   .badge.deep { background: var(--lav-soft); color: #6E5AB0; border: 1px solid #D9CEF6; }
   .badge.top { background: var(--peach-strong); color: #fff; }
   .badge.list-only { background: var(--bg2); color: var(--closed); border: 1px dashed var(--line-strong); }
   .badge.amount { background: var(--mint-soft); color: var(--ok); }
   @media (prefers-color-scheme: dark) {
     .badge.base { color: #C9BEF0; }
-    .badge.group-a { color: #FFC7AE; }
-    .badge.group-b { color: #C9BEF0; }
     .badge.deep { color: #C9BEF0; border-color: #4A3E6A; }
     .badge.list-only { color: #C9A99D; }
     .badge.amount { color: #7FD4AA; }
@@ -666,6 +660,14 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
+  /* ── 매물 보기 서브탭 ── */
+  .subtab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .subtab { border: 1px solid var(--line-strong); background: var(--card); color: var(--muted); border-radius: 14px; padding: 11px 10px; font-size: 13px; font-weight: 800; line-height: 1.3; }
+  .subtab b { display: block; font-size: 11.5px; font-weight: 700; margin-top: 3px; color: var(--muted); }
+  .subtab.active { background: var(--peach-soft); border-color: var(--peach-strong); color: var(--text); }
+  .subtab.active b { color: var(--peach-strong); }
+  .detail-notice { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #8A6A2F; background: #FFF6DF; border: 1px solid #F2DFAF; border-radius: 12px; padding: 9px 12px; line-height: 1.5; }
+  @media (prefers-color-scheme: dark) { .detail-notice { color: #F4D58A; background: #3B3324; border-color: #5C4D2E; } }
 </style>
 </head>
 <body>
@@ -678,14 +680,14 @@
         <div>
           <p class="eyebrow">서울 고시원 올인원 허브</p>
           <h1>서울 고시원, 한 곳에서</h1>
-          <p class="hero-sub">공공데이터 5,180곳 검색 · 고시원넷 매물 6,114건 분석 · 추천 부동산 · 임장 기록장</p>
+          <p class="hero-sub">공공데이터 5,180곳 검색 · 고시원넷 매물 9,357건 분석 · 추천 부동산 · 현장 임장 기록장</p>
         </div>
       </div>
       <button id="installBtn" class="install-btn" type="button" hidden>📲 앱으로 설치</button>
     </div>
     <div class="hero-chips">
       <span class="hero-chip">🏠 서울 25개구 5,180곳</span>
-      <span class="hero-chip">🏷️ 고시원넷 매물 6,114건 · 심층 38</span>
+      <span class="hero-chip">🏷️ 고시원넷 매물 9,357건 · 상세 38</span>
       <span class="hero-chip">📅 공공데이터 기준일 2025-12-31</span>
       <span class="hero-chip">🧮 보수적 순수익 계산기</span>
       <span class="hero-chip">📴 오프라인 PWA</span>
@@ -694,9 +696,9 @@
 
   <nav class="tabs" role="tablist" aria-label="고시원 허브 메뉴">
     <button class="tab active" role="tab" id="tab-all" data-tab="all" aria-selected="true" aria-controls="panel-all">🗺️ 서울 전체 고시원</button>
-    <button class="tab" role="tab" id="tab-listings" data-tab="listings" aria-selected="false" aria-controls="panel-listings" tabindex="-1">🏷️ 매물 분석</button>
+    <button class="tab" role="tab" id="tab-listings" data-tab="listings" aria-selected="false" aria-controls="panel-listings" tabindex="-1">🏷️ 고시원 매물</button>
     <button class="tab" role="tab" id="tab-agencies" data-tab="agencies" aria-selected="false" aria-controls="panel-agencies" tabindex="-1">🏢 추천 부동산</button>
-    <button class="tab" role="tab" id="tab-notes" data-tab="notes" aria-selected="false" aria-controls="panel-notes" tabindex="-1">📝 12/31 임장 기록장</button>
+    <button class="tab" role="tab" id="tab-notes" data-tab="notes" aria-selected="false" aria-controls="panel-notes" tabindex="-1">📝 현장 임장 기록장</button>
   </nav>
 
   <main>
@@ -708,7 +710,7 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>자치구별 고시원 <span class="sub">25개구 · 막대나 칩을 누르면 여러 구를 동시에 선택</span></h2>
+          <h2>자치구별 고시원 <span class="sub">25개구 가나다순 · 막대나 칩을 누르면 여러 구를 동시에 선택</span></h2>
         </div>
         <div class="quick-chips" id="quickChips" style="margin-bottom:10px"></div>
         <div class="gu-select-bar">
@@ -721,9 +723,8 @@
         </div>
         <div class="gu-chart" id="guChart"></div>
         <div class="chart-legend">
-          <span><i style="background:var(--peach)"></i>강남3구</span>
-          <span><i style="background:var(--lav)"></i>성북·동대문·노원·성동</span>
-          <span><i style="background:#E7D4C8"></i>그 외 자치구</span>
+          <span><i style="background:var(--peach)"></i>자치구별 고시원 수 (가나다순)</span>
+          <span>막대나 칩을 누르면 그 자치구가 선택됩니다</span>
         </div>
       </div>
 
@@ -795,7 +796,7 @@
     <section class="panel" id="panel-listings" role="tabpanel" aria-labelledby="tab-listings" hidden>
       <div class="card">
         <div class="card-head">
-          <h2>🏷️ 매물 분석 <span class="sub">서울 25개구 고시원넷 매물 · 심층 분석 38 + 목록 요약 6,076</span></h2>
+          <h2>🏷️ 고시원 매물 <span class="sub">서울 25개구 고시원넷 매물 · 전체 매물 목록 + 2.5~4.5억 상세</span></h2>
           <span class="status-pill" id="listingsStatus">불러오는 중…</span>
         </div>
 
@@ -806,60 +807,87 @@
         </div>
 
         <div id="listingsControls" hidden>
-          <div class="chip-row" id="lTierChips"></div>
+          <div class="subtab-row" role="tablist" aria-label="매물 보기 탭">
+            <button type="button" class="subtab active" role="tab" id="ltab-all" data-ltab="all" aria-selected="true">📋 전체 매물 목록<b id="ltabAllCount">전체 가격대 · 전수</b></button>
+            <button type="button" class="subtab" role="tab" id="ltab-detail" data-ltab="detail" aria-selected="false">🔍 2.5~4.5억 상세<b id="ltabDetailCount">상세 조회 매물</b></button>
+          </div>
+
           <div class="gu-select-bar" style="margin-top:10px">
-            <span class="chip-label">자치구 선택 (다중 · 공공데이터 탭과 연동)</span>
+            <span class="chip-label">자치구 선택 (다중 · 두 탭 공통)</span>
             <div class="chip-row" id="lGuChips"></div>
             <div class="sel-actions">
               <button id="lGuSelectAll" class="btn ghost small" type="button">전체 선택</button>
               <button id="lGuClear" class="btn ghost small" type="button">선택 초기화</button>
             </div>
           </div>
-          <div class="search-row" style="margin-top:8px">
-            <input id="lq" type="search" placeholder="제목·구·동·역·매물번호 검색 (예: 회기, 634805, 관악)" autocomplete="off" aria-label="매물 검색">
-            <button id="lResetBtn" class="btn ghost" type="button">초기화</button>
+
+          <div id="controlsAll">
+            <div class="chip-row" id="lTierChips" style="margin-top:10px"></div>
+            <div class="search-row" style="margin-top:8px">
+              <input id="lq" type="search" placeholder="제목·구·동·역·매물번호 검색 (예: 회기, 634805, 관악)" autocomplete="off" aria-label="매물 검색">
+              <button id="lResetBtn" class="btn ghost" type="button">초기화</button>
+            </div>
+            <div class="filter-row">
+              <label>정렬
+                <select id="lSort">
+                  <option value="dateDesc">최신 등록순</option>
+                  <option value="totalAsc">매물가총액 낮은순</option>
+                  <option value="totalDesc">매물가총액 높은순</option>
+                  <option value="roomsDesc">방수 많은순</option>
+                  <option value="areaDesc">면적 큰 순</option>
+                </select>
+              </label>
+            </div>
+            <div class="chip-row" id="lTotalChips" style="margin-top:10px"></div>
+            <p class="result-count" id="listingsCount" style="margin:10px 0 0"></p>
           </div>
-          <div class="filter-row">
-            <label>역세권 (심층 매물)
-              <select id="lStation">
-                <option value="">전체</option>
-                <option value="cho">초역세권 (도보 5분 이내)</option>
-                <option value="station">역세권 (도보 10분 이내)</option>
-                <option value="walk">도보권 (15분 이내)</option>
-                <option value="non">비역세권 (15분 초과)</option>
-              </select>
-            </label>
-            <label>정렬
-              <select id="lSort">
-                <option value="rank">추천 순위 (심층 TOP → 최신 등록순)</option>
-                <option value="totalAsc">투자금 낮은순</option>
-                <option value="totalDesc">투자금 높은순</option>
-                <option value="roomsDesc">방수 많은순</option>
-                <option value="areaDesc">면적 큰 순</option>
-                <option value="dateDesc">최신 등록순</option>
-                <option value="convAsc">환산보증금 낮은순 (심층)</option>
-                <option value="premiumAsc">권리금 낮은순 (심층)</option>
-                <option value="netDesc">보수적 순수익 높은순 (심층)</option>
-              </select>
-            </label>
-            <label class="check"><input type="checkbox" id="lSafeOnly"> 환산보증금 9억 이하만 (심층)</label>
+
+          <div id="controlsDetail" hidden>
+            <div class="search-row" style="margin-top:8px">
+              <input id="ldq" type="search" placeholder="상세 매물 검색 (구·동·역·매물번호)" autocomplete="off" aria-label="상세 매물 검색">
+              <button id="ldResetBtn" class="btn ghost" type="button">초기화</button>
+            </div>
+            <div class="filter-row">
+              <label>역세권
+                <select id="ldStation">
+                  <option value="">전체</option>
+                  <option value="cho">초역세권 (도보 5분 이내)</option>
+                  <option value="station">역세권 (도보 10분 이내)</option>
+                  <option value="walk">도보권 (15분 이내)</option>
+                  <option value="non">비역세권 (15분 초과)</option>
+                </select>
+              </label>
+              <label>정렬
+                <select id="ldSort">
+                  <option value="totalAsc">총액 낮은순</option>
+                  <option value="totalDesc">총액 높은순</option>
+                  <option value="convAsc">환산보증금 낮은순</option>
+                  <option value="premiumAsc">권리금 낮은순</option>
+                  <option value="netDesc">보수적 순수익 높은순</option>
+                  <option value="roomsDesc">방수 많은순</option>
+                  <option value="areaDesc">면적 큰 순</option>
+                  <option value="dateDesc">최신 등록순</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" id="ldSafeOnly"> 환산보증금 9억 이하만</label>
+            </div>
+            <div class="chip-row" id="ldDemand" style="margin-top:10px">
+              <span class="chip-label">수요 축</span>
+              <button class="chip toggle" type="button" data-daxis="school" aria-pressed="false">🏫 학교</button>
+              <button class="chip toggle" type="button" data-daxis="hospital" aria-pressed="false">🏥 병원</button>
+              <button class="chip toggle" type="button" data-daxis="work" aria-pressed="false">🏢 직장</button>
+            </div>
+            <p class="detail-notice" id="detailNotice"></p>
+            <p class="result-count" id="detailCount" style="margin:10px 0 0"></p>
           </div>
-          <div class="chip-row" id="lTotalChips" style="margin-top:10px"></div>
-          <div class="chip-row" id="lDemand" style="margin-top:10px">
-            <span class="chip-label">수요 축 (심층)</span>
-            <button class="chip toggle" type="button" data-axis="school" aria-pressed="false">🏫 학교</button>
-            <button class="chip toggle" type="button" data-axis="hospital" aria-pressed="false">🏥 병원</button>
-            <button class="chip toggle" type="button" data-axis="work" aria-pressed="false">🏢 직장</button>
-          </div>
-          <p class="result-count" id="listingsCount" style="margin:10px 0 0"></p>
         </div>
       </div>
 
       <div class="card mini-legend" id="listingsLegend" hidden>
-        <p><span class="badge deep">💎 심층 분석 완료</span> 상세 페이지까지 확인한 38건 — 보증금·월세·권리금·<b>환산보증금(보증금+월세×100)</b>·기재/보수적 순수익·중개사 표시</p>
-        <p><span class="badge list-only">📋 목록 요약</span> 나머지 18개구 목록 페이지 전수 — <b>매물가총액(목록 원문)</b>만 있고 보증금·월세·권리금·환산보증금·수익·중개사는 <b>미조회</b></p>
-        <p>🗂️ 4개구(성북·동대문·노원·성동)와 강남3구는 전수 목록 대신 <b>상세 열람 38건</b>만 수록했습니다(구별 칩 건수는 그 38건 기준).</p>
-        <p>⚠️ 목록 전용 매물의 '매물가총액'은 <b>환산보증금이 아닙니다.</b> 환산보증금 9억 초과 여부는 심층 매물(보증금+월세×100)에만 표시합니다.</p>
+        <p><span class="badge deep">🔍 상세 정보 포함</span> 상세 페이지까지 확인한 매물 — 보증금·월세·관리비·권리금·<b>환산보증금(보증금+월세×100)</b>·기재/보수적 순수익·중개사 표시</p>
+        <p><span class="badge list-only">📋 목록 요약</span> 목록 페이지만 수집한 매물 — <b>매물가총액(목록 원문)</b>만 있고 보증금·월세·권리금·환산보증금·수익·중개사는 <b>미조회</b></p>
+        <p>🗂️ 서울 25개구 고시원넷 매물 목록을 모두 수집했습니다. 서울 25개구 2.5~4.5억 상세 데이터는 순차 업데이트 중입니다.</p>
+        <p>⚠️ 목록 전용 매물의 '매물가총액'은 <b>환산보증금이 아닙니다.</b> 환산보증금 9억 초과 여부는 상세 매물(보증금+월세×100)에만 표시합니다.</p>
       </div>
 
       <div class="card summary-card" id="listingSummary" hidden></div>
@@ -902,7 +930,7 @@
     <section class="panel" id="panel-agencies" role="tabpanel" aria-labelledby="tab-agencies" hidden>
       <div class="card">
         <div class="card-head">
-          <h2>🏢 추천 부동산 <span class="sub">물량 TOP · 설명 자세함 TOP</span></h2>
+          <h2>🏢 추천 부동산 <span class="sub">물량 많은 부동산 · 설명 자세한 부동산</span></h2>
           <span class="status-pill" id="agenciesStatus">불러오는 중…</span>
         </div>
         <div id="agenciesPending" class="pending-box" hidden>
@@ -910,8 +938,8 @@
           <h3>중개사 정보 병합 대기 중</h3>
           <p id="agenciesPendingMsg">매물 분석과 함께 고시원넷 중개사 정보를 집계하면 이 탭에 자동으로 나타납니다.</p>
           <ul class="pending-list">
-            <li><b>물량 TOP</b> — 수집 매물을 가장 많이 보유한 부동산 (구별 건수·연락처·대표 매물)</li>
-            <li><b>설명 자세함 TOP</b> — 보증금·월세·관리비·부가세·타입별 방수·욕실·층수 등 핵심 정보를 투명하게 공개한 곳</li>
+            <li><b>물량 많은 부동산</b> — 수집 매물을 가장 많이 보유한 부동산 (구별 건수·연락처·대표 매물)</li>
+            <li><b>설명 자세한 부동산</b> — 보증금·월세·관리비·부가세·타입별 방수·욕실·층수 등 핵심 정보를 투명하게 공개한 곳</li>
             <li><b>주의할 패턴</b> — 핵심 항목이 비어 있는 곳은 특정 업체 비방 없이 객관적 기재 여부만 정리</li>
           </ul>
           <p class="tiny">data/agencies.json 이 채워지면 자동으로 표시됩니다.</p>
@@ -938,7 +966,7 @@
         <form id="noteForm" class="block-form" autocomplete="off">
           <div class="field-grid">
             <label>고시원명 <input id="recName" type="text" placeholder="예: 회기고시원" required></label>
-            <label>방문일 <input id="recDate" type="date" value="2026-12-31"></label>
+            <label>방문일 <input id="recDate" type="date" value=""></label>
             <label>역 <input id="recStation" type="text" placeholder="예: 회기역"></label>
             <label>도보(분) <input id="recWalk" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 4"></label>
             <label>판정
@@ -986,7 +1014,7 @@
     <p>📚 <b>출처</b> · 서울특별시 고시원 정보 — 공공데이터포털 <a href="https://www.data.go.kr/data/15030030/fileData.do" target="_blank" rel="noopener">data.go.kr/data/15030030</a> · 서울 열린데이터광장 <a href="https://data.seoul.go.kr/dataList/OA-22217/S/1/detail.do" target="_blank" rel="noopener">OA-22217</a> (2026년도 고시원 현황.xlsx, 기준일 2025-12-31)</p>
     <p>공공데이터 공공저작물 출처표시 제1유형. 공공데이터는 신고 기준이므로 실제 영업 상태·면적·층과 다를 수 있습니다.</p>
     <p>📲 앱 설치 · 안드로이드는 상단 설치 버튼, 아이폰 사파리는 공유 → 홈 화면에 추가. 카페·메신저 인앱 브라우저에서는 크롬·사파리로 열어 주세요.</p>
-    <p class="credit">만든 사람 덜빨간사춘기 🍑 · v2.0 · 2026.12</p>
+    <p class="credit">만든 사람 덜빨간사춘기 🍑 · v2.1 · 2026.12</p>
   </footer>
 </div>
 
@@ -1056,8 +1084,7 @@
     return out;
   }
 
-  const GANGNAM3 = ['강남구', '서초구', '송파구'];
-  const FOCUS4 = ['성북구', '동대문구', '노원구', '성동구'];
+  const DISTRICTS25 = ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구', '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'];
   const PYEONG = 3.3058;
 
   const S = {
@@ -1070,7 +1097,8 @@
     checklist: { meta: null, categories: [] },
     filters: { q: '', guSet: [], state: '', floor: '', year: '', sort: 'no', page: 1 },
     pageSize: 30,
-    lf: { tier: '', totalSet: [], station: '', safeOnly: false, axes: [], sort: 'rank', q: '', page: 1 },
+    lt: 'all',
+    lf: { tier: '', totalSet: [], sort: 'dateDesc', q: '', page: 1, dSort: 'totalAsc', dStation: '', dSafeOnly: false, dAxes: [], dq: '', dPage: 1 },
     lPageSize: 24,
     editingId: null,
     draftTimer: null
@@ -1194,6 +1222,7 @@
   function setGuSet(arr) {
     S.filters.guSet = arr.slice();
     S.lf.page = 1;
+    S.lf.dPage = 1;
     updateFilters({});
     if (S.listings && S.listings.items && S.listings.items.length) renderListings();
   }
@@ -1229,17 +1258,15 @@
     const nameTxt = sel.length ? '(' + (sel.length <= 4 ? sel.join('·') : sel.slice(0, 4).join('·') + ' 외 ' + (sel.length - 4) + '개구') + ')' : '· 서울 25개구 전체';
     el.hidden = false;
     el.innerHTML = '<div><div class="cl-text">🏷️ 고시원넷 매물 ' + fmtInt(scope.length) + '건 <span class="cl-sub">' + esc(nameTxt) + '</span></div>' +
-      '<div class="cl-sub">💎 심층 분석 ' + fmtInt(deep) + '건 · 📋 목록 요약 ' + fmtInt(list) + '건 · 2억~4.2억 ' + fmtInt(budget) + '건 · 가격 미기재 ' + fmtInt(none) + '건</div></div>' +
-      '<button type="button" class="btn small" data-golistings="1">매물 분석 탭에서 보기 →</button>';
+      '<div class="cl-sub">🔍 상세 정보 포함 ' + fmtInt(deep) + '건 · 📋 전체 매물 목록 ' + fmtInt(list) + '건 · 2억~4.2억 ' + fmtInt(budget) + '건 · 가격 미기재 ' + fmtInt(none) + '건</div></div>' +
+      '<button type="button" class="btn small" data-golistings="1">매물 탭에서 보기 →</button>';
   }
 
   function renderGuChart() {
-    const by = S.stats.byGu;
+    const by = S.stats.byGu.slice().sort((a, b) => a.gu.localeCompare(b.gu, 'ko'));
     const max = by.reduce((m, g) => Math.max(m, g.total), 1);
     $('#guChart').innerHTML = by.map((g) => {
       const cls = ['gu-row'];
-      if (GANGNAM3.indexOf(g.gu) !== -1) cls.push('gangnam');
-      if (FOCUS4.indexOf(g.gu) !== -1) cls.push('focus');
       if (guSelected(g.gu)) cls.push('active');
       const w = Math.max(3, Math.round(g.total / max * 100));
       return '<button type="button" class="' + cls.join(' ') + '" data-gu="' + esc(g.gu) + '" aria-pressed="' + (guSelected(g.gu) ? 'true' : 'false') + '" title="' + esc(g.gu + ' ' + g.total + '곳 (정상 ' + g.normal + ' · 휴업 ' + g.closed + ')') + '">' +
@@ -1248,19 +1275,12 @@
         '<span class="gu-count">' + fmtInt(g.total) + '</span></button>';
     }).join('');
 
-    const gm = S.stats.highlights && S.stats.highlights.gangnam3;
-    const guMap = guByTotal();
-    const gmSelected = GANGNAM3.every((g) => guSelected(g));
-    const gmPartial = !gmSelected && GANGNAM3.some((g) => guSelected(g));
-    const chips = [];
-    if (gm) chips.push('<button type="button" class="chip focus' + (gmSelected ? ' active' : (gmPartial ? ' partial' : '')) + '" data-group="gangnam3" aria-pressed="' + (gmSelected ? 'true' : 'false') + '">강남3구<b>' + fmtInt(gm.total) + '</b></button>');
-    FOCUS4.forEach((g) => {
-      if (!guMap[g]) return;
-      chips.push('<button type="button" class="chip focus' + (guSelected(g) ? ' active' : '') + '" data-gu="' + esc(g) + '" aria-pressed="' + (guSelected(g) ? 'true' : 'false') + '">' + esc(g.replace('구', '')) + '<b>' + fmtInt(guMap[g].total) + '</b></button>');
-    });
-    $('#quickChips').innerHTML = chips.join('');
+    const allOn = !S.filters.guSet.length;
+    $('#quickChips').innerHTML =
+      '<button type="button" class="chip' + (allOn ? ' active' : '') + '" data-quickall="1" aria-pressed="' + (allOn ? 'true' : 'false') + '">전체 25개구<b>' + fmtInt(S.stats.total) + '</b></button>' +
+      '<span class="tiny" style="margin:0">가나다순 · 자치구를 여러 개 선택할 수 있어요</span>';
 
-    // 모든 자치구 멀티 선택 칩
+    // 모든 자치구 멀티 선택 칩 (25개구 가나다순)
     $('#guChips').innerHTML = by.map((g) =>
       '<button type="button" class="chip sm' + (guSelected(g.gu) ? ' active' : '') + '" data-gu="' + esc(g.gu) + '" aria-pressed="' + (guSelected(g.gu) ? 'true' : 'false') + '">' + esc(g.gu) + '<b>' + fmtInt(g.total) + '</b></button>'
     ).join('');
@@ -1286,10 +1306,10 @@
     const pct = (a, b) => (b ? (a / b * 100).toFixed(1) : '0.0');
 
     const guMap = guByTotal();
-    const tableRows = sel.slice().sort((a, b) => (guMap[b] ? guMap[b].total : 0) - (guMap[a] ? guMap[a].total : 0)).map((gu) => {
+    const tableRows = sel.slice().sort((a, b) => a.localeCompare(b, 'ko')).map((gu) => {
       const g = guMap[gu]; if (!g) return '';
       const lcGu = listingCountsByGu()[gu];
-      return '<tr><td><b>' + esc(gu) + '</b></td><td class="num">' + fmtInt(g.total) + '</td><td class="num">' + fmtInt(g.normal) + '</td><td class="num">' + fmtInt(g.closed) + '</td><td class="num">' + (g.avgArea != null ? g.avgArea.toFixed(1) + '㎡ · ' + g.avgPyeong + '평' : '—') + '</td><td class="num">' + g.landRatio + '%</td><td class="num">' + g.basementRatio + '%</td><td class="num">' + (lcGu ? fmtInt(lcGu.total) + ' <small>(심층 ' + lcGu.deep + ')</small>' : '—') + '</td></tr>';
+      return '<tr><td><b>' + esc(gu) + '</b></td><td class="num">' + fmtInt(g.total) + '</td><td class="num">' + fmtInt(g.normal) + '</td><td class="num">' + fmtInt(g.closed) + '</td><td class="num">' + (g.avgArea != null ? g.avgArea.toFixed(1) + '㎡ · ' + g.avgPyeong + '평' : '—') + '</td><td class="num">' + g.landRatio + '%</td><td class="num">' + g.basementRatio + '%</td><td class="num">' + (lcGu ? fmtInt(lcGu.total) + ' <small>(상세 ' + lcGu.deep + ')</small>' : '—') + '</td></tr>';
     }).join('');
 
     const names = sel.length <= 6 ? sel.join(' · ') : sel.slice(0, 5).join(' · ') + ' 외 ' + (sel.length - 5) + '개구';
@@ -1333,13 +1353,13 @@
       '<div class="mini-row"><span>' + esc(label) + '</span><span class="mini-track"><span class="mini-fill ' + tone + '" style="width:' + Math.max(2, Math.round(val / max * 100)) + '%"></span></span><span class="mini-val">' + fmtInt(val) + '</span></div>';
 
     $('#insightBody').innerHTML =
-      '<div><h4>📍 밀집 동 TOP 10 (누르면 검색)</h4><div class="dong-chips">' + dongChips + '</div>' +
+      '<div><h4>📍 고시원 밀집 동 10곳 (누르면 검색)</h4><div class="dong-chips">' + dongChips + '</div>' +
         '<h4 style="margin-top:14px">📅 설치신고 연도</h4>' + yearRows.map((r) => bar(r[0], r[1], maxYear, 'lav')).join('') +
         '<h4 style="margin-top:14px">📐 영업장 면적 분포</h4>' + areaRows.map((r) => bar(r[0], r[1], maxArea, 'mint')).join('') +
       '</div>' +
       '<div><h4>🏢 층 구분</h4>' + floorRows.map((r) => bar(r[0], r[1], maxFloor, r[2])).join('') +
         '<p class="tiny">평균 연식 <b>' + st.established.avgAgeYears + '년</b> (신고일 기준, 2026년) · 가장 오래된 신고 ' + st.established.oldest + '년 · 최근 ' + st.established.newest + '년</p>' +
-        '<h4 style="margin-top:14px">🏮 관할 소방서 TOP 5</h4>' + (st.fireStations || []).slice(0, 5).map((f) => bar(f.name, f.count, st.fireStations[0].count, 'sky')).join('') +
+        '<h4 style="margin-top:14px">🏮 관할 소방서 5곳</h4>' + (st.fireStations || []).slice(0, 5).map((f) => bar(f.name, f.count, st.fireStations[0].count, 'sky')).join('') +
       '</div>';
   }
 
@@ -1500,12 +1520,8 @@
     $('#quickChips').addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
-      if (btn.dataset.group === 'gangnam3') {
-        const allOn = GANGNAM3.every((g) => guSelected(g));
-        let next = S.filters.guSet.slice();
-        if (allOn) next = next.filter((g) => GANGNAM3.indexOf(g) === -1);
-        else GANGNAM3.forEach((g) => { if (next.indexOf(g) === -1) next.push(g); });
-        setGuSet(next);
+      if (btn.dataset.quickall) {
+        setGuSet([]);
       } else if (btn.dataset.gu) {
         toggleGu(btn.dataset.gu);
       }
@@ -1631,9 +1647,9 @@
     if (l.demand && typeof l.demand === 'object' && !Array.isArray(l.demand)) l.demand = camelizeKeys(l.demand);
     if (l.agent && typeof l.agent === 'object') l.agent = camelizeKeys(l.agent);
     l.tier = 'deep';
+    l.detail = true;
     l.id = String(l.id != null ? l.id : (l.no != null ? l.no : (l.listingId != null ? l.listingId : (i + 1))));
     l.name = l.name || l.titleRaw || l.title || ('매물 #' + l.id);
-    l.group = String(l.group || (FOCUS4.indexOf(l.gu) !== -1 ? 'A' : (GANGNAM3.indexOf(l.gu) !== -1 ? 'B' : ''))).toUpperCase();
     l.deposit = toNumOrNull(l.deposit);
     l.premium = toNumOrNull(l.premium);
     l.monthlyRent = toNumOrNull(l.monthlyRent);
@@ -1658,8 +1674,6 @@
     l.pros = Array.isArray(l.pros) ? l.pros : [];
     l.cons = Array.isArray(l.cons) ? l.cons : [];
     l.badges = Array.isArray(l.badges) ? l.badges : [];
-    l.score = toNumOrNull(l.score);
-    l.topRank = toNumOrNull(l.topRank);
     l.areaM2 = toNumOrNull(l.areaM2 != null ? l.areaM2 : l.area);
     l.agent = (l.agent && typeof l.agent === 'object') ? l.agent : (l.agent ? { name: String(l.agent) } : null);
     l.url = l.url || ('https://www.gosi1.net/bmemeboard/searchview.php3?&number=' + l.id);
@@ -1689,7 +1703,7 @@
 
   function parseListingsPayload(json) {
     const meta = json.meta || null;
-    const deepArr = Array.isArray(json.deep) ? json.deep : (Array.isArray(json.listings) ? json.listings : (Array.isArray(json.items) ? json.items : []));
+    const deepArr = Array.isArray(json.deep) ? json.deep : (Array.isArray(json.detail) ? json.detail : (Array.isArray(json.details) ? json.details : (Array.isArray(json.listings) ? json.listings : (Array.isArray(json.items) ? json.items : []))));
     const deep = deepArr.map((r, i) => normalizeDeep(r, i));
     let list = [];
     if (json.list && Array.isArray(json.list.rows)) {
@@ -1743,18 +1757,25 @@
 
   function listingMatches(l) {
     const f = S.lf;
-    if (f.tier && l.tier !== f.tier) return false;
     if (S.filters.guSet.length && S.filters.guSet.indexOf(l.gu) === -1) return false;
-    if (f.totalSet.length && f.totalSet.indexOf(totalBucket(l)) === -1) return false;
-    if (f.station) {
+    if (S.lt === 'detail') {
       if (l.tier !== 'deep') return false;
-      if (f.station === 'cho' && l.stationZone !== '초역세권') return false;
-      if (f.station === 'station' && !(l.stationZone === '초역세권' || l.stationZone === '역세권')) return false;
-      if (f.station === 'walk' && l.stationZone !== '도보권') return false;
-      if (f.station === 'non' && l.stationZone !== '비역세권') return false;
+      if (f.dStation) {
+        if (f.dStation === 'cho' && l.stationZone !== '초역세권') return false;
+        if (f.dStation === 'station' && !(l.stationZone === '초역세권' || l.stationZone === '역세권')) return false;
+        if (f.dStation === 'walk' && l.stationZone !== '도보권') return false;
+        if (f.dStation === 'non' && l.stationZone !== '비역세권') return false;
+      }
+      if (f.dSafeOnly && !(l.convertedDeposit > 0 && l.convertedDeposit <= 90000)) return false;
+      for (let i = 0; i < f.dAxes.length; i++) { if (!l.demand || !l.demand[f.dAxes[i]]) return false; }
+      if (f.dq) {
+        const dtokens = f.dq.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        for (let i = 0; i < dtokens.length; i++) { if (l.hay.indexOf(dtokens[i]) === -1) return false; }
+      }
+      return true;
     }
-    if (f.safeOnly && !(l.convertedDeposit > 0 && l.convertedDeposit <= 90000)) return false;
-    for (let i = 0; i < f.axes.length; i++) { if (l.tier !== 'deep' || !l.demand || !l.demand[f.axes[i]]) return false; }
+    if (f.tier && l.tier !== f.tier) return false;
+    if (f.totalSet.length && f.totalSet.indexOf(totalBucket(l)) === -1) return false;
     if (f.q) {
       const tokens = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
       for (let i = 0; i < tokens.length; i++) { if (l.hay.indexOf(tokens[i]) === -1) return false; }
@@ -1766,23 +1787,15 @@
     const posAsc = (x) => (x != null && x > 0 ? x : Infinity);
     const posDesc = (x) => (x != null && x > 0 ? x : -Infinity);
     const sem = (x, y) => (x < y ? -1 : (x > y ? 1 : 0));
-    const sort = S.lf.sort;
+    const sort = S.lt === 'detail' ? S.lf.dSort : S.lf.sort;
     if (sort === 'totalAsc') return posAsc(a.total) - posAsc(b.total) || a.id.localeCompare(b.id);
     if (sort === 'totalDesc') return posDesc(b.total) - posDesc(a.total) || a.id.localeCompare(b.id);
     if (sort === 'convAsc') return posAsc(a.convertedDeposit) - posAsc(b.convertedDeposit) || a.id.localeCompare(b.id);
     if (sort === 'premiumAsc') return posAsc(a.premium) - posAsc(b.premium) || a.id.localeCompare(b.id);
     if (sort === 'roomsDesc') return (b.rooms || 0) - (a.rooms || 0) || a.id.localeCompare(b.id);
     if (sort === 'areaDesc') return (b.areaM2 || 0) - (a.areaM2 || 0) || a.id.localeCompare(b.id);
-    if (sort === 'dateDesc') return sem(b.regDate || '', a.regDate || '') || b.id.localeCompare(a.id);
     if (sort === 'netDesc') return posDesc(b.conservativeNet) - posDesc(a.conservativeNet) || a.id.localeCompare(b.id);
-    // rank: 심층(TOP3 → 스코어) 먼저, 그 다음 목록 요약 최신 등록순
-    if (a.tier !== b.tier) return a.tier === 'deep' ? -1 : 1;
-    if (a.tier === 'deep') {
-      const pa = a.topRank || 999, pb = b.topRank || 999;
-      if (pa !== pb) return pa - pb;
-      if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
-      return a.id.localeCompare(b.id);
-    }
+    // dateDesc (기본): 최신 등록순
     return sem(b.regDate || '', a.regDate || '') || b.id.localeCompare(a.id);
   }
 
@@ -1794,11 +1807,10 @@
       return '<button type="button" class="chip sm' + (on ? ' active' : '') + '" data-ltotal="' + b.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + b.label + '<b>' + fmtInt(bucketCounts[b.key] || 0) + '</b></button>';
     };
     $('#lTotalChips').innerHTML =
-      '<span class="chip-label">투자금(총액) 구간</span>' +
-      '<span class="hint-badge">실전 주력: 5억 미만</span>' +
+      '<span class="chip-label">매물가총액 구간</span>' +
       '<button type="button" class="chip sm' + (!S.lf.totalSet.length ? ' active' : '') + '" data-ltotal="" aria-pressed="' + (!S.lf.totalSet.length ? 'true' : 'false') + '">전체<b>' + fmtInt(scopeItems.length) + '</b></button>' +
       TOTAL_BUCKETS.map(chip).join('') +
-      '<span class="tiny" style="margin:0">심층 = 보증금+권리금 · 목록 = 매물가총액(원문)</span>';
+      '<span class="tiny" style="margin:0">상세 = 보증금+권리금 · 목록 = 매물가총액(원문, 환산보증금 아님)</span>';
   }
 
   function renderListings() {
@@ -1826,56 +1838,74 @@
       return;
     }
 
-    const deepN = S.listings.deep.length, listN = S.listings.list.length;
-    statusEl.textContent = fmtInt(items.length) + '개 매물 · 심층 ' + fmtInt(deepN) + ' · 목록 ' + fmtInt(listN) + (meta.updatedAt ? ' · ' + meta.updatedAt : '');
+    const detailN = S.listings.deep.length, listN = S.listings.list.length;
+    statusEl.textContent = fmtInt(items.length) + '개 매물 · 상세 ' + fmtInt(detailN) + ' · 목록 ' + fmtInt(listN) + (meta.updatedAt ? ' · ' + meta.updatedAt : '');
     statusEl.classList.add('ready');
     pendingEl.hidden = true;
     controlsEl.hidden = false;
     legendEl.hidden = false;
 
-    // 데이터 구분(심층/목록) 칩
+    // 보기 탭: 전체 매물 목록 / 2.5~4.5억 상세
+    $$('#listingsControls .subtab').forEach((b) => {
+      const on = b.dataset.ltab === S.lt;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#controlsAll').hidden = S.lt !== 'all';
+    $('#controlsDetail').hidden = S.lt !== 'detail';
+    $('#ltabAllCount').textContent = fmtInt(items.length) + '건 · 전체 가격대';
+    $('#ltabDetailCount').textContent = '상세 조회 ' + fmtInt(detailN) + '건';
+    $('#detailNotice').textContent = (meta.detailNotice || '서울 25개구 2.5~4.5억 상세 데이터는 순차 업데이트 중') + ' · 현재 상세 조회 완료 ' + fmtInt(detailN) + '건';
+
+    // 데이터 구분 칩 (전체 매물 목록 탭)
     $('#lTierChips').innerHTML =
       '<span class="chip-label">데이터 구분</span>' +
       '<button type="button" class="chip' + (S.lf.tier === '' ? ' active' : '') + '" data-ltier="" aria-pressed="' + (S.lf.tier === '' ? 'true' : 'false') + '">전체<b>' + fmtInt(items.length) + '</b></button>' +
-      '<button type="button" class="chip focus' + (S.lf.tier === 'deep' ? ' active' : '') + '" data-ltier="deep" aria-pressed="' + (S.lf.tier === 'deep' ? 'true' : 'false') + '">💎 심층 분석 완료<b>' + fmtInt(deepN) + '</b></button>' +
+      '<button type="button" class="chip' + (S.lf.tier === 'deep' ? ' active' : '') + '" data-ltier="deep" aria-pressed="' + (S.lf.tier === 'deep' ? 'true' : 'false') + '">🔍 상세 정보 포함<b>' + fmtInt(detailN) + '</b></button>' +
       '<button type="button" class="chip' + (S.lf.tier === 'list' ? ' active' : '') + '" data-ltier="list" aria-pressed="' + (S.lf.tier === 'list' ? 'true' : 'false') + '">📋 목록 요약<b>' + fmtInt(listN) + '</b></button>';
 
-    // 자치구 멀티 선택 칩 (공공데이터 탭과 같은 선택 상태 S.filters.guSet 공유)
+    // 자치구 멀티 선택 칩 (공공데이터 탭과 같은 선택 상태 S.filters.guSet 공유 · 25개구 가나다순)
     const guCount = {};
     items.forEach((l) => { if (l.gu) guCount[l.gu] = (guCount[l.gu] || 0) + 1; });
-    const guKeys = Object.keys(guCount).sort((a, b) => guCount[b] - guCount[a] || a.localeCompare(b, 'ko'));
+    const guKeys = (Array.isArray(meta.districts) && meta.districts.length ? meta.districts.slice() : DISTRICTS25.slice()).sort((a, b) => a.localeCompare(b, 'ko'));
     $('#lGuChips').innerHTML = guKeys.map((g) => {
       const on = S.filters.guSet.indexOf(g) !== -1;
-      return '<button type="button" class="chip sm' + (on ? ' active' : '') + '" data-lgu="' + esc(g) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(g) + '<b>' + fmtInt(guCount[g]) + '</b></button>';
+      return '<button type="button" class="chip sm' + (on ? ' active' : '') + '" data-lgu="' + esc(g) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(g) + '<b>' + fmtInt(guCount[g] || 0) + '</b></button>';
     }).join('');
 
-    $$('#lDemand .toggle').forEach((b) => {
-      const on = S.lf.axes.indexOf(b.dataset.axis) !== -1;
+    $$('#ldDemand .toggle').forEach((b) => {
+      const on = S.lf.dAxes.indexOf(b.dataset.daxis) !== -1;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    // 투자금 구간 칩 — 선택 지역·데이터 구분 기준 건수 표시
+    // 매물가총액 구간 칩 — 선택 지역·데이터 구분 기준 건수 표시
     const scopeItems = items.filter((l) => (!S.lf.tier || l.tier === S.lf.tier) && (!S.filters.guSet.length || S.filters.guSet.indexOf(l.gu) !== -1));
     renderTotalChips(scopeItems);
 
     const list = items.filter(listingMatches).slice().sort(listingSorter);
     const total = list.length;
+    const pageKey = S.lt === 'detail' ? 'dPage' : 'page';
     const pages = Math.max(1, Math.ceil(total / S.lPageSize));
-    if (S.lf.page > pages) S.lf.page = pages;
-    if (S.lf.page < 1) S.lf.page = 1;
-    const start = (S.lf.page - 1) * S.lPageSize;
+    if (S.lf[pageKey] > pages) S.lf[pageKey] = pages;
+    if (S.lf[pageKey] < 1) S.lf[pageKey] = 1;
+    const cur = S.lf[pageKey];
+    const start = (cur - 1) * S.lPageSize;
     const pageItems = list.slice(start, start + S.lPageSize);
-    const dMatch = list.filter((l) => l.tier === 'deep').length, lMatch = total - dMatch;
-    $('#listingsCount').textContent = '조건에 맞는 매물 ' + fmtInt(total) + '곳 / 전체 ' + fmtInt(items.length) + '곳 (심층 ' + fmtInt(dMatch) + ' · 목록 ' + fmtInt(lMatch) + ') · ' + S.lf.page + ' / ' + fmtInt(pages) + ' 페이지';
+    if (S.lt === 'detail') {
+      $('#detailCount').textContent = '조건에 맞는 상세 매물 ' + fmtInt(total) + '건 / 전체 ' + fmtInt(detailN) + '건 · ' + cur + ' / ' + fmtInt(pages) + ' 페이지';
+    } else {
+      const dMatch = list.filter((l) => l.tier === 'deep').length, lMatch = total - dMatch;
+      $('#listingsCount').textContent = '조건에 맞는 매물 ' + fmtInt(total) + '곳 / 전체 ' + fmtInt(items.length) + '곳 (상세 ' + fmtInt(dMatch) + ' · 목록 ' + fmtInt(lMatch) + ') · ' + cur + ' / ' + fmtInt(pages) + ' 페이지';
+    }
     gridEl.innerHTML = pageItems.length ? pageItems.map(renderListingCard).join('') : '<div class="pending-box" style="grid-column:1/-1"><div class="pending-icon">🔎</div><h3>조건에 맞는 매물이 없습니다</h3><p>필터를 조금 넓혀 보세요.</p></div>';
-    renderListingPager(pages, total, start, pageItems.length);
+    renderListingPager(pages, total, start, pageItems.length, cur);
     renderListingSummary(items);
     renderAllListingsBar();
   }
 
-  function renderListingPager(pages, total, start, shown) {
-    const p = S.lf.page;
+  function renderListingPager(pages, total, start, shown, cur) {
+    const p = cur;
     if (!total) { $('#listingsPager').innerHTML = ''; return; }
     const parts = [];
     parts.push('<button type="button" data-page="1" ' + (p === 1 ? 'disabled' : '') + ' aria-label="첫 페이지">«</button>');
@@ -1897,11 +1927,13 @@
   function renderListingSummary(items) {
     const box = $('#listingSummary');
     const sel = S.filters.guSet;
-    const tsel = S.lf.totalSet;
-    if (!sel.length && !tsel.length && !S.lf.tier) { box.hidden = true; box.innerHTML = ''; return; }
+    const isDetailMode = S.lt === 'detail';
+    const tsel = isDetailMode ? [] : S.lf.totalSet;
+    if (!sel.length && !tsel.length && !(!isDetailMode && S.lf.tier)) { box.hidden = true; box.innerHTML = ''; return; }
     const rows = items.filter((l) =>
+      (isDetailMode ? l.tier === 'deep' : true) &&
       (!sel.length || sel.indexOf(l.gu) !== -1) &&
-      (!S.lf.tier || l.tier === S.lf.tier) &&
+      (isDetailMode || !S.lf.tier || l.tier === S.lf.tier) &&
       (!tsel.length || tsel.indexOf(totalBucket(l)) !== -1)
     );
     if (!rows.length) { box.hidden = true; box.innerHTML = ''; return; }
@@ -1917,11 +1949,11 @@
     const dOver = deepRows.filter((l) => l.convertedDeposit > 90000).length;
     const kpis = [
       ['조건에 맞는 매물', fmtInt(n) + '곳'],
-      ['💎 심층 / 📋 목록', fmtInt(deepRows.length) + ' / ' + fmtInt(listRows.length)],
+      ['🔍 상세 / 📋 목록', fmtInt(deepRows.length) + ' / ' + fmtInt(listRows.length)],
       ['평균 투자금(총액)', avgTotal ? fmtMan(Math.round(avgTotal)) + ' 원' : '—'],
       ['2억~4.2억 구간', fmtInt(budgetCnt) + '건 (' + Math.round(budgetCnt / n * 100) + '%)'],
       ['평균 방수', avgRooms ? fmtDec(avgRooms, 1) + '룸' : '—'],
-      ['심층 환산보증금 9억 이하', deepRows.length ? dSafe + '건 / ' + deepRows.length + '건' + (dOver ? ' (초과 ' + dOver + ')' : '') : '—']
+      ['상세 환산보증금 9억 이하', deepRows.length ? dSafe + '건 / ' + deepRows.length + '건' + (dOver ? ' (초과 ' + dOver + ')' : '') : '—']
     ];
     const guList = sel.length ? sel.filter((g) => rows.some((l) => l.gu === g)) : Array.from(new Set(rows.map((l) => l.gu).filter(Boolean)));
     const perGu = guList.map((gu) => {
@@ -1935,17 +1967,18 @@
 
     const subParts = [];
     if (sel.length) subParts.push('지역 ' + sel.length + '개구 · ' + (sel.length <= 4 ? sel.join(' · ') : sel.slice(0, 4).join(' · ') + ' 외 ' + (sel.length - 4) + '개구'));
-    if (S.lf.tier) subParts.push(S.lf.tier === 'deep' ? '💎 심층 분석 완료' : '📋 목록 요약');
+    if (isDetailMode) subParts.push('🔍 2.5~4.5억 상세');
+    else if (S.lf.tier) subParts.push(S.lf.tier === 'deep' ? '🔍 상세 정보 포함' : '📋 목록 요약');
     if (tsel.length) subParts.push('투자금 ' + tsel.map(bucketLabel).join(' · '));
     if (noneCnt) subParts.push('가격 미기재 ' + fmtInt(noneCnt) + '건');
 
     box.hidden = false;
     box.innerHTML =
       '<div class="card-head"><h2>📍 선택 조건 매물 요약 <span class="sub">' + esc(subParts.join(' | ')) + '</span></h2>' +
-        '<div class="sel-actions"><button type="button" class="btn small" data-lsumscroll="1">매물 목록 보기 ↓</button><button type="button" class="btn ghost small" data-lsumclear="1">조건 초기화</button></div></div>' +
+        '<div class="sel-actions"><button type="button" class="btn small" data-lsumscroll="1">매물 보기 ↓</button><button type="button" class="btn ghost small" data-lsumclear="1">조건 초기화</button></div></div>' +
       '<div class="sum-kpis">' + kpis.map((k) => '<div class="sum-kpi"><div class="l">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + '</div></div>').join('') + '</div>' +
-      '<div class="table-wrap"><table class="sum-table"><thead><tr><th>자치구</th><th class="num">매물</th><th class="num">심층</th><th class="num">목록</th><th class="num">평균 투자금</th><th class="num">2억~4.2억</th><th class="num">평균 방수</th></tr></thead><tbody>' + perGu + '</tbody></table></div>' +
-      '<p class="tiny" style="margin:8px 0 0">※ 목록 요약 매물의 투자금은 목록에 표시된 매물가총액(원문) 기준 · 환산보증금은 심층 매물만 조회됨</p>';
+      '<div class="table-wrap"><table class="sum-table"><thead><tr><th>자치구</th><th class="num">매물</th><th class="num">상세</th><th class="num">목록</th><th class="num">평균 매물가총액</th><th class="num">2억~4.2억</th><th class="num">평균 방수</th></tr></thead><tbody>' + perGu + '</tbody></table></div>' +
+      '<p class="tiny" style="margin:8px 0 0">※ 목록 요약 매물의 투자금은 목록에 표시된 매물가총액(원문) 기준 · 환산보증금은 상세 매물만 조회됨</p>';
   }
 
   function renderListingCard(l) {
@@ -1954,8 +1987,6 @@
   }
 
   function renderDeepCard(l) {
-    const groupLabel = l.group === 'B' ? '강남3구 비교' : (l.group === 'A' ? '4개구 주력' : '');
-    const groupCls = l.group === 'B' ? 'group-b' : 'group-a';
     const demandBadges = [
       l.demand.school ? '<span class="badge ok">🏫 학교</span>' : '',
       l.demand.hospital ? '<span class="badge ok">🏥 병원</span>' : '',
@@ -1966,7 +1997,8 @@
     money.push('<div><span>총액 (보증금+권리금)</span><b>' + fmtMan(l.total) + ' 원</b></div>');
     money.push('<div><span>보증금</span><b>' + (l.deposit != null ? fmtMan(l.deposit) : '미기재') + '</b></div>');
     money.push('<div><span>권리금</span><b>' + (l.premium != null ? fmtMan(l.premium) : '미기재') + '</b></div>');
-    money.push('<div><span>월세 / 관리비</span><b>' + (l.monthlyRent != null ? fmtMan(l.monthlyRent) : '미기재') + (l.vatSeparate ? ' <em style="font-style:normal;font-size:11px;color:var(--over)">+VAT</em>' : '') + '</b></div>');
+    money.push('<div><span>월세</span><b>' + (l.monthlyRent != null ? fmtMan(l.monthlyRent) : '미기재') + (l.vatSeparate ? ' <em style="font-style:normal;font-size:11px;color:var(--over)">+VAT</em>' : '') + '</b></div>');
+    money.push('<div><span>관리비</span><b>' + (l.managementFee != null ? fmtMan(l.managementFee) + ' 원' + (l.mgmtSeparate ? ' (별도)' : '') : '미기재') + '</b></div>');
 
     const profit = [];
     profit.push('<div><span>기재 순수익 (미검증)</span><b>' + (l.reportedNet != null ? fmtMan(l.reportedNet) : '미기재') + '</b></div>');
@@ -1987,11 +2019,11 @@
 
     return '<article class="listing-card deep-card" data-id="' + esc(l.id) + '">' +
       '<div class="lc-top">' +
-        '<div class="lc-rank">' + (l.topRank ? '🏆 TOP ' + l.topRank + ' · ' : '') + '매물 #' + esc(l.id) + (l.score != null ? ' · 스코어 ' + l.score + '점' : '') + '</div>' +
-        '<div class="lc-tags"><span class="badge deep">💎 심층 분석 완료</span>' + (l.topRank ? '<span class="badge top">TOP ' + l.topRank + '</span>' : '') + (groupLabel ? '<span class="badge ' + groupCls + '">' + groupLabel + '</span>' : '') + zoneBadge(l.stationZone) + (l.bath ? '<span class="badge">' + esc(l.bath) + '</span>' : '') + (l.rooms ? '<span class="badge">' + fmtInt(l.rooms) + '룸</span>' : '') + '</div>' +
+        '<div class="lc-rank">매물 #' + esc(l.id) + '</div>' +
+        '<div class="lc-tags"><span class="badge deep">🔍 상세 정보 포함</span>' + zoneBadge(l.stationZone) + (l.bath ? '<span class="badge">' + esc(l.bath) + '</span>' : '') + (l.rooms ? '<span class="badge">' + fmtInt(l.rooms) + '룸</span>' : '') + '</div>' +
       '</div>' +
       '<h3 class="lc-title">' + esc(l.name || ('매물 ' + l.id)) + '</h3>' +
-      (l.titleRaw ? '<p class="lc-rawtitle">고시원넷 원문 제목: ' + esc(l.titleRaw) + '</p>' : '') +
+      (l.titleRaw ? '<p class="lc-rawtitle"><b>상세 설명</b> · 고시원넷 원문 제목: ' + esc(l.titleRaw) + '</p>' : '') +
       '<p class="lc-loc">📍 ' + esc(loc) + '</p>' +
       (l.walkNote ? '<p class="lc-lines">' + esc(l.walkNote) + '</p>' : '') +
       '<div class="lc-demand">' + demandBadges + (l.demand.axes != null ? '<span class="badge">수요 ' + l.demand.axes + '축</span>' : '') + '</div>' +
@@ -2004,7 +2036,7 @@
       (l.mgmtNote ? '<p class="lc-lines">🧾 ' + esc(l.mgmtNote) + '</p>' : '') +
       (pc ? '<ul class="pros-cons">' + pc + '</ul>' : '') +
       (l.memo ? '<p class="lc-summary">📝 ' + esc(l.memo) + '</p>' : '') +
-      (l.summary ? '<p class="lc-summary">' + esc(l.summary) + '</p>' : '') +
+      (l.summary ? '<p class="lc-summary"><b>상세 설명</b> · ' + esc(l.summary) + '</p>' : '') +
       '<div class="lc-actions">' +
         '<button type="button" class="btn" data-calc="' + esc(l.id) + '">🧮 계산기로 불러오기</button>' +
         (l.url ? '<a class="btn ghost link" href="' + esc(l.url) + '" target="_blank" rel="noopener">원문 보기 ↗</a>' : '') +
@@ -2044,7 +2076,15 @@
     '</article>';
   }
 
+  function setListingsTab(mode) {
+    S.lt = mode === 'detail' ? 'detail' : 'all';
+    S.lf.page = 1;
+    S.lf.dPage = 1;
+    renderListings();
+  }
+
   function initListingsTab() {
+    $$('#listingsControls .subtab').forEach((b) => b.addEventListener('click', () => setListingsTab(b.dataset.ltab)));
     $('#lTierChips').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-ltier]');
       if (!btn) return;
@@ -2076,38 +2116,61 @@
       lqTimer = setTimeout(() => { S.lf.q = v; S.lf.page = 1; renderListings(); }, 140);
     });
     $('#lResetBtn').addEventListener('click', () => {
-      S.lf = { tier: '', totalSet: [], station: '', safeOnly: false, axes: [], sort: 'rank', q: '', page: 1 };
+      S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.sort = 'dateDesc'; S.lf.page = 1;
       $('#lq').value = '';
-      $('#lStation').value = '';
-      $('#lSort').value = 'rank';
-      $('#lSafeOnly').checked = false;
+      $('#lSort').value = 'dateDesc';
       renderListings();
     });
+    $('#lSort').addEventListener('change', (e) => { S.lf.sort = e.target.value; S.lf.page = 1; renderListings(); });
+
+    // 2.5~4.5억 상세 탭
+    let ldqTimer = null;
+    $('#ldq').addEventListener('input', (e) => {
+      clearTimeout(ldqTimer);
+      const v = e.target.value;
+      ldqTimer = setTimeout(() => { S.lf.dq = v; S.lf.dPage = 1; renderListings(); }, 140);
+    });
+    $('#ldResetBtn').addEventListener('click', () => {
+      S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dSort = 'totalAsc'; S.lf.dPage = 1;
+      $('#ldq').value = '';
+      $('#ldStation').value = '';
+      $('#ldSort').value = 'totalAsc';
+      $('#ldSafeOnly').checked = false;
+      renderListings();
+    });
+    $('#ldStation').addEventListener('change', (e) => { S.lf.dStation = e.target.value; S.lf.dPage = 1; renderListings(); });
+    $('#ldSort').addEventListener('change', (e) => { S.lf.dSort = e.target.value; S.lf.dPage = 1; renderListings(); });
+    $('#ldSafeOnly').addEventListener('change', (e) => { S.lf.dSafeOnly = e.target.checked; S.lf.dPage = 1; renderListings(); });
+    $('#ldDemand').addEventListener('click', (e) => {
+      const btn = e.target.closest('.toggle');
+      if (!btn) return;
+      const ax = btn.dataset.daxis;
+      const i = S.lf.dAxes.indexOf(ax);
+      if (i === -1) S.lf.dAxes.push(ax); else S.lf.dAxes.splice(i, 1);
+      S.lf.dPage = 1;
+      renderListings();
+    });
+
     $('#listingSummary').addEventListener('click', (e) => {
       if (e.target.closest('[data-lsumscroll]')) $('#listingsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
       else if (e.target.closest('[data-lsumclear]')) {
-        S.lf.tier = ''; S.lf.totalSet = []; S.lf.page = 1;
+        if (S.lt === 'detail') {
+          S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dPage = 1;
+          $('#ldq').value = ''; $('#ldStation').value = ''; $('#ldSafeOnly').checked = false;
+        } else {
+          S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.page = 1;
+          $('#lq').value = '';
+        }
         setGuSet([]);
       }
-    });
-    $('#lStation').addEventListener('change', (e) => { S.lf.station = e.target.value; S.lf.page = 1; renderListings(); });
-    $('#lSort').addEventListener('change', (e) => { S.lf.sort = e.target.value; S.lf.page = 1; renderListings(); });
-    $('#lSafeOnly').addEventListener('change', (e) => { S.lf.safeOnly = e.target.checked; S.lf.page = 1; renderListings(); });
-    $('#lDemand').addEventListener('click', (e) => {
-      const btn = e.target.closest('.toggle');
-      if (!btn) return;
-      const ax = btn.dataset.axis;
-      const i = S.lf.axes.indexOf(ax);
-      if (i === -1) S.lf.axes.push(ax); else S.lf.axes.splice(i, 1);
-      S.lf.page = 1;
-      renderListings();
     });
     $('#listingsPager').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-page]');
       if (!btn || btn.disabled) return;
       const p = Number(btn.dataset.page);
-      if (!p || p === S.lf.page) return;
-      S.lf.page = p;
+      if (!p) return;
+      if (S.lt === 'detail') { if (p === S.lf.dPage) return; S.lf.dPage = p; }
+      else { if (p === S.lf.page) return; S.lf.page = p; }
       renderListings();
       $('#listingsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -2285,8 +2348,8 @@
 
     bodyEl.innerHTML =
       '<div class="agency-cols">' +
-        '<div class="card"><div class="card-head"><h2>📦 물량 TOP</h2><span class="sub">수집 매물 건수</span></div>' + byVolume.map((a, i) => card(a, i + 1, 'volume')).join('') + '</div>' +
-        '<div class="card"><div class="card-head"><h2>🔍 설명 자세함 TOP</h2><span class="sub">핵심 정보 기재율</span></div>' + byDetail.map((a, i) => card(a, i + 1, 'detail')).join('') + '</div>' +
+        '<div class="card"><div class="card-head"><h2>📦 물량 많은 부동산</h2><span class="sub">수집 매물 건수</span></div>' + byVolume.map((a, i) => card(a, i + 1, 'volume')).join('') + '</div>' +
+        '<div class="card"><div class="card-head"><h2>🔍 설명 자세한 부동산</h2><span class="sub">핵심 정보 기재율</span></div>' + byDetail.map((a, i) => card(a, i + 1, 'detail')).join('') + '</div>' +
       '</div>' +
       ((meta.cautions && meta.cautions.length) ? '<div class="card"><div class="card-head"><h2>⚠️ 주의할 패턴</h2><span class="sub">특정 업체 비방 없이 객관적 기재 여부만</span></div><div class="caution-box"><ul>' + meta.cautions.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul></div></div>' : '');
   }
@@ -2355,7 +2418,7 @@
 
   function fillForm(rec) {
     $('#recName').value = rec.name || '';
-    $('#recDate').value = rec.date || '2026-12-31';
+    $('#recDate').value = rec.date || fmtDateISO(new Date());
     $('#recStation').value = rec.station || '';
     $('#recWalk').value = (rec.walkMin == null ? '' : rec.walkMin);
     $('#recStatus').value = rec.status || '후보';
@@ -2421,6 +2484,7 @@
 
   function initNotes() {
     const form = $('#noteForm');
+    if ($('#recDate') && !$('#recDate').value) $('#recDate').value = fmtDateISO(new Date());
     form.addEventListener('input', scheduleDraft);
     form.addEventListener('change', scheduleDraft);
     form.addEventListener('reset', () => {
