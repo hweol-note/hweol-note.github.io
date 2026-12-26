@@ -4,7 +4,8 @@
 
 - 제작자 표기: **덜빨간사춘기 🍑** (실명·개인정보 없음)
 - 배포 주소: https://hweol-note.github.io/gosiwon-hub/
-- 공개 저장소: `hweol-note/gosiwon-hub` (public, GitHub Pages `main` 루트)
+- 배포 위치: `hweol-note/hweol-note.github.io` 저장소의 `gosiwon-hub/` 폴더 (public, GitHub Pages `main` 루트)
+  - ※ `hweol-note/gosiwon-hub` 별도 저장소 생성은 연결 토큰에 `createRepository` 권한이 없어 불가 → 기존 Pages 저장소(`hweol-note.github.io`)의 하위 폴더 배포(기존 미니앱 `for-parkseonghye` 등과 같은 방식)로 같은 URL을 제공합니다.
 
 ---
 
@@ -165,7 +166,8 @@
 
 ## 7. 배포
 
-- 저장소: `https://github.com/hweol-note/gosiwon-hub` (public)
+- 저장소: `https://github.com/hweol-note/hweol-note.github.io` 안의 `gosiwon-hub/` 폴더 (public)
 - GitHub Pages: `main` 브랜치 루트 → `https://hweol-note.github.io/gosiwon-hub/`
-- 배포 산출물: `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `.nojekyll`, `data/listings.json`, `data/seoul_gosiwons.json`, `data/seoul_stats.json`, `data/agencies.json`, `data/checklist.json`, `README.md` (`data/raw/`·`scripts/`·`screenshots/`·`verify_*.png`는 저장소에 포함하지 않음)
+- 배포 산출물: `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `data/listings.json`, `data/seoul_gosiwons.json`, `data/seoul_stats.json`, `data/agencies.json`, `data/checklist.json`, `README.md` (`data/raw/`·`scripts/`·`screenshots/`·`verify_*.png`는 저장소에 포함하지 않음)
+- 배포 확인(2026-12-27): `index.html`·`sw.js`·`manifest.json`·아이콘·`data/*.json` 전부 HTTP 200, 헤드리스 Chromium으로 `https://hweol-note.github.io/gosiwon-hub/` 접속해 6,114건 로딩·`#634805` 카드·심층/목록 필터·`미기재` 필터 확인(콘솔 에러 0)
 - 캐시 갱신: `sw.js`의 `CACHE_NAME`을 `gosiwon-hub-v2`로 올림 (네트워크 우선이라 보통 자동 반영)
