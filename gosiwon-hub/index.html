@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서울 고시원 올인원 허브</title>
-<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,352건(전체 매물 목록 + 2.5~4.5억 상세 407) 분석·보수적 순수익 계산기 · 추천 부동산 · 현장 임장 기록장">
+<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,351건(전체 매물 목록 + 2.5~4.5억 상세 609) 분석·보수적 순수익 계산기 · 추천 부동산 · 현장 임장 기록장">
 <meta name="theme-color" content="#F6A98E">
-<meta name="app-version" content="2026-12-27-v2">
+<meta name="app-version" content="2026-12-27-v3">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -680,14 +680,14 @@
         <div>
           <p class="eyebrow">서울 고시원 올인원 허브</p>
           <h1>서울 고시원, 한 곳에서</h1>
-          <p class="hero-sub">공공데이터 5,180곳 검색 · 고시원넷 매물 9,352건 분석 · 추천 부동산 · 현장 임장 기록장</p>
+          <p class="hero-sub">공공데이터 5,180곳 검색 · 고시원넷 매물 9,351건 분석 · 추천 부동산 · 현장 임장 기록장</p>
         </div>
       </div>
       <button id="installBtn" class="install-btn" type="button" hidden>📲 앱으로 설치</button>
     </div>
     <div class="hero-chips">
       <span class="hero-chip">🏠 서울 25개구 5,180곳</span>
-      <span class="hero-chip">🏷️ 고시원넷 매물 9,352건 · 상세 407</span>
+      <span class="hero-chip">🏷️ 고시원넷 매물 9,351건 · 상세 609</span>
       <span class="hero-chip">📅 공공데이터 기준일 2025-12-31</span>
       <span class="hero-chip">🧮 보수적 순수익 계산기</span>
       <span class="hero-chip">📴 오프라인 PWA</span>
@@ -877,6 +877,7 @@
               <button class="chip toggle" type="button" data-daxis="hospital" aria-pressed="false">🏥 병원</button>
               <button class="chip toggle" type="button" data-daxis="work" aria-pressed="false">🏢 직장</button>
             </div>
+            <div class="chip-row" id="ldDateChips" style="margin-top:10px"></div>
             <p class="detail-notice" id="detailNotice"></p>
             <p class="result-count" id="detailCount" style="margin:10px 0 0"></p>
           </div>
@@ -1098,7 +1099,7 @@
     filters: { q: '', guSet: [], state: '', floor: '', year: '', sort: 'no', page: 1 },
     pageSize: 30,
     lt: 'all',
-    lf: { tier: '', totalSet: [], sort: 'dateDesc', q: '', page: 1, dSort: 'totalAsc', dStation: '', dSafeOnly: false, dAxes: [], dq: '', dPage: 1 },
+    lf: { tier: '', totalSet: [], sort: 'dateDesc', q: '', page: 1, dSort: 'totalAsc', dStation: '', dSafeOnly: false, dAxes: [], dq: '', dPage: 1, dDate: '' },
     lPageSize: 24,
     editingId: null,
     draftTimer: null
@@ -1755,6 +1756,32 @@
     return b ? b.label : key;
   }
 
+  // 등록일 필터 기준일 (listings.json meta.updatedAt, 없으면 2026-12-27) · 최근 1개월/3개월 = 기준일에서 1·3개월 전 날짜 이상
+  function detailDateBase() {
+    const m = (S.listings && S.listings.meta) ? S.listings.meta.updatedAt : '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(m || '') ? m : '2026-12-27';
+  }
+  function detailDateShift(months) {
+    const p = detailDateBase().split('-').map(Number);
+    const d = new Date(Date.UTC(p[0], (p[1] - 1) + months, p[2] || 1));
+    return d.toISOString().slice(0, 10);
+  }
+  function detailDateCutoff(key) {
+    if (key === '1m') return detailDateShift(-1);
+    if (key === '3m') return detailDateShift(-3);
+    return '';
+  }
+  function detailElapsedText(regDate) {
+    if (!regDate) return '';
+    const t = Date.parse(regDate + 'T00:00:00+09:00');
+    const b = Date.parse(detailDateBase() + 'T00:00:00+09:00');
+    if (isNaN(t) || isNaN(b)) return '';
+    const days = Math.round((b - t) / 86400000);
+    if (days < 0) return '';
+    if (days === 0) return '오늘 등록 (D+0)';
+    return days + '일 전 (D+' + days + ')';
+  }
+
   function listingMatches(l) {
     const f = S.lf;
     if (S.filters.guSet.length && S.filters.guSet.indexOf(l.gu) === -1) return false;
@@ -1767,6 +1794,7 @@
         if (f.dStation === 'non' && l.stationZone !== '비역세권') return false;
       }
       if (f.dSafeOnly && !(l.convertedDeposit > 0 && l.convertedDeposit <= 90000)) return false;
+      if (f.dDate) { const dcut = detailDateCutoff(f.dDate); if (dcut && (!l.regDate || l.regDate < dcut)) return false; }
       for (let i = 0; i < f.dAxes.length; i++) { if (!l.demand || !l.demand[f.dAxes[i]]) return false; }
       if (f.dq) {
         const dtokens = f.dq.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -1878,6 +1906,23 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+
+    // 등록일 필터 칩 (2.5~4.5억 상세 탭) — 선택 구 기준 건수 · 등록일 미기재는 '전체'에만 포함
+    const dScoped = items.filter((l) => l.tier === 'deep' && (!S.filters.guSet.length || S.filters.guSet.indexOf(l.gu) !== -1));
+    const dCut1 = detailDateCutoff('1m'), dCut3 = detailDateCutoff('3m');
+    const dCnt1 = dScoped.filter((l) => l.regDate && l.regDate >= dCut1).length;
+    const dCnt3 = dScoped.filter((l) => l.regDate && l.regDate >= dCut3).length;
+    const dCntNull = dScoped.filter((l) => !l.regDate).length;
+    const dDateChip = (key, label, cnt) => {
+      const on = (S.lf.dDate || '') === key;
+      return '<button type="button" class="chip sm' + (on ? ' active' : '') + '" data-ddate="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '<b>' + fmtInt(cnt) + '</b></button>';
+    };
+    $('#ldDateChips').innerHTML =
+      '<span class="chip-label">등록일</span>' +
+      dDateChip('', '전체', dScoped.length) +
+      dDateChip('1m', '최근 1개월', dCnt1) +
+      dDateChip('3m', '최근 3개월', dCnt3) +
+      '<span class="tiny" style="margin:0">기준일 ' + esc(detailDateBase()) + ' · 최근 1개월 ≥ ' + dCut1 + ' · 최근 3개월 ≥ ' + dCut3 + ' · 등록일 미기재 ' + fmtInt(dCntNull) + '건은 최근 기간에서 제외</span>';
 
     // 매물가총액 구간 칩 — 선택 지역·데이터 구분 기준 건수 표시
     const scopeItems = items.filter((l) => (!S.lf.tier || l.tier === S.lf.tier) && (!S.filters.guSet.length || S.filters.guSet.indexOf(l.gu) !== -1));
@@ -2025,6 +2070,7 @@
       '<h3 class="lc-title">' + esc(l.name || ('매물 ' + l.id)) + '</h3>' +
       (l.titleRaw ? '<p class="lc-rawtitle"><b>상세 설명</b> · 고시원넷 원문 제목: ' + esc(l.titleRaw) + '</p>' : '') +
       '<p class="lc-loc">📍 ' + esc(loc) + '</p>' +
+      (l.regDate ? '<p class="lc-lines">📅 등록 ' + esc(l.regDate) + (detailElapsedText(l.regDate) ? ' · ' + esc(detailElapsedText(l.regDate)) : '') + '</p>' : '<p class="lc-lines">📅 등록일 미기재</p>') +
       (l.walkNote ? '<p class="lc-lines">' + esc(l.walkNote) + '</p>' : '') +
       '<div class="lc-demand">' + demandBadges + (l.demand.axes != null ? '<span class="badge">수요 ' + l.demand.axes + '축</span>' : '') + '</div>' +
       '<div class="lc-money">' + money.join('') + '</div>' +
@@ -2131,7 +2177,7 @@
       ldqTimer = setTimeout(() => { S.lf.dq = v; S.lf.dPage = 1; renderListings(); }, 140);
     });
     $('#ldResetBtn').addEventListener('click', () => {
-      S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dSort = 'totalAsc'; S.lf.dPage = 1;
+      S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dSort = 'totalAsc'; S.lf.dPage = 1; S.lf.dDate = '';
       $('#ldq').value = '';
       $('#ldStation').value = '';
       $('#ldSort').value = 'totalAsc';
@@ -2141,6 +2187,13 @@
     $('#ldStation').addEventListener('change', (e) => { S.lf.dStation = e.target.value; S.lf.dPage = 1; renderListings(); });
     $('#ldSort').addEventListener('change', (e) => { S.lf.dSort = e.target.value; S.lf.dPage = 1; renderListings(); });
     $('#ldSafeOnly').addEventListener('change', (e) => { S.lf.dSafeOnly = e.target.checked; S.lf.dPage = 1; renderListings(); });
+    $('#ldDateChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ddate]');
+      if (!btn) return;
+      S.lf.dDate = btn.dataset.ddate || '';
+      S.lf.dPage = 1;
+      renderListings();
+    });
     $('#ldDemand').addEventListener('click', (e) => {
       const btn = e.target.closest('.toggle');
       if (!btn) return;
@@ -2155,7 +2208,7 @@
       if (e.target.closest('[data-lsumscroll]')) $('#listingsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
       else if (e.target.closest('[data-lsumclear]')) {
         if (S.lt === 'detail') {
-          S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dPage = 1;
+          S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dPage = 1; S.lf.dDate = '';
           $('#ldq').value = ''; $('#ldStation').value = ''; $('#ldSafeOnly').checked = false;
         } else {
           S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.page = 1;
