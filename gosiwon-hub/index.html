@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서울 고시원 올인원 허브</title>
-<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,351건(전체 매물 목록 + 2.5~4.5억 상세 609) 분석·보수적 순수익 계산기 · 추천 부동산 · 현장 임장 기록장">
+<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,351건(전체 매물 목록 + 2.5~4.5억 상세 776) 분석·보수적 순수익 계산기 · 추천 부동산 · 현장 임장 기록장">
 <meta name="theme-color" content="#F6A98E">
 <meta name="app-version" content="2026-12-27-v3">
 <link rel="manifest" href="manifest.json">
@@ -687,7 +687,7 @@
     </div>
     <div class="hero-chips">
       <span class="hero-chip">🏠 서울 25개구 5,180곳</span>
-      <span class="hero-chip">🏷️ 고시원넷 매물 9,351건 · 상세 609</span>
+      <span class="hero-chip">🏷️ 고시원넷 매물 9,351건 · 상세 776</span>
       <span class="hero-chip">📅 공공데이터 기준일 2025-12-31</span>
       <span class="hero-chip">🧮 보수적 순수익 계산기</span>
       <span class="hero-chip">📴 오프라인 PWA</span>
@@ -2430,14 +2430,14 @@
       return;
     }
     if (totalItems === 0) {
-      statusEl.textContent = '교재 반영 대기 중';
+      statusEl.textContent = '체크 항목 업데이트 예정';
       statusEl.classList.remove('ready');
       $('#checklistPanel').innerHTML =
-        '<p style="margin:0;font-size:13.5px;color:var(--muted)">교재 사진에서 분야별 항목을 정리해 <b>data/checklist.json</b>에 넣으면 여기와 아래 기록 폼에 체크박스로 자동 표시됩니다.</p>' +
+        '<p style="margin:0;font-size:13.5px;color:var(--muted)">분야별 상세 체크 항목은 추후 업데이트 예정입니다. 항목이 추가되면 여기와 아래 기록 폼에 체크박스로 자동 표시됩니다.</p>' +
         '<div class="cat-chips">' + cats.map((c) => '<span class="cat-chip">' + esc(c.icon || '') + ' ' + esc(c.title) + '</span>').join('') + '</div>' +
         (meta.note ? '<p class="tiny">' + esc(meta.note) + '</p>' : '');
       $('#checkFields').innerHTML = '<div class="cat-chips" style="margin-top:2px">' + cats.map((c) => '<span class="cat-chip">' + esc(c.icon || '') + ' ' + esc(c.title) + '</span>').join('') + '</div>' +
-        '<p class="tiny">☝️ 분야 틀은 준비되어 있어요. 교재 항목이 채워지면 이 자리에 체크박스가 생깁니다.</p>';
+        '<p class="tiny">☝️ 분야 틀은 준비되어 있어요. 상세 체크 항목이 추가되면 이 자리에 체크박스가 생깁니다.</p>';
       return;
     }
     statusEl.textContent = cats.length + '개 분야 · ' + totalItems + '개 항목';
@@ -2450,7 +2450,7 @@
         '</div></div>';
     }).join('');
     $('#checklistPanel').innerHTML = catHtml;
-    $('#checkFields').innerHTML = '<div class="room-head">✅ 입실자 모드 체크리스트 (교재 기준)</div>' + catHtml;
+    $('#checkFields').innerHTML = '<div class="room-head">✅ 입실자 모드 체크리스트</div>' + catHtml;
   }
 
   function collectForm() {
