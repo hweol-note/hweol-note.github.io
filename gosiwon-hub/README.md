@@ -173,3 +173,4 @@
 - GitHub Pages: `main` 브랜치 루트 → `https://hweol-note.github.io/gosiwon-hub/`
 - 배포 산출물: `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `data/listings.json`, `data/seoul_gosiwons.json`, `data/seoul_stats.json`, `data/agencies.json`, `data/checklist.json`, `README.md` (`data/raw/`·`scripts/`·`screenshots/`·`verify_*.png`는 저장소에 포함하지 않음)
 - 캐시 갱신: `sw.js`의 `CACHE_NAME`을 `gosiwon-hub-v2.1`로 올림 (네트워크 우선이라 보통 자동 반영)
+- 배포 확인(2026-12-27): `https://hweol-note.github.io/gosiwon-hub/` HTTP 200 — `index.html` 144,414 B(9,357건 표시)·`manifest.json` version 2.1·`sw.js` 캐시명 `gosiwon-hub-v2.1`·`data/listings.json` 1,220,806 B. 헤드리스 Chromium으로 라이브 접속해 전체 매물 9,357건·상세 탭 38건·안내 문구 확인(콘솔 에러 0) — 스크린샷 `verify_12_live_deployed.png`. 커밋 `a30db3e`.
