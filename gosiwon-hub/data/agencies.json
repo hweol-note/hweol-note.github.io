@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "status": "pending",
+    "title": "추천 부동산 — 물량 TOP · 설명 자세함 TOP",
+    "source": "고시원넷(gosi1.net) 실조회 매물의 중개사 정보 집계",
+    "collectedAt": null,
+    "updatedAt": null,
+    "pendingMessage": "매물 분석과 함께 중개사 정보를 집계하면 물량 TOP·설명 자세함 TOP이 이 탭에 자동으로 나타납니다.",
+    "schema": {
+      "name": "부동산명",
+      "phone": "연락처(원문 그대로)",
+      "count": "수집 매물 건수",
+      "regions": ["주력 지역"],
+      "mainAreas": "주력 지역 설명",
+      "sampleListings": ["대표 매물번호"],
+      "detailRate": "핵심 항목 기재율(0~100, 설명 자세함 점수)",
+      "detailScore": "설명 자세함 점수(숫자, 선택)",
+      "detailBasis": "어떤 항목을 투명하게 공개했는지 근거"
+    },
+    "cautions": []
+  },
+  "agencies": []
+}

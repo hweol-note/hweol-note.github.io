@@ -1,0 +1,28 @@
+{
+  "name": "서울 고시원 올인원 허브",
+  "short_name": "고시원허브",
+  "description": "서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 6,114건(심층 분석 38 + 목록 요약 6,076) 분석·보수적 순수익 계산기 · 추천 부동산 · 12/31 입실자 모드 임장 기록장",
+  "version": "2.0",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8F3",
+  "theme_color": "#F6A98E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

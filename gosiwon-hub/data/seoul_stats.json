@@ -1,0 +1,944 @@
+{
+ "generatedAt": "2026-12-26",
+ "source": {
+  "name": "서울특별시 고시원 정보",
+  "file": "2026년도 고시원 현황.xlsx",
+  "baseDate": "2025-12-31",
+  "portals": [
+   {
+    "name": "공공데이터포털",
+    "url": "https://www.data.go.kr/data/15030030/fileData.do"
+   },
+   {
+    "name": "서울 열린데이터광장 OA-22217",
+    "url": "https://data.seoul.go.kr/dataList/OA-22217/S/1/detail.do"
+   }
+  ],
+  "crossCheck": "서울특별시 고시원 정보_20251231.csv 와 연번·상태·상호·면적·설치신고일 전 행 일치",
+  "crossCheckMismatches": 0
+ },
+ "total": 5180,
+ "normal": 5158,
+ "closed": 22,
+ "normalRate": 99.6,
+ "area": {
+  "avg": 394.43,
+  "median": 348.36,
+  "min": 29.24,
+  "max": 3085.18,
+  "avgPyeong": 119.3,
+  "medianPyeong": 105.4,
+  "buckets": [
+   {
+    "label": "100㎡ 미만",
+    "count": 88
+   },
+   {
+    "label": "100~200㎡",
+    "count": 651
+   },
+   {
+    "label": "200~300㎡",
+    "count": 1198
+   },
+   {
+    "label": "300~500㎡",
+    "count": 2179
+   },
+   {
+    "label": "500~1,000㎡",
+    "count": 1017
+   },
+   {
+    "label": "1,000㎡ 이상",
+    "count": 47
+   }
+  ]
+ },
+ "grossArea": {
+  "count": 5173,
+  "avg": 1052.61,
+  "median": 806.0
+ },
+ "floors": {
+  "landOnly": 4436,
+  "mixed": 702,
+  "basementOnly": 26,
+  "unknown": 16,
+  "landOnlyRatio": 85.6,
+  "basementAny": 728,
+  "basementAnyRatio": 14.1
+ },
+ "established": {
+  "oldest": 1992,
+  "newest": 2025,
+  "avgAgeYears": 13.3,
+  "byYear": [
+   {
+    "year": 1992,
+    "count": 1
+   },
+   {
+    "year": 1993,
+    "count": 2
+   },
+   {
+    "year": 1994,
+    "count": 1
+   },
+   {
+    "year": 1995,
+    "count": 2
+   },
+   {
+    "year": 1999,
+    "count": 2
+   },
+   {
+    "year": 2000,
+    "count": 1
+   },
+   {
+    "year": 2001,
+    "count": 8
+   },
+   {
+    "year": 2002,
+    "count": 9
+   },
+   {
+    "year": 2003,
+    "count": 9
+   },
+   {
+    "year": 2004,
+    "count": 50
+   },
+   {
+    "year": 2005,
+    "count": 30
+   },
+   {
+    "year": 2006,
+    "count": 78
+   },
+   {
+    "year": 2007,
+    "count": 414
+   },
+   {
+    "year": 2008,
+    "count": 163
+   },
+   {
+    "year": 2009,
+    "count": 167
+   },
+   {
+    "year": 2010,
+    "count": 877
+   },
+   {
+    "year": 2011,
+    "count": 937
+   },
+   {
+    "year": 2012,
+    "count": 533
+   },
+   {
+    "year": 2013,
+    "count": 255
+   },
+   {
+    "year": 2014,
+    "count": 183
+   },
+   {
+    "year": 2015,
+    "count": 175
+   },
+   {
+    "year": 2016,
+    "count": 166
+   },
+   {
+    "year": 2017,
+    "count": 142
+   },
+   {
+    "year": 2018,
+    "count": 120
+   },
+   {
+    "year": 2019,
+    "count": 257
+   },
+   {
+    "year": 2020,
+    "count": 182
+   },
+   {
+    "year": 2021,
+    "count": 61
+   },
+   {
+    "year": 2022,
+    "count": 69
+   },
+   {
+    "year": 2023,
+    "count": 79
+   },
+   {
+    "year": 2024,
+    "count": 125
+   },
+   {
+    "year": 2025,
+    "count": 82
+   }
+  ],
+  "byBucket": [
+   {
+    "label": "2004년 이전",
+    "count": 85
+   },
+   {
+    "label": "2005~2009",
+    "count": 852
+   },
+   {
+    "label": "2010~2014",
+    "count": 2785
+   },
+   {
+    "label": "2015~2019",
+    "count": 860
+   },
+   {
+    "label": "2020~2024",
+    "count": 516
+   },
+   {
+    "label": "2025년",
+    "count": 82
+   }
+  ]
+ },
+ "byGu": [
+  {
+   "gu": "관악구",
+   "total": 800,
+   "normal": 800,
+   "closed": 0,
+   "avgArea": 451.9,
+   "avgPyeong": 136.7,
+   "landOnly": 489,
+   "mixed": 309,
+   "basementOnly": 2,
+   "unknown": 0,
+   "basementAny": 311,
+   "basementRatio": 38.9,
+   "landRatio": 61.1
+  },
+  {
+   "gu": "동작구",
+   "total": 416,
+   "normal": 415,
+   "closed": 1,
+   "avgArea": 432.0,
+   "avgPyeong": 130.7,
+   "landOnly": 305,
+   "mixed": 109,
+   "basementOnly": 2,
+   "unknown": 0,
+   "basementAny": 111,
+   "basementRatio": 26.7,
+   "landRatio": 73.3
+  },
+  {
+   "gu": "강남구",
+   "total": 323,
+   "normal": 323,
+   "closed": 0,
+   "avgArea": 335.3,
+   "avgPyeong": 101.4,
+   "landOnly": 300,
+   "mixed": 14,
+   "basementOnly": 3,
+   "unknown": 6,
+   "basementAny": 17,
+   "basementRatio": 5.3,
+   "landRatio": 92.9
+  },
+  {
+   "gu": "동대문구",
+   "total": 302,
+   "normal": 302,
+   "closed": 0,
+   "avgArea": 371.7,
+   "avgPyeong": 112.4,
+   "landOnly": 251,
+   "mixed": 50,
+   "basementOnly": 1,
+   "unknown": 0,
+   "basementAny": 51,
+   "basementRatio": 16.9,
+   "landRatio": 83.1
+  },
+  {
+   "gu": "성북구",
+   "total": 295,
+   "normal": 291,
+   "closed": 4,
+   "avgArea": 376.1,
+   "avgPyeong": 113.8,
+   "landOnly": 233,
+   "mixed": 62,
+   "basementOnly": 0,
+   "unknown": 0,
+   "basementAny": 62,
+   "basementRatio": 21.0,
+   "landRatio": 79.0
+  },
+  {
+   "gu": "영등포구",
+   "total": 288,
+   "normal": 288,
+   "closed": 0,
+   "avgArea": 463.2,
+   "avgPyeong": 140.1,
+   "landOnly": 264,
+   "mixed": 21,
+   "basementOnly": 2,
+   "unknown": 1,
+   "basementAny": 23,
+   "basementRatio": 8.0,
+   "landRatio": 91.7
+  },
+  {
+   "gu": "송파구",
+   "total": 247,
+   "normal": 247,
+   "closed": 0,
+   "avgArea": 334.7,
+   "avgPyeong": 101.2,
+   "landOnly": 242,
+   "mixed": 3,
+   "basementOnly": 0,
+   "unknown": 2,
+   "basementAny": 3,
+   "basementRatio": 1.2,
+   "landRatio": 98.0
+  },
+  {
+   "gu": "서대문구",
+   "total": 197,
+   "normal": 197,
+   "closed": 0,
+   "avgArea": 357.6,
+   "avgPyeong": 108.2,
+   "landOnly": 184,
+   "mixed": 11,
+   "basementOnly": 2,
+   "unknown": 0,
+   "basementAny": 13,
+   "basementRatio": 6.6,
+   "landRatio": 93.4
+  },
+  {
+   "gu": "광진구",
+   "total": 186,
+   "normal": 186,
+   "closed": 0,
+   "avgArea": 345.1,
+   "avgPyeong": 104.4,
+   "landOnly": 172,
+   "mixed": 12,
+   "basementOnly": 2,
+   "unknown": 0,
+   "basementAny": 14,
+   "basementRatio": 7.5,
+   "landRatio": 92.5
+  },
+  {
+   "gu": "서초구",
+   "total": 178,
+   "normal": 178,
+   "closed": 0,
+   "avgArea": 326.9,
+   "avgPyeong": 98.9,
+   "landOnly": 172,
+   "mixed": 2,
+   "basementOnly": 4,
+   "unknown": 0,
+   "basementAny": 6,
+   "basementRatio": 3.4,
+   "landRatio": 96.6
+  },
+  {
+   "gu": "강서구",
+   "total": 172,
+   "normal": 172,
+   "closed": 0,
+   "avgArea": 444.6,
+   "avgPyeong": 134.5,
+   "landOnly": 166,
+   "mixed": 5,
+   "basementOnly": 0,
+   "unknown": 1,
+   "basementAny": 5,
+   "basementRatio": 2.9,
+   "landRatio": 96.5
+  },
+  {
+   "gu": "종로구",
+   "total": 172,
+   "normal": 167,
+   "closed": 5,
+   "avgArea": 340.8,
+   "avgPyeong": 103.1,
+   "landOnly": 161,
+   "mixed": 10,
+   "basementOnly": 1,
+   "unknown": 0,
+   "basementAny": 11,
+   "basementRatio": 6.4,
+   "landRatio": 93.6
+  },
+  {
+   "gu": "강동구",
+   "total": 167,
+   "normal": 167,
+   "closed": 0,
+   "avgArea": 338.6,
+   "avgPyeong": 102.4,
+   "landOnly": 163,
+   "mixed": 3,
+   "basementOnly": 0,
+   "unknown": 1,
+   "basementAny": 3,
+   "basementRatio": 1.8,
+   "landRatio": 97.6
+  },
+  {
+   "gu": "금천구",
+   "total": 166,
+   "normal": 163,
+   "closed": 3,
+   "avgArea": 588.8,
+   "avgPyeong": 178.1,
+   "landOnly": 164,
+   "mixed": 2,
+   "basementOnly": 0,
+   "unknown": 0,
+   "basementAny": 2,
+   "basementRatio": 1.2,
+   "landRatio": 98.8
+  },
+  {
+   "gu": "구로구",
+   "total": 155,
+   "normal": 150,
+   "closed": 5,
+   "avgArea": 475.6,
+   "avgPyeong": 143.9,
+   "landOnly": 149,
+   "mixed": 5,
+   "basementOnly": 1,
+   "unknown": 0,
+   "basementAny": 6,
+   "basementRatio": 3.9,
+   "landRatio": 96.1
+  },
+  {
+   "gu": "마포구",
+   "total": 144,
+   "normal": 143,
+   "closed": 1,
+   "avgArea": 387.8,
+   "avgPyeong": 117.3,
+   "landOnly": 131,
+   "mixed": 12,
+   "basementOnly": 1,
+   "unknown": 0,
+   "basementAny": 13,
+   "basementRatio": 9.0,
+   "landRatio": 91.0
+  },
+  {
+   "gu": "중구",
+   "total": 144,
+   "normal": 141,
+   "closed": 3,
+   "avgArea": 335.9,
+   "avgPyeong": 101.6,
+   "landOnly": 137,
+   "mixed": 3,
+   "basementOnly": 4,
+   "unknown": 0,
+   "basementAny": 7,
+   "basementRatio": 4.9,
+   "landRatio": 95.1
+  },
+  {
+   "gu": "중랑구",
+   "total": 136,
+   "normal": 136,
+   "closed": 0,
+   "avgArea": 331.2,
+   "avgPyeong": 100.2,
+   "landOnly": 123,
+   "mixed": 13,
+   "basementOnly": 0,
+   "unknown": 0,
+   "basementAny": 13,
+   "basementRatio": 9.6,
+   "landRatio": 90.4
+  },
+  {
+   "gu": "강북구",
+   "total": 131,
+   "normal": 131,
+   "closed": 0,
+   "avgArea": 383.3,
+   "avgPyeong": 115.9,
+   "landOnly": 107,
+   "mixed": 24,
+   "basementOnly": 0,
+   "unknown": 0,
+   "basementAny": 24,
+   "basementRatio": 18.3,
+   "landRatio": 81.7
+  },
+  {
+   "gu": "은평구",
+   "total": 130,
+   "normal": 130,
+   "closed": 0,
+   "avgArea": 354.1,
+   "avgPyeong": 107.1,
+   "landOnly": 123,
+   "mixed": 3,
+   "basementOnly": 0,
+   "unknown": 4,
+   "basementAny": 3,
+   "basementRatio": 2.3,
+   "landRatio": 94.6
+  },
+  {
+   "gu": "성동구",
+   "total": 119,
+   "normal": 119,
+   "closed": 0,
+   "avgArea": 376.9,
+   "avgPyeong": 114.0,
+   "landOnly": 113,
+   "mixed": 5,
+   "basementOnly": 1,
+   "unknown": 0,
+   "basementAny": 6,
+   "basementRatio": 5.0,
+   "landRatio": 95.0
+  },
+  {
+   "gu": "노원구",
+   "total": 108,
+   "normal": 108,
+   "closed": 0,
+   "avgArea": 337.4,
+   "avgPyeong": 102.1,
+   "landOnly": 97,
+   "mixed": 11,
+   "basementOnly": 0,
+   "unknown": 0,
+   "basementAny": 11,
+   "basementRatio": 10.2,
+   "landRatio": 89.8
+  },
+  {
+   "gu": "양천구",
+   "total": 102,
+   "normal": 102,
+   "closed": 0,
+   "avgArea": 342.9,
+   "avgPyeong": 103.7,
+   "landOnly": 101,
+   "mixed": 1,
+   "basementOnly": 0,
+   "unknown": 0,
+   "basementAny": 1,
+   "basementRatio": 1.0,
+   "landRatio": 99.0
+  },
+  {
+   "gu": "도봉구",
+   "total": 66,
+   "normal": 66,
+   "closed": 0,
+   "avgArea": 377.8,
+   "avgPyeong": 114.3,
+   "landOnly": 54,
+   "mixed": 12,
+   "basementOnly": 0,
+   "unknown": 0,
+   "basementAny": 12,
+   "basementRatio": 18.2,
+   "landRatio": 81.8
+  },
+  {
+   "gu": "용산구",
+   "total": 36,
+   "normal": 36,
+   "closed": 0,
+   "avgArea": 325.4,
+   "avgPyeong": 98.4,
+   "landOnly": 35,
+   "mixed": 0,
+   "basementOnly": 0,
+   "unknown": 1,
+   "basementAny": 0,
+   "basementRatio": 0.0,
+   "landRatio": 97.2
+  }
+ ],
+ "topDongs": [
+  {
+   "gu": "관악구",
+   "dong": "신림동",
+   "count": 597
+  },
+  {
+   "gu": "동작구",
+   "dong": "노량진동",
+   "count": 194
+  },
+  {
+   "gu": "관악구",
+   "dong": "봉천동",
+   "count": 188
+  },
+  {
+   "gu": "강남구",
+   "dong": "역삼동",
+   "count": 127
+  },
+  {
+   "gu": "구로구",
+   "dong": "구로동",
+   "count": 105
+  },
+  {
+   "gu": "금천구",
+   "dong": "독산동",
+   "count": 85
+  },
+  {
+   "gu": "강서구",
+   "dong": "화곡동",
+   "count": 78
+  },
+  {
+   "gu": "동작구",
+   "dong": "상도동",
+   "count": 78
+  },
+  {
+   "gu": "서대문구",
+   "dong": "창천동",
+   "count": 76
+  },
+  {
+   "gu": "서초구",
+   "dong": "서초동",
+   "count": 70
+  },
+  {
+   "gu": "금천구",
+   "dong": "가산동",
+   "count": 68
+  },
+  {
+   "gu": "동대문구",
+   "dong": "휘경동",
+   "count": 67
+  },
+  {
+   "gu": "강남구",
+   "dong": "대치동",
+   "count": 58
+  },
+  {
+   "gu": "영등포구",
+   "dong": "신길동",
+   "count": 57
+  },
+  {
+   "gu": "강북구",
+   "dong": "수유동",
+   "count": 57
+  },
+  {
+   "gu": "동대문구",
+   "dong": "이문동",
+   "count": 56
+  },
+  {
+   "gu": "중랑구",
+   "dong": "면목동",
+   "count": 56
+  },
+  {
+   "gu": "양천구",
+   "dong": "신정동",
+   "count": 53
+  },
+  {
+   "gu": "동작구",
+   "dong": "사당동",
+   "count": 49
+  },
+  {
+   "gu": "송파구",
+   "dong": "가락동",
+   "count": 48
+  }
+ ],
+ "fireStations": [
+  {
+   "name": "관악소방서",
+   "count": 800
+  },
+  {
+   "name": "동작소방서",
+   "count": 416
+  },
+  {
+   "name": "강남소방서",
+   "count": 323
+  },
+  {
+   "name": "동대문소방서",
+   "count": 302
+  },
+  {
+   "name": "성북소방서",
+   "count": 295
+  },
+  {
+   "name": "영등포소방서",
+   "count": 288
+  },
+  {
+   "name": "송파소방서",
+   "count": 247
+  },
+  {
+   "name": "서대문소방서",
+   "count": 197
+  },
+  {
+   "name": "광진소방서",
+   "count": 186
+  },
+  {
+   "name": "서초소방서",
+   "count": 178
+  },
+  {
+   "name": "종로소방서",
+   "count": 172
+  },
+  {
+   "name": "강서소방서",
+   "count": 172
+  },
+  {
+   "name": "강동소방서",
+   "count": 167
+  },
+  {
+   "name": "금천소방서",
+   "count": 166
+  },
+  {
+   "name": "구로소방서",
+   "count": 155
+  },
+  {
+   "name": "중부소방서",
+   "count": 144
+  },
+  {
+   "name": "마포소방서",
+   "count": 144
+  },
+  {
+   "name": "중랑소방서",
+   "count": 136
+  },
+  {
+   "name": "은평소방서",
+   "count": 130
+  },
+  {
+   "name": "강북소방서",
+   "count": 130
+  },
+  {
+   "name": "성동소방서",
+   "count": 119
+  },
+  {
+   "name": "노원소방서",
+   "count": 108
+  },
+  {
+   "name": "양천소방서",
+   "count": 102
+  },
+  {
+   "name": "도봉소방서",
+   "count": 67
+  },
+  {
+   "name": "용산소방서",
+   "count": 36
+  }
+ ],
+ "highlights": {
+  "gangnam3": {
+   "districts": [
+    "강남구",
+    "서초구",
+    "송파구"
+   ],
+   "total": 748,
+   "normal": 748,
+   "closed": 0,
+   "share": 14.4
+  },
+  "focus4": {
+   "districts": [
+    "성북구",
+    "동대문구",
+    "노원구",
+    "성동구"
+   ],
+   "total": 824,
+   "normal": 820,
+   "closed": 4,
+   "share": 15.9
+  },
+  "focus4Detail": {
+   "성북구": {
+    "gu": "성북구",
+    "total": 295,
+    "normal": 291,
+    "closed": 4,
+    "avgArea": 376.1,
+    "avgPyeong": 113.8,
+    "landOnly": 233,
+    "mixed": 62,
+    "basementOnly": 0,
+    "unknown": 0,
+    "basementAny": 62,
+    "basementRatio": 21.0,
+    "landRatio": 79.0
+   },
+   "동대문구": {
+    "gu": "동대문구",
+    "total": 302,
+    "normal": 302,
+    "closed": 0,
+    "avgArea": 371.7,
+    "avgPyeong": 112.4,
+    "landOnly": 251,
+    "mixed": 50,
+    "basementOnly": 1,
+    "unknown": 0,
+    "basementAny": 51,
+    "basementRatio": 16.9,
+    "landRatio": 83.1
+   },
+   "노원구": {
+    "gu": "노원구",
+    "total": 108,
+    "normal": 108,
+    "closed": 0,
+    "avgArea": 337.4,
+    "avgPyeong": 102.1,
+    "landOnly": 97,
+    "mixed": 11,
+    "basementOnly": 0,
+    "unknown": 0,
+    "basementAny": 11,
+    "basementRatio": 10.2,
+    "landRatio": 89.8
+   },
+   "성동구": {
+    "gu": "성동구",
+    "total": 119,
+    "normal": 119,
+    "closed": 0,
+    "avgArea": 376.9,
+    "avgPyeong": 114.0,
+    "landOnly": 113,
+    "mixed": 5,
+    "basementOnly": 1,
+    "unknown": 0,
+    "basementAny": 6,
+    "basementRatio": 5.0,
+    "landRatio": 95.0
+   }
+  },
+  "gangnam3Detail": {
+   "강남구": {
+    "gu": "강남구",
+    "total": 323,
+    "normal": 323,
+    "closed": 0,
+    "avgArea": 335.3,
+    "avgPyeong": 101.4,
+    "landOnly": 300,
+    "mixed": 14,
+    "basementOnly": 3,
+    "unknown": 6,
+    "basementAny": 17,
+    "basementRatio": 5.3,
+    "landRatio": 92.9
+   },
+   "서초구": {
+    "gu": "서초구",
+    "total": 178,
+    "normal": 178,
+    "closed": 0,
+    "avgArea": 326.9,
+    "avgPyeong": 98.9,
+    "landOnly": 172,
+    "mixed": 2,
+    "basementOnly": 4,
+    "unknown": 0,
+    "basementAny": 6,
+    "basementRatio": 3.4,
+    "landRatio": 96.6
+   },
+   "송파구": {
+    "gu": "송파구",
+    "total": 247,
+    "normal": 247,
+    "closed": 0,
+    "avgArea": 334.7,
+    "avgPyeong": 101.2,
+    "landOnly": 242,
+    "mixed": 3,
+    "basementOnly": 0,
+    "unknown": 2,
+    "basementAny": 3,
+    "basementRatio": 1.2,
+    "landRatio": 98.0
+   }
+  }
+ }
+}

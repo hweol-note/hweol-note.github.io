@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "status": "pending",
+    "title": "12/31 입실자 모드 임장 체크리스트",
+    "note": "교재 사진을 받아 categories[].items에 {\"id\":\"...\",\"text\":\"...\"} 항목을 채워 넣으면 임장 기록장에 분야별 체크리스트로 자동 표시됩니다.",
+    "updatedAt": null
+  },
+  "categories": [
+    { "id": "acoustic", "icon": "🔇", "title": "방음·단열", "items": [] },
+    { "id": "smell", "icon": "👃", "title": "냄새·환기", "items": [] },
+    { "id": "water", "icon": "🚿", "title": "수압·온수", "items": [] },
+    { "id": "clean", "icon": "🧼", "title": "공용 주방·세탁", "items": [] },
+    { "id": "wifi", "icon": "📶", "title": "와이파이", "items": [] },
+    { "id": "safe", "icon": "🔒", "title": "보안·CCTV", "items": [] },
+    { "id": "vacancy", "icon": "🚪", "title": "빈방 비율", "items": [] },
+    { "id": "interview", "icon": "💬", "title": "입실자 인터뷰", "items": [] }
+  ]
+}
