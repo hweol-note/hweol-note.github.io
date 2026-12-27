@@ -7,18 +7,25 @@
   "updatedAt": "2026-12-27",
   "totalListings": 2705,
   "aggregatedListings": 2705,
-  "agencyCount": 47,
-  "withPhoneAgencies": 47,
+  "agencyCount": 38,
+  "agencyCountBeforeMerge": 47,
+  "mergedGroupCount": 5,
+  "mergedVariantAgencies": 9,
+  "withPhoneAgencies": 38,
   "guCount": 25,
   "minCountTransparency": 3,
   "smallSampleAgencies": 9,
   "invalidNameExcluded": 0,
   "invalidPhoneListings": 46,
-  "updatedNote": "서울 25개구 2.5~4.5억 상세 매물 2,705건의 공개 중개사 정보를 집계했습니다.",
+  "mergedAt": "2026-12-27",
+  "version": "3.1",
+  "updatedNote": "서울 25개구 2.5~4.5억 상세 매물 2,705건의 공개 중개사 정보를 집계했습니다. 비슷한 상호 표기는 전화번호·등록번호·주소를 대조해 통합했습니다(47곳 → 38곳).",
   "method": [
    "고시원넷 2.5~4.5억 상세 매물 2,705건에 공개된 중개사 상호·대표 전화번호를 기준으로 집계했습니다.",
    "상호는 공백·기호·법인 표기((주)·주식회사·㈜)·부가 태그를 정리했고, 정규화한 전화번호가 같으면 같은 중개사로 묶었습니다.",
    "이름이 비슷해도 정규화 상호와 전화번호가 모두 다르면 별도로 셉니다(과도한 병합 방지).",
+   "v3.1 이름 통합: 전화번호를 대조해 같은 사무소로 확인된 이름 변형만 합쳤습니다 — 우먼파워공인중개사사무소(4→1) · 경진컨설팅부동산중개(4→1) · 다함께 공인중개사사무소(2→1) · 파트너공인중개사사무소(2→1) · 케이렉스 공인중개사무소(2→1) (통합 전 47곳 → 통합 후 38곳). 합친 뒤 건수·투명도·자치구 분포는 2,705건 원문에서 다시 계산했습니다.",
+   "대표·등록번호·전화번호가 서로 달라 동일 사무소로 확인되지 않은 동명 업체(스마트공인중개사사무소 2곳)와 별도 법인(뉴다원에셋부동산중개)은 합치지 않았습니다.",
    "전화번호가 '하단기재'·미기재인 매물은 상호 기준으로만 집계하고 대표 번호에서 제외했습니다.",
    "투명도 점수 = 관리비·보증금·월세·순수익·욕실 5항목의 기재율 평균(0~100)입니다. 환산보증금·룸 수 기재율은 따로 표시합니다.",
    "투명성 순위는 매물 3건 이상인 중개사를 대상으로 하며, 1~2건짜리 중개사는 표본 부족 표시와 함께 뒤에 둡니다.",
@@ -28,7 +35,7 @@
    "기재율은 매물 원문에 해당 항목이 적혀 있었는지(미기재=null)만 본 것이며, 내용이 사실인지 검증한 것은 아닙니다.",
    "물량은 이 앱이 수집한 서울 25개구 2.5~4.5억 상세 매물 2,705건 기준이며, 중개사 전체 보유 매물 수가 아닙니다.",
    "전화번호는 매물에 공개된 사무소 대표번호 1개만 표시했습니다(매물마다 다른 번호를 쓴 경우 대표 1개).",
-   "중개사 상호가 비슷해도 법인명·전화번호가 다르면 별도로 집계했습니다.",
+   "중개사 상호가 비슷해도 법인명·전화번호가 다르면 별도로 집계했습니다. 이름이 다른 표기로 나뉜 곳은 전화번호·등록번호·주소를 대조해 확인된 것만 통합했습니다.",
    "계산불가·미기재 항목은 0으로 채우지 않고 미기재로 두었습니다.",
    "추천 목록은 특정 중개사를 보증하거나 광고하는 것이 아니며, 계약 전 전화·현장·장부로 직접 재확인이 필요합니다."
   ],
@@ -55,13 +62,286 @@
    "convertedDepositRate": "환산보증금 확인율(%)",
    "roomsRate": "룸 수 확인율(%)",
    "avgTotal": "평균 총액(보증금+권리금, 만원)",
-   "aliases": "같은 중개사로 묶인 다른 상호 표기",
+   "aliases": "같은 중개사로 묶인 다른 상호 표기(통합 변형 포함)",
+   "mergedVariants": "v3.1에서 통합한 다른 상호 표기",
+   "mergeEvidence": "v3.1 통합 검증 근거",
    "rawNameVariants": "원문 상호 표기 전부",
    "smallSample": "매물 3건 미만(참고용)"
   },
   "pendingMessage": null
  },
  "agencies": [
+  {
+   "name": "경진컨설팅부동산중개",
+   "phone": "02-758-9014",
+   "phoneDigits": "027589014",
+   "phoneCount": 11,
+   "phones": [
+    {
+     "phone": "02-758-9014",
+     "count": 145
+    },
+    {
+     "phone": "02-6226-9038",
+     "count": 120
+    },
+    {
+     "phone": "02-758-9011",
+     "count": 68
+    },
+    {
+     "phone": "02-6226-9052",
+     "count": 31
+    },
+    {
+     "phone": "02-758-9018",
+     "count": 27
+    },
+    {
+     "phone": "02-758-9022",
+     "count": 27
+    },
+    {
+     "phone": "02-758-9015",
+     "count": 25
+    },
+    {
+     "phone": "02-6226-9044",
+     "count": 18
+    },
+    {
+     "phone": "010-8011-0659",
+     "count": 15
+    },
+    {
+     "phone": "02-6226-9007",
+     "count": 13
+    },
+    {
+     "phone": "02-758-9016",
+     "count": 10
+    }
+   ],
+   "count": 499,
+   "guCount": 24,
+   "regions": [
+    "강남구",
+    "관악구",
+    "영등포구",
+    "종로구",
+    "서초구",
+    "동대문구",
+    "서대문구",
+    "강서구",
+    "금천구",
+    "강동구",
+    "동작구",
+    "중랑구",
+    "구로구",
+    "성동구",
+    "광진구",
+    "성북구",
+    "송파구",
+    "마포구",
+    "중구",
+    "은평구",
+    "노원구",
+    "양천구",
+    "용산구",
+    "강북구"
+   ],
+   "regionCounts": {
+    "강남구": 58,
+    "관악구": 48,
+    "영등포구": 37,
+    "종로구": 37,
+    "서초구": 32,
+    "동대문구": 30,
+    "서대문구": 29,
+    "강서구": 28,
+    "금천구": 26,
+    "강동구": 22,
+    "동작구": 20,
+    "중랑구": 20,
+    "구로구": 19,
+    "성동구": 17,
+    "광진구": 16,
+    "성북구": 14,
+    "송파구": 11,
+    "마포구": 10,
+    "중구": 9,
+    "은평구": 8,
+    "노원구": 3,
+    "양천구": 2,
+    "용산구": 2,
+    "강북구": 1
+   },
+   "mainAreas": "강남구 58건 · 관악구 48건 · 영등포구 37건",
+   "sampleListings": [
+    "646347",
+    "646346",
+    "646345",
+    "646201",
+    "646165"
+   ],
+   "latestRegDate": "2026-12-26",
+   "transparencyScore": 80.0,
+   "detailRate": 80.0,
+   "detailScore": 80.0,
+   "detailBasis": "관리비 32% · 보증금 99% · 월세 100% · 순수익 77% · 욕실 91% → 평균 80%",
+   "mgmtRate": 32.5,
+   "depositRate": 99.4,
+   "rentRate": 100.0,
+   "reportedNetRate": 76.8,
+   "bathRate": 91.2,
+   "convertedDepositRate": 99.4,
+   "roomsRate": 99.8,
+   "avgTotal": 35410,
+   "aliases": [
+    "경진컨설팅부동산",
+    "명동 경진부동산 컨설팅",
+    "중개법인경진부동산중개컨설팅"
+   ],
+   "mergedVariants": [
+    "경진컨설팅부동산",
+    "명동 경진부동산 컨설팅",
+    "중개법인경진부동산중개컨설팅"
+   ],
+   "merged": true,
+   "mergeEvidence": "같은 \"경진부동산\" 상호 · 02-758-90xx 국번을 세 표기가 나눠 사용(9011 명동 경진부동산 컨설팅 · 9014·9016·9018·9022 경진컨설팅부동산중개 · 9015 경진컨설팅부동산) · 02-6226-90xx 국번도 두 표기가 나눠 사용(9038 경진컨설팅부동산 · 9007·9044·9052 중개법인경진부동산중개컨설팅) · 매물 문구에 \"경진부동산\"·\"==상담 답사 환영==\"를 공통 사용",
+   "rawNameVariants": [
+    "(주) 경진 컨설팅 부동산 중개",
+    "(주) 경진컨설팅부동산중개",
+    "(주) 명동 경진부동산 컨설팅",
+    "경진컨설팅부동산(주)",
+    "경진컨설팅부동산중개",
+    "주식회사 경진컨설팅부동산중개",
+    "주식회사경진컨설팅부동산중개",
+    "중개법인경진부동산중개컨설팅",
+    "중개법인경진부동산중개컨설팅 (주)",
+    "중개법인경진부동산중개컨설팅(주)"
+   ],
+   "smallSample": false
+  },
+  {
+   "name": "우먼파워공인중개사사무소",
+   "phone": "02-3487-1479",
+   "phoneDigits": "0234871479",
+   "phoneCount": 4,
+   "phones": [
+    {
+     "phone": "02-3487-1479",
+     "count": 149
+    },
+    {
+     "phone": "02-3487-1483",
+     "count": 121
+    },
+    {
+     "phone": "02-3487-1480",
+     "count": 19
+    },
+    {
+     "phone": "02-3487-1481",
+     "count": 19
+    }
+   ],
+   "count": 308,
+   "guCount": 23,
+   "regions": [
+    "관악구",
+    "은평구",
+    "구로구",
+    "강남구",
+    "노원구",
+    "양천구",
+    "강서구",
+    "마포구",
+    "서대문구",
+    "서초구",
+    "강동구",
+    "영등포구",
+    "광진구",
+    "강북구",
+    "송파구",
+    "동작구",
+    "용산구",
+    "동대문구",
+    "도봉구",
+    "종로구",
+    "중랑구",
+    "금천구",
+    "중구"
+   ],
+   "regionCounts": {
+    "관악구": 31,
+    "은평구": 31,
+    "구로구": 29,
+    "강남구": 28,
+    "노원구": 27,
+    "양천구": 25,
+    "강서구": 17,
+    "마포구": 16,
+    "서대문구": 13,
+    "서초구": 12,
+    "강동구": 10,
+    "영등포구": 10,
+    "광진구": 9,
+    "강북구": 8,
+    "송파구": 8,
+    "동작구": 6,
+    "용산구": 6,
+    "동대문구": 5,
+    "도봉구": 4,
+    "종로구": 4,
+    "중랑구": 4,
+    "금천구": 3,
+    "중구": 2
+   },
+   "mainAreas": "관악구 31건 · 은평구 31건 · 구로구 29건",
+   "sampleListings": [
+    "646390",
+    "646389",
+    "646387",
+    "646380",
+    "646182"
+   ],
+   "latestRegDate": "2026-12-26",
+   "transparencyScore": 62.2,
+   "detailRate": 62.2,
+   "detailScore": 62.2,
+   "detailBasis": "관리비 1% · 보증금 100% · 월세 100% · 순수익 34% · 욕실 76% → 평균 62%",
+   "mgmtRate": 1.0,
+   "depositRate": 100.0,
+   "rentRate": 100.0,
+   "reportedNetRate": 33.8,
+   "bathRate": 76.3,
+   "convertedDepositRate": 100.0,
+   "roomsRate": 99.0,
+   "avgTotal": 36312,
+   "aliases": [
+    "우먼파워공인중개사사무소1",
+    "우먼파워공인중개사사무소2",
+    "우먼파워공인중개사사무소3",
+    "우먼파워공인중개사사무소4"
+   ],
+   "mergedVariants": [
+    "우먼파워공인중개사사무소1",
+    "우먼파워공인중개사사무소2",
+    "우먼파워공인중개사사무소3",
+    "우먼파워공인중개사사무소4"
+   ],
+   "merged": true,
+   "mergeEvidence": "같은 상호 \"우먼파워공인중개사사무소\" + 연속 대표번호 02-3487-1479·1480·1481·1483 · 1479·1483은 같은 광고 문구에 두 번호 병기(1479=직통연결, 1483=우먼파워부동산 대표번호) · 1480·1481은 등록번호 11650-2015-00306·주소(서울시 관악구 관악로 140-7, 1층) 동일",
+   "rawNameVariants": [
+    "우먼파워공인중개사사무소",
+    "우먼파워공인중개사사무소1",
+    "우먼파워공인중개사사무소2",
+    "우먼파워공인중개사사무소3",
+    "우먼파워공인중개사사무소4"
+   ],
+   "smallSample": false
+  },
   {
    "name": "다원에셋부동산중개",
    "phone": "02-2187-3233",
@@ -145,121 +425,12 @@
    "roomsRate": 97.4,
    "avgTotal": 37691,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "(주)다원에셋부동산중개",
     "다원에셋부동산중개(주)"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "경진컨설팅부동산중개",
-   "phone": "02-758-9014",
-   "phoneDigits": "027589014",
-   "phoneCount": 5,
-   "phones": [
-    {
-     "phone": "02-758-9014",
-     "count": 145
-    },
-    {
-     "phone": "02-758-9018",
-     "count": 27
-    },
-    {
-     "phone": "02-758-9022",
-     "count": 27
-    },
-    {
-     "phone": "010-8011-0659",
-     "count": 15
-    },
-    {
-     "phone": "02-758-9016",
-     "count": 10
-    }
-   ],
-   "count": 224,
-   "guCount": 24,
-   "regions": [
-    "관악구",
-    "동대문구",
-    "서대문구",
-    "강남구",
-    "서초구",
-    "종로구",
-    "성북구",
-    "구로구",
-    "성동구",
-    "영등포구",
-    "동작구",
-    "중구",
-    "광진구",
-    "강서구",
-    "강동구",
-    "송파구",
-    "금천구",
-    "노원구",
-    "은평구",
-    "마포구",
-    "용산구",
-    "강북구",
-    "양천구",
-    "중랑구"
-   ],
-   "regionCounts": {
-    "관악구": 27,
-    "동대문구": 26,
-    "서대문구": 23,
-    "강남구": 20,
-    "서초구": 15,
-    "종로구": 15,
-    "성북구": 13,
-    "구로구": 11,
-    "성동구": 9,
-    "영등포구": 9,
-    "동작구": 8,
-    "중구": 8,
-    "광진구": 7,
-    "강서구": 6,
-    "강동구": 5,
-    "송파구": 5,
-    "금천구": 4,
-    "노원구": 3,
-    "은평구": 3,
-    "마포구": 2,
-    "용산구": 2,
-    "강북구": 1,
-    "양천구": 1,
-    "중랑구": 1
-   },
-   "mainAreas": "관악구 27건 · 동대문구 26건 · 서대문구 23건",
-   "sampleListings": [
-    "646121",
-    "646116",
-    "646105",
-    "645958",
-    "645957"
-   ],
-   "latestRegDate": "2026-12-24",
-   "transparencyScore": 72.6,
-   "detailRate": 72.6,
-   "detailScore": 72.6,
-   "detailBasis": "관리비 6% · 보증금 100% · 월세 100% · 순수익 70% · 욕실 88% → 평균 73%",
-   "mgmtRate": 5.8,
-   "depositRate": 99.6,
-   "rentRate": 100.0,
-   "reportedNetRate": 69.6,
-   "bathRate": 87.9,
-   "convertedDepositRate": 99.6,
-   "roomsRate": 100.0,
-   "avgTotal": 35350,
-   "aliases": [],
-   "rawNameVariants": [
-    "(주) 경진 컨설팅 부동산 중개",
-    "(주) 경진컨설팅부동산중개",
-    "경진컨설팅부동산중개",
-    "주식회사 경진컨설팅부동산중개",
-    "주식회사경진컨설팅부동산중개"
    ],
    "smallSample": false
   },
@@ -334,6 +505,9 @@
    "roomsRate": 96.0,
    "avgTotal": 33287,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "미르 공인중개사 사무소",
     "미르공인중개사사무소"
@@ -451,6 +625,9 @@
    "aliases": [
     "골드윙"
    ],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "골드윙",
     "골드윙부동산중개법인"
@@ -458,173 +635,116 @@
    "smallSample": false
   },
   {
-   "name": "우먼파워공인중개사사무소1",
-   "phone": "02-3487-1479",
-   "phoneDigits": "0234871479",
-   "phoneCount": 1,
+   "name": "다함께 공인중개사사무소",
+   "phone": "02-6956-7131",
+   "phoneDigits": "0269567131",
+   "phoneCount": 5,
    "phones": [
     {
-     "phone": "02-3487-1479",
-     "count": 149
+     "phone": "02-6956-7131",
+     "count": 50
+    },
+    {
+     "phone": "02-6956-7136",
+     "count": 49
+    },
+    {
+     "phone": "02-6956-7135",
+     "count": 33
+    },
+    {
+     "phone": "070-8693-0093",
+     "count": 19
+    },
+    {
+     "phone": "02-732-7585",
+     "count": 13
     }
    ],
-   "count": 149,
-   "guCount": 21,
+   "count": 164,
+   "guCount": 20,
    "regions": [
-    "은평구",
+    "관악구",
+    "송파구",
     "구로구",
     "노원구",
-    "양천구",
-    "강서구",
-    "관악구",
-    "강남구",
-    "서대문구",
     "강동구",
+    "광진구",
+    "서초구",
+    "동작구",
+    "영등포구",
+    "강남구",
     "강북구",
     "동대문구",
     "마포구",
-    "광진구",
-    "도봉구",
-    "동작구",
-    "서초구",
-    "용산구",
-    "중랑구",
     "금천구",
-    "송파구",
-    "영등포구"
+    "도봉구",
+    "중구",
+    "강서구",
+    "성동구",
+    "종로구",
+    "서대문구"
    ],
    "regionCounts": {
-    "은평구": 21,
-    "구로구": 16,
-    "노원구": 16,
-    "양천구": 14,
-    "강서구": 11,
-    "관악구": 11,
-    "강남구": 10,
-    "서대문구": 8,
-    "강동구": 5,
-    "강북구": 5,
-    "동대문구": 4,
-    "마포구": 4,
-    "광진구": 3,
-    "도봉구": 3,
-    "동작구": 3,
-    "서초구": 3,
-    "용산구": 3,
-    "중랑구": 3,
-    "금천구": 2,
-    "송파구": 2,
-    "영등포구": 2
+    "관악구": 24,
+    "송파구": 17,
+    "구로구": 15,
+    "노원구": 13,
+    "강동구": 10,
+    "광진구": 9,
+    "서초구": 9,
+    "동작구": 8,
+    "영등포구": 8,
+    "강남구": 7,
+    "강북구": 7,
+    "동대문구": 6,
+    "마포구": 6,
+    "금천구": 5,
+    "도봉구": 5,
+    "중구": 5,
+    "강서구": 4,
+    "성동구": 3,
+    "종로구": 2,
+    "서대문구": 1
    },
-   "mainAreas": "은평구 21건 · 구로구 16건 · 노원구 16건",
+   "mainAreas": "관악구 24건 · 송파구 17건 · 구로구 15건",
    "sampleListings": [
-    "646390",
-    "646389",
-    "646075",
-    "646073",
-    "645751"
+    "646048",
+    "645970",
+    "645812",
+    "645810",
+    "645813"
    ],
-   "latestRegDate": "2026-12-26",
-   "transparencyScore": 61.3,
-   "detailRate": 61.3,
-   "detailScore": 61.3,
-   "detailBasis": "관리비 2% · 보증금 100% · 월세 100% · 순수익 36% · 욕실 68% → 평균 61%",
-   "mgmtRate": 2.0,
+   "latestRegDate": "2026-12-23",
+   "transparencyScore": 77.5,
+   "detailRate": 77.5,
+   "detailScore": 77.5,
+   "detailBasis": "관리비 22% · 보증금 100% · 월세 100% · 순수익 68% · 욕실 97% → 평균 78%",
+   "mgmtRate": 22.0,
    "depositRate": 100.0,
    "rentRate": 100.0,
-   "reportedNetRate": 36.2,
-   "bathRate": 68.5,
+   "reportedNetRate": 68.3,
+   "bathRate": 97.0,
    "convertedDepositRate": 100.0,
-   "roomsRate": 98.7,
-   "avgTotal": 36032,
+   "roomsRate": 98.8,
+   "avgTotal": 35841,
    "aliases": [
-    "우먼파워공인중개사사무소"
+    "다함께 중개사 사무소",
+    "다함께부동산",
+    "다함께공인중개사무소"
    ],
+   "mergedVariants": [
+    "다함께 중개사 사무소"
+   ],
+   "merged": true,
+   "mergeEvidence": "같은 \"다함께\" 상호 + 상호 표기에 \"공인\"이 빠진 변형 · 대표번호 02-6956-7136이 같은 사무소의 다른 번호 02-6956-7131·7135와 같은 국번·연속 번호 · 같은 서울 중개 물량대(49건 vs 115건)",
    "rawNameVariants": [
-    "우먼파워공인중개사사무소",
-    "우먼파워공인중개사사무소1"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "경진컨설팅부동산",
-   "phone": "02-6226-9038",
-   "phoneDigits": "0262269038",
-   "phoneCount": 2,
-   "phones": [
-    {
-     "phone": "02-6226-9038",
-     "count": 120
-    },
-    {
-     "phone": "02-758-9015",
-     "count": 25
-    }
-   ],
-   "count": 145,
-   "guCount": 17,
-   "regions": [
-    "강남구",
-    "서초구",
-    "관악구",
-    "금천구",
-    "강서구",
-    "영등포구",
-    "강동구",
-    "종로구",
-    "중랑구",
-    "광진구",
-    "동작구",
-    "마포구",
-    "구로구",
-    "송파구",
-    "서대문구",
-    "은평구",
-    "성동구"
-   ],
-   "regionCounts": {
-    "강남구": 24,
-    "서초구": 16,
-    "관악구": 14,
-    "금천구": 14,
-    "강서구": 12,
-    "영등포구": 12,
-    "강동구": 10,
-    "종로구": 7,
-    "중랑구": 7,
-    "광진구": 6,
-    "동작구": 6,
-    "마포구": 5,
-    "구로구": 4,
-    "송파구": 3,
-    "서대문구": 2,
-    "은평구": 2,
-    "성동구": 1
-   },
-   "mainAreas": "강남구 24건 · 서초구 16건 · 관악구 14건",
-   "sampleListings": [
-    "646347",
-    "646346",
-    "646345",
-    "646201",
-    "646102"
-   ],
-   "latestRegDate": "2026-12-26",
-   "transparencyScore": 91.6,
-   "detailRate": 91.6,
-   "detailScore": 91.6,
-   "detailBasis": "관리비 66% · 보증금 99% · 월세 100% · 순수익 96% · 욕실 98% → 평균 92%",
-   "mgmtRate": 65.5,
-   "depositRate": 98.6,
-   "rentRate": 100.0,
-   "reportedNetRate": 95.9,
-   "bathRate": 97.9,
-   "convertedDepositRate": 98.6,
-   "roomsRate": 100.0,
-   "avgTotal": 34969,
-   "aliases": [],
-   "rawNameVariants": [
-    "경진컨설팅부동산(주)"
+    "다함께 공인중개사 사무소",
+    "다함께 중개사 사무소",
+    "다함께공인중개사무소",
+    "다함께공인중개사사무소",
+    "다함께부동산",
+    "주)다함께 공인중개사사무소"
    ],
    "smallSample": false
   },
@@ -707,93 +827,12 @@
    "aliases": [
     "서희행운"
    ],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "서희행운",
     "서희행운공인중개사사무소"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "우먼파워공인중개사사무소3",
-   "phone": "02-3487-1483",
-   "phoneDigits": "0234871483",
-   "phoneCount": 1,
-   "phones": [
-    {
-     "phone": "02-3487-1483",
-     "count": 121
-    }
-   ],
-   "count": 121,
-   "guCount": 20,
-   "regions": [
-    "관악구",
-    "구로구",
-    "강남구",
-    "마포구",
-    "양천구",
-    "노원구",
-    "은평구",
-    "서초구",
-    "영등포구",
-    "강서구",
-    "강동구",
-    "광진구",
-    "송파구",
-    "강북구",
-    "용산구",
-    "금천구",
-    "도봉구",
-    "동대문구",
-    "동작구",
-    "중랑구"
-   ],
-   "regionCounts": {
-    "관악구": 14,
-    "구로구": 13,
-    "강남구": 11,
-    "마포구": 10,
-    "양천구": 10,
-    "노원구": 9,
-    "은평구": 9,
-    "서초구": 7,
-    "영등포구": 7,
-    "강서구": 6,
-    "강동구": 5,
-    "광진구": 5,
-    "송파구": 4,
-    "강북구": 3,
-    "용산구": 3,
-    "금천구": 1,
-    "도봉구": 1,
-    "동대문구": 1,
-    "동작구": 1,
-    "중랑구": 1
-   },
-   "mainAreas": "관악구 14건 · 구로구 13건 · 강남구 11건",
-   "sampleListings": [
-    "646182",
-    "646068",
-    "645753",
-    "645738",
-    "645510"
-   ],
-   "latestRegDate": "2026-12-24",
-   "transparencyScore": 61.7,
-   "detailRate": 61.7,
-   "detailScore": 61.7,
-   "detailBasis": "관리비 0% · 보증금 100% · 월세 100% · 순수익 30% · 욕실 78% → 평균 62%",
-   "mgmtRate": 0.0,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 29.8,
-   "bathRate": 78.5,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 99.2,
-   "avgTotal": 36357,
-   "aliases": [],
-   "rawNameVariants": [
-    "우먼파워공인중개사사무소3"
    ],
    "smallSample": false
   },
@@ -866,107 +905,11 @@
    "roomsRate": 100.0,
    "avgTotal": 34216,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "첫번째공인중개사사무소"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "다함께 공인중개사사무소",
-   "phone": "02-6956-7131",
-   "phoneDigits": "0269567131",
-   "phoneCount": 4,
-   "phones": [
-    {
-     "phone": "02-6956-7131",
-     "count": 50
-    },
-    {
-     "phone": "02-6956-7135",
-     "count": 33
-    },
-    {
-     "phone": "070-8693-0093",
-     "count": 19
-    },
-    {
-     "phone": "02-732-7585",
-     "count": 13
-    }
-   ],
-   "count": 115,
-   "guCount": 18,
-   "regions": [
-    "송파구",
-    "관악구",
-    "노원구",
-    "강동구",
-    "구로구",
-    "강북구",
-    "동작구",
-    "마포구",
-    "금천구",
-    "도봉구",
-    "동대문구",
-    "영등포구",
-    "강남구",
-    "중구",
-    "광진구",
-    "강서구",
-    "종로구",
-    "서대문구"
-   ],
-   "regionCounts": {
-    "송파구": 15,
-    "관악구": 14,
-    "노원구": 13,
-    "강동구": 10,
-    "구로구": 8,
-    "강북구": 7,
-    "동작구": 6,
-    "마포구": 6,
-    "금천구": 5,
-    "도봉구": 5,
-    "동대문구": 5,
-    "영등포구": 5,
-    "강남구": 4,
-    "중구": 4,
-    "광진구": 3,
-    "강서구": 2,
-    "종로구": 2,
-    "서대문구": 1
-   },
-   "mainAreas": "송파구 15건 · 관악구 14건 · 노원구 13건",
-   "sampleListings": [
-    "646048",
-    "645970",
-    "645812",
-    "645810",
-    "645813"
-   ],
-   "latestRegDate": "2026-12-23",
-   "transparencyScore": 79.7,
-   "detailRate": 79.7,
-   "detailScore": 79.7,
-   "detailBasis": "관리비 30% · 보증금 100% · 월세 100% · 순수익 72% · 욕실 96% → 평균 80%",
-   "mgmtRate": 29.6,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 72.2,
-   "bathRate": 96.5,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 98.3,
-   "avgTotal": 36313,
-   "aliases": [
-    "다함께부동산",
-    "다함께공인중개사무소"
-   ],
-   "rawNameVariants": [
-    "다함께 공인중개사 사무소",
-    "다함께공인중개사무소",
-    "다함께공인중개사사무소",
-    "다함께부동산",
-    "주)다함께 공인중개사사무소"
    ],
    "smallSample": false
   },
@@ -1051,6 +994,9 @@
    "roomsRate": 100.0,
    "avgTotal": 34873,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "반석공인중개사사무소"
    ],
@@ -1145,6 +1091,9 @@
    "roomsRate": 98.0,
    "avgTotal": 35705,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "위너공인중개사사무소",
     "위너공인중개사사무소[by 고시원스쿨]",
@@ -1219,6 +1168,9 @@
    "roomsRate": 100.0,
    "avgTotal": 34711,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "동아공인중개사사무소"
    ],
@@ -1305,88 +1257,11 @@
    "roomsRate": 100.0,
    "avgTotal": 35163,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "잘아는공인중개사사무소"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "명동 경진부동산 컨설팅",
-   "phone": "02-758-9011",
-   "phoneDigits": "027589011",
-   "phoneCount": 1,
-   "phones": [
-    {
-     "phone": "02-758-9011",
-     "count": 68
-    }
-   ],
-   "count": 68,
-   "guCount": 18,
-   "regions": [
-    "강남구",
-    "영등포구",
-    "강동구",
-    "종로구",
-    "성동구",
-    "관악구",
-    "구로구",
-    "금천구",
-    "서대문구",
-    "동대문구",
-    "송파구",
-    "중랑구",
-    "광진구",
-    "동작구",
-    "강서구",
-    "성북구",
-    "양천구",
-    "은평구"
-   ],
-   "regionCounts": {
-    "강남구": 10,
-    "영등포구": 8,
-    "강동구": 6,
-    "종로구": 6,
-    "성동구": 5,
-    "관악구": 4,
-    "구로구": 4,
-    "금천구": 4,
-    "서대문구": 4,
-    "동대문구": 3,
-    "송파구": 3,
-    "중랑구": 3,
-    "광진구": 2,
-    "동작구": 2,
-    "강서구": 1,
-    "성북구": 1,
-    "양천구": 1,
-    "은평구": 1
-   },
-   "mainAreas": "강남구 10건 · 영등포구 8건 · 강동구 6건",
-   "sampleListings": [
-    "646036",
-    "646035",
-    "646034",
-    "645133",
-    "644859"
-   ],
-   "latestRegDate": "2026-12-23",
-   "transparencyScore": 76.5,
-   "detailRate": 76.5,
-   "detailScore": 76.5,
-   "detailBasis": "관리비 35% · 보증금 100% · 월세 100% · 순수익 63% · 욕실 84% → 평균 76%",
-   "mgmtRate": 35.3,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 63.2,
-   "bathRate": 83.8,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 98.5,
-   "avgTotal": 37382,
-   "aliases": [],
-   "rawNameVariants": [
-    "(주) 명동 경진부동산 컨설팅"
    ],
    "smallSample": false
   },
@@ -1477,96 +1352,13 @@
    "roomsRate": 95.4,
    "avgTotal": 35154,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "뉴다원에셋부동산중개 주식회사",
     "뉴다원에셋부동산중개(주)",
     "뉴다원에셋부동산중개주식회사"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "중개법인경진부동산중개컨설팅",
-   "phone": "02-6226-9052",
-   "phoneDigits": "0262269052",
-   "phoneCount": 3,
-   "phones": [
-    {
-     "phone": "02-6226-9052",
-     "count": 31
-    },
-    {
-     "phone": "02-6226-9044",
-     "count": 18
-    },
-    {
-     "phone": "02-6226-9007",
-     "count": 13
-    }
-   ],
-   "count": 62,
-   "guCount": 16,
-   "regions": [
-    "강서구",
-    "종로구",
-    "중랑구",
-    "영등포구",
-    "강남구",
-    "금천구",
-    "동작구",
-    "관악구",
-    "마포구",
-    "성동구",
-    "은평구",
-    "강동구",
-    "광진구",
-    "동대문구",
-    "서초구",
-    "중구"
-   ],
-   "regionCounts": {
-    "강서구": 9,
-    "종로구": 9,
-    "중랑구": 9,
-    "영등포구": 8,
-    "강남구": 4,
-    "금천구": 4,
-    "동작구": 4,
-    "관악구": 3,
-    "마포구": 3,
-    "성동구": 2,
-    "은평구": 2,
-    "강동구": 1,
-    "광진구": 1,
-    "동대문구": 1,
-    "서초구": 1,
-    "중구": 1
-   },
-   "mainAreas": "강서구 9건 · 종로구 9건 · 중랑구 9건",
-   "sampleListings": [
-    "646165",
-    "646037",
-    "645759",
-    "645726",
-    "645514"
-   ],
-   "latestRegDate": "2026-12-24",
-   "transparencyScore": 83.2,
-   "detailRate": 83.2,
-   "detailScore": 83.2,
-   "detailBasis": "관리비 48% · 보증금 100% · 월세 100% · 순수익 73% · 욕실 95% → 평균 83%",
-   "mgmtRate": 48.4,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 72.6,
-   "bathRate": 95.2,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 100.0,
-   "avgTotal": 34492,
-   "aliases": [],
-   "rawNameVariants": [
-    "중개법인경진부동산중개컨설팅",
-    "중개법인경진부동산중개컨설팅 (주)",
-    "중개법인경진부동산중개컨설팅(주)"
    ],
    "smallSample": false
   },
@@ -1645,8 +1437,116 @@
    "roomsRate": 98.3,
    "avgTotal": 31881,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "케이탑부동산중개"
+   ],
+   "smallSample": false
+  },
+  {
+   "name": "파트너공인중개사사무소",
+   "phone": "02-6263-7882",
+   "phoneDigits": "0262637882",
+   "phoneCount": 5,
+   "phones": [
+    {
+     "phone": "02-6263-7882",
+     "count": 22
+    },
+    {
+     "phone": "02-6083-7881",
+     "count": 16
+    },
+    {
+     "phone": "02-6263-7881",
+     "count": 11
+    },
+    {
+     "phone": "02-6080-7882",
+     "count": 3
+    },
+    {
+     "phone": "02-6084-7881",
+     "count": 3
+    }
+   ],
+   "count": 55,
+   "guCount": 18,
+   "regions": [
+    "중구",
+    "강동구",
+    "영등포구",
+    "노원구",
+    "서대문구",
+    "동대문구",
+    "관악구",
+    "송파구",
+    "강남구",
+    "동작구",
+    "서초구",
+    "양천구",
+    "강서구",
+    "광진구",
+    "구로구",
+    "은평구",
+    "종로구",
+    "중랑구"
+   ],
+   "regionCounts": {
+    "중구": 9,
+    "강동구": 6,
+    "영등포구": 6,
+    "노원구": 5,
+    "서대문구": 5,
+    "동대문구": 4,
+    "관악구": 3,
+    "송파구": 3,
+    "강남구": 2,
+    "동작구": 2,
+    "서초구": 2,
+    "양천구": 2,
+    "강서구": 1,
+    "광진구": 1,
+    "구로구": 1,
+    "은평구": 1,
+    "종로구": 1,
+    "중랑구": 1
+   },
+   "mainAreas": "중구 9건 · 강동구 6건 · 영등포구 6건",
+   "sampleListings": [
+    "642182",
+    "630499",
+    "645565",
+    "645206",
+    "644981"
+   ],
+   "latestRegDate": "2026-12-23",
+   "transparencyScore": 52.0,
+   "detailRate": 52.0,
+   "detailScore": 52.0,
+   "detailBasis": "관리비 14% · 보증금 100% · 월세 98% · 순수익 20% · 욕실 27% → 평균 52%",
+   "mgmtRate": 14.5,
+   "depositRate": 100.0,
+   "rentRate": 98.2,
+   "reportedNetRate": 20.0,
+   "bathRate": 27.3,
+   "convertedDepositRate": 98.2,
+   "roomsRate": 50.9,
+   "avgTotal": 32991,
+   "aliases": [
+    "파트너공인중개사무소"
+   ],
+   "mergedVariants": [
+    "파트너공인중개사무소"
+   ],
+   "merged": true,
+   "mergeEvidence": "상호 \"파트너공인중개사사무소\"에서 \"사\"가 빠진 표기 변형 · 대표번호 02-6263-7882가 같은 사무소 번호 02-6263-7881과 같은 국번·연속 번호 · 같은 \"파트너\" 상호",
+   "rawNameVariants": [
+    "파트너 공인중개사 사무소",
+    "파트너공인중개사무소",
+    "파트너공인중개사사무소"
    ],
    "smallSample": false
   },
@@ -1707,6 +1607,9 @@
    "aliases": [
     "재테크신의성실"
    ],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "재테크신의성실",
     "재테크신의성실공인중개사사무소"
@@ -1788,6 +1691,9 @@
    "aliases": [
     "포커스온부동산중개법인"
    ],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "포커스 온",
     "포커스온부동산중개법인(주)"
@@ -1795,94 +1701,31 @@
    "smallSample": false
   },
   {
-   "name": "다함께 중개사 사무소",
-   "phone": "02-6956-7136",
-   "phoneDigits": "0269567136",
-   "phoneCount": 1,
-   "phones": [
-    {
-     "phone": "02-6956-7136",
-     "count": 49
-    }
-   ],
-   "count": 49,
-   "guCount": 12,
-   "regions": [
-    "관악구",
-    "서초구",
-    "구로구",
-    "광진구",
-    "강남구",
-    "성동구",
-    "영등포구",
-    "강서구",
-    "동작구",
-    "송파구",
-    "동대문구",
-    "중구"
-   ],
-   "regionCounts": {
-    "관악구": 10,
-    "서초구": 9,
-    "구로구": 7,
-    "광진구": 6,
-    "강남구": 3,
-    "성동구": 3,
-    "영등포구": 3,
-    "강서구": 2,
-    "동작구": 2,
-    "송파구": 2,
-    "동대문구": 1,
-    "중구": 1
-   },
-   "mainAreas": "관악구 10건 · 서초구 9건 · 구로구 7건",
-   "sampleListings": [
-    "645474",
-    "644391",
-    "644010",
-    "643950",
-    "642731"
-   ],
-   "latestRegDate": "2026-12-20",
-   "transparencyScore": 72.3,
-   "detailRate": 72.3,
-   "detailScore": 72.3,
-   "detailBasis": "관리비 4% · 보증금 100% · 월세 100% · 순수익 59% · 욕실 98% → 평균 72%",
-   "mgmtRate": 4.1,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 59.2,
-   "bathRate": 98.0,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 100.0,
-   "avgTotal": 34735,
-   "aliases": [],
-   "rawNameVariants": [
-    "다함께 중개사 사무소"
-   ],
-   "smallSample": false
-  },
-  {
    "name": "케이렉스 공인중개사무소",
    "phone": "02-540-6540",
    "phoneDigits": "025406540",
-   "phoneCount": 1,
+   "phoneCount": 2,
    "phones": [
     {
      "phone": "02-540-6540",
      "count": 33
+    },
+    {
+     "phone": "02-540-6547",
+     "count": 4
     }
    ],
-   "count": 33,
-   "guCount": 13,
+   "count": 37,
+   "guCount": 14,
    "regions": [
     "영등포구",
-    "강동구",
     "강남구",
+    "강동구",
     "관악구",
     "송파구",
     "동작구",
     "마포구",
+    "강서구",
     "광진구",
     "금천구",
     "동대문구",
@@ -1891,13 +1734,14 @@
     "종로구"
    ],
    "regionCounts": {
-    "영등포구": 7,
+    "영등포구": 8,
+    "강남구": 6,
     "강동구": 5,
-    "강남구": 4,
     "관악구": 4,
     "송파구": 3,
     "동작구": 2,
     "마포구": 2,
+    "강서구": 1,
     "광진구": 1,
     "금천구": 1,
     "동대문구": 1,
@@ -1905,124 +1749,40 @@
     "양천구": 1,
     "종로구": 1
    },
-   "mainAreas": "영등포구 7건 · 강동구 5건 · 강남구 4건",
+   "mainAreas": "영등포구 8건 · 강남구 6건 · 강동구 5건",
    "sampleListings": [
     "645840",
     "645832",
+    "644527",
     "644520",
-    "644519",
-    "644518"
+    "644519"
    ],
    "latestRegDate": "2026-12-22",
-   "transparencyScore": 91.5,
-   "detailRate": 91.5,
-   "detailScore": 91.5,
-   "detailBasis": "관리비 61% · 보증금 97% · 월세 100% · 순수익 100% · 욕실 100% → 평균 92%",
-   "mgmtRate": 60.6,
-   "depositRate": 97.0,
+   "transparencyScore": 91.4,
+   "detailRate": 91.4,
+   "detailScore": 91.4,
+   "detailBasis": "관리비 65% · 보증금 97% · 월세 100% · 순수익 97% · 욕실 97% → 평균 91%",
+   "mgmtRate": 64.9,
+   "depositRate": 97.3,
    "rentRate": 100.0,
-   "reportedNetRate": 100.0,
-   "bathRate": 100.0,
-   "convertedDepositRate": 97.0,
+   "reportedNetRate": 97.3,
+   "bathRate": 97.3,
+   "convertedDepositRate": 97.3,
    "roomsRate": 100.0,
-   "avgTotal": 37636,
+   "avgTotal": 37743,
    "aliases": [
+    "케이렉스 공인중개사무소1",
     "케이렉스"
    ],
+   "mergedVariants": [
+    "케이렉스 공인중개사무소1"
+   ],
+   "merged": true,
+   "mergeEvidence": "상호 끝에 \"1\"이 붙은 표기 변형 · 매물 본문 상호가 \"케이렉스공인중개사사무소\"로 동일 · 대표번호 02-540-6547이 02-540-6540과 같은 국번·연속 번호",
    "rawNameVariants": [
     "케이렉스",
-    "케이렉스 공인중개사무소"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "파트너공인중개사사무소",
-   "phone": "02-6083-7881",
-   "phoneDigits": "0260837881",
-   "phoneCount": 4,
-   "phones": [
-    {
-     "phone": "02-6083-7881",
-     "count": 16
-    },
-    {
-     "phone": "02-6263-7881",
-     "count": 11
-    },
-    {
-     "phone": "02-6080-7882",
-     "count": 3
-    },
-    {
-     "phone": "02-6084-7881",
-     "count": 3
-    }
-   ],
-   "count": 33,
-   "guCount": 17,
-   "regions": [
-    "노원구",
-    "동대문구",
-    "강동구",
-    "관악구",
-    "강남구",
-    "동작구",
-    "서초구",
-    "송파구",
-    "양천구",
-    "강서구",
-    "광진구",
-    "구로구",
-    "서대문구",
-    "은평구",
-    "종로구",
-    "중구",
-    "중랑구"
-   ],
-   "regionCounts": {
-    "노원구": 5,
-    "동대문구": 4,
-    "강동구": 3,
-    "관악구": 3,
-    "강남구": 2,
-    "동작구": 2,
-    "서초구": 2,
-    "송파구": 2,
-    "양천구": 2,
-    "강서구": 1,
-    "광진구": 1,
-    "구로구": 1,
-    "서대문구": 1,
-    "은평구": 1,
-    "종로구": 1,
-    "중구": 1,
-    "중랑구": 1
-   },
-   "mainAreas": "노원구 5건 · 동대문구 4건 · 강동구 3건",
-   "sampleListings": [
-    "642182",
-    "630499",
-    "645565",
-    "645206",
-    "644981"
-   ],
-   "latestRegDate": "2026-12-23",
-   "transparencyScore": 58.8,
-   "detailRate": 58.8,
-   "detailScore": 58.8,
-   "detailBasis": "관리비 15% · 보증금 100% · 월세 100% · 순수익 33% · 욕실 46% → 평균 59%",
-   "mgmtRate": 15.2,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 33.3,
-   "bathRate": 45.5,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 51.5,
-   "avgTotal": 34803,
-   "aliases": [],
-   "rawNameVariants": [
-    "파트너 공인중개사 사무소",
-    "파트너공인중개사사무소"
+    "케이렉스 공인중개사무소",
+    "케이렉스 공인중개사무소1"
    ],
    "smallSample": false
   },
@@ -2093,6 +1853,9 @@
    "roomsRate": 100.0,
    "avgTotal": 35167,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "스마트공인중개사사무소"
    ],
@@ -2165,6 +1928,9 @@
    "roomsRate": 100.0,
    "avgTotal": 34420,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "신화공인중개사사무소"
    ],
@@ -2229,6 +1995,9 @@
    "roomsRate": 100.0,
    "avgTotal": 38040,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "(주)신에스알부동산중개법인",
     "㈜신에스알부동산중개법인"
@@ -2312,199 +2081,12 @@
    "roomsRate": 95.8,
    "avgTotal": 36458,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "위드 공인중개사사무소",
     "위드공인중개사사무소"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "파트너공인중개사무소",
-   "phone": "02-6263-7882",
-   "phoneDigits": "0262637882",
-   "phoneCount": 1,
-   "phones": [
-    {
-     "phone": "02-6263-7882",
-     "count": 22
-    }
-   ],
-   "count": 22,
-   "guCount": 5,
-   "regions": [
-    "중구",
-    "영등포구",
-    "서대문구",
-    "강동구",
-    "송파구"
-   ],
-   "regionCounts": {
-    "중구": 8,
-    "영등포구": 6,
-    "서대문구": 4,
-    "강동구": 3,
-    "송파구": 1
-   },
-   "mainAreas": "중구 8건 · 영등포구 6건 · 서대문구 4건",
-   "sampleListings": [
-    "644569",
-    "644011",
-    "643076",
-    "642225",
-    "640968"
-   ],
-   "latestRegDate": "2026-12-15",
-   "transparencyScore": 41.8,
-   "detailRate": 41.8,
-   "detailScore": 41.8,
-   "detailBasis": "관리비 14% · 보증금 100% · 월세 96% · 순수익 0% · 욕실 0% → 평균 42%",
-   "mgmtRate": 13.6,
-   "depositRate": 100.0,
-   "rentRate": 95.5,
-   "reportedNetRate": 0.0,
-   "bathRate": 0.0,
-   "convertedDepositRate": 95.5,
-   "roomsRate": 50.0,
-   "avgTotal": 30273,
-   "aliases": [],
-   "rawNameVariants": [
-    "파트너공인중개사무소"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "우먼파워공인중개사사무소4",
-   "phone": "02-3487-1481",
-   "phoneDigits": "0234871481",
-   "phoneCount": 1,
-   "phones": [
-    {
-     "phone": "02-3487-1481",
-     "count": 19
-    }
-   ],
-   "count": 19,
-   "guCount": 12,
-   "regions": [
-    "강남구",
-    "관악구",
-    "서대문구",
-    "종로구",
-    "노원구",
-    "동작구",
-    "마포구",
-    "서초구",
-    "송파구",
-    "양천구",
-    "은평구",
-    "중구"
-   ],
-   "regionCounts": {
-    "강남구": 4,
-    "관악구": 3,
-    "서대문구": 2,
-    "종로구": 2,
-    "노원구": 1,
-    "동작구": 1,
-    "마포구": 1,
-    "서초구": 1,
-    "송파구": 1,
-    "양천구": 1,
-    "은평구": 1,
-    "중구": 1
-   },
-   "mainAreas": "강남구 4건 · 관악구 3건 · 서대문구 2건",
-   "sampleListings": [
-    "646387",
-    "645943",
-    "645769",
-    "645524",
-    "645420"
-   ],
-   "latestRegDate": "2026-12-26",
-   "transparencyScore": 68.4,
-   "detailRate": 68.4,
-   "detailScore": 68.4,
-   "detailBasis": "관리비 0% · 보증금 100% · 월세 100% · 순수익 42% · 욕실 100% → 평균 68%",
-   "mgmtRate": 0.0,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 42.1,
-   "bathRate": 100.0,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 100.0,
-   "avgTotal": 37053,
-   "aliases": [],
-   "rawNameVariants": [
-    "우먼파워공인중개사사무소4"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "우먼파워공인중개사사무소2",
-   "phone": "02-3487-1480",
-   "phoneDigits": "0234871480",
-   "phoneCount": 1,
-   "phones": [
-    {
-     "phone": "02-3487-1480",
-     "count": 19
-    }
-   ],
-   "count": 19,
-   "guCount": 12,
-   "regions": [
-    "강남구",
-    "관악구",
-    "서대문구",
-    "종로구",
-    "광진구",
-    "노원구",
-    "동작구",
-    "마포구",
-    "서초구",
-    "송파구",
-    "영등포구",
-    "중구"
-   ],
-   "regionCounts": {
-    "강남구": 3,
-    "관악구": 3,
-    "서대문구": 3,
-    "종로구": 2,
-    "광진구": 1,
-    "노원구": 1,
-    "동작구": 1,
-    "마포구": 1,
-    "서초구": 1,
-    "송파구": 1,
-    "영등포구": 1,
-    "중구": 1
-   },
-   "mainAreas": "강남구 3건 · 관악구 3건 · 서대문구 3건",
-   "sampleListings": [
-    "646380",
-    "645936",
-    "645935",
-    "645521",
-    "645520"
-   ],
-   "latestRegDate": "2026-12-26",
-   "transparencyScore": 66.3,
-   "detailRate": 66.3,
-   "detailScore": 66.3,
-   "detailBasis": "관리비 0% · 보증금 100% · 월세 100% · 순수익 32% · 욕실 100% → 평균 66%",
-   "mgmtRate": 0.0,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 31.6,
-   "bathRate": 100.0,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 100.0,
-   "avgTotal": 37474,
-   "aliases": [],
-   "rawNameVariants": [
-    "우먼파워공인중개사사무소2"
    ],
    "smallSample": false
   },
@@ -2567,6 +2149,9 @@
    "aliases": [
     "국제부동산"
    ],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "국제공인중개사사무소",
     "국제부동산"
@@ -2630,6 +2215,9 @@
    "roomsRate": 100.0,
    "avgTotal": 36500,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "어울림부동산중개"
    ],
@@ -2686,6 +2274,9 @@
    "roomsRate": 100.0,
    "avgTotal": 30636,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "태원부동산중개법인",
     "태원부동산중계법인"
@@ -2745,6 +2336,9 @@
    "roomsRate": 100.0,
    "avgTotal": 35667,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "글로벌코리아 부동산중개법인(주)"
    ],
@@ -2801,57 +2395,11 @@
    "roomsRate": 100.0,
    "avgTotal": 33429,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "렉스 부동산 중개 주식회사"
-   ],
-   "smallSample": false
-  },
-  {
-   "name": "케이렉스 공인중개사무소1",
-   "phone": "02-540-6547",
-   "phoneDigits": "025406547",
-   "phoneCount": 1,
-   "phones": [
-    {
-     "phone": "02-540-6547",
-     "count": 4
-    }
-   ],
-   "count": 4,
-   "guCount": 3,
-   "regions": [
-    "강남구",
-    "강서구",
-    "영등포구"
-   ],
-   "regionCounts": {
-    "강남구": 2,
-    "강서구": 1,
-    "영등포구": 1
-   },
-   "mainAreas": "강남구 2건 · 강서구 1건 · 영등포구 1건",
-   "sampleListings": [
-    "644527",
-    "642668",
-    "639056",
-    "626947"
-   ],
-   "latestRegDate": "2026-12-14",
-   "transparencyScore": 90.0,
-   "detailRate": 90.0,
-   "detailScore": 90.0,
-   "detailBasis": "관리비 100% · 보증금 100% · 월세 100% · 순수익 75% · 욕실 75% → 평균 90%",
-   "mgmtRate": 100.0,
-   "depositRate": 100.0,
-   "rentRate": 100.0,
-   "reportedNetRate": 75.0,
-   "bathRate": 75.0,
-   "convertedDepositRate": 100.0,
-   "roomsRate": 100.0,
-   "avgTotal": 38625,
-   "aliases": [],
-   "rawNameVariants": [
-    "케이렉스 공인중개사무소1"
    ],
    "smallSample": false
   },
@@ -2901,6 +2449,9 @@
    "roomsRate": 75.0,
    "avgTotal": 40750,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "뉴라인부동산중개법인"
    ],
@@ -2949,6 +2500,9 @@
    "roomsRate": 100.0,
    "avgTotal": 33833,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "스마트공인중개사무소"
    ],
@@ -2994,6 +2548,9 @@
    "roomsRate": 100.0,
    "avgTotal": 35000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "(주)제네시스에셋부동산중개법인"
    ],
@@ -3039,6 +2596,9 @@
    "roomsRate": 100.0,
    "avgTotal": 36000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "성수동길부동산중개"
    ],
@@ -3084,6 +2644,9 @@
    "roomsRate": 100.0,
    "avgTotal": 40000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "주식회사미래케이부동산중개"
    ],
@@ -3129,6 +2692,9 @@
    "roomsRate": 100.0,
    "avgTotal": 26000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "미래공간부동산중개법인(주)"
    ],
@@ -3171,6 +2737,9 @@
    "roomsRate": 100.0,
    "avgTotal": 34000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "스테이공인중개사사무소"
    ],
@@ -3213,6 +2782,9 @@
    "roomsRate": 100.0,
    "avgTotal": 29000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "나라 공인중개사무소"
    ],
@@ -3255,6 +2827,9 @@
    "roomsRate": 100.0,
    "avgTotal": 39000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "삼성k공인중개사 사무소"
    ],
@@ -3297,6 +2872,9 @@
    "roomsRate": 100.0,
    "avgTotal": 40000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "대우공인중개사사무소"
    ],
@@ -3339,10 +2917,229 @@
    "roomsRate": 100.0,
    "avgTotal": 29000,
    "aliases": [],
+   "mergedVariants": [],
+   "merged": false,
+   "mergeEvidence": "",
    "rawNameVariants": [
     "유림부동산공인중개사사무소"
    ],
    "smallSample": true
+  }
+ ],
+ "merges": [
+  {
+   "canonical": "우먼파워공인중개사사무소",
+   "variants": [
+    "우먼파워공인중개사사무소1",
+    "우먼파워공인중개사사무소2",
+    "우먼파워공인중개사사무소3",
+    "우먼파워공인중개사사무소4"
+   ],
+   "beforeAgencyCount": 4,
+   "beforeListings": 308,
+   "afterListings": 308,
+   "afterPhone": "02-3487-1479",
+   "afterTransparencyScore": 62.2,
+   "before": [
+    {
+     "name": "우먼파워공인중개사사무소1",
+     "count": 149,
+     "phone": "02-3487-1479",
+     "transparencyScore": 61.3,
+     "phones": [
+      "02-3487-1479"
+     ]
+    },
+    {
+     "name": "우먼파워공인중개사사무소2",
+     "count": 19,
+     "phone": "02-3487-1480",
+     "transparencyScore": 66.3,
+     "phones": [
+      "02-3487-1480"
+     ]
+    },
+    {
+     "name": "우먼파워공인중개사사무소3",
+     "count": 121,
+     "phone": "02-3487-1483",
+     "transparencyScore": 61.7,
+     "phones": [
+      "02-3487-1483"
+     ]
+    },
+    {
+     "name": "우먼파워공인중개사사무소4",
+     "count": 19,
+     "phone": "02-3487-1481",
+     "transparencyScore": 68.4,
+     "phones": [
+      "02-3487-1481"
+     ]
+    }
+   ],
+   "evidence": "같은 상호 \"우먼파워공인중개사사무소\" + 연속 대표번호 02-3487-1479·1480·1481·1483 · 1479·1483은 같은 광고 문구에 두 번호 병기(1479=직통연결, 1483=우먼파워부동산 대표번호) · 1480·1481은 등록번호 11650-2015-00306·주소(서울시 관악구 관악로 140-7, 1층) 동일"
+  },
+  {
+   "canonical": "경진컨설팅부동산중개",
+   "variants": [
+    "경진컨설팅부동산",
+    "명동 경진부동산 컨설팅",
+    "중개법인경진부동산중개컨설팅"
+   ],
+   "beforeAgencyCount": 4,
+   "beforeListings": 499,
+   "afterListings": 499,
+   "afterPhone": "02-758-9014",
+   "afterTransparencyScore": 80.0,
+   "before": [
+    {
+     "name": "경진컨설팅부동산중개",
+     "count": 224,
+     "phone": "02-758-9014",
+     "transparencyScore": 72.6,
+     "phones": [
+      "02-758-9014",
+      "02-758-9018",
+      "02-758-9022",
+      "010-8011-0659",
+      "02-758-9016"
+     ]
+    },
+    {
+     "name": "경진컨설팅부동산",
+     "count": 145,
+     "phone": "02-6226-9038",
+     "transparencyScore": 91.6,
+     "phones": [
+      "02-6226-9038",
+      "02-758-9015"
+     ]
+    },
+    {
+     "name": "명동 경진부동산 컨설팅",
+     "count": 68,
+     "phone": "02-758-9011",
+     "transparencyScore": 76.5,
+     "phones": [
+      "02-758-9011"
+     ]
+    },
+    {
+     "name": "중개법인경진부동산중개컨설팅",
+     "count": 62,
+     "phone": "02-6226-9052",
+     "transparencyScore": 83.2,
+     "phones": [
+      "02-6226-9052",
+      "02-6226-9044",
+      "02-6226-9007"
+     ]
+    }
+   ],
+   "evidence": "같은 \"경진부동산\" 상호 · 02-758-90xx 국번을 세 표기가 나눠 사용(9011 명동 경진부동산 컨설팅 · 9014·9016·9018·9022 경진컨설팅부동산중개 · 9015 경진컨설팅부동산) · 02-6226-90xx 국번도 두 표기가 나눠 사용(9038 경진컨설팅부동산 · 9007·9044·9052 중개법인경진부동산중개컨설팅) · 매물 문구에 \"경진부동산\"·\"==상담 답사 환영==\"를 공통 사용"
+  },
+  {
+   "canonical": "다함께 공인중개사사무소",
+   "variants": [
+    "다함께 중개사 사무소"
+   ],
+   "beforeAgencyCount": 2,
+   "beforeListings": 164,
+   "afterListings": 164,
+   "afterPhone": "02-6956-7131",
+   "afterTransparencyScore": 77.5,
+   "before": [
+    {
+     "name": "다함께 공인중개사사무소",
+     "count": 115,
+     "phone": "02-6956-7131",
+     "transparencyScore": 79.7,
+     "phones": [
+      "02-6956-7131",
+      "02-6956-7135",
+      "070-8693-0093",
+      "02-732-7585"
+     ]
+    },
+    {
+     "name": "다함께 중개사 사무소",
+     "count": 49,
+     "phone": "02-6956-7136",
+     "transparencyScore": 72.3,
+     "phones": [
+      "02-6956-7136"
+     ]
+    }
+   ],
+   "evidence": "같은 \"다함께\" 상호 + 상호 표기에 \"공인\"이 빠진 변형 · 대표번호 02-6956-7136이 같은 사무소의 다른 번호 02-6956-7131·7135와 같은 국번·연속 번호 · 같은 서울 중개 물량대(49건 vs 115건)"
+  },
+  {
+   "canonical": "파트너공인중개사사무소",
+   "variants": [
+    "파트너공인중개사무소"
+   ],
+   "beforeAgencyCount": 2,
+   "beforeListings": 55,
+   "afterListings": 55,
+   "afterPhone": "02-6263-7882",
+   "afterTransparencyScore": 52.0,
+   "before": [
+    {
+     "name": "파트너공인중개사사무소",
+     "count": 33,
+     "phone": "02-6083-7881",
+     "transparencyScore": 58.8,
+     "phones": [
+      "02-6083-7881",
+      "02-6263-7881",
+      "02-6080-7882",
+      "02-6084-7881"
+     ]
+    },
+    {
+     "name": "파트너공인중개사무소",
+     "count": 22,
+     "phone": "02-6263-7882",
+     "transparencyScore": 41.8,
+     "phones": [
+      "02-6263-7882"
+     ]
+    }
+   ],
+   "evidence": "상호 \"파트너공인중개사사무소\"에서 \"사\"가 빠진 표기 변형 · 대표번호 02-6263-7882가 같은 사무소 번호 02-6263-7881과 같은 국번·연속 번호 · 같은 \"파트너\" 상호"
+  },
+  {
+   "canonical": "케이렉스 공인중개사무소",
+   "variants": [
+    "케이렉스 공인중개사무소1"
+   ],
+   "beforeAgencyCount": 2,
+   "beforeListings": 37,
+   "afterListings": 37,
+   "afterPhone": "02-540-6540",
+   "afterTransparencyScore": 91.4,
+   "before": [
+    {
+     "name": "케이렉스 공인중개사무소",
+     "count": 33,
+     "phone": "02-540-6540",
+     "transparencyScore": 91.5,
+     "phones": [
+      "02-540-6540"
+     ]
+    },
+    {
+     "name": "케이렉스 공인중개사무소1",
+     "count": 4,
+     "phone": "02-540-6547",
+     "transparencyScore": 90.0,
+     "phones": [
+      "02-540-6547"
+     ]
+    }
+   ],
+   "evidence": "상호 끝에 \"1\"이 붙은 표기 변형 · 매물 본문 상호가 \"케이렉스공인중개사사무소\"로 동일 · 대표번호 02-540-6547이 02-540-6540과 같은 국번·연속 번호"
   }
  ]
 }

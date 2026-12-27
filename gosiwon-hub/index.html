@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서울 고시원 매물 노트</title>
-<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,349건(전체 매물 목록 + 2.5~4.5억 상세 2705) 분석·보수적 순수익 계산기 · 추천 부동산 · 현장 임장 기록장">
+<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,349건(전체 매물 목록 + 2.5~4.5억 상세 2705) 분석·보수적 순수익 계산기 · 추천 부동산 38곳 · 현장 임장 기록장 · 찜 비교 · 백업">
 <meta name="theme-color" content="#F6A98E">
-<meta name="app-version" content="2026-12-27-v3">
+<meta name="app-version" content="2026-12-27-v3.1">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -732,6 +732,61 @@
   .subtab.active b { color: var(--peach-strong); }
   .detail-notice { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #8A6A2F; background: #FFF6DF; border: 1px solid #F2DFAF; border-radius: 12px; padding: 9px 12px; line-height: 1.5; }
   @media (prefers-color-scheme: dark) { .detail-notice { color: #F4D58A; background: #3B3324; border-color: #5C4D2E; } }
+
+  /* ── v3.1: ⭐ 찜하기 · 나란히 비교 ── */
+  .fav-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .fav-open-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--text); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 800; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .fav-open-btn b { font-variant-numeric: tabular-nums; color: var(--peach-strong); }
+  .fav-open-btn.active { background: var(--peach-strong); border-color: var(--peach-strong); color: #fff; }
+  .fav-open-btn.active b { color: #fff; }
+  .fav-hint { font-size: 12px; color: var(--muted); }
+  .lc-top-r { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .fav-btn { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--card); color: var(--peach-strong); font-size: 17px; line-height: 1; -webkit-tap-highlight-color: transparent; transition: transform .1s ease, background .15s ease; }
+  .fav-btn:active { transform: scale(.92); }
+  .fav-btn.on { background: var(--gold-soft); border-color: var(--gold); }
+  .fav-btn:focus-visible, .fav-open-btn:focus-visible { outline: 2px solid var(--peach-strong); outline-offset: 2px; }
+  .fav-compare { border-color: var(--gold); }
+  .fav-table-wrap { margin-top: 12px; }
+  .fav-table { border-collapse: separate; border-spacing: 0; white-space: normal; min-width: 100%; }
+  .fav-table th, .fav-table td { border-bottom: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+  .fav-table thead th { border-bottom: 1px solid var(--line-strong); }
+  .fav-table .fav-corner { position: sticky; left: 0; z-index: 2; background: var(--card); min-width: 92px; text-align: left; font-size: 11.5px; color: var(--muted); }
+  .fav-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--card); text-align: left; font-size: 12px; color: var(--muted); font-weight: 700; min-width: 92px; white-space: nowrap; }
+  .fav-table td { min-width: 158px; font-size: 13px; font-weight: 600; }
+  .fav-table td.fav-val.ok { color: var(--ok); }
+  .fav-table td.fav-val.over { color: var(--over); }
+  .fav-table td.fav-val.muted { color: var(--muted); }
+  .fav-col-head { display: flex; flex-direction: column; gap: 4px; min-width: 150px; text-align: left; }
+  .fav-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .fav-rank { font-size: 11.5px; font-weight: 800; color: var(--peach-strong); }
+  .fav-remove { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--muted); font-size: 12px; line-height: 1; }
+  .fav-title { font-size: 12.5px; font-weight: 800; color: var(--text); text-decoration: none; word-break: break-all; }
+  .fav-title:hover { text-decoration: underline; }
+  .fav-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .fav-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 16px 8px; margin: 0; }
+
+  /* ── v3.1: 📊 구별 중앙값·평균 요약 ── */
+  .gu-stat-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+  .gu-stat-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .gu-stat-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.55; }
+  .gu-stat-note b { color: var(--text); }
+  .gu-stat-table th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+  .gu-stat-table th.sortable:hover { color: var(--peach-strong); }
+  .gu-stat-table th.sortable .si { font-size: 10px; color: var(--faint); margin-left: 3px; }
+  .gu-stat-table th.sortable.sorted { color: var(--peach-strong); }
+  .gu-stat-table th.sortable.sorted .si { color: var(--peach-strong); }
+  .gu-stat-table tbody tr { cursor: pointer; }
+  .gu-stat-table tbody tr:hover td { background: var(--bg2); }
+  .gu-stat-table tbody tr.active td { background: var(--peach-soft); }
+  .gu-stat-table tbody tr.active td:first-child { color: var(--peach-strong); }
+
+  /* ── v3.1: 🏢 추천 부동산 이름 통합 노트 ── */
+  .agency-merged { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--line-strong); background: var(--bg); font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .agency-merged b { color: var(--text); font-weight: 800; }
+
+  /* ── v3.1: 📝 임장 기록 백업·공유 ── */
+  .restore-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
+  .copy-fallback-ta { width: 100%; min-height: 190px; margin-top: 10px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; }
 </style>
 </head>
 <body>
@@ -885,6 +940,11 @@
             <button type="button" class="subtab" role="tab" id="ltab-detail" data-ltab="detail" aria-selected="false">🔍 2.5~4.5억 상세<b id="ltabDetailCount">상세 조회 매물</b></button>
           </div>
 
+          <div class="fav-bar" id="favBar">
+            <button type="button" class="fav-open-btn" id="favOpenBtn" aria-expanded="false" aria-controls="favCompare" aria-pressed="false">⭐ 찜 <b id="favCount">0</b></button>
+            <span class="fav-hint">카드의 ☆를 누르면 여기에 모여 나란히 비교할 수 있어요</span>
+          </div>
+
           <div class="gu-select-bar" style="margin-top:10px">
             <span class="chip-label">자치구 선택 (다중 · 두 탭 공통)</span>
             <div class="chip-row" id="lGuChips"></div>
@@ -951,10 +1011,25 @@
               <button class="chip toggle" type="button" data-daxis="work" aria-pressed="false">🏢 직장</button>
             </div>
             <div class="chip-row" id="ldDateChips" style="margin-top:10px"></div>
+            <div class="gu-stat-box" id="guStatBox">
+              <button type="button" class="btn ghost small gu-stat-toggle" id="guStatToggle" aria-expanded="false" aria-controls="guStatBody">📊 구별 중앙값·평균 요약 <span class="badge">25개구</span></button>
+              <div id="guStatBody" hidden></div>
+            </div>
             <p class="detail-notice" id="detailNotice"></p>
             <p class="result-count" id="detailCount" style="margin:10px 0 0"></p>
           </div>
         </div>
+      </div>
+
+      <div class="card fav-compare" id="favCompare" hidden>
+        <div class="card-head">
+          <h2>⭐ 찜한 매물 나란히 비교 <span class="sub" id="favCompareSub"></span></h2>
+          <div class="records-tools">
+            <button type="button" class="btn ghost small" id="favClearBtn" data-favclear="1">전체 비우기</button>
+            <button type="button" class="btn ghost small" data-favclose="1">닫기 ✕</button>
+          </div>
+        </div>
+        <div id="favCompareBody"></div>
       </div>
 
       <div class="card mini-legend" id="listingsLegend" hidden>
@@ -1096,8 +1171,12 @@
         <div class="card-head">
           <h2>저장된 임장 기록 <span class="sub" id="recordCount"></span></h2>
           <div class="records-tools">
+            <button id="copyTextBtn" class="btn ghost small" type="button">📋 텍스트 복사</button>
+            <button id="backupJsonBtn" class="btn ghost small" type="button">💾 JSON 백업</button>
+            <button id="restoreJsonBtn" class="btn ghost small" type="button">📂 JSON 복원</button>
             <button id="exportJsonBtn" class="btn ghost small" type="button">⬇ JSON 내려받기</button>
             <button id="copyAllBtn" class="btn ghost small" type="button">📋 전체 복사</button>
+            <input id="restoreFile" type="file" accept=".json,application/json" hidden aria-hidden="true" tabindex="-1">
           </div>
         </div>
         <div class="record-list" id="recordList">
@@ -1111,7 +1190,7 @@
     <p>📚 <b>출처</b> · 서울특별시 고시원 정보 — 공공데이터포털 <a href="https://www.data.go.kr/data/15030030/fileData.do" target="_blank" rel="noopener">data.go.kr/data/15030030</a> · 서울 열린데이터광장 <a href="https://data.seoul.go.kr/dataList/OA-22217/S/1/detail.do" target="_blank" rel="noopener">OA-22217</a> (2026년도 고시원 현황.xlsx, 기준일 2025-12-31)</p>
     <p>공공데이터 공공저작물 출처표시 제1유형. 공공데이터는 신고 기준이므로 실제 영업 상태·면적·층과 다를 수 있습니다.</p>
     <p>📲 앱 설치 · 안드로이드는 상단 설치 배너의 📲 앱 설치 버튼(설치 후 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가), 아이폰 사파리는 공유 → 홈 화면에 추가. 카페·메신저 인앱 브라우저에서는 크롬·사파리로 열어 주세요.</p>
-    <p class="credit">만든 사람 덜빨간사춘기 🍑 · v2.13 · 2026.12</p>
+    <p class="credit">만든 사람 덜빨간사춘기 🍑 · v3.1 · 2026.12</p>
   </footer>
 </div>
 
@@ -1225,6 +1304,7 @@
 
   const DISTRICTS25 = ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구', '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'];
   const PYEONG = 3.3058;
+  const LS_FAVORITES = 'gosiwon_hub_favorites_v1';
 
   const S = {
     tab: 'all',
@@ -1232,6 +1312,10 @@
     stats: null,
     loadError: null,
     listings: { meta: null, deep: [], list: [], items: [] },
+    listingMap: {},
+    favorites: [],
+    favOpen: false,
+    guStat: { open: false, sortKey: 'gu', dir: 1 },
     agencies: { meta: null, items: [] },
     agf: { q: '', gu: '', sort: 'volume' },
     checklist: { meta: null, categories: [] },
@@ -1270,7 +1354,12 @@
     }
 
     const listings = get(2);
-    if (listings) S.listings = parseListingsPayload(listings);
+    if (listings) {
+      S.listings = parseListingsPayload(listings);
+      S.listingMap = {};
+      S.listings.items.forEach((l) => { S.listingMap[l.id] = l; });
+      S.favorites = loadFavorites().filter((id) => !!S.listingMap[id]);
+    }
     renderListings();
 
     const agencies = get(3);
@@ -1766,11 +1855,231 @@
     $('#modalBackdrop').addEventListener('click', (e) => { if (e.target === $('#modalBackdrop')) closeDetail(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#modalBackdrop').hidden) closeDetail(); });
     $('#modalBody').addEventListener('click', async (e) => {
+      if (e.target.closest('[data-closemodal]')) { closeDetail(); return; }
+      const selAll = e.target.closest('[data-selall]');
+      if (selAll) {
+        const ta = $('#copyFallbackTa');
+        if (ta) { ta.focus(); try { ta.setSelectionRange(0, ta.value.length); } catch (err) { ta.select(); } }
+        return;
+      }
       const btn = e.target.closest('[data-copy]');
       if (!btn) return;
       const ok = await copyText(btn.dataset.copy);
       toast(ok ? '📋 주소를 복사했어요' : '복사에 실패했어요. 주소를 길게 눌러 복사해 주세요.');
     });
+  }
+
+  /* ══════════════════ v3.1: ⭐ 찜하기 · 나란히 비교 ══════════════════ */
+  function loadFavorites() {
+    try { const a = JSON.parse(localStorage.getItem(LS_FAVORITES) || '[]'); return Array.isArray(a) ? a.map((x) => String(x)) : []; } catch (e) { return []; }
+  }
+  function saveFavorites(arr) {
+    try { localStorage.setItem(LS_FAVORITES, JSON.stringify(arr)); } catch (e) { /* quota */ }
+  }
+  function isFav(id) { return S.favorites.indexOf(String(id)) !== -1; }
+  function favBtnHtml(id) {
+    const on = isFav(id);
+    return '<button type="button" class="fav-btn' + (on ? ' on' : '') + '" data-fav="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="찜하기" title="찜하기">' + (on ? '⭐' : '☆') + '</button>';
+  }
+  function getFavListings() {
+    const map = S.listingMap || {};
+    return S.favorites.map((id) => map[id]).filter(Boolean);
+  }
+  function toggleFavorite(id) {
+    id = String(id);
+    const i = S.favorites.indexOf(id);
+    if (i === -1) {
+      S.favorites.push(id);
+      toast('⭐ 찜했어요 — ‘⭐ 찜’ 버튼에서 나란히 비교할 수 있어요');
+    } else {
+      S.favorites.splice(i, 1);
+      toast('☆ 찜을 뺐어요');
+    }
+    saveFavorites(S.favorites);
+    updateFavButtonStates();
+    updateFavCount();
+    if (S.favOpen) renderFavCompare();
+  }
+  function removeFavorite(id) {
+    id = String(id);
+    S.favorites = S.favorites.filter((x) => x !== id);
+    saveFavorites(S.favorites);
+    updateFavButtonStates();
+    updateFavCount();
+    if (S.favOpen) renderFavCompare();
+    toast('☆ 찜을 뺐어요');
+  }
+  function clearFavorites() {
+    S.favorites = [];
+    saveFavorites(S.favorites);
+    updateFavButtonStates();
+    updateFavCount();
+    if (S.favOpen) renderFavCompare();
+    toast('⭐ 찜 목록을 비웠어요');
+  }
+  function updateFavButtonStates() {
+    $$('.fav-btn[data-fav]').forEach((b) => {
+      const on = isFav(b.dataset.fav);
+      b.classList.toggle('on', on);
+      b.textContent = on ? '⭐' : '☆';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function updateFavCount() {
+    const el = $('#favCount');
+    if (el) el.textContent = String(S.favorites.length);
+    const btn = $('#favOpenBtn');
+    if (btn) {
+      btn.classList.toggle('active', S.favOpen);
+      btn.setAttribute('aria-expanded', S.favOpen ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', S.favOpen ? 'true' : 'false');
+    }
+  }
+  function setFavOpen(open) {
+    S.favOpen = !!open;
+    const box = $('#favCompare');
+    if (box) box.hidden = !S.favOpen;
+    updateFavCount();
+    if (S.favOpen) renderFavCompare();
+  }
+  function renderFavCompare() {
+    const body = $('#favCompareBody');
+    if (!body) return;
+    const list = getFavListings();
+    const sub = $('#favCompareSub');
+    if (sub) sub.textContent = list.length ? list.length + '건 · 좌우로 넘겨서 비교하세요' : '찜한 매물 없음';
+    if (!list.length) {
+      body.innerHTML = '<p class="fav-empty">아직 찜한 매물이 없어요. 매물 카드 오른쪽 위의 <b>☆</b>를 누르면 여기에 모여 나란히 비교할 수 있어요.</p>';
+      return;
+    }
+    const isDeep = (l) => l.tier === 'deep';
+    const head = list.map((l, i) => {
+      const url = l.url || ('https://www.gosi1.net/bmemeboard/searchview.php3?&number=' + encodeURIComponent(l.id));
+      const tierBadge = isDeep(l) ? '<span class="badge deep">🔍 상세 정보 포함</span>' : '<span class="badge list-only">📋 목록 요약</span>';
+      return '<th scope="col"><div class="fav-col-head">' +
+        '<div class="fav-head"><span class="fav-rank">⭐ ' + (i + 1) + '</span><button type="button" class="fav-remove" data-favremove="' + esc(l.id) + '" aria-label="찜에서 빼기" title="찜에서 빼기">✕</button></div>' +
+        '<a class="fav-title" href="' + esc(url) + '" target="_blank" rel="noopener">매물 #' + esc(l.id) + '</a>' +
+        '<span class="fav-sub">' + esc(l.gu || '자치구 미상') + (l.dong ? ' · ' + esc(l.dong) : '') + '</span>' + tierBadge +
+      '</div></th>';
+    }).join('');
+    const rows = [
+      { label: '자치구', val: (l) => esc(l.gu || '미상') },
+      { label: '데이터 구분', cls: () => 'muted', val: (l) => isDeep(l) ? '🔍 상세 정보' : '📋 목록 요약' },
+      { label: '총액 (보증금+권리금)', val: (l) => l.total != null ? fmtMan(l.total) + ' 원' : '미기재' },
+      { label: '보증금', val: (l) => !isDeep(l) ? '미조회 (목록 전용)' : (l.deposit != null ? fmtMan(l.deposit) : '미기재') },
+      { label: '월세', val: (l) => !isDeep(l) ? '미조회 (목록 전용)' : (l.monthlyRent != null ? fmtMan(l.monthlyRent) + (l.vatSeparate ? ' +VAT' : '') : '미기재') },
+      { label: '관리비', val: (l) => !isDeep(l) ? '미조회 (목록 전용)' : (l.managementFee != null ? fmtMan(l.managementFee) + ' 원' + (l.mgmtSeparate ? ' (별도)' : '') : '미기재') },
+      { label: '권리금', val: (l) => !isDeep(l) ? '미조회 (목록 전용)' : (l.premium != null ? fmtMan(l.premium) : '미기재') },
+      { label: '환산보증금', cls: (l) => !isDeep(l) ? 'muted' : (!(l.convertedDeposit > 0) ? 'muted' : (l.convertedDeposit <= 90000 ? 'ok' : 'over')), val: (l) => {
+        if (!isDeep(l)) return '미조회 (목록 전용)';
+        if (!(l.convertedDeposit > 0)) return '미확인';
+        return l.convertedDeposit <= 90000 ? '9억 이하 · ' + fmtMan(l.convertedDeposit) : '9억 초과 +' + fmtMan(l.convertedDeposit - 90000) + ' · ' + fmtMan(l.convertedDeposit);
+      } },
+      { label: '방수 / 욕실', val: (l) => {
+        const r = l.rooms != null ? fmtInt(l.rooms) + '룸' : '미기재';
+        if (!isDeep(l)) return r + ' / 미조회';
+        return r + ' / ' + (l.baths != null ? fmtInt(l.baths) + '개' : '미기재');
+      } },
+      { label: '기재 순수익 (미검증)', val: (l) => !isDeep(l) ? '미조회 (목록 전용)' : (l.reportedNet != null ? fmtMan(l.reportedNet) : '미기재') },
+      { label: '등록일', val: (l) => l.regDate ? esc(l.regDate) : '미기재' },
+      { label: '원문 링크', val: (l) => '<a class="btn ghost small link" href="' + esc(l.url) + '" target="_blank" rel="noopener">원문 보기 ↗</a>' },
+      { label: '찜 관리', val: (l) => '<button type="button" class="btn ghost small" data-favremove="' + esc(l.id) + '">✕ 찜에서 빼기</button>' }
+    ];
+    body.innerHTML = '<div class="table-wrap fav-table-wrap" tabindex="0" aria-label="찜한 매물 나란히 비교 표"><table class="sum-table fav-table" id="favTable"><thead><tr><th class="fav-corner">항목</th>' + head + '</tr></thead><tbody>' +
+      rows.map((r) => '<tr data-favrow="' + esc(r.label) + '"><th scope="row">' + esc(r.label) + '</th>' + list.map((l) => '<td class="fav-val ' + (r.cls ? r.cls(l) : '') + '">' + r.val(l) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>' +
+      '<p class="tiny" style="margin:8px 0 0">※ 목록 요약 매물은 상세 페이지를 조회하지 않아 보증금·월세·관리비·권리금·환산보증금·기재 순수익이 미조회로 표시됩니다. 환산보증금 9억 이하/초과는 매물 원문 기재(보증금+월세×100) 기준입니다.</p>';
+  }
+
+  /* ══════════════════ v3.1: 📊 구별 중앙값·평균 요약 ══════════════════ */
+  function median(arr) {
+    if (!arr || !arr.length) return null;
+    const a = arr.slice().sort((x, y) => x - y);
+    const m = Math.floor(a.length / 2);
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  function guStatsData() {
+    const deep = (S.listings && S.listings.deep) ? S.listings.deep : [];
+    const map = {};
+    DISTRICTS25.forEach((g) => { map[g] = { gu: g, n: 0, totals: [], rents: [], premiums: [], nets: [], convKnown: 0, convSafe: 0 }; });
+    deep.forEach((l) => {
+      const g = map[l.gu];
+      if (!g) return;
+      g.n++;
+      if (l.total != null && l.total > 0) g.totals.push(l.total);
+      if (l.monthlyRent != null && l.monthlyRent > 0) g.rents.push(l.monthlyRent);
+      if (l.premium != null && l.premium >= 0) g.premiums.push(l.premium);
+      if (l.reportedNet != null && l.reportedNet > 0) g.nets.push(l.reportedNet);
+      if (l.convertedDeposit != null && l.convertedDeposit > 0) { g.convKnown++; if (l.convertedDeposit <= 90000) g.convSafe++; }
+    });
+    return DISTRICTS25.map((gu) => {
+      const g = map[gu];
+      return {
+        gu: gu, n: g.n,
+        totalMed: median(g.totals), rentMed: median(g.rents), premMed: median(g.premiums),
+        safeRate: g.convKnown ? (g.convSafe / g.convKnown * 100) : null,
+        convKnown: g.convKnown, convSafe: g.convSafe,
+        netMed: median(g.nets), netN: g.nets.length
+      };
+    });
+  }
+  function sortGuStat(key) {
+    const st = S.guStat;
+    if (st.sortKey === key) st.dir = -st.dir;
+    else { st.sortKey = key; st.dir = (key === 'gu' ? 1 : -1); }
+    renderGuStat();
+  }
+  function renderGuStat() {
+    const body = $('#guStatBody');
+    if (!body) return;
+    if (!S.guStat.open) { body.hidden = true; return; }
+    body.hidden = false;
+    const rows = guStatsData();
+    const key = S.guStat.sortKey, dir = S.guStat.dir;
+    const valOf = (r) => key === 'gu' ? r.gu : r[key];
+    const sorted = rows.slice().sort((a, b) => {
+      if (key === 'gu') return a.gu.localeCompare(b.gu, 'ko') * dir;
+      const va = valOf(a), vb = valOf(b);
+      const na = va == null || isNaN(va), nb = vb == null || isNaN(vb);
+      if (na && nb) return a.gu.localeCompare(b.gu, 'ko');
+      if (na) return 1;
+      if (nb) return -1;
+      return (va - vb) * dir || a.gu.localeCompare(b.gu, 'ko');
+    });
+    const cols = [
+      { key: 'gu', label: '자치구', cls: '', fmt: (r) => '<b>' + esc(r.gu) + '</b>' },
+      { key: 'n', label: '상세 매물 수', cls: 'num', fmt: (r) => fmtInt(r.n) + '건' },
+      { key: 'totalMed', label: '총액 중앙값', cls: 'num', fmt: (r) => r.totalMed != null ? fmtMan(r.totalMed) : '—' },
+      { key: 'rentMed', label: '월세 중앙값', cls: 'num', fmt: (r) => r.rentMed != null ? fmtMan(r.rentMed) : '—' },
+      { key: 'premMed', label: '권리금 중앙값', cls: 'num', fmt: (r) => r.premMed != null ? fmtMan(r.premMed) : '—' },
+      { key: 'safeRate', label: '9억 이하 비율(%)', cls: 'num', fmt: (r) => r.safeRate != null ? fmtDec(r.safeRate, 1) + '%' : '—' },
+      { key: 'netMed', label: '기재 순수익 중앙값', cls: 'num', fmt: (r) => r.netMed != null ? fmtMan(r.netMed) : '—' }
+    ];
+    const head = cols.map((c) => {
+      const on = key === c.key;
+      const arrow = on ? (dir > 0 ? '▲' : '▼') : '↕';
+      return '<th class="' + (c.cls ? c.cls + ' ' : '') + 'sortable' + (on ? ' sorted' : '') + '" data-gusort="' + c.key + '" role="button" tabindex="0" aria-sort="' + (on ? (dir > 0 ? 'ascending' : 'descending') : 'none') + '"' + (on ? ' title="누르면 정렬 방향을 바꿉니다"' : ' title="누르면 이 열로 정렬합니다"') + '>' + esc(c.label) + '<span class="si">' + arrow + '</span></th>';
+    }).join('');
+    const bodyRows = sorted.map((r) => {
+      const on = guSelected(r.gu);
+      return '<tr data-gu="' + esc(r.gu) + '"' + (on ? ' class="active"' : '') + ' title="누르면 ' + esc(r.gu) + ' 매물만 보기"><td>' + cols[0].fmt(r) + '</td>' + cols.slice(1).map((c) => '<td class="num">' + c.fmt(r) + '</td>').join('') + '</tr>';
+    }).join('');
+    const deep = S.listings.deep || [];
+    const allTotals = deep.map((l) => l.total).filter((v) => v != null && v > 0);
+    const allRents = deep.map((l) => l.monthlyRent).filter((v) => v != null && v > 0);
+    const allPrems = deep.map((l) => l.premium).filter((v) => v != null && v >= 0);
+    const allNets = deep.map((l) => l.reportedNet).filter((v) => v != null && v > 0);
+    const allConv = deep.filter((l) => l.convertedDeposit != null && l.convertedDeposit > 0);
+    const allSafe = allConv.filter((l) => l.convertedDeposit <= 90000).length;
+    const avgOf = (a) => a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length) : null;
+    body.innerHTML =
+      '<div class="table-wrap"><table class="sum-table gu-stat-table" id="guStatTable"><thead><tr>' + head + '</tr></thead><tbody>' + bodyRows + '</tbody></table></div>' +
+      '<p class="gu-stat-note">📌 전체 ' + fmtInt(deep.length) + '건 기준 · 총액 중앙값 <b>' + fmtMan(median(allTotals)) + '</b> (평균 ' + fmtMan(avgOf(allTotals)) + ') · 월세 중앙값 <b>' + fmtMan(median(allRents)) + '</b> · 권리금 중앙값 <b>' + fmtMan(median(allPrems)) + '</b> · 기재 순수익 중앙값 <b>' + fmtMan(median(allNets)) + '</b> · 9억 이하 비율 <b>' + fmtDec(allSafe / allConv.length * 100, 1) + '%</b></p>' +
+      '<p class="gu-stat-note">※ 중앙값은 미기재(null)를 뺀 값으로 계산하고, 0원 권리금(무권리)은 그대로 포함합니다. 환산보증금 9억 이하 비율은 환산보증금이 확인된 상세 매물 기준입니다. 열 제목을 누르면 정렬, 자치구 행을 누르면 그 자치구만 필터합니다.</p>';
+    syncGuStatActive();
+  }
+  function syncGuStatActive() {
+    $$('#guStatBody tr[data-gu]').forEach((tr) => tr.classList.toggle('active', guSelected(tr.dataset.gu)));
   }
 
   /* ══════════════════ TAB 2: 매물 분석 ══════════════════ */
@@ -2086,6 +2395,8 @@
     renderListingPager(pages, total, start, pageItems.length, cur);
     renderListingSummary(items);
     renderAllListingsBar();
+    updateFavCount();
+    syncGuStatActive();
   }
 
   function renderListingPager(pages, total, start, shown, cur) {
@@ -2206,7 +2517,9 @@
     return '<article class="listing-card deep-card" data-id="' + esc(l.id) + '">' +
       '<div class="lc-top">' +
         '<div class="lc-rank">매물 #' + esc(l.id) + '</div>' +
-        '<div class="lc-tags"><span class="badge deep">🔍 상세 정보 포함</span>' + zoneBadge(l.stationZone) + (l.bath ? '<span class="badge">' + esc(l.bath) + '</span>' : '') + (l.rooms ? '<span class="badge">' + fmtInt(l.rooms) + '룸</span>' : '') + '</div>' +
+        '<div class="lc-top-r">' + favBtnHtml(l.id) +
+          '<div class="lc-tags"><span class="badge deep">🔍 상세 정보 포함</span>' + zoneBadge(l.stationZone) + (l.bath ? '<span class="badge">' + esc(l.bath) + '</span>' : '') + (l.rooms ? '<span class="badge">' + fmtInt(l.rooms) + '룸</span>' : '') + '</div>' +
+        '</div>' +
       '</div>' +
       '<h3 class="lc-title">' + esc(l.name || ('매물 ' + l.id)) + '</h3>' +
       (l.titleRaw ? '<p class="lc-rawtitle"><b>상세 설명</b> · 고시원넷 원문 제목: ' + esc(l.titleRaw) + '</p>' : '') +
@@ -2246,7 +2559,9 @@
     return '<article class="listing-card list-card" data-id="' + esc(l.id) + '">' +
       '<div class="lc-top">' +
         '<div class="lc-rank">매물 #' + esc(l.id) + '</div>' +
-        '<div class="lc-tags"><span class="badge list-only">📋 목록 요약</span>' + (l.total > 0 ? '<span class="badge amount">투자금 ' + esc(bLabel) + '</span>' : '<span class="badge unk">가격 미기재</span>') + '</div>' +
+        '<div class="lc-top-r">' + favBtnHtml(l.id) +
+          '<div class="lc-tags"><span class="badge list-only">📋 목록 요약</span>' + (l.total > 0 ? '<span class="badge amount">투자금 ' + esc(bLabel) + '</span>' : '<span class="badge unk">가격 미기재</span>') + '</div>' +
+        '</div>' +
       '</div>' +
       '<h3 class="lc-title">' + esc(l.name) + '</h3>' +
       '<p class="lc-loc">📍 ' + esc(locBits) + '</p>' +
@@ -2369,8 +2684,41 @@
       $('#listingsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('#listingsGrid').addEventListener('click', (e) => {
+      const fav = e.target.closest('.fav-btn[data-fav]');
+      if (fav) { toggleFavorite(fav.dataset.fav); return; }
       const btn = e.target.closest('[data-calc]');
       if (btn) loadListingToCalc(btn.dataset.calc);
+    });
+
+    // v3.1 ⭐ 찜 · 나란히 비교
+    $('#favOpenBtn').addEventListener('click', () => setFavOpen(!S.favOpen));
+    $('#favCompare').addEventListener('click', (e) => {
+      const rm = e.target.closest('[data-favremove]');
+      if (rm) { removeFavorite(rm.dataset.favremove); return; }
+      if (e.target.closest('[data-favclear]')) { clearFavorites(); return; }
+      if (e.target.closest('[data-favclose]')) setFavOpen(false);
+    });
+
+    // v3.1 📊 구별 중앙값·평균 요약
+    $('#guStatToggle').addEventListener('click', () => {
+      S.guStat.open = !S.guStat.open;
+      $('#guStatBody').hidden = !S.guStat.open;
+      $('#guStatToggle').setAttribute('aria-expanded', S.guStat.open ? 'true' : 'false');
+      if (S.guStat.open) renderGuStat(); else syncGuStatActive();
+    });
+    $('#guStatBody').addEventListener('click', (e) => {
+      const th = e.target.closest('th[data-gusort]');
+      if (th) { sortGuStat(th.dataset.gusort); return; }
+      const tr = e.target.closest('tr[data-gu]');
+      if (tr) {
+        toggleGu(tr.dataset.gu);
+        syncGuStatActive();
+        toast(guSelected(tr.dataset.gu) ? '📍 ' + tr.dataset.gu + ' 필터 적용' : '📍 ' + tr.dataset.gu + ' 필터 해제');
+      }
+    });
+    $('#guStatBody').addEventListener('keydown', (e) => {
+      const th = e.target.closest('th[data-gusort]');
+      if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sortGuStat(th.dataset.gusort); }
     });
   }
 
@@ -2501,7 +2849,7 @@
 
   /* ══════════════════ TAB 3: 추천 부동산 ══════════════════ */
   function agencyHay(a) {
-    return [a.name, a.phone, a.phoneDigits, (a.aliases || []).join(' '), (a.regions || []).join(' '),
+    return [a.name, a.phone, a.phoneDigits, (a.aliases || []).join(' '), (a.mergedVariants || []).join(' '), (a.regions || []).join(' '),
       (a.sampleListings || []).join(' '), a.mainAreas, a.detailBasis].join(' ').toLowerCase();
   }
 
@@ -2587,8 +2935,10 @@
       const more = allRegions.length > 6 ? '<span class="badge unk">외 ' + fmtInt(allRegions.length - 6) + '개구</span>' : '';
       const samples = (a.sampleListings || []).map((s) => '#' + esc(s)).join(', ');
       const aliases = (a.aliases || []);
+      const mergedVars = (a.mergedVariants || []);
+      const otherAliases = aliases.filter((x) => mergedVars.indexOf(x) === -1);
       const score = (a.transparencyScore != null) ? Number(a.transparencyScore) : Number(a.detailRate || 0);
-      return '<article class="agency-card" data-name="' + esc(a.name) + '" data-count="' + (a.count || 0) + '" data-transparency="' + esc(score) + '" data-phone="' + esc(a.phone || '') + '">' +
+      return '<article class="agency-card" data-name="' + esc(a.name) + '" data-count="' + (a.count || 0) + '" data-transparency="' + esc(score) + '" data-phone="' + esc(a.phone || '') + '" data-merged="' + (mergedVars.length ? '1' : '0') + '">' +
         '<div class="agency-top"><div>' + (label ? '<span class="agency-rank">' + esc(label) + '</span> ' : '') + '<span class="agency-name">' + esc(a.name) + '</span></div>' +
         (a.phone ? '<a class="agency-phone" href="tel:' + esc(String(a.phone).replace(/[^0-9+]/g, '')) + '">📞 ' + esc(a.phone) + '</a>' : '<span class="agency-meta">전화번호 미기재</span>') + '</div>' +
         '<div class="agency-meta">매물 <b>' + fmtInt(a.count || 0) + '건</b> · 활동 자치구 <b>' + fmtInt(a.guCount || allRegions.length) + '개구</b>' + (a.avgTotal != null ? ' · 평균 총액 <b>' + esc(fmtMan(a.avgTotal)) + '</b>' : '') + '</div>' +
@@ -2602,7 +2952,8 @@
           '<div><span>룸 수 확인율</span><b>' + fmtDec(a.roomsRate, 1) + '%</b></div>' +
           '<div><span>평균 총액</span><b>' + (a.avgTotal != null ? esc(fmtMan(a.avgTotal)) : '미기재') + '</b></div>' +
         '</div>' +
-        (aliases.length ? '<div class="agency-meta">함께 묶인 다른 상호 표기: ' + esc(aliases.join(', ')) + '</div>' : '') +
+        (mergedVars.length ? '<div class="agency-merged" title="' + esc(a.mergeEvidence || '') + '">🔗 이름 통합: <b>' + esc(mergedVars.join(' · ')) + '</b></div>' : '') +
+        (otherAliases.length ? '<div class="agency-meta">함께 묶인 다른 상호 표기: ' + esc(otherAliases.join(', ')) + '</div>' : '') +
         (samples ? '<div class="agency-meta">대표 매물: ' + samples + '</div>' : '') +
       '</article>';
     };
@@ -2775,9 +3126,146 @@
         '<div class="rec-meta">' + (r.station ? '📍 ' + esc(r.station) : '') + (r.walkMin != null ? ' · 도보 ' + esc(r.walkMin) + '분' : '') + (checked ? ' · 체크 ' + checked + '개' : '') + '</div>' +
         (r.interview ? '<p class="rec-text"><b>💬 입실자 인터뷰</b>' + esc(r.interview) + '</p>' : '') +
         (r.observe ? '<p class="rec-text"><b>📝 자유 관찰</b>' + esc(r.observe) + '</p>' : '') +
-        '<div class="rec-actions"><button type="button" class="btn ghost small" data-edit="' + esc(r.id) + '">수정</button><button type="button" class="btn ghost small" data-del="' + esc(r.id) + '">삭제</button></div>' +
+        '<div class="rec-actions"><button type="button" class="btn ghost small" data-copyrec="' + esc(r.id) + '">📋 복사</button><button type="button" class="btn ghost small" data-edit="' + esc(r.id) + '">수정</button><button type="button" class="btn ghost small" data-del="' + esc(r.id) + '">삭제</button></div>' +
       '</div>';
     }).join('');
+  }
+
+  /* ══════════════════ v3.1: 📝 임장 기록 텍스트 복사 · JSON 백업/복원 ══════════════════ */
+  function checkedLabels(checks) {
+    const out = [];
+    const cats = (S.checklist && S.checklist.categories) || [];
+    cats.forEach((c) => (c.items || []).forEach((it) => { if (checks && checks[c.id + ':' + it.id]) out.push(String(it.text || it.id)); }));
+    return out;
+  }
+  function formatRecordText(r) {
+    const lines = [];
+    lines.push('■ ' + (r.name || '(이름 없음)') + ' [' + (r.status || '후보') + ']' + (r.date ? ' · ' + r.date : ''));
+    const pos = [];
+    if (r.station) pos.push(r.station);
+    if (r.walkMin != null) pos.push('도보 ' + r.walkMin + '분');
+    if (pos.length) lines.push('· 위치: ' + pos.join(' · '));
+    const checked = Object.keys(r.checks || {});
+    if (checked.length) {
+      const labels = checkedLabels(r.checks);
+      lines.push('· 체크: ' + checked.length + '개' + (labels.length ? ' (' + labels.join(', ') + ')' : ''));
+    }
+    if (r.interview) lines.push('· 입실자 인터뷰: ' + String(r.interview).trim());
+    if (r.observe) lines.push('· 자유 관찰: ' + String(r.observe).trim());
+    return lines.join('\n');
+  }
+  function formatRecordsText(recs) {
+    if (!recs.length) return '';
+    return '[고시원 임장 기록] ' + fmtDateISO(new Date()) + ' · 총 ' + recs.length + '건\n\n' + recs.map((r, i) => (i + 1) + '. ' + formatRecordText(r)).join('\n\n');
+  }
+  function showCopyFallback(text) {
+    $('#modalBody').innerHTML =
+      '<p class="m-kicker">복사 대체</p>' +
+      '<h2 class="m-title" id="mTitle">📋 텍스트를 직접 복사해 주세요</h2>' +
+      '<p class="m-note" style="margin-top:10px">브라우저가 클립보드 복사를 막았어요. 아래 글상자를 누른 뒤 <b>텍스트 전체 선택</b>으로 골라 복사해 카카오톡·네이버 카페에 붙여넣어 주세요.</p>' +
+      '<textarea class="copy-fallback-ta" id="copyFallbackTa" readonly>' + esc(text) + '</textarea>' +
+      '<div class="m-actions"><button type="button" class="btn small" data-selall="1">텍스트 전체 선택</button><button type="button" class="btn ghost small" data-closemodal="1">닫기</button></div>';
+    $('#modalBackdrop').hidden = false;
+    document.body.classList.add('modal-open');
+    const box = $('#modalBox');
+    box.scrollTop = 0;
+    box.focus();
+  }
+  async function copyFormatted(text, okMsg) {
+    if (!text) { toast('복사할 임장 기록이 없어요'); return false; }
+    const ok = await copyText(text);
+    if (ok) { toast(okMsg); return true; }
+    showCopyFallback(text);
+    toast('클립보드 복사가 제한되어 직접 복사 창을 열었어요');
+    return false;
+  }
+  function buildBackupPayload() {
+    const recs = loadRecords();
+    const favs = loadFavorites();
+    return {
+      app: '서울 고시원 매물 노트',
+      schema: 'gosiwon-hub.backup',
+      version: '3.1',
+      exportedAt: new Date().toISOString(),
+      source: { recordsKey: LS_RECORDS, favoritesKey: LS_FAVORITES },
+      recordCount: recs.length,
+      favoriteCount: favs.length,
+      records: recs,
+      favorites: favs
+    };
+  }
+  function validateBackupRecord(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+    if (typeof o.name !== 'string' || !o.name.trim()) return null;
+    const id = (typeof o.id === 'string' && o.id.trim()) ? o.id.trim() : ('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    const checks = {};
+    if (o.checks && typeof o.checks === 'object' && !Array.isArray(o.checks)) {
+      Object.keys(o.checks).forEach((k) => { if (o.checks[k]) checks[String(k)] = true; });
+    }
+    const wm = (typeof o.walkMin === 'number' && isFinite(o.walkMin)) ? o.walkMin : ((o.walkMin != null && o.walkMin !== '' && isFinite(Number(o.walkMin))) ? Number(o.walkMin) : null);
+    return {
+      id: id,
+      name: o.name.trim(),
+      date: typeof o.date === 'string' ? o.date : '',
+      station: typeof o.station === 'string' ? o.station : '',
+      walkMin: wm,
+      status: (typeof o.status === 'string' && o.status.trim()) ? o.status.trim() : '후보',
+      interview: typeof o.interview === 'string' ? o.interview : '',
+      observe: typeof o.observe === 'string' ? o.observe : '',
+      checks: checks,
+      createdAt: typeof o.createdAt === 'string' ? o.createdAt : new Date().toISOString(),
+      updatedAt: typeof o.updatedAt === 'string' ? o.updatedAt : new Date().toISOString()
+    };
+  }
+  function restoreBackupText(text) {
+    let data;
+    try { data = JSON.parse(text); } catch (e) { toast('📂 JSON을 읽지 못했어요 — 파일 형식을 확인해 주세요'); return { ok: false, error: 'parse' }; }
+    let recIn = null;
+    if (Array.isArray(data)) recIn = data;
+    else if (data && typeof data === 'object' && Array.isArray(data.records)) recIn = data.records;
+    else if (data && typeof data === 'object' && data.gosiwonHub && Array.isArray(data.gosiwonHub.records)) recIn = data.gosiwonHub.records;
+    if (!recIn) { toast('📂 백업 JSON 형식이 아니에요 (records 배열 없음) — 기존 기록은 그대로 두었어요'); return { ok: false, error: 'schema' }; }
+    const cur = loadRecords();
+    const out = cur.slice();
+    const newRecs = [];
+    let added = 0, updated = 0, kept = 0, skipped = 0;
+    recIn.forEach((o) => {
+      const rec = validateBackupRecord(o);
+      if (!rec) { skipped++; return; }
+      const idx = out.findIndex((r) => r.id === rec.id);
+      if (idx === -1) {
+        if (newRecs.some((r) => r.id === rec.id)) { skipped++; return; }
+        newRecs.push(rec); added++;
+      } else {
+        const ex = out[idx];
+        const exT = Date.parse(ex.updatedAt || ex.createdAt || '') || 0;
+        const inT = Date.parse(rec.updatedAt || rec.createdAt || '') || 0;
+        if (inT >= exT) { out[idx] = Object.assign({}, ex, rec, { createdAt: ex.createdAt || rec.createdAt }); updated++; }
+        else kept++;
+      }
+    });
+    if (added || updated) saveRecords(newRecs.concat(out));
+    let favAdded = 0;
+    const favIn = (data && typeof data === 'object' && !Array.isArray(data))
+      ? (Array.isArray(data.favorites) ? data.favorites : (data.gosiwonHub && Array.isArray(data.gosiwonHub.favorites) ? data.gosiwonHub.favorites : null))
+      : null;
+    if (favIn) {
+      const curFav = loadFavorites();
+      const known = S.listingMap || {};
+      favIn.forEach((id) => { const s = String(id); if (known[s] && curFav.indexOf(s) === -1) { curFav.push(s); favAdded++; } });
+      if (favAdded) { S.favorites = curFav; saveFavorites(curFav); updateFavButtonStates(); updateFavCount(); if (S.favOpen) renderFavCompare(); }
+    }
+    renderRecords();
+    if (!added && !updated && !kept && !favAdded) {
+      toast(skipped ? ('📂 복원할 기록이 없어요 — 잘못된 항목 ' + skipped + '건은 건너뛰었어요') : '📂 복원할 기록이 없어요');
+    } else {
+      const bits = ['새 기록 ' + added + '건 추가', updated + '건 갱신'];
+      if (kept) bits.push('최신인 기존 기록 ' + kept + '건 유지');
+      if (skipped) bits.push('잘못된 항목 ' + skipped + '건 건너뜀');
+      if (favAdded) bits.push('찜 ' + favAdded + '건 추가');
+      toast('📂 복원 완료: ' + bits.join(' · ') + ' (기존 기록 유지)');
+    }
+    return { ok: true, added: added, updated: updated, kept: kept, skipped: skipped, favAdded: favAdded };
   }
 
   function initNotes() {
@@ -2820,8 +3308,14 @@
       renderRecords();
     });
     $('#recordList').addEventListener('click', (e) => {
+      const copyRec = e.target.closest('[data-copyrec]');
       const edit = e.target.closest('[data-edit]');
       const del = e.target.closest('[data-del]');
+      if (copyRec) {
+        const rec = loadRecords().find((r) => r.id === copyRec.dataset.copyrec);
+        if (rec) copyFormatted(formatRecordText(rec), '📋 임장 기록 1건을 텍스트로 복사했어요');
+        return;
+      }
       if (edit) {
         const rec = loadRecords().find((r) => r.id === edit.dataset.edit);
         if (!rec) return;
@@ -2865,6 +3359,43 @@
       const ok = await copyText(text);
       toast(ok ? '📋 임장 기록 ' + recs.length + '건을 복사했어요' : '복사에 실패했어요');
     });
+
+    // v3.1 📋 텍스트 복사 (카카오톡·네이버 카페 붙여넣기용 · 실패 시 직접 복사 창)
+    $('#copyTextBtn').addEventListener('click', async () => {
+      const recs = loadRecords();
+      if (!recs.length) { toast('복사할 임장 기록이 없어요'); return; }
+      await copyFormatted(formatRecordsText(recs), '📋 임장 기록 ' + recs.length + '건을 텍스트로 복사했어요');
+    });
+
+    // v3.1 💾 JSON 백업 (기록 + 찜 + 버전 메타)
+    $('#backupJsonBtn').addEventListener('click', () => {
+      const payload = buildBackupPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '고시원_매물노트_백업_v3.1_' + fmtDateISO(new Date()) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      toast('💾 백업 파일을 내려받았어요 (기록 ' + payload.recordCount + '건 · 찜 ' + payload.favoriteCount + '건)');
+    });
+
+    // v3.1 📂 JSON 복원 (구조 검사 후 새 기록 추가·최신 기록만 갱신 · 기존 기록 유지)
+    const restoreFile = $('#restoreFile');
+    $('#restoreJsonBtn').addEventListener('click', () => {
+      if (!restoreFile) return;
+      restoreFile.value = '';
+      restoreFile.click();
+    });
+    if (restoreFile) {
+      restoreFile.addEventListener('change', () => {
+        const f = restoreFile.files && restoreFile.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => { restoreBackupText(String(reader.result || '')); restoreFile.value = ''; };
+        reader.onerror = () => { toast('📂 파일을 읽지 못했어요'); restoreFile.value = ''; };
+        reader.readAsText(f, 'utf-8');
+      });
+    }
   }
 
   /* ══════════════════ PWA ══════════════════ */
