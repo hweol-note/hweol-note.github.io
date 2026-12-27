@@ -251,7 +251,8 @@
 - **v2.8 개명**: 앱 표시 이름 `서울 고시원 매물 노트` (`<title>`·헤더 h1·eyebrow·manifest `name` `서울 고시원 매물 노트` / `short_name` `고시원 매물 노트`, 배포 경로 `gosiwon-hub/`·localStorage 키는 그대로)
 - **v2.8 체크리스트 = 현장 빠른 메모 태그**: 상태 칩 `현장 빠른 메모 태그`, 8개 분야 칩(🔇 방음·단열 · 👃 냄새·환기 · 🚿 수압·온수 · 🧼 공용 주방·세탁 · 📶 와이파이 · 🔒 보안·CCTV · 🚪 빈방 비율 · 💬 입실자 인터뷰)이 클릭 가능한 `<button>` — 누르면 `📝 자유 관찰 메모(#recObserve)`에 `• [분야명] ` 줄이 자동 추가되고 포커스·스크롤 이동 (패널·기록 폼 양쪽 8개)
 - **v2.8 입실자 인터뷰 메모** placeholder = `현장에서 들은 내용을 자유롭게 기록하세요` (예시 질문 문구 제거)
-- **v2.8 설치 안내 한 줄**: 설치 배너(`beforeinstallprompt`)·설치 완료(`appinstalled`) 시 헤더에 `📌 설치 후 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가해 주세요.` 표시 (기존 설치 버튼 로직 유지)
+- **v2.8 설치 슬림 배너**(헤더 바로 아래, standalone·✕ 닫기 시 14일 숨김 · `gosiwon-hub.pwa.install.dismissedAt`): 앱 아이콘 + 제목 + `📲 앱 설치` 버튼 + `✕`. **비-iOS(안드로이드·PC) 제목 `‘고시원 매물 노트’ 앱 설치`**(‘홈 화면에’ 없음), 안드로이드 서브 문구 `설치 후 바탕화면에 안 보이면 앱 서랍에서 홈 화면에 추가해 주세요`. iOS 사파리는 제목 `홈 화면에 ‘고시원 매물 노트’ 추가` + 버튼을 누르면 사파리 공유 안내 시트(3단계)
+- **v2.8 설치 완료 토스트**: `beforeinstallprompt` 수락(`userChoice === 'accepted'`) 또는 `appinstalled` 직후 `설치 완료! 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가해 주세요.` (5초 자동 닫힘 + ✕). 기존 localStorage 키·임장 데이터는 그대로
 - 입실자 모드 임장 기록장(localStorage `gosiwon-hub.imjang.records.v1` / `.draft.v1`), JSON 내려받기·전체 복사
 - PWA 설치 배너·오프라인 캐시, 다크모드, 키보드 탭 전환, 모바일 390px 대응(서브탭 2단)
 
@@ -259,9 +260,9 @@
 
 ## 5. 검증 결과 (v2.8 · 2026-12-27)
 
-`python3 work/gosiwon-hub/scripts/verify_hub.py` → ****86/86 PASS**** (헤드리스 Chromium, 데스크톱 1440×900 · 모바일 390×844, 콘솔 에러 0 · 페이지 에러 0 · 실패 요청 0)
+`python3 work/gosiwon-hub/scripts/verify_hub.py` → ****96/96 PASS**** (헤드리스 Chromium, 데스크톱 1440×900 · 모바일 390×844 · 안드로이드 UA · iOS UA, 콘솔 에러 0 · 페이지 에러 0 · 실패 요청 0)
 
-- 정적 검사: 배포 파일(index.html·manifest·sw·README·data/*.json)에 편향 표기·실명 0건, `meta.districts` 25개구 가나다순, `detailCount=1649`·`listCount=7,700`·`total=9,349`, `deep` 1649건 `detail:true` · 앱 표시 이름 `서울 고시원 매물 노트`(h1·title·manifest), 구 이름 `올인원 허브`·`고시원 허브` 0건, 설치 안내 한 줄(`#installHint`, 기본 숨김) 존재
+- 정적 검사: 배포 파일(index.html·manifest·sw·README·data/*.json)에 편향 표기·실명 0건, `meta.districts` 25개구 가나다순, `detailCount=1649`·`listCount=7,700`·`total=9,349`, `deep` 1649건 `detail:true` · 앱 표시 이름 `서울 고시원 매물 노트`(h1·title·manifest), 구 이름 `올인원 허브`·`고시원 허브` 0건 · 설치 슬림 배너 `#installBar` 표시(비-iOS 제목 `‘고시원 매물 노트’ 앱 설치` · 버튼 `📲 앱 설치`, ✕ 닫기 → localStorage, 닫기 기록 삭제 후 새로고침 시 재표시)
 - TAB1: 공공데이터 5,180곳·자치구 칩 25개 가나다순·차트 25개 가나다순·상단 칩 `전체 25개구`만·범례 중립·고시원넷 매물 9,349건 바
 - 자치구 멀티 선택(성북+동대문+강남): 공공데이터 920곳 / 매물 연동, 선택 해제 시 함께 초기화
 - 서브탭: `전체 매물 목록`(기본) ↔ `2.5~4.5억 상세` 전환, 상세 탭 안내 문구·현재 1649건, 상세 카드 전용 렌더링
@@ -269,9 +270,11 @@
 - 상세 필터(초역세권 4건·환산보증금 9억 이하 1594건·병원 축 19건)·정렬(총액 낮은/높은순)·검색·계산기 불러오기·페이지네이션(1/390 ~ 390페이지)
 - 등록일 필터 칩: 전체 1649 · 최근 1개월 510 · 최근 3개월 1322 (기준일 2026-12-27, 컷오프 2026-11-27 / 2026-09-27) · 1개월 필터 카드 등록일 전부 기준 이상 · 전체 복귀 1649 · 카드 경과 표시 일치(`등록 2026-12-27 · 오늘 등록 (D+0)`) · 미기재 카드 `등록일 미기재` 표시
 - 임장 기록장 탭: 인터뷰 placeholder = `현장에서 들은 내용을 자유롭게 기록하세요`(예시 질문 0건) · 상태 `현장 빠른 메모 태그` · 태그 칩 8+8개 `<button>` · `방음·단열` 클릭 → `#recObserve`에 `• [방음·단열] ` · 이어 `수압·온수` → `• [수압·온수] ` 줄 추가 · 포커스 `recObserve`
+- 소개 배너: 안드로이드 UA 제목 `‘고시원 매물 노트’ 앱 설치`(‘홈 화면에’ 없음) · 서브 문구 · 버튼 `📲 앱 설치` · `is-android` 클래스 · `beforeinstallprompt` 수락(userChoice accepted) → 토스트 `설치 완료! 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가해 주세요.`(✕ 닫기 포함) + 배너 숨김 · `appinstalled` → 토스트 재표시 · iOS UA 제목 `홈 화면에 ‘고시원 매물 노트’ 추가` + 클릭 시 사파리 안내 시트(3단계) 표시·확인 닫기
+- 추천 부동산 탭: 대기 안내(`중개사 정보 병합 대기 중`) · `agencies.json` `pending` 유지
 - 모바일: 가로 넘침 없음, 서브탭 2단 노출, 상세 탭 1649건
 
-스크린샷: `verify_01_desktop_tab1.png` · `verify_02_desktop_tab1_multiselect.png` · `verify_03_desktop_listings_multi_gu.png` · `verify_04_desktop_listings_list_only.png` · `verify_05_desktop_listings_bucket_3.5_4.2.png` · `verify_06_desktop_detail_tab.png` · `verify_14_detail_date_chips_3m.png` · `verify_08_mobile_listings_top.png` · `verify_09_mobile_listings_cards.png` · `verify_10_mobile_detail_tab.png` · `verify_11_mobile_detail_cards.png`
+스크린샷: `verify_01_desktop_tab1.png` · `verify_02_desktop_tab1_multiselect.png` · `verify_03_desktop_listings_multi_gu.png` · `verify_04_desktop_listings_list_only.png` · `verify_05_desktop_listings_bucket_3.5_4.2.png` · `verify_06_desktop_detail_tab.png` · `verify_14_detail_date_chips_3m.png` · `verify_15_v28_notes_tags.png` · `verify_16_android_install_toast.png` · `verify_17_ios_install_guide.png` · `verify_18_tab3_agencies_pending.png` · `verify_19_android_install_bar.png` · `verify_08_mobile_listings_top.png` · `verify_09_mobile_listings_cards.png` · `verify_10_mobile_detail_tab.png` · `verify_11_mobile_detail_cards.png`
 
 1단계(공공데이터 단독) 검증 기록은 `screenshots/test_results.txt`에 남아 있음(119개 항목 PASS).
 
