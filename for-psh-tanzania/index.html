@@ -774,7 +774,7 @@
           <article class="hero-card verse-hero" aria-live="polite">
             <div class="hero-meta">
               <span class="date-chip" id="todayLabel">오늘</span>
-              <span class="counter" id="cycleLabel">순환 1 / 21</span>
+              <span class="counter" id="cycleLabel">순환 1 / 22</span>
             </div>
             <div class="badge-row">
               <span class="badge-theme" id="vTheme">선교</span>
@@ -807,7 +807,7 @@
         <div class="list-col">
           <section class="list-card" aria-labelledby="allVersesTitle">
             <div class="list-head">
-              <h2 id="allVersesTitle">말씀 21구절</h2>
+              <h2 id="allVersesTitle">말씀 22구절</h2>
               <button type="button" class="toggle-fav" id="vFavOnly" aria-pressed="false">
                 <svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>찜한 말씀만
               </button>
@@ -1129,8 +1129,13 @@
     return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + wd + "요일";
   }
 
-  /* ---------- 말씀 21구절 (개역개정, 대한성서공회 본문 그대로) ---------- */
+  /* ---------- 말씀 22구절 (개역개정, 대한성서공회 본문 그대로) ---------- */
   var VERSES = [
+    { id: "isa60", theme: "빛", ref: "이사야 60:1",
+      text: "일어나라 빛을 발하라 이는 네 빛이 이르렀고 여호와의 영광이 네 위에 임하였음이니라",
+      reflect: "빛은 내가 만들어 내는 것이 아니라, 이미 임하신 여호와의 영광을 받아 비추는 것입니다.",
+      prayer: "일어나 빛을 발하라는 부르심에 응답하게 하시고, 탄자니아 땅에 임하실 여호와의 영광을 환히 비추게 하소서." },
+
     { id: "mt28", theme: "선교", ref: "마태복음 28:19-20",
       text: "그러므로 너희는 가서 모든 민족을 제자로 삼아 아버지와 아들과 성령의 이름으로 세례를 베풀고 내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라 볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라",
       reflect: "모든 민족을 제자로 삼으라는 부르심은 ‘내가 함께 있으리라’는 약속 위에 서 있습니다.",
@@ -1222,7 +1227,8 @@
       reflect: "초대교회의 힘은 가르침, 교제, 떡을 뗌, 오로지 기도에 있었습니다.",
       prayer: "탄자니아 교회가 말씀과 교제와 기도에 힘쓰며 날마다 성도가 더해지는 은혜를 누리게 하소서." }
   ];
-  var V_THEMES = ["선교", "소명", "담대함", "사랑", "평안", "감사", "교회 세움"];
+  var V_THEMES = ["빛", "선교", "소명", "담대함", "사랑", "평안", "감사", "교회 세움"];
+  var FEATURED_VERSE_ID = "isa60"; /* 맨 앞 기본 표시 구절 — 이사야 60:1 */
 
   /* ---------- 스와힐리어 25표현 (철자·뜻·발음 검증) ---------- */
   var SWAHILI = [
@@ -1412,7 +1418,16 @@
     var cur = store.get("tz.verse.current");
     var day = store.get("tz.verse.date");
     if (cur && !VERSES.some(function (v) { return v.id === cur; })) cur = null;
-    if (cur && day === today) {
+    // 새로 맨 앞에 넣은 이사야 60:1은 업데이트 뒤 첫 화면에서 기본 구절로 딱 한 번 보여 준다.
+    if (store.get("tz.verse.featured") !== FEATURED_VERSE_ID) {
+      state.verseId = FEATURED_VERSE_ID;
+      store.set("tz.verse.current", FEATURED_VERSE_ID);
+      store.set("tz.verse.date", today);
+      var nextPool = poolRemaining();
+      if (nextPool.length === 0) nextPool = VERSES.map(function (v) { return v.id; });
+      store.set("tz.verse.pool", JSON.stringify(nextPool.filter(function (id) { return id !== FEATURED_VERSE_ID; })));
+      store.set("tz.verse.featured", FEATURED_VERSE_ID);
+    } else if (cur && day === today) {
       state.verseId = cur;
     } else {
       var r = drawVerse(cur);
