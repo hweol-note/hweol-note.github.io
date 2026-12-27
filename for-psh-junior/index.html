@@ -915,6 +915,13 @@
   }
   .pwa-banner-install:active{transform:scale(.98)}
   .pwa-banner-close:focus-visible, .pwa-banner-install:focus-visible, .pwa-guide-ok:focus-visible{outline:2.5px solid var(--rose); outline-offset:2px}
+  /* 설치 완료 안내 토스트 (Android) */
+  .pwa-install-toast{position:fixed; left:50%; bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom)); transform:translate(-50%, 14px); z-index:90; width:max-content; max-width:calc(100vw - 28px); display:flex; align-items:center; gap:8px; padding:11px 8px 11px 15px; border-radius:18px; background:var(--ink); color:var(--ground); font-family:var(--font-read); font-size:12.5px; font-weight:700; line-height:1.5; letter-spacing:-.01em; text-align:left; word-break:keep-all; box-shadow:var(--shadow-lg); opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease}
+  .pwa-install-toast[hidden]{display:none !important}
+  .pwa-install-toast.show{opacity:1; transform:translate(-50%, 0); pointer-events:auto}
+  .pwa-install-toast-close{flex:none; width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:inherit; opacity:.72; font-size:13px; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .pwa-install-toast-close:active{transform:scale(.9)}
+  .pwa-install-toast-close:focus-visible{outline:2.5px solid var(--rose); outline-offset:2px}
   @media (min-width:640px){
     .pwa-banner{grid-template-columns:40px minmax(0,1fr) auto 40px; row-gap:0}
     .pwa-banner-install{grid-column:3; grid-row:1; width:auto; white-space:nowrap; padding:0 20px}
@@ -980,7 +987,7 @@
   <aside class="pwa-banner" id="pwaInstallBanner" aria-label="홈 화면 앱 설치 안내" hidden>
     <img class="pwa-banner-icon" src="./icon-192.png" alt="" width="40" height="40">
     <div class="pwa-banner-text">
-      <p class="pwa-banner-title">홈 화면에 날개노트 설치</p>
+      <p class="pwa-banner-title" id="pwaInstallTitle">홈 화면에 날개노트 설치</p>
       <p class="pwa-banner-desc" id="pwaInstallDesc">홈 화면에 추가하면 앱처럼 바로 열려요</p>
     </div>
     <button type="button" class="pwa-banner-install" id="pwaInstallBtn">📲 앱 설치</button>
@@ -1033,6 +1040,7 @@
                  !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua) && !isInApp;
 
   var descEl = document.getElementById("pwaInstallDesc");
+  var titleEl = document.getElementById("pwaInstallTitle");
   var installBtn = document.getElementById("pwaInstallBtn");
   var closeBtn = document.getElementById("pwaInstallClose");
   var guide = document.getElementById("pwaGuide");
@@ -1042,8 +1050,13 @@
   var guideClose = document.getElementById("pwaGuideClose");
 
   function setDesc(text) { if (descEl) descEl.textContent = text; }
+  function setTitle(text) { if (titleEl) titleEl.textContent = text; }
+  var ANDROID_HINT = "설치 후 바탕화면에 안 보이면 앱 서랍에서 홈 화면에 추가해 주세요";
+  /* iOS 사파리는 실제로 홈 화면에 바로 추가되므로 기존 제목 유지 · 비-iOS는 ‘앱 설치’로 */
+  if (!isIOS) setTitle("‘날개노트’ 앱 설치");
   if (isSafari) setDesc("사파리 공유 버튼으로 홈 화면에 추가");
   else if (isInApp) setDesc("크롬·사파리로 열면 바로 설치돼요");
+  else if (isAndroid) setDesc(ANDROID_HINT);
 
   banner.hidden = false;
   try {
@@ -1055,13 +1068,47 @@
     banner.hidden = true;
     try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
   }
+
+  /* 설치 완료 직후 안내 토스트 (Android · 5초 자동 닫힘 + ✕ 닫기) */
+  var installToast = null, installToastTimer = null;
+  function hideInstallToast() {
+    if (installToastTimer) { clearTimeout(installToastTimer); installToastTimer = null; }
+    if (installToast) { installToast.hidden = true; installToast.classList.remove("show"); }
+  }
+  function showInstallToast() {
+    if (!isAndroid || isIOS) return;
+    if (!installToast) {
+      installToast = document.createElement("div");
+      installToast.id = "pwaInstallToast";
+      installToast.className = "pwa-install-toast";
+      installToast.setAttribute("role", "status");
+      installToast.setAttribute("aria-live", "polite");
+      installToast.hidden = true;
+      var msg = document.createElement("span");
+      msg.textContent = "설치 완료! 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가해 주세요.";
+      var x = document.createElement("button");
+      x.type = "button";
+      x.className = "pwa-install-toast-close";
+      x.setAttribute("aria-label", "안내 닫기");
+      x.textContent = "✕";
+      x.addEventListener("click", hideInstallToast);
+      installToast.appendChild(msg);
+      installToast.appendChild(x);
+      document.body.appendChild(installToast);
+    }
+    installToast.hidden = false;
+    requestAnimationFrame(function () { if (installToast) installToast.classList.add("show"); });
+    if (installToastTimer) clearTimeout(installToastTimer);
+    installToastTimer = setTimeout(hideInstallToast, 5000);
+  }
+
   if (closeBtn) closeBtn.addEventListener("click", dismiss);
 
   var deferredPrompt = null;
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    if (!isIOS && !isInApp) setDesc("버튼 한 번으로 바로 설치할 수 있어요");
+    if (!isIOS && !isInApp) setDesc(isAndroid ? ANDROID_HINT : "버튼 한 번으로 바로 설치할 수 있어요");
   });
 
   var SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -1128,7 +1175,7 @@
         if (p.prompt) p.prompt();
         if (p.userChoice && p.userChoice.then) {
           p.userChoice.then(function (choice) {
-            if (choice && choice.outcome === "accepted") dismiss();
+            if (choice && choice.outcome === "accepted") { dismiss(); showInstallToast(); }
           }).catch(function () {});
         }
         return;
@@ -1143,6 +1190,7 @@
   window.addEventListener("appinstalled", function () {
     closeGuide();
     dismiss();
+    showInstallToast();
   });
 })();
 </script>
