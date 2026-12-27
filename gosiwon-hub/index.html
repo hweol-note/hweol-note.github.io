@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>서울 고시원 올인원 허브</title>
-<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,351건(전체 매물 목록 + 2.5~4.5억 상세 1483) 분석·보수적 순수익 계산기 · 추천 부동산 · 현장 임장 기록장">
+<title>서울 고시원 매물 노트</title>
+<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,349건(전체 매물 목록 + 2.5~4.5억 상세 1649) 분석·보수적 순수익 계산기 · 추천 부동산 · 현장 임장 기록장">
 <meta name="theme-color" content="#F6A98E">
 <meta name="app-version" content="2026-12-27-v3">
 <link rel="manifest" href="manifest.json">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="고시원허브">
+<meta name="apple-mobile-web-app-title" content="고시원 매물 노트">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
   :root {
@@ -171,6 +171,7 @@
     font-weight: 700;
     box-shadow: var(--shadow-sm);
   }
+  .install-hint { position: relative; z-index: 1; margin: 8px 0 0; font-size: 12px; line-height: 1.45; opacity: .85; }
 
   /* ── Tabs ── */
   .tabs {
@@ -609,7 +610,9 @@
   .check-item { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; background: var(--bg); border-radius: 10px; padding: 7px 10px; }
   .check-item input { margin-top: 3px; accent-color: var(--peach-strong); }
   .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .cat-chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .cat-chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; color: var(--muted); font-weight: 600; font-family: inherit; line-height: 1.4; }
+  button.cat-chip { cursor: pointer; }
+  button.cat-chip:active { transform: scale(0.97); border-color: var(--peach-strong); color: var(--text); }
   form.block-form { display: flex; flex-direction: column; gap: 10px; }
   .block { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
   .block textarea { font-weight: 400; color: var(--text); }
@@ -678,23 +681,24 @@
       <div class="brand">
         <div class="logo" aria-hidden="true">🍑</div>
         <div>
-          <p class="eyebrow">서울 고시원 올인원 허브</p>
-          <h1>서울 고시원, 한 곳에서</h1>
-          <p class="hero-sub">공공데이터 5,180곳 검색 · 고시원넷 매물 9,351건 분석 · 추천 부동산 · 현장 임장 기록장</p>
+          <p class="eyebrow">서울 고시원 매물 노트</p>
+          <h1>서울 고시원 매물 노트</h1>
+          <p class="hero-sub">공공데이터 5,180곳 검색 · 고시원넷 매물 9,349건 분석 · 추천 부동산 · 현장 임장 기록장</p>
         </div>
       </div>
       <button id="installBtn" class="install-btn" type="button" hidden>📲 앱으로 설치</button>
     </div>
     <div class="hero-chips">
       <span class="hero-chip">🏠 서울 25개구 5,180곳</span>
-      <span class="hero-chip">🏷️ 고시원넷 매물 9,351건 · 상세 1483</span>
+      <span class="hero-chip">🏷️ 고시원넷 매물 9,349건 · 상세 1649</span>
       <span class="hero-chip">📅 공공데이터 기준일 2025-12-31</span>
       <span class="hero-chip">🧮 보수적 순수익 계산기</span>
       <span class="hero-chip">📴 오프라인 PWA</span>
     </div>
+    <p id="installHint" class="install-hint" hidden>📌 설치 후 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가해 주세요.</p>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="고시원 허브 메뉴">
+  <nav class="tabs" role="tablist" aria-label="고시원 매물 노트 메뉴">
     <button class="tab active" role="tab" id="tab-all" data-tab="all" aria-selected="true" aria-controls="panel-all">🗺️ 서울 전체 고시원</button>
     <button class="tab" role="tab" id="tab-listings" data-tab="listings" aria-selected="false" aria-controls="panel-listings" tabindex="-1">🏷️ 고시원 매물</button>
     <button class="tab" role="tab" id="tab-agencies" data-tab="agencies" aria-selected="false" aria-controls="panel-agencies" tabindex="-1">🏢 추천 부동산</button>
@@ -980,7 +984,7 @@
             </label>
           </div>
           <label class="block">💬 입실자 인터뷰 메모
-            <textarea id="recInterview" rows="4" placeholder="나오는 입실자에게 자연스럽게: “여기 춥거나 덥지 않나요? 오래 사신 분들 많으신가요?”"></textarea>
+            <textarea id="recInterview" rows="4" placeholder="현장에서 들은 내용을 자유롭게 기록하세요"></textarea>
           </label>
           <label class="block">📝 자유 관찰 메모
             <textarea id="recObserve" rows="4" placeholder="방음·단열, 냄새, 수압/온수, 공용 주방·세탁, 와이파이, CCTV, 빈방 느낌 등 자유롭게"></textarea>
@@ -2430,14 +2434,15 @@
       return;
     }
     if (totalItems === 0) {
-      statusEl.textContent = '체크 항목 업데이트 예정';
+      statusEl.textContent = '현장 빠른 메모 태그';
       statusEl.classList.remove('ready');
+      const chipHtml = cats.map((c) => '<button type="button" class="cat-chip" data-cat="' + esc(c.title || '') + '">' + esc(c.icon || '') + ' ' + esc(c.title) + '</button>').join('');
       $('#checklistPanel').innerHTML =
-        '<p style="margin:0;font-size:13.5px;color:var(--muted)">분야별 상세 체크 항목은 추후 업데이트 예정입니다. 항목이 추가되면 여기와 아래 기록 폼에 체크박스로 자동 표시됩니다.</p>' +
-        '<div class="cat-chips">' + cats.map((c) => '<span class="cat-chip">' + esc(c.icon || '') + ' ' + esc(c.title) + '</span>').join('') + '</div>' +
+        '<p style="margin:0;font-size:13.5px;color:var(--muted)">아래 태그를 누르면 관찰 메모칸에 바로 추가되어 현장에서 빠르게 기록할 수 있습니다.</p>' +
+        '<div class="cat-chips">' + chipHtml + '</div>' +
         (meta.note ? '<p class="tiny">' + esc(meta.note) + '</p>' : '');
-      $('#checkFields').innerHTML = '<div class="cat-chips" style="margin-top:2px">' + cats.map((c) => '<span class="cat-chip">' + esc(c.icon || '') + ' ' + esc(c.title) + '</span>').join('') + '</div>' +
-        '<p class="tiny">☝️ 분야 틀은 준비되어 있어요. 상세 체크 항목이 추가되면 이 자리에 체크박스가 생깁니다.</p>';
+      $('#checkFields').innerHTML = '<div class="cat-chips" style="margin-top:2px">' + chipHtml + '</div>';
+      $$('.cat-chip[data-cat]').forEach((btn) => btn.addEventListener('click', () => appendObserveTag(btn.dataset.cat)));
       return;
     }
     statusEl.textContent = cats.length + '개 분야 · ' + totalItems + '개 항목';
@@ -2451,6 +2456,18 @@
     }).join('');
     $('#checklistPanel').innerHTML = catHtml;
     $('#checkFields').innerHTML = '<div class="room-head">✅ 입실자 모드 체크리스트</div>' + catHtml;
+  }
+
+  function appendObserveTag(cat) {
+    const ta = $('#recObserve');
+    if (!ta || !cat) return;
+    const line = '• [' + cat + '] ';
+    const cur = ta.value;
+    ta.value = cur ? (cur.replace(/\s+$/, '') + '\n' + line) : line;
+    ta.focus();
+    ta.setSelectionRange(ta.value.length, ta.value.length);
+    ta.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
   function collectForm() {
@@ -2597,7 +2614,7 @@
     });
     $('#exportJsonBtn').addEventListener('click', () => {
       const recs = loadRecords();
-      const payload = { app: '서울 고시원 올인원 허브', exportedAt: new Date().toISOString(), count: recs.length, records: recs };
+      const payload = { app: '서울 고시원 매물 노트', exportedAt: new Date().toISOString(), count: recs.length, records: recs };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -2630,6 +2647,8 @@
       e.preventDefault();
       deferred = e;
       btn.hidden = false;
+      const hint = $('#installHint');
+      if (hint) hint.hidden = false;
     });
     btn.addEventListener('click', async () => {
       if (!deferred) return;
@@ -2638,7 +2657,12 @@
       deferred = null;
       btn.hidden = true;
     });
-    window.addEventListener('appinstalled', () => { btn.hidden = true; toast('📲 홈 화면에 설치되었어요'); });
+    window.addEventListener('appinstalled', () => {
+      btn.hidden = true;
+      const hint = $('#installHint');
+      if (hint) hint.hidden = false;
+      toast('📲 홈 화면에 설치되었어요 · 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가해 주세요');
+    });
     if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) btn.hidden = true;
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => {
