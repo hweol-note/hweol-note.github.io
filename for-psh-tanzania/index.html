@@ -556,57 +556,89 @@
   .life-tips .tip-ico{background:var(--wine-soft); color:var(--wine-deep);}
 
 
-  /* ---------- PWA 설치 안내 배너 ---------- */
-  .pwa-banner{
+  /* ---------- PWA 앱 설치 슬림 바 + 안내 시트 ---------- */
+  .pwa-install-bar{
     display:grid;
-    grid-template-columns:44px minmax(0,1fr) 44px;
-    column-gap:10px; row-gap:8px;
-    align-items:center;
-    margin:0 0 16px;
-    padding:12px 10px 12px 14px;
-    background:var(--card);
-    border:1px solid var(--line-2);
-    border-radius:18px;
-    box-shadow:var(--shadow-soft);
-    color:var(--ink);
+    grid-template-columns:34px minmax(0,1fr) auto 32px;
+    align-items:center; column-gap:9px;
+    margin:0 0 14px; padding:8px 8px 8px 12px;
+    background:linear-gradient(135deg, var(--wine-soft) 0%, var(--card) 52%, var(--gold-soft) 100%);
+    border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--shadow-soft); color:var(--ink);
     position:relative; z-index:1;
   }
-  .pwa-banner[hidden]{display:none !important}
-  .pwa-banner-icon{grid-column:1; grid-row:1; width:44px; height:44px; border-radius:13px; box-shadow:0 4px 12px rgba(40,40,80,.14); flex:none}
-  .pwa-banner-text{grid-column:2; grid-row:1; min-width:0}
-  .pwa-banner-title{margin:0 0 3px; font-family:var(--sans); font-size:14.5px; font-weight:800; line-height:1.35; color:var(--ink); letter-spacing:-.01em}
-  .pwa-banner-desc{margin:0; font-family:var(--sans); font-size:12.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all}
-  .pwa-banner-desc[hidden]{display:none !important}
-  .pwa-banner-desc b{font-weight:800; color:var(--wine-deep); white-space:nowrap}
-  .pwa-banner-desc svg{width:15px; height:15px; display:inline-block; vertical-align:-2px; margin:0 1px}
-  .pwa-banner-close{
-    grid-column:3; grid-row:1; justify-self:end;
-    width:44px; height:44px; display:grid; place-items:center;
+  .pwa-install-bar[hidden]{display:none !important}
+  .pwa-install-app-icon{width:34px; height:34px; border-radius:10px; box-shadow:0 3px 9px rgba(10,110,90,.18); flex:none; display:block}
+  .pwa-install-copy{min-width:0}
+  .pwa-install-title{margin:0; font-size:13px; font-weight:800; line-height:1.35; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pwa-install-sub{margin:1px 0 0; font-size:11px; font-weight:600; line-height:1.4; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pwa-install-cta{
+    min-height:38px; padding:0 14px; border:0; border-radius:999px;
+    background:linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);
+    color:var(--on-wine); font-size:13px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+    box-shadow:0 6px 14px rgba(18,161,137,.28);
+    -webkit-tap-highlight-color:transparent; transition:transform .12s ease, filter .15s ease;
+  }
+  .pwa-install-cta:active{transform:scale(.96)}
+  .pwa-install-cta:focus-visible, .pwa-install-close:focus-visible{outline:2.5px solid var(--wine); outline-offset:2px}
+  .pwa-install-close{
+    width:32px; height:32px; display:grid; place-items:center;
     border:0; border-radius:50%; background:transparent; color:var(--ink-3);
-    font-size:17px; line-height:1; cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
+    font-size:14px; line-height:1; -webkit-tap-highlight-color:transparent;
     transition:background .15s ease, color .15s ease;
   }
-  .pwa-banner-close:hover{background:var(--wine-tint); color:var(--ink)}
-  .pwa-banner-close:active{transform:scale(.92)}
-  .pwa-banner-install{
-    grid-column:1 / -1; grid-row:2; width:100%;
-    min-height:44px; padding:0 18px;
-    border:0; border-radius:999px;
-    background:var(--wine); color:var(--on-wine);
-    font-family:var(--sans); font-size:13.5px; font-weight:800; letter-spacing:-.01em;
-    box-shadow:0 8px 18px rgba(18,161,137,.26);
-    cursor:pointer; -webkit-tap-highlight-color:transparent;
-    transition:transform .12s ease, filter .15s ease;
+  .pwa-install-close:hover{background:var(--wine-tint); color:var(--ink)}
+  .pwa-install-close:active{transform:scale(.92)}
+  @media (max-width:374px){
+    .pwa-install-bar{grid-template-columns:28px minmax(0,1fr) auto 26px; column-gap:6px; padding:7px 6px 7px 9px}
+    .pwa-install-app-icon{width:28px; height:28px; border-radius:9px}
+    .pwa-install-title{font-size:12px; line-height:1.3; white-space:normal}
+    .pwa-install-sub{display:none}
+    .pwa-install-cta{padding:0 10px; font-size:12px; min-height:36px}
+    .pwa-install-close{width:26px; height:26px; font-size:12px}
   }
-  .pwa-banner-install[hidden]{display:none !important}
-  .pwa-banner-install:active{transform:scale(.98)}
-  .pwa-banner-close:focus-visible, .pwa-banner-install:focus-visible{outline:2.5px solid var(--wine); outline-offset:2px}
   @media (min-width:640px){
-    .pwa-banner{grid-template-columns:44px minmax(0,1fr) auto 44px; row-gap:0; padding:12px 12px 12px 14px}
-    .pwa-banner-install{grid-column:3; grid-row:1; width:auto; white-space:nowrap; padding:0 20px}
-    .pwa-banner-close{grid-column:4}
+    .pwa-install-bar{margin-bottom:16px; padding:9px 10px 9px 14px; column-gap:11px}
+    .pwa-install-title{font-size:13.5px}
+    .pwa-install-sub{font-size:12px}
   }
+
+  /* 설치 안내 시트 (iOS 사파리 · beforeinstallprompt 미지원 환경) */
+  .pwa-guide{position:fixed; inset:0; z-index:120; display:flex; align-items:flex-end; justify-content:center; padding:0; background:rgba(8,24,20,.5); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+  .pwa-guide[hidden]{display:none !important}
+  .pwa-guide-sheet{
+    position:relative; width:min(440px, 100%); max-height:calc(100vh - 28px); overflow-y:auto;
+    background:var(--card); color:var(--ink); border:1px solid var(--line);
+    border-radius:26px 26px 0 0; padding:22px 20px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:var(--shadow-lg); animation:pwaSheetUp .24s ease;
+  }
+  @keyframes pwaSheetUp{from{transform:translateY(22px); opacity:.4} to{transform:none; opacity:1}}
+  @media (min-width:640px){
+    .pwa-guide{align-items:center; padding:24px}
+    .pwa-guide-sheet{border-radius:26px; padding:24px 24px 20px}
+  }
+  .pwa-guide-sheet:focus{outline:none}
+  .pwa-guide-close{
+    position:absolute; top:12px; right:12px; width:36px; height:36px; display:grid; place-items:center;
+    border:0; border-radius:50%; background:var(--bg-2); color:var(--ink-2); font-size:14px; line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pwa-guide-close:focus-visible, .pwa-guide-ok:focus-visible{outline:2.5px solid var(--wine); outline-offset:2px}
+  .pwa-guide-head{display:flex; align-items:center; gap:12px; padding-right:40px}
+  .pwa-guide-head img{width:52px; height:52px; border-radius:15px; box-shadow:0 6px 14px rgba(10,110,90,.18); flex:none}
+  .pwa-guide-eyebrow{margin:0 0 1px; font-size:11.5px; font-weight:800; letter-spacing:.04em; color:var(--gold-deep)}
+  .pwa-guide-title{margin:0; font-size:19px; font-weight:800; line-height:1.3; letter-spacing:-.03em; color:var(--ink)}
+  .pwa-guide-lead{margin:14px 0 0; font-size:13.5px; font-weight:700; line-height:1.6; color:var(--ink-2); word-break:keep-all}
+  .pwa-guide-steps{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px}
+  .pwa-guide-steps li{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:16px; background:var(--card-2); font-size:13.5px; font-weight:700; line-height:1.5; color:var(--ink); word-break:keep-all}
+  .pwa-guide-steps .num{width:24px; height:24px; flex:none; display:grid; place-items:center; border-radius:50%; background:var(--wine); color:var(--on-wine); font-size:12px; font-weight:800}
+  .pwa-guide-steps .step-ic{width:22px; height:22px; flex:none; color:var(--wine-deep)}
+  .pwa-guide-steps b{display:inline-block; padding:1px 7px; margin:0 1px; border-radius:8px; background:var(--gold-soft); color:var(--gold-deep); font-weight:800; white-space:nowrap; box-shadow:inset 0 0 0 1px var(--gold-tint)}
+  .pwa-guide-note{display:flex; align-items:flex-start; gap:7px; margin:12px 0 0; padding:10px 12px; border-radius:14px; background:var(--wine-soft); color:var(--wine-deep); font-size:12px; font-weight:700; line-height:1.55; word-break:keep-all}
+  .pwa-guide-note .ic{width:15px; height:15px; flex:none; margin-top:2px}
+  .pwa-guide-ok{margin-top:16px; width:100%; min-height:48px; border:0; border-radius:999px; background:linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%); color:var(--on-wine); font-size:14.5px; font-weight:800; letter-spacing:-.01em; box-shadow:0 10px 20px rgba(18,161,137,.24); -webkit-tap-highlight-color:transparent}
+  .pwa-guide-ok:active{transform:scale(.98)}
+  .pwa-guide [hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -635,6 +667,7 @@
   <symbol id="ic-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.4 9l2.2 6L12 10l2.4 5 2.2-6"/></symbol>
   <symbol id="ic-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8z"/><path d="M12 17v4"/></symbol>
   <symbol id="ic-bottle" viewBox="0 0 24 24"><path d="M10 3h4"/><path d="M10.5 3v3l-1.8 2.2a3 3 0 0 0-.7 1.9V19a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V10.1a3 3 0 0 0-.7-1.9L13.5 6V3"/><path d="M8.5 12.5h7"/></symbol>
+  <symbol id="ic-install-share" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
 </svg>
 
 <div class="app">
@@ -665,19 +698,63 @@
     </div>
   </header>
 
-  <aside class="pwa-banner" id="pwaInstallBanner" aria-label="홈 화면 앱 설치 안내" hidden>
-    <img class="pwa-banner-icon" src="./icon-192.png" alt="" width="44" height="44">
-    <div class="pwa-banner-text">
-      <p class="pwa-banner-title">홈 화면에 ‘탄자니아선교’ 설치하기</p>
-      <p class="pwa-banner-desc" data-pwa-desc="default">설치해 두면 비행기 안이나 인터넷이 없는 곳에서도 바로 열려요. 브라우저 메뉴에서 ‘앱으로 설치’ 또는 ‘홈 화면에 추가’를 누르세요.</p>
-      <p class="pwa-banner-desc" data-pwa-desc="ios" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사파리 하단 <b>[공유]</b> 버튼 → <b>[홈 화면에 추가]</b>를 누르면 앱처럼 실행돼요</p>
+  <aside class="pwa-install-bar" id="pwaInstallBar" aria-label="홈 화면 앱 설치 안내" hidden>
+    <img class="pwa-install-app-icon" src="./icon-192.png" alt="" width="34" height="34">
+    <div class="pwa-install-copy">
+      <p class="pwa-install-title">홈 화면에 ‘탄자니아선교’ 설치</p>
+      <p class="pwa-install-sub">오프라인에서도 바로 열려요</p>
     </div>
-    <button type="button" class="pwa-banner-install" id="pwaInstallBtn" hidden>앱으로 설치하기</button>
-    <button type="button" class="pwa-banner-close" id="pwaInstallClose" aria-label="설치 안내 닫기">✕</button>
+    <button type="button" class="pwa-install-cta" id="pwaInstallBtn" aria-haspopup="dialog" aria-controls="pwaGuide">📲 앱 설치</button>
+    <button type="button" class="pwa-install-close" id="pwaInstallClose" aria-label="설치 안내 닫기">✕</button>
   </aside>
 
+  <div class="pwa-guide" id="pwaGuide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" hidden>
+    <div class="pwa-guide-sheet" id="pwaGuideSheet" tabindex="-1">
+      <button type="button" class="pwa-guide-close" id="pwaGuideClose" aria-label="안내 닫기">✕</button>
+      <div class="pwa-guide-head">
+        <img src="./icon-192.png" alt="" width="52" height="52">
+        <div>
+          <p class="pwa-guide-eyebrow">탄자니아에 심는 빛</p>
+          <h2 class="pwa-guide-title" id="pwaGuideTitle">홈 화면에 앱 설치하기</h2>
+        </div>
+      </div>
+
+      <div class="pwa-guide-body" data-pwa-guide="ios" hidden>
+        <p class="pwa-guide-lead">사파리 하단의 <b>공유</b> 버튼을 눌러 홈 화면에 추가해 주세요.</p>
+        <ol class="pwa-guide-steps">
+          <li><span class="num">1</span><svg class="ic step-ic" aria-hidden="true"><use href="#ic-install-share"></use></svg><span>사파리 하단 가운데 <b>공유</b> 버튼 누르기</span></li>
+          <li><span class="num">2</span><span>목록을 내려 <b>홈 화면에 추가</b> 선택</span></li>
+          <li><span class="num">3</span><span>오른쪽 위 <b>추가</b>를 누르면 완료!</span></li>
+        </ol>
+        <p class="pwa-guide-note"><svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg><span>카카오톡·네이버 같은 앱 안에서 열었다면 오른쪽 위 ⋯ → ‘사파리로 열기’ 후 진행해 주세요.</span></p>
+      </div>
+
+      <div class="pwa-guide-body" data-pwa-guide="android" hidden>
+        <p class="pwa-guide-lead">크롬 오른쪽 위 <b>⋮</b> 메뉴에서 홈 화면에 추가할 수 있어요.</p>
+        <ol class="pwa-guide-steps">
+          <li><span class="num">1</span><span>오른쪽 위 <b>⋮</b> 메뉴 누르기</span></li>
+          <li><span class="num">2</span><span><b>앱 설치</b> 또는 <b>홈 화면에 추가</b> 선택</span></li>
+          <li><span class="num">3</span><span><b>설치</b>를 누르면 완료!</span></li>
+        </ol>
+        <p class="pwa-guide-note"><svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg><span>카페·메신저 안에서 열었다면 크롬·삼성 인터넷으로 열어 주세요.</span></p>
+      </div>
+
+      <div class="pwa-guide-body" data-pwa-guide="desktop" hidden>
+        <p class="pwa-guide-lead">주소창 오른쪽의 설치 아이콘을 누르면 앱처럼 설치할 수 있어요.</p>
+        <ol class="pwa-guide-steps">
+          <li><span class="num">1</span><span>주소창 오른쪽 <b>설치</b> 아이콘 누르기</span></li>
+          <li><span class="num">2</span><span>또는 오른쪽 위 <b>⋮</b> → <b>앱으로 설치</b> 선택</span></li>
+          <li><span class="num">3</span><span><b>설치</b>를 누르면 완료!</span></li>
+        </ol>
+        <p class="pwa-guide-note"><svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg><span>설치하면 작업 표시줄·독에서 바로 열 수 있어요.</span></p>
+      </div>
+
+      <button type="button" class="pwa-guide-ok" id="pwaGuideOk">확인</button>
+    </div>
+  </div>
+
 <script>
-/* PWA: 서비스 워커 등록 + 홈 화면 설치 안내 배너 */
+/* PWA: 서비스 워커 등록 + 앱 설치 슬림 바 (beforeinstallprompt 즉시 호출 / iOS·미지원 환경은 안내 시트) */
 (function () {
   "use strict";
 
@@ -689,15 +766,32 @@
     });
   }
 
-  var banner = document.getElementById("pwaInstallBanner");
-  if (!banner) return;
-
-  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-                   window.navigator.standalone === true;
-  if (standalone) return;
+  var bar = document.getElementById("pwaInstallBar");
+  if (!bar) return;
+  var installBtn = document.getElementById("pwaInstallBtn");
+  var closeBtn = document.getElementById("pwaInstallClose");
+  var guide = document.getElementById("pwaGuide");
+  var guideSheet = document.getElementById("pwaGuideSheet");
+  var guideTitle = document.getElementById("pwaGuideTitle");
+  var guideClose = document.getElementById("pwaGuideClose");
+  var guideOk = document.getElementById("pwaGuideOk");
 
   var KEY = "tz.pwa.install.dismissedAt";
   var HIDE_DAYS = 14;
+  var deferredPrompt = null;
+
+  function isStandalone() {
+    var mq = window.matchMedia
+      ? (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches)
+      : false;
+    return mq || window.navigator.standalone === true;
+  }
+
+  function hideBar() { bar.hidden = true; }
+
+  /* 이미 앱으로 설치해 연 상태(standalone)면 버튼·배너를 띄우지 않는다 */
+  if (isStandalone()) return;
+
   try {
     var dismissedAt = parseInt(localStorage.getItem(KEY) || "0", 10);
     if (dismissedAt && (Date.now() - dismissedAt) < HIDE_DAYS * 24 * 60 * 60 * 1000) return;
@@ -706,51 +800,97 @@
   var ua = navigator.userAgent || "";
   var isIOS = /iPad|iPhone|iPod/.test(ua) ||
               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var isSafari = isIOS && /Safari/.test(ua) &&
-                 !/CriOS|FxiOS|EdgiOS|OPiOS|KAKAOTALK|NAVER|DaumApps/i.test(ua);
-
-  var descDefault = banner.querySelector('[data-pwa-desc="default"]');
-  var descIOS = banner.querySelector('[data-pwa-desc="ios"]');
-  var installBtn = document.getElementById("pwaInstallBtn");
-  var closeBtn = document.getElementById("pwaInstallClose");
-
-  if (isSafari) {
-    if (descDefault) descDefault.hidden = true;
-    if (descIOS) descIOS.hidden = false;
-  }
-  banner.hidden = false;
+  var isAndroid = /Android/i.test(ua);
+  var platform = isIOS ? "ios" : (isAndroid ? "android" : "desktop");
+  var TITLES = {
+    ios: "사파리에서 홈 화면에 추가하기",
+    android: "크롬에서 앱 설치하기",
+    desktop: "PC에 앱으로 설치하기"
+  };
 
   function dismiss() {
-    banner.hidden = true;
+    hideBar();
     try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
   }
-  if (closeBtn) closeBtn.addEventListener("click", dismiss);
 
-  var deferredPrompt = null;
+  function openGuide() {
+    if (!guide) return;
+    var bodies = guide.querySelectorAll("[data-pwa-guide]");
+    for (var i = 0; i < bodies.length; i++) {
+      bodies[i].hidden = bodies[i].getAttribute("data-pwa-guide") !== platform;
+    }
+    if (guideTitle) guideTitle.textContent = TITLES[platform] || TITLES.desktop;
+    guide.hidden = false;
+    if (guideSheet && guideSheet.focus) {
+      try { guideSheet.focus({ preventScroll: true }); } catch (e) { guideSheet.focus(); }
+    }
+  }
+
+  function closeGuide() {
+    if (!guide || guide.hidden) return;
+    guide.hidden = true;
+    if (installBtn && !bar.hidden && installBtn.focus) {
+      try { installBtn.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  /* 안드로이드·크롬 등: 설치 프롬프트 이벤트를 잡아 두었다가 버튼 클릭 때 바로 호출 */
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    if (isSafari) return;
-    if (descDefault) descDefault.textContent = "이제 아래 버튼으로 홈 화면에 바로 설치할 수 있어요.";
-    if (installBtn) installBtn.hidden = false;
   });
+
+  window.addEventListener("appinstalled", function () {
+    hideBar();
+    closeGuide();
+  });
+
+  bar.hidden = false;
+  if (closeBtn) closeBtn.addEventListener("click", dismiss);
 
   if (installBtn) {
     installBtn.addEventListener("click", function () {
-      if (!deferredPrompt) return;
-      var p = deferredPrompt;
-      deferredPrompt = null;
-      installBtn.hidden = true;
-      p.prompt();
-      if (p.userChoice && p.userChoice.then) {
-        p.userChoice.then(function (choice) {
-          if (choice && choice.outcome === "accepted") dismiss();
-        }).catch(function () {});
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          p.prompt();
+        } catch (err) {
+          openGuide();
+          return;
+        }
+        if (p.userChoice && p.userChoice.then) {
+          p.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") dismiss();
+          }).catch(function () {});
+        } else {
+          dismiss();
+        }
+        return;
       }
+      /* iOS 사파리 등 beforeinstallprompt 미지원 환경: 안내 시트 표시 */
+      openGuide();
     });
   }
 
-  window.addEventListener("appinstalled", dismiss);
+  if (guide) {
+    guide.addEventListener("click", function (e) { if (e.target === guide) closeGuide(); });
+    if (guideClose) guideClose.addEventListener("click", closeGuide);
+    if (guideOk) guideOk.addEventListener("click", closeGuide);
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && !guide.hidden) closeGuide();
+    });
+  }
+
+  /* 열린 상태에서 앱으로 실행 모드가 바뀌면(설치 직후 등) 숨김 */
+  if (window.matchMedia) {
+    try {
+      var standaloneMq = window.matchMedia("(display-mode: standalone)");
+      var onStandalone = function (ev) { if (ev && ev.matches) hideBar(); };
+      if (standaloneMq.addEventListener) standaloneMq.addEventListener("change", onStandalone);
+      else if (standaloneMq.addListener) standaloneMq.addListener(onStandalone);
+    } catch (e) {}
+  }
 })();
 </script>
 
