@@ -640,16 +640,26 @@
   .cr-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
 
   /* ── Agencies ── */
-  .agency-cols { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  @media (min-width: 860px) { .agency-cols { grid-template-columns: 1fr 1fr; } }
-  .agency-card { border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; background: var(--bg); margin-bottom: 8px; }
+  .agency-intro-lead { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+  .agency-method { margin: 12px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); display: grid; gap: 3px; }
+  .agency-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 880px) { .agency-list { grid-template-columns: 1fr 1fr; } }
+  .agency-card { border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; background: var(--card); box-shadow: var(--shadow-sm); min-width: 0; }
   .agency-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .agency-name { font-weight: 800; font-size: 15px; }
   .agency-rank { font-size: 11.5px; font-weight: 800; color: var(--peach-strong); }
   .agency-phone { font-size: 13px; font-weight: 700; color: var(--peach-strong); text-decoration: none; }
   .agency-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .agency-meta b { color: var(--text); }
   .agency-basis { font-size: 12.5px; margin-top: 6px; }
-  .detail-bar { height: 8px; border-radius: 999px; background: var(--bg2); overflow: hidden; margin-top: 6px; }
+  .agency-basis b { color: var(--text); }
+  .agency-regions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .agency-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  @media (min-width: 560px) { .agency-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .agency-stats div { background: var(--bg); border-radius: 12px; padding: 7px 9px; min-width: 0; }
+  .agency-stats span { display: block; font-size: 11px; color: var(--muted); }
+  .agency-stats b { font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .detail-bar { height: 8px; border-radius: 999px; background: var(--bg2); overflow: hidden; margin-top: 8px; }
   .detail-bar i { display: block; height: 100%; background: var(--lav); border-radius: 999px; }
   .caution-box { background: var(--gold-soft); border-radius: 14px; padding: 12px 14px; font-size: 13px; margin-top: 12px; }
   .caution-box ul { margin: 6px 0 0; padding-left: 18px; }
@@ -999,16 +1009,39 @@
         </div>
         <div id="agenciesPending" class="pending-box" hidden>
           <div class="pending-icon">🏢</div>
-          <h3>중개사 정보 병합 대기 중</h3>
-          <p id="agenciesPendingMsg">매물 분석과 함께 고시원넷 중개사 정보를 집계하면 이 탭에 자동으로 나타납니다.</p>
-          <ul class="pending-list">
-            <li><b>물량 많은 부동산</b> — 수집 매물을 가장 많이 보유한 부동산 (구별 건수·연락처·대표 매물)</li>
-            <li><b>설명 자세한 부동산</b> — 보증금·월세·관리비·부가세·타입별 방수·욕실·층수 등 핵심 정보를 투명하게 공개한 곳</li>
-            <li><b>주의할 패턴</b> — 핵심 항목이 비어 있는 곳은 특정 업체 비방 없이 객관적 기재 여부만 정리</li>
-          </ul>
-          <p class="tiny">data/agencies.json 이 채워지면 자동으로 표시됩니다.</p>
+          <h3>중개사 정보를 불러오지 못했어요</h3>
+          <p id="agenciesPendingMsg">잠시 후 새로고침하거나 오프라인 상태를 확인해 주세요.</p>
+          <p class="tiny">data/agencies.json 파일이 있으면 이 탭에 자동으로 표시됩니다.</p>
+        </div>
+        <div id="agenciesIntro" hidden>
+          <p class="agency-intro-lead" id="agenciesIntroLead"></p>
+          <div class="kpi-grid" id="agencyKpis"></div>
+          <ul class="agency-method" id="agencyMethod"></ul>
         </div>
       </div>
+      <div class="card" id="agenciesControls" hidden>
+        <div class="card-head">
+          <h2>중개사 찾기</h2>
+          <span class="result-count" id="agCount"></span>
+        </div>
+        <div class="search-row">
+          <input id="agq" type="search" placeholder="중개사명·전화번호·자치구·매물번호 검색 (예: 강남, 02-758, 634805)" autocomplete="off" aria-label="중개사 검색">
+          <button id="agResetBtn" class="btn ghost" type="button">초기화</button>
+        </div>
+        <div class="filter-row">
+          <label>활동 자치구
+            <select id="agGu"><option value="">전체 25개구</option></select>
+          </label>
+          <label>정렬
+            <select id="agSort">
+              <option value="volume">물량 많은순</option>
+              <option value="transparency">투명성 높은순</option>
+            </select>
+          </label>
+        </div>
+        <p class="tiny" id="agSortNote"></p>
+      </div>
+      <div id="agenciesSummary" class="card summary-card" hidden></div>
       <div id="agenciesBody" hidden></div>
     </section>
 
@@ -1200,6 +1233,7 @@
     loadError: null,
     listings: { meta: null, deep: [], list: [], items: [] },
     agencies: { meta: null, items: [] },
+    agf: { q: '', gu: '', sort: 'volume' },
     checklist: { meta: null, categories: [] },
     filters: { q: '', guSet: [], state: '', floor: '', year: '', sort: 'no', page: 1 },
     pageSize: 30,
@@ -2466,52 +2500,143 @@
   }
 
   /* ══════════════════ TAB 3: 추천 부동산 ══════════════════ */
+  function agencyHay(a) {
+    return [a.name, a.phone, a.phoneDigits, (a.aliases || []).join(' '), (a.regions || []).join(' '),
+      (a.sampleListings || []).join(' '), a.mainAreas, a.detailBasis].join(' ').toLowerCase();
+  }
+
+  function agencyFiltered() {
+    const q = String(S.agf.q || '').trim().toLowerCase();
+    const qd = q.replace(/[^0-9]/g, '');
+    const gu = S.agf.gu || '';
+    return S.agencies.items.filter((a) => {
+      if (gu && (a.regions || []).indexOf(gu) === -1) return false;
+      if (!q) return true;
+      if (agencyHay(a).indexOf(q) !== -1) return true;
+      if (qd.length >= 4 && String(a.phoneDigits || a.phone || '').replace(/[^0-9]/g, '').indexOf(qd) !== -1) return true;
+      return false;
+    });
+  }
+
   function renderAgencies() {
     const items = S.agencies.items;
     const meta = S.agencies.meta || {};
     const statusEl = $('#agenciesStatus');
     const pendingEl = $('#agenciesPending');
+    const introEl = $('#agenciesIntro');
+    const controlsEl = $('#agenciesControls');
     const bodyEl = $('#agenciesBody');
+    const summaryEl = $('#agenciesSummary');
 
     if (!items.length) {
-      statusEl.textContent = '병합 대기 중';
+      statusEl.textContent = '집계 대기 중';
       statusEl.classList.remove('ready');
       pendingEl.hidden = false;
-      bodyEl.hidden = true;
-      bodyEl.innerHTML = '';
+      introEl.hidden = true; controlsEl.hidden = true; summaryEl.hidden = true; bodyEl.hidden = true;
+      bodyEl.innerHTML = ''; summaryEl.innerHTML = '';
       if (meta.pendingMessage) $('#agenciesPendingMsg').textContent = meta.pendingMessage;
       return;
     }
     statusEl.textContent = items.length + '곳 분석';
     statusEl.classList.add('ready');
-    pendingEl.hidden = true;
-    bodyEl.hidden = false;
+    pendingEl.hidden = true; introEl.hidden = false; controlsEl.hidden = false; bodyEl.hidden = false;
 
-    const byVolume = items.slice().sort((a, b) => (b.count || 0) - (a.count || 0));
-    const byDetail = items.slice().sort((a, b) => (b.detailRate || 0) - (a.detailRate || 0) || (b.detailScore || 0) - (a.detailScore || 0) || (b.count || 0) - (a.count || 0));
+    const totalListings = meta.totalListings != null ? meta.totalListings : items.reduce((s, a) => s + (a.count || 0), 0);
+    const wsum = items.reduce((s, a) => s + (a.transparencyScore || 0) * (a.count || 0), 0);
+    const wavg = totalListings ? wsum / totalListings : 0;
+    $('#agenciesIntroLead').textContent = (meta.updatedNote || ('서울 25개구 2.5~4.5억 상세 매물 ' + fmtInt(totalListings) + '건의 공개 중개사 정보를 집계했습니다.')) + ' 매물 원문에 공개된 상호·대표 전화번호 기준입니다.';
+    $('#agencyKpis').innerHTML =
+      '<div class="kpi peach"><div class="kpi-label">집계 매물</div><div class="kpi-value">' + fmtInt(totalListings) + '건</div><div class="kpi-sub">2.5~4.5억 상세 조회분</div></div>' +
+      '<div class="kpi mint"><div class="kpi-label">추천 부동산</div><div class="kpi-value">' + fmtInt(items.length) + '곳</div><div class="kpi-sub">상호·전화번호 정규화 집계</div></div>' +
+      '<div class="kpi rose"><div class="kpi-label">활동 자치구</div><div class="kpi-value">' + fmtInt(meta.guCount || 25) + '개구</div><div class="kpi-sub">서울 25개구 전체</div></div>' +
+      '<div class="kpi lav"><div class="kpi-label">평균 투명도</div><div class="kpi-value">' + fmtDec(wavg, 1) + '점</div><div class="kpi-sub">매물 건수 가중 평균</div></div>' +
+      '<div class="kpi sky"><div class="kpi-label">전화번호 확인</div><div class="kpi-value">' + fmtInt(meta.withPhoneAgencies != null ? meta.withPhoneAgencies : items.filter((a) => a.phone).length) + '곳</div><div class="kpi-sub">' + (meta.invalidPhoneListings ? '번호 미기재 매물 ' + fmtInt(meta.invalidPhoneListings) + '건' : '대표번호 1개 표시') + '</div></div>';
+    $('#agencyMethod').innerHTML = (meta.method || []).map((m) => '<li>' + esc(m) + '</li>').join('');
 
-    const card = (a, rank, mode) => {
-      const regions = (a.regions || []).map((r) => '<span class="badge">' + esc(r) + '</span>').join(' ');
+    const filtered = agencyFiltered();
+    const byName = (a, b) => String(a.name).localeCompare(String(b.name), 'ko');
+    const byVol = (a, b) => (b.count || 0) - (a.count || 0) || (b.transparencyScore || 0) - (a.transparencyScore || 0) || byName(a, b);
+    const byTr = (a, b) => (b.transparencyScore || 0) - (a.transparencyScore || 0) || (b.count || 0) - (a.count || 0) || byName(a, b);
+    const minN = Number(meta.minCountTransparency || 3);
+    const mode = S.agf.sort === 'transparency' ? 'transparency' : 'volume';
+    let ordered;
+    if (mode === 'transparency') {
+      const qual = filtered.filter((a) => (a.count || 0) >= minN).sort(byTr);
+      const small = filtered.filter((a) => (a.count || 0) < minN).sort(byVol);
+      ordered = qual.map((a, i) => ({ a, label: '투명성 ' + (i + 1) + '위' })).concat(small.map((a) => ({ a, label: '표본 ' + (a.count || 0) + '건 · 참고용' })));
+    } else {
+      ordered = filtered.slice().sort(byVol).map((a, i) => ({ a, label: '물량 ' + (i + 1) + '위' }));
+    }
+
+    $('#agCount').textContent = '조건에 맞는 중개사 ' + fmtInt(filtered.length) + '곳';
+    $('#agSortNote').textContent = mode === 'transparency'
+      ? '투명성 높은순: 관리비·보증금·월세·순수익·욕실 5항목 기재율 평균이 높은 순입니다. 매물 ' + minN + '건 이상인 중개사만 순위를 매기고, ' + (minN - 1) + '건 이하는 표본 부족으로 뒤에 둡니다.'
+      : '물량 많은순: 수집한 상세 매물 중 해당 중개사의 매물 건수가 많은 순입니다.';
+
+    summaryEl.hidden = false;
+    summaryEl.innerHTML =
+      '<div class="card-head"><h2>선택 조건 요약</h2><span class="result-count">' + (S.agf.gu ? esc(S.agf.gu) + ' 활동 중개사' : '전체 25개구') + ' · ' + (mode === 'transparency' ? '투명성 높은순' : '물량 많은순') + '</span></div>' +
+      '<p style="margin:0;font-size:13px;color:var(--muted)">' +
+        (S.agf.gu ? '<b>' + esc(S.agf.gu) + '</b>에서 매물을 보유한 중개사 <b>' + fmtInt(filtered.length) + '곳</b>' : '서울 25개구 전체 중개사 <b>' + fmtInt(filtered.length) + '곳</b>') +
+        (S.agf.q ? ' · 검색어 <b>' + esc(S.agf.q) + '</b>' : '') + ' — 목록에 보이는 순서가 선택한 정렬 기준의 순위입니다.</p>';
+
+    const cardHtml = (a, label) => {
+      const regs = (a.regionCounts && typeof a.regionCounts === 'object') ? a.regionCounts : {};
+      const allRegions = a.regions || [];
+      const regionBadges = allRegions.slice(0, 6).map((g) => '<span class="badge">' + esc(g) + (regs[g] != null ? ' ' + fmtInt(regs[g]) + '건' : '') + '</span>').join(' ');
+      const more = allRegions.length > 6 ? '<span class="badge unk">외 ' + fmtInt(allRegions.length - 6) + '개구</span>' : '';
       const samples = (a.sampleListings || []).map((s) => '#' + esc(s)).join(', ');
-      const detail = (a.detailRate != null) ? '<div class="detail-bar"><i style="width:' + Math.max(0, Math.min(100, a.detailRate)) + '%"></i></div>' : '';
-      return '<div class="agency-card">' +
-        '<div class="agency-top"><div><span class="agency-rank">' + (mode === 'volume' ? '물량 ' : '자세함 ') + rank + '위</span> <span class="agency-name">' + esc(a.name) + '</span></div>' +
-        (a.phone ? '<a class="agency-phone" href="tel:' + esc(String(a.phone).replace(/[^0-9+]/g, '')) + '">📞 ' + esc(a.phone) + '</a>' : '') + '</div>' +
-        '<div class="agency-meta">매물 <b>' + fmtInt(a.count || 0) + '건</b>' + (a.mainAreas ? ' · ' + esc(a.mainAreas) : '') + '</div>' +
-        (regions ? '<div class="agency-meta">' + regions + '</div>' : '') +
-        (mode === 'detail' ? detail : '') +
-        (a.detailBasis ? '<div class="agency-basis">' + esc(a.detailBasis) + '</div>' : '') +
-        (mode === 'detail' && a.detailRate != null ? '<div class="agency-meta">핵심 항목 기재율 ' + fmtDec(a.detailRate, 0) + '%</div>' : '') +
+      const aliases = (a.aliases || []);
+      const score = (a.transparencyScore != null) ? Number(a.transparencyScore) : Number(a.detailRate || 0);
+      return '<article class="agency-card" data-name="' + esc(a.name) + '" data-count="' + (a.count || 0) + '" data-transparency="' + esc(score) + '" data-phone="' + esc(a.phone || '') + '">' +
+        '<div class="agency-top"><div>' + (label ? '<span class="agency-rank">' + esc(label) + '</span> ' : '') + '<span class="agency-name">' + esc(a.name) + '</span></div>' +
+        (a.phone ? '<a class="agency-phone" href="tel:' + esc(String(a.phone).replace(/[^0-9+]/g, '')) + '">📞 ' + esc(a.phone) + '</a>' : '<span class="agency-meta">전화번호 미기재</span>') + '</div>' +
+        '<div class="agency-meta">매물 <b>' + fmtInt(a.count || 0) + '건</b> · 활동 자치구 <b>' + fmtInt(a.guCount || allRegions.length) + '개구</b>' + (a.avgTotal != null ? ' · 평균 총액 <b>' + esc(fmtMan(a.avgTotal)) + '</b>' : '') + '</div>' +
+        (a.mainAreas ? '<div class="agency-meta">주요 지역: ' + esc(a.mainAreas) + '</div>' : '') +
+        (regionBadges ? '<div class="agency-regions">' + regionBadges + more + '</div>' : '') +
+        '<div class="detail-bar"><i style="width:' + Math.max(0, Math.min(100, score)) + '%"></i></div>' +
+        '<div class="agency-basis">투명도 <b>' + fmtDec(score, 1) + '점</b>' + (a.detailBasis ? ' — ' + esc(a.detailBasis) : '') + '</div>' +
+        '<div class="agency-stats">' +
+          '<div><span>환산보증금 확인율</span><b>' + fmtDec(a.convertedDepositRate, 1) + '%</b></div>' +
+          '<div><span>기재 순수익 확인율</span><b>' + fmtDec(a.reportedNetRate, 1) + '%</b></div>' +
+          '<div><span>룸 수 확인율</span><b>' + fmtDec(a.roomsRate, 1) + '%</b></div>' +
+          '<div><span>평균 총액</span><b>' + (a.avgTotal != null ? esc(fmtMan(a.avgTotal)) : '미기재') + '</b></div>' +
+        '</div>' +
+        (aliases.length ? '<div class="agency-meta">함께 묶인 다른 상호 표기: ' + esc(aliases.join(', ')) + '</div>' : '') +
         (samples ? '<div class="agency-meta">대표 매물: ' + samples + '</div>' : '') +
-      '</div>';
+      '</article>';
     };
 
     bodyEl.innerHTML =
-      '<div class="agency-cols">' +
-        '<div class="card"><div class="card-head"><h2>📦 물량 많은 부동산</h2><span class="sub">수집 매물 건수</span></div>' + byVolume.map((a, i) => card(a, i + 1, 'volume')).join('') + '</div>' +
-        '<div class="card"><div class="card-head"><h2>🔍 설명 자세한 부동산</h2><span class="sub">핵심 정보 기재율</span></div>' + byDetail.map((a, i) => card(a, i + 1, 'detail')).join('') + '</div>' +
-      '</div>' +
-      ((meta.cautions && meta.cautions.length) ? '<div class="card"><div class="card-head"><h2>⚠️ 주의할 패턴</h2><span class="sub">특정 업체 비방 없이 객관적 기재 여부만</span></div><div class="caution-box"><ul>' + meta.cautions.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul></div></div>' : '');
+      (ordered.length
+        ? '<div class="agency-list">' + ordered.map((o) => cardHtml(o.a, o.label)).join('') + '</div>'
+        : '<div class="card"><p style="margin:0;text-align:center;color:var(--muted)">조건에 맞는 중개사가 없습니다. 검색어나 자치구를 바꿔 보세요.</p></div>') +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h2>📌 집계 기준 · 읽을 때 주의사항</h2><span class="sub">특정 업체 비방 없이 공개 기재 여부만</span></div>' +
+      ((meta.cautions && meta.cautions.length) ? '<div class="caution-box"><ul>' + meta.cautions.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul></div>' : '') + '</div>';
+  }
+
+  function initAgenciesTab() {
+    const guSel = $('#agGu');
+    if (guSel) {
+      DISTRICTS25.forEach((g) => {
+        const o = document.createElement('option');
+        o.value = g; o.textContent = g;
+        guSel.appendChild(o);
+      });
+      guSel.addEventListener('change', () => { S.agf.gu = guSel.value; renderAgencies(); });
+    }
+    const sortSel = $('#agSort');
+    if (sortSel) sortSel.addEventListener('change', () => { S.agf.sort = sortSel.value; renderAgencies(); });
+    const q = $('#agq');
+    if (q) q.addEventListener('input', () => { S.agf.q = q.value; renderAgencies(); });
+    const reset = $('#agResetBtn');
+    if (reset) reset.addEventListener('click', () => {
+      S.agf = { q: '', gu: '', sort: 'volume' };
+      if (q) q.value = '';
+      if (guSel) guSel.value = '';
+      if (sortSel) sortSel.value = 'volume';
+      renderAgencies();
+    });
   }
 
   /* ══════════════════ TAB 4: 체크리스트 · 임장 기록장 ══════════════════ */
@@ -2897,6 +3022,7 @@
     initModal();
     initListingsTab();
     initCalc();
+    initAgenciesTab();
     initNotes();
     initPwa();
     loadAll();

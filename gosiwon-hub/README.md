@@ -1,6 +1,6 @@
-# 🍑 서울 고시원 매물 노트 (PWA) v2.13 — 25개구 중립 공용 웹앱
+# 🍑 서울 고시원 매물 노트 (PWA) v3.0 — 25개구 중립 공용 웹앱
 
-서울 25개구 **고시원 5,180곳 공공데이터** 검색 + **고시원넷 매물 9,349건**(🔍 상세 정보 포함 2,705 + 📋 전체 매물 목록 6,644) 분석 + **보수적 순수익 계산기** + 추천 부동산 + **현장 임장 기록장**을 한 화면에 담은 GitHub Pages용 정적 PWA입니다.
+서울 25개구 **고시원 5,180곳 공공데이터** 검색 + **고시원넷 매물 9,349건**(🔍 상세 정보 포함 2,705 + 📋 전체 매물 목록 6,644) 분석 + **보수적 순수익 계산기** + **추천 부동산 47곳**(중개사 물량·투명도 집계) + **현장 임장 기록장**을 한 화면에 담은 GitHub Pages용 정적 PWA입니다.
 
 - 제작자 표기: **덜빨간사춘기 🍑** (실명·개인정보 없음)
 - 배포 주소: https://hweol-note.github.io/gosiwon-hub/
@@ -16,20 +16,21 @@
 |---|---:|---|
 | `index.html` | 약 135 KB | 4탭 전체 UI·로직(단일 파일, 인라인 CSS/JS) |
 | `manifest.json` | 0.8 KB | PWA 매니페스트 (`id/start_url/scope: "./"`, standalone) |
-| `sw.js` | 1.6 KB | Service Worker (네트워크 우선 + 캐시 폴백, 캐시명 `gosiwon-hub-v2.13`) |
+| `sw.js` | 1.6 KB | Service Worker (네트워크 우선 + 캐시 폴백, 캐시명 `gosiwon-hub-v3.0`) |
 | `icon-192.png` / `icon-512.png` | 45.1 / 313.2 KB | 새 앱 아이콘 (v2.2 교체 · 192/512 · manifest `any maskable`) |
 | `data/seoul_gosiwons.json` | 1,150,862 B | 공공데이터 5,180행 경량 배열 |
 | `data/seoul_stats.json` | 약 11 KB | 자치구·동·층·연식·소방서 통계 (자치구 가나다순, 강조 그룹 없음) |
 | `data/listings.json` | 약 6.3 MB | **고시원넷 매물 9,349건** — `deep` 2,705건 + `list` 6,644건(열 배열) |
-| `data/agencies.json` | 대기 | 추천 부동산 데이터 (비어 있음 · 병합 대기) |
+| `data/agencies.json` | 약 72 KB | 추천 부동산 — 2.5~4.5억 상세 2,705건의 공개 중개사 47곳 집계 (물량·투명도·자치구별 필터, `meta.status: ready`) |
 | `data/checklist.json` | 대기 | 체크리스트 8분야 틀(항목 비어 있음 · 8개 분야 태그 칩을 누르면 자유 관찰 메모에 `• [분야명] ` 줄이 자동 추가됨) |
 | `data/raw/` | 1.5 MB | 원본 xlsx/csv — **배포 제외** (앱이 참조하지 않음) |
 | `scripts/build_data.py` | — | 공공데이터 원본 → JSON 정제 스크립트 |
 | `scripts/build_listings.py` | — | 상세 38건 + 25개구 목록 전수 JSON → `data/listings.json` 병합 스크립트 |
 | `scripts/detail_25_45_ingest.py` / `merge_detail_25_45.py` | — | 2.5~4.5억 상세 배치1·2·3A·3B·3C·3D·3E·3F·3G·3H·3I·3J·3K·3L(2,675건 중 2,667건 실조회, 8건 삭제) 추출 정규화(jsonl 증분) / `deep` 병합 스크립트 |
+| `scripts/build_agencies.py` | — | `data/listings.json`의 `deep` 2,705건 → `data/agencies.json` 중개사 정규화 집계 스크립트 |
 | `scripts/verify_hub.py` | — | Playwright 자동 검증 + `verify_*.png` 스크린샷 |
 | `screenshots/` | — | 1단계 검증 스크린샷 + `verify_results.txt` |
-| `verify_*.png` | — | v2.13 대표 스크린샷(데스크톱·모바일 · 등록일 필터 · 메모 태그 포함) |
+| `verify_*.png` | — | v3.0 대표 스크린샷(데스크톱·모바일 · 추천 부동산 3탭 포함) |
 | `README.md` | — | 이 문서 |
 
 로컬 실행: `cd work/gosiwon-hub && python3 -m http.server 8765` → `http://127.0.0.1:8765/`
@@ -318,7 +319,13 @@
 ### 보수적 순수익 계산기 (매물 탭 하단)
 `Σ(방수×최저 입실료) − 월세 − 부가세 10%(별도 시) − 관리비(별도 시) − (전체 방수×방당 공과금, 기본 5만원)` → 월순수익, 권리금 회수 개월(24.36/36개월 기준 배지·게이지), 36개월 벤치마크 권리금, 연환산 수익률, 공실 10% 참고치
 
-### 탭 3 — 🏢 추천 부동산 (대기) · 탭 4 — 📝 현장 임장 기록장
+### 탭 3 — 🏢 추천 부동산 (v3.0 집계 완료) · 탭 4 — 📝 현장 임장 기록장
+- **v3.0 3탭 추천 부동산 집계 완료(`data/agencies.json`, `meta.status: ready`)**: 서울 25개구 `2.5~4.5억` 상세 매물 2,705건의 공개 중개사 상호·대표 전화번호를 정규화 집계 → **47곳** (전화번호 미기재 매물 46건은 상호 기준으로만 집계 · 무효 중개사명 0건)
+  - 카드 필드: 중개사명 · 대표 전화번호(`tel:` 링크) · 매물 수 · 활동 자치구 수/주요 지역(상위 3곳 + 구별 건수 배지) · **투명도 점수**(관리비·보증금·월세·순수익·욕실 5항목 기재율 평균, 0~100)와 산출 근거 · **환산보증금 확인율** · **기재 순수익 확인율** · **룸 수 확인율** · **평균 총액** · 대표 매물(최신 5건) · 함께 묶인 다른 상호 표기
+  - 정렬: `물량 많은순`(기본) / `투명성 높은순`(매물 3건 이상 38곳만 순위, 3건 미만 9곳은 `표본 N건 · 참고용`으로 뒤에) · 필터: 활동 자치구 25개구 select · 검색: 상호·다른 표기·전화번호 숫자·자치구·대표 매물번호
+  - 정규화: 공백·기호·법인 표기(`(주)`·`주식회사`·`㈜`)·부가 태그 제거, `중계→중개` 보정, 정규화 전화번호가 같으면 같은 중개사로 병합(정규화 상호·전화번호가 모두 다르면 별도 집계) · `하단기재`·미기재 번호는 매칭·대표번호에서 제외
+  - 중립: 특정 지역·업체 우대/비방 없음, 수집 매물 기준 건수임을 안내 · `agencies.json` meta `method`·`cautions`를 탭 하단 '집계 기준 · 읽을 때 주의사항'에 그대로 표시
+  - 집계 결과: 물량 1~5위 다원에셋부동산중개 231 · 경진컨설팅부동산중개 224 · 미르공인중개사사무소 202 · 골드윙부동산중개법인 184 · 우먼파워공인중개사사무소1 149 / 투명도 1~5위 경진컨설팅부동산 91.6 · 케이렉스 공인중개사무소 91.5 · 케이렉스 공인중개사무소1 90.0 · 골드윙부동산중개법인 87.3 · 재테크신의성실공인중개사사무소 84.8
 - **v2.8 개명**: 앱 표시 이름 `서울 고시원 매물 노트` (`<title>`·헤더 h1·eyebrow·manifest `name` `서울 고시원 매물 노트` / `short_name` `고시원 매물 노트`, 배포 경로 `gosiwon-hub/`·localStorage 키는 그대로)
 - **v2.8 체크리스트 = 현장 빠른 메모 태그**: 상태 칩 `현장 빠른 메모 태그`, 8개 분야 칩(🔇 방음·단열 · 👃 냄새·환기 · 🚿 수압·온수 · 🧼 공용 주방·세탁 · 📶 와이파이 · 🔒 보안·CCTV · 🚪 빈방 비율 · 💬 입실자 인터뷰)이 클릭 가능한 `<button>` — 누르면 `📝 자유 관찰 메모(#recObserve)`에 `• [분야명] ` 줄이 자동 추가되고 포커스·스크롤 이동 (패널·기록 폼 양쪽 8개)
 - **v2.8 입실자 인터뷰 메모** placeholder = `현장에서 들은 내용을 자유롭게 기록하세요` (예시 질문 문구 제거)
@@ -329,7 +336,13 @@
 
 ---
 
-## 5. 검증 결과 (v2.13 · 2026-12-27)
+## 5. 검증 결과 (v3.0 · 2026-12-27)
+
+**v3.0 (3탭 추천 부동산 일괄 집계 + 최종 배포)**: `python3 work/gosiwon-hub/scripts/verify_hub.py` → ****124/124 PASS**** · `agencies.json` 47곳 · 집계 매물 2,705/2,705건(합계 일치) · `sw.js` 캐시 `gosiwon-hub-v3.0` · `manifest.json` version 3.0
+- v3.0 3탭 정적 검사: `meta.status=ready` · `agencyCount=47` · `sum(count)=2,705` · 무효 중개사명(`하단기재`·`TEL`·`미기재` 등) 0건 · 47곳 전부 대표 전화번호 1개(`tel:` 숫자 9자리 이상) · 번호 미기재 매물 46건 별도 기록 · 투명도 점수 = 5항목 기재율 평균(반올림 오차 ≤0.06) · 기재율 0~100 · 평균 총액 2.5~4.5억 · 구별 건수 합 = `count` · 대표 매물 최대 5건 · 3탭 패널에 `병합 대기` 문구 0건
+- v3.0 3탭 렌더·정렬: 상태 pill `47곳 분석` · pending 숨김 · 안내/컨트롤/요약 표시 · KPI `2,705건 · 47곳 · 25개구 · 평균 투명도 72.6점 · 전화번호 확인 47곳` · 기본 `물량 많은순` 1위 다원에셋부동산중개 231건(`물량 1위`) · 카드에 매물 수·활동 구·투명도 81.5점·환산보증금 97.4%·기재 순수익 96.5%·룸 수 97.4%·평균 총액 3억 7,691만·주요 지역·대표 매물·`tel:` 링크 표시 · `투명성 높은순` 1위 경진컨설팅부동산 91.6점(매물 3건 이상 38곳만 순위, 3건 미만 9곳은 `표본 N건 · 참고용`으로 뒤에)
+- v3.0 3탭 필터·검색: 활동 자치구 select `전체 25개구` + 25개구 가나다순 · `강남구` 28곳 / `관악구` 31곳만 표시 · 검색 `경진` 4곳 · 전화번호 숫자 `027589014` → 경진컨설팅부동산중개 1곳 · 대표 매물번호 `646355` → 다원에셋부동산중개 1곳 · 결과 없음 안내 · `초기화` → 47곳·물량순 복귀 · 집계 기준·주의사항 6개 항목 표시 · 모바일 TAB3 가로 넘침 없음(카드 47장)
+- v3.0 스크린샷: `verify_18_tab3_agencies.png`(물량순 카드) · `verify_18b_tab3_agencies_top.png`(상단 KPI·안내) · `verify_26_mobile_tab3_agencies.png`(모바일) · 라이브 `verify_25_live_tab3_agencies.png`
 
 **v2.13 (배치3L 관악 242건 병합 후 — 25개구 최근 3개월 완료)**: `python3 work/gosiwon-hub/scripts/verify_hub.py` → ****100/100 PASS**** · `deep` 2,705 · 목록 6,644 · 전체 9,349 · 등록일 칩 전체 2,705 / 최근 1개월 902 / 최근 3개월 2,378 · `sw.js` 캐시 `gosiwon-hub-v2.13` · `manifest.json` version 2.13 · 배치3L 242건 실조회(삭제 0)·`data_issue` 정리 · v2.11 빈 칸 숨김 항목 포함 100/100 PASS 유지
 
@@ -351,10 +364,10 @@
 - 등록일 필터 칩: 전체 1649 · 최근 1개월 510 · 최근 3개월 1322 (기준일 2026-12-27, 컷오프 2026-11-27 / 2026-09-27) · 1개월 필터 카드 등록일 전부 기준 이상 · 전체 복귀 1649 · 카드 경과 표시 일치(`등록 2026-12-27 · 오늘 등록 (D+0)`) · 미기재 카드 `등록일 미기재` 표시
 - 임장 기록장 탭: 인터뷰 placeholder = `현장에서 들은 내용을 자유롭게 기록하세요`(예시 질문 0건) · 상태 `현장 빠른 메모 태그` · 태그 칩 8+8개 `<button>` · `방음·단열` 클릭 → `#recObserve`에 `• [방음·단열] ` · 이어 `수압·온수` → `• [수압·온수] ` 줄 추가 · 포커스 `recObserve`
 - 소개 배너: 안드로이드 UA 제목 `‘고시원 매물 노트’ 앱 설치`(‘홈 화면에’ 없음) · 서브 문구 · 버튼 `📲 앱 설치` · `is-android` 클래스 · `beforeinstallprompt` 수락(userChoice accepted) → 토스트 `설치 완료! 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가해 주세요.`(✕ 닫기 포함) + 배너 숨김 · `appinstalled` → 토스트 재표시 · iOS UA 제목 `홈 화면에 ‘고시원 매물 노트’ 추가` + 클릭 시 사파리 안내 시트(3단계) 표시·확인 닫기
-- 추천 부동산 탭: 대기 안내(`중개사 정보 병합 대기 중`) · `agencies.json` `pending` 유지
+- 추천 부동산 탭(v2.8 당시): 대기 안내(`중개사 정보 병합 대기 중`) · `agencies.json` `pending` — v3.0에서 47곳 집계 완료로 전환
 - 모바일: 가로 넘침 없음, 서브탭 2단 노출, 상세 탭 1649건
 
-스크린샷: `verify_01_desktop_tab1.png` · `verify_02_desktop_tab1_multiselect.png` · `verify_03_desktop_listings_multi_gu.png` · `verify_04_desktop_listings_list_only.png` · `verify_05_desktop_listings_bucket_3.5_4.2.png` · `verify_06_desktop_detail_tab.png` · `verify_14_detail_date_chips_3m.png` · `verify_15_v28_notes_tags.png` · `verify_16_android_install_toast.png` · `verify_17_ios_install_guide.png` · `verify_18_tab3_agencies_pending.png` · `verify_19_android_install_bar.png` · `verify_08_mobile_listings_top.png` · `verify_09_mobile_listings_cards.png` · `verify_10_mobile_detail_tab.png` · `verify_11_mobile_detail_cards.png`
+스크린샷: `verify_01_desktop_tab1.png` · `verify_02_desktop_tab1_multiselect.png` · `verify_03_desktop_listings_multi_gu.png` · `verify_04_desktop_listings_list_only.png` · `verify_05_desktop_listings_bucket_3.5_4.2.png` · `verify_06_desktop_detail_tab.png` · `verify_14_detail_date_chips_3m.png` · `verify_15_v28_notes_tags.png` · `verify_16_android_install_toast.png` · `verify_17_ios_install_guide.png` · `verify_18_tab3_agencies.png` · `verify_19_android_install_bar.png` · `verify_08_mobile_listings_top.png` · `verify_09_mobile_listings_cards.png` · `verify_10_mobile_detail_tab.png` · `verify_11_mobile_detail_cards.png`
 
 1단계(공공데이터 단독) 검증 기록은 `screenshots/test_results.txt`에 남아 있음(119개 항목 PASS).
 
@@ -364,7 +377,7 @@
 
 - 배포 파일(index.html·manifest.json·sw.js·README.md·data/listings.json·seoul_stats.json·agencies.json·checklist.json)에 **사용자 실명·가족·학교·연락처·계정 정보 0건**. 작성자 표기는 `덜빨간사춘기 🍑`만 사용.
 - `data/seoul_gosiwons.json`(서울시 공공데이터 원문)에는 일반 고시원 상호와 법정동 지명이 원본 그대로 들어 있으며, 사용자 정보와는 무관합니다.
-- 중개사 정보는 고시원넷 매물 원문에 공개된 **사무소 상호·대표 전화번호만** 수록(개인 휴대번호·담당자 실명 미수록).
+- 중개사 정보는 고시원넷 매물 원문에 공개된 **사무소 상호·대표 전화번호만** 수록(담당자 실명 미수록). 원문에 휴대번호(010·070 등)로 공개된 대표번호도 그대로 표시합니다.
 
 ---
 
