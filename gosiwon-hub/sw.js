@@ -1,5 +1,5 @@
 /* 서울 고시원 매물 노트 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "gosiwon-hub-v2.9";
+const CACHE_NAME = "gosiwon-hub-v2.10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
