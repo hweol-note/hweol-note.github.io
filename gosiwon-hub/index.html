@@ -6,7 +6,7 @@
 <title>서울 고시원 매물 노트</title>
 <meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,349건(전체 매물 목록 + 2.5~4.5억 상세 2705) 분석·보수적 순수익 계산기 · 추천 부동산 38곳 · 현장 임장 기록장 · 찜 비교 · 백업">
 <meta name="theme-color" content="#F6A98E">
-<meta name="app-version" content="2026-12-27-v3.1">
+<meta name="app-version" content="2026-12-28-v3.2">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -787,6 +787,27 @@
   /* ── v3.1: 📝 임장 기록 백업·공유 ── */
   .restore-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
   .copy-fallback-ta { width: 100%; min-height: 190px; margin-top: 10px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; }
+
+  /* ── v3.2: 🚶 도보 배지 · 방 타입별 계산기 ── */
+  .badge.walk { background: var(--mint-soft); color: var(--ok); border: 1px solid #BFE6D4; }
+  @media (prefers-color-scheme: dark) { .badge.walk { color: #7FD4AA; border-color: #2F5747; } }
+  .calc-mode { display: inline-flex; gap: 4px; margin: 0 0 12px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; flex-wrap: wrap; }
+  .calc-mode-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 13px; border-radius: 999px; cursor: pointer; line-height: 1.3; white-space: nowrap; }
+  .calc-mode-btn.active { background: var(--peach-strong); color: #fff; }
+  .calc-mode-btn:focus-visible { outline: 2px solid var(--peach-strong); outline-offset: 2px; }
+  .rt-head { display: grid; grid-template-columns: 1.15fr .6fr 1fr .95fr; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); font-weight: 700; margin: 0 0 4px; padding: 0 2px; }
+  .rt-row { display: grid; grid-template-columns: 1.15fr .6fr 1fr .95fr; grid-template-areas: "name cnt fee sub"; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .rt-name { grid-area: name; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
+  .rt-count { grid-area: cnt; }
+  .rt-fee { grid-area: fee; }
+  .rt-sub { grid-area: sub; font-size: 12.5px; font-weight: 800; color: var(--peach-strong); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .rt-row input { padding: 8px 9px; font-size: 13px; min-width: 0; }
+  @media (max-width: 540px) {
+    .rt-head { display: none; }
+    .rt-row { grid-template-columns: 1fr 1fr; grid-template-areas: "name sub" "cnt fee"; row-gap: 5px; column-gap: 8px; padding: 8px 9px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+  }
+  .cr-type { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 3px 0; color: var(--muted); }
+  .cr-type b { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -1011,6 +1032,8 @@
               <button class="chip toggle" type="button" data-daxis="work" aria-pressed="false">🏢 직장</button>
             </div>
             <div class="chip-row" id="ldDateChips" style="margin-top:10px"></div>
+            <div class="chip-row" id="ldWalkChips" style="margin-top:10px"></div>
+            <div class="chip-row" id="ldBathChips" style="margin-top:10px"></div>
             <div class="gu-stat-box" id="guStatBox">
               <button type="button" class="btn ghost small gu-stat-toggle" id="guStatToggle" aria-expanded="false" aria-controls="guStatBody">📊 구별 중앙값·평균 요약 <span class="badge">25개구</span></button>
               <div id="guStatBody" hidden></div>
@@ -1047,7 +1070,11 @@
       <div class="card calc" id="calcCard">
         <div class="card-head">
           <h2>🧮 보수적 순수익 계산기</h2>
-          <span class="sub">방수 × 최저 입실료 − 월세 − 부가세 10% − 관리비 − (방당 공과금 5만 원)</span>
+          <span class="sub">방 타입별(미니룸·샤워룸·원룸) 또는 단일가 — 만실 매출 − 공실 − 월세·부가세·관리비·공과금</span>
+        </div>
+        <div class="calc-mode" role="tablist" aria-label="계산 방식 선택">
+          <button type="button" class="calc-mode-btn active" role="tab" id="calcModeType" data-calcmode="type" aria-selected="true">🏠 방 타입별 계산</button>
+          <button type="button" class="calc-mode-btn" role="tab" id="calcModeSingle" data-calcmode="single" aria-selected="false">⚡ 단일가 간편 계산</button>
         </div>
         <div class="calc-grid">
           <div class="calc-form">
@@ -1057,18 +1084,48 @@
               <label>월세(만원)<input id="cRent" type="number" inputmode="numeric" min="0" step="10" value="0"></label>
               <label>관리비(만원)<input id="cMgmt" type="number" inputmode="numeric" min="0" step="10" value="0"></label>
               <label>방당 공과금(만원)<input id="cUtility" type="number" inputmode="numeric" min="0" step="1" value="5"></label>
+              <label>공실률(%)<input id="cVacancy" type="number" inputmode="decimal" min="0" max="100" step="1" value="10"></label>
             </div>
             <div class="calc-checks">
               <label class="check"><input type="checkbox" id="cVat"> 부가세 별도 (월세 × 10%)</label>
               <label class="check"><input type="checkbox" id="cMgmtSep"> 관리비 별도</label>
             </div>
-            <div class="room-head">방 타입별 방수 · 최저(보수적) 입실료</div>
-            <div id="roomRows"></div>
+
+            <div id="calcTypePanel">
+              <div class="room-head">방 타입별 개수 × 월 입실료(만원)</div>
+              <div class="rt-head" aria-hidden="true"><span>방 타입</span><span>개수</span><span>월 입실료(만원)</span><span style="text-align:right">매출 소계</span></div>
+              <div class="rt-row">
+                <span class="rt-name">🛏 미니룸</span>
+                <input id="ctMiniCount" class="rt-count" type="number" min="0" step="1" inputmode="numeric" placeholder="개수" aria-label="미니룸 개수">
+                <input id="ctMiniFee" class="rt-fee" type="number" min="0" step="1" inputmode="numeric" placeholder="월 입실료(만원)" aria-label="미니룸 월 입실료(만원)">
+                <span class="rt-sub" id="ctMiniSub">—</span>
+              </div>
+              <div class="rt-row">
+                <span class="rt-name">🚿 샤워룸</span>
+                <input id="ctShowerCount" class="rt-count" type="number" min="0" step="1" inputmode="numeric" placeholder="개수" aria-label="샤워룸 개수">
+                <input id="ctShowerFee" class="rt-fee" type="number" min="0" step="1" inputmode="numeric" placeholder="월 입실료(만원)" aria-label="샤워룸 월 입실료(만원)">
+                <span class="rt-sub" id="ctShowerSub">—</span>
+              </div>
+              <div class="rt-row">
+                <span class="rt-name">🏠 원룸(개별욕실)</span>
+                <input id="ctOneCount" class="rt-count" type="number" min="0" step="1" inputmode="numeric" placeholder="개수" aria-label="원룸(개별욕실) 개수">
+                <input id="ctOneFee" class="rt-fee" type="number" min="0" step="1" inputmode="numeric" placeholder="월 입실료(만원)" aria-label="원룸(개별욕실) 월 입실료(만원)">
+                <span class="rt-sub" id="ctOneSub">—</span>
+              </div>
+            </div>
+
+            <div id="calcSinglePanel" hidden>
+              <div class="room-head">단일가 — 방 수 × 방당 월 입실료(만원)</div>
+              <div class="field-grid">
+                <label>총 방 수<input id="csCount" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 24"></label>
+                <label>방당 월 입실료(만원)<input id="csFee" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 43"></label>
+              </div>
+            </div>
+
             <div class="calc-actions">
-              <button id="addRoomBtn" class="btn ghost small" type="button">＋ 방 타입 추가</button>
               <button id="calcReset" class="btn ghost small" type="button">초기화</button>
             </div>
-            <p class="tiny">※ 매물 측 기재값이 아니라 <b>최저 입실료 × 만실(100%)</b> 기준의 보수적 계산입니다. 방당 공과금은 전체 방수 × 입력값(기본 5만 원)으로 차감합니다.</p>
+            <p class="tiny">※ 매물 측 기재값이 아니라 <b>만실(100%) 매출에서 공실률을 빼고</b> 월세·부가세·관리비·공과금을 차감하는 보수적 계산입니다. 모든 차감 항목은 위 입력값으로 바꿀 수 있습니다.</p>
           </div>
           <div class="calc-result" id="calcResult" aria-live="polite"></div>
         </div>
@@ -1190,7 +1247,7 @@
     <p>📚 <b>출처</b> · 서울특별시 고시원 정보 — 공공데이터포털 <a href="https://www.data.go.kr/data/15030030/fileData.do" target="_blank" rel="noopener">data.go.kr/data/15030030</a> · 서울 열린데이터광장 <a href="https://data.seoul.go.kr/dataList/OA-22217/S/1/detail.do" target="_blank" rel="noopener">OA-22217</a> (2026년도 고시원 현황.xlsx, 기준일 2025-12-31)</p>
     <p>공공데이터 공공저작물 출처표시 제1유형. 공공데이터는 신고 기준이므로 실제 영업 상태·면적·층과 다를 수 있습니다.</p>
     <p>📲 앱 설치 · 안드로이드는 상단 설치 배너의 📲 앱 설치 버튼(설치 후 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가), 아이폰 사파리는 공유 → 홈 화면에 추가. 카페·메신저 인앱 브라우저에서는 크롬·사파리로 열어 주세요.</p>
-    <p class="credit">만든 사람 덜빨간사춘기 🍑 · v3.1 · 2026.12</p>
+    <p class="credit">만든 사람 덜빨간사춘기 🍑 · v3.2 · 2026.12</p>
   </footer>
 </div>
 
@@ -1322,7 +1379,8 @@
     filters: { q: '', guSet: [], state: '', floor: '', year: '', sort: 'no', page: 1 },
     pageSize: 30,
     lt: 'all',
-    lf: { tier: '', totalSet: [], sort: 'dateDesc', q: '', page: 1, dSort: 'totalAsc', dStation: '', dSafeOnly: false, dAxes: [], dq: '', dPage: 1, dDate: '' },
+    lf: { tier: '', totalSet: [], sort: 'dateDesc', q: '', page: 1, dSort: 'totalAsc', dStation: '', dSafeOnly: false, dAxes: [], dq: '', dPage: 1, dDate: '', dWalk: '', dBath: '' },
+    calcMode: 'type',
     lPageSize: 24,
     editingId: null,
     draftTimer: null
@@ -2108,7 +2166,8 @@
     l.rooms = toNumOrNull(l.rooms);
     l.baths = toNumOrNull(l.baths);
     l.walkMin = toNumOrNull(l.walkMin);
-    l.stationZone = l.stationZone || zoneFromWalk(l.walkMin) || '미확인';
+    l.stationZone = (l.stationZone && l.stationZone !== '미확인') ? l.stationZone : (zoneFromWalk(l.walkMin) || '미확인');
+    l.bathType = l.bathType || '욕실 미기재';
     l.demand = (l.demand && typeof l.demand === 'object') ? l.demand : {};
     l.demand.school = !!l.demand.school; l.demand.hospital = !!l.demand.hospital; l.demand.work = !!l.demand.work;
     l.demand.axes = (l.demand.axes == null || l.demand.axes === '') ? null : toNum(l.demand.axes);
@@ -2230,24 +2289,65 @@
     return days + '일 전 (D+' + days + ')';
   }
 
+  /* ── v3.2: 🚶 도보 거리 필터 · 🚿 룸·욕실 구성 필터 ── */
+  const BATH_TYPES = [
+    { key: 'private', label: '올 원룸(전실 개별)', raw: '전실 개별' },
+    { key: 'semi', label: '혼합룸(준개별)', raw: '준개별' },
+    { key: 'shared', label: '공용', raw: '공용' },
+    { key: 'none', label: '미기재', raw: '욕실 미기재' }
+  ];
+  function bathKeyOf(l) {
+    const b = l.bathType || '';
+    if (b === '전실 개별') return 'private';
+    if (b === '준개별') return 'semi';
+    if (b === '공용') return 'shared';
+    return 'none';
+  }
+  function walkFilterOk(l, key) {
+    if (key === '5') return l.walkMin != null && l.walkMin <= 5;
+    if (key === '10') return l.walkMin != null && l.walkMin <= 10;
+    if (key === 'none') return l.walkMin == null;
+    return true;
+  }
+  function detailCommonOk(l) {
+    const f = S.lf;
+    if (S.filters.guSet.length && S.filters.guSet.indexOf(l.gu) === -1) return false;
+    if (f.dStation) {
+      if (f.dStation === 'cho' && l.stationZone !== '초역세권') return false;
+      if (f.dStation === 'station' && !(l.stationZone === '초역세권' || l.stationZone === '역세권')) return false;
+      if (f.dStation === 'walk' && l.stationZone !== '도보권') return false;
+      if (f.dStation === 'non' && l.stationZone !== '비역세권') return false;
+    }
+    if (f.dSafeOnly && !(l.convertedDeposit > 0 && l.convertedDeposit <= 90000)) return false;
+    for (let i = 0; i < f.dAxes.length; i++) { if (!l.demand || !l.demand[f.dAxes[i]]) return false; }
+    if (f.dq) {
+      const dtokens = f.dq.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      for (let i = 0; i < dtokens.length; i++) { if (l.hay.indexOf(dtokens[i]) === -1) return false; }
+    }
+    return true;
+  }
+  // 상세 탭 칩 건수용 — 특정 축(except)만 빼고 나머지 활성 필터(자치구·등록일·도보·욕실·검색·수요축·9억 이하)를 모두 적용
+  function detailScope(except) {
+    const f = S.lf;
+    const dcut = f.dDate ? detailDateCutoff(f.dDate) : '';
+    return S.listings.deep.filter((l) => {
+      if (!detailCommonOk(l)) return false;
+      if (except !== 'date' && dcut && (!l.regDate || l.regDate < dcut)) return false;
+      if (except !== 'walk' && f.dWalk && !walkFilterOk(l, f.dWalk)) return false;
+      if (except !== 'bath' && f.dBath && bathKeyOf(l) !== f.dBath) return false;
+      return true;
+    });
+  }
+
   function listingMatches(l) {
     const f = S.lf;
     if (S.filters.guSet.length && S.filters.guSet.indexOf(l.gu) === -1) return false;
     if (S.lt === 'detail') {
       if (l.tier !== 'deep') return false;
-      if (f.dStation) {
-        if (f.dStation === 'cho' && l.stationZone !== '초역세권') return false;
-        if (f.dStation === 'station' && !(l.stationZone === '초역세권' || l.stationZone === '역세권')) return false;
-        if (f.dStation === 'walk' && l.stationZone !== '도보권') return false;
-        if (f.dStation === 'non' && l.stationZone !== '비역세권') return false;
-      }
-      if (f.dSafeOnly && !(l.convertedDeposit > 0 && l.convertedDeposit <= 90000)) return false;
+      if (!detailCommonOk(l)) return false;
       if (f.dDate) { const dcut = detailDateCutoff(f.dDate); if (dcut && (!l.regDate || l.regDate < dcut)) return false; }
-      for (let i = 0; i < f.dAxes.length; i++) { if (!l.demand || !l.demand[f.dAxes[i]]) return false; }
-      if (f.dq) {
-        const dtokens = f.dq.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        for (let i = 0; i < dtokens.length; i++) { if (l.hay.indexOf(dtokens[i]) === -1) return false; }
-      }
+      if (f.dWalk && !walkFilterOk(l, f.dWalk)) return false;
+      if (f.dBath && bathKeyOf(l) !== f.dBath) return false;
       return true;
     }
     if (f.tier && l.tier !== f.tier) return false;
@@ -2355,8 +2455,8 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    // 등록일 필터 칩 (2.5~4.5억 상세 탭) — 선택 구 기준 건수 · 등록일 미기재는 '전체'에만 포함
-    const dScoped = items.filter((l) => l.tier === 'deep' && (!S.filters.guSet.length || S.filters.guSet.indexOf(l.gu) !== -1));
+    // 등록일 필터 칩 (2.5~4.5억 상세 탭) — 나머지 활성 필터(자치구·도보·욕실·검색 등) 반영 건수 · 등록일 미기재는 '전체'에만 포함
+    const dScoped = detailScope('date');
     const dCut1 = detailDateCutoff('1m'), dCut3 = detailDateCutoff('3m');
     const dCnt1 = dScoped.filter((l) => l.regDate && l.regDate >= dCut1).length;
     const dCnt3 = dScoped.filter((l) => l.regDate && l.regDate >= dCut3).length;
@@ -2371,6 +2471,36 @@
       dDateChip('1m', '최근 1개월', dCnt1) +
       dDateChip('3m', '최근 3개월', dCnt3) +
       '<span class="tiny" style="margin:0">기준일 ' + esc(detailDateBase()) + ' · 최근 1개월 ≥ ' + dCut1 + ' · 최근 3개월 ≥ ' + dCut3 + ' · 등록일 미기재 ' + fmtInt(dCntNull) + '건은 최근 기간에서 제외</span>';
+
+    // v3.2 🚶 도보 거리 필터 칩 — 선택된 자치구·등록일·검색·수요축·9억 이하·욕실 필터와 동기화된 건수
+    const wScoped = detailScope('walk');
+    const wCnt5 = wScoped.filter((l) => l.walkMin != null && l.walkMin <= 5).length;
+    const wCnt10 = wScoped.filter((l) => l.walkMin != null && l.walkMin <= 10).length;
+    const wCntNone = wScoped.filter((l) => l.walkMin == null).length;
+    const wChip = (key, label, cnt) => {
+      const on = (S.lf.dWalk || '') === key;
+      return '<button type="button" class="chip sm' + (on ? ' active' : '') + '" data-dwalk="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '<b>' + fmtInt(cnt) + '</b></button>';
+    };
+    $('#ldWalkChips').innerHTML =
+      '<span class="chip-label">🚶 역세권 도보 거리</span>' +
+      wChip('', '전체', wScoped.length) +
+      wChip('5', '도보 5분 이내', wCnt5) +
+      wChip('10', '도보 10분 이내', wCnt10) +
+      wChip('none', '도보 미기재', wCntNone) +
+      (S.lf.dWalk ? '<span class="tiny" id="ldWalkHint" style="margin:0">원문에 도보 시간이 명시된 매물 기준 · 10분 이내는 5분 이내 포함</span>' : '');
+
+    // v3.2 🚿 룸·욕실 구성 필터 칩 — 모든 활성 필터(자치구·등록일·도보·검색 등)와 동기화된 건수
+    const bScoped = detailScope('bath');
+    const bCounts = {};
+    bScoped.forEach((l) => { const k = bathKeyOf(l); bCounts[k] = (bCounts[k] || 0) + 1; });
+    const bChip = (key, label, cnt) => {
+      const on = (S.lf.dBath || '') === key;
+      return '<button type="button" class="chip sm' + (on ? ' active' : '') + '" data-dbath="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '<b>' + fmtInt(cnt) + '</b></button>';
+    };
+    $('#ldBathChips').innerHTML =
+      '<span class="chip-label">🚿 룸·욕실 구성</span>' +
+      bChip('', '전체', bScoped.length) +
+      BATH_TYPES.map((b) => bChip(b.key, b.label, bCounts[b.key] || 0)).join('');
 
     // 매물가총액 구간 칩 — 선택 지역·데이터 구분 기준 건수 표시
     const scopeItems = items.filter((l) => (!S.lf.tier || l.tier === S.lf.tier) && (!S.filters.guSet.length || S.filters.guSet.indexOf(l.gu) !== -1));
@@ -2487,7 +2617,7 @@
       l.demand.hospital ? '<span class="badge ok">🏥 병원</span>' : '',
       l.demand.work ? '<span class="badge ok">🏢 직장</span>' : ''
     ].join('');
-    const loc = [l.station ? l.station + (l.lines ? '(' + l.lines + ')' : '') : '역 미확인', l.walkMin != null ? '도보 ' + l.walkMin + '분' : '', l.gu, l.dong].filter(Boolean).join(' · ');
+    const loc = [l.station ? l.station + (l.lines ? '(' + l.lines + ')' : '') : (l.walkMin != null ? '역명 미기재' : '역 미확인'), l.walkMin != null ? '도보 ' + l.walkMin + '분' : '', l.gu, l.dong].filter(Boolean).join(' · ');
     const money = [];
     money.push('<div><span>총액 (보증금+권리금)</span><b>' + fmtMan(l.total) + ' 원</b></div>');
     money.push('<div><span>보증금</span><b>' + (l.deposit != null ? fmtMan(l.deposit) : '미기재') + '</b></div>');
@@ -2518,7 +2648,7 @@
       '<div class="lc-top">' +
         '<div class="lc-rank">매물 #' + esc(l.id) + '</div>' +
         '<div class="lc-top-r">' + favBtnHtml(l.id) +
-          '<div class="lc-tags"><span class="badge deep">🔍 상세 정보 포함</span>' + zoneBadge(l.stationZone) + (l.bath ? '<span class="badge">' + esc(l.bath) + '</span>' : '') + (l.rooms ? '<span class="badge">' + fmtInt(l.rooms) + '룸</span>' : '') + '</div>' +
+          '<div class="lc-tags"><span class="badge deep">🔍 상세 정보 포함</span>' + (l.walkMin != null ? '<span class="badge walk">🚶 도보 ' + esc(l.walkMin) + '분</span>' : '') + zoneBadge(l.stationZone) + (l.bath ? '<span class="badge">' + esc(l.bath) + '</span>' : '') + (l.rooms ? '<span class="badge">' + fmtInt(l.rooms) + '룸</span>' : '') + '</div>' +
         '</div>' +
       '</div>' +
       '<h3 class="lc-title">' + esc(l.name || ('매물 ' + l.id)) + '</h3>' +
@@ -2633,7 +2763,7 @@
       ldqTimer = setTimeout(() => { S.lf.dq = v; S.lf.dPage = 1; renderListings(); }, 140);
     });
     $('#ldResetBtn').addEventListener('click', () => {
-      S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dSort = 'totalAsc'; S.lf.dPage = 1; S.lf.dDate = '';
+      S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dSort = 'totalAsc'; S.lf.dPage = 1; S.lf.dDate = ''; S.lf.dWalk = ''; S.lf.dBath = '';
       $('#ldq').value = '';
       $('#ldStation').value = '';
       $('#ldSort').value = 'totalAsc';
@@ -2647,6 +2777,20 @@
       const btn = e.target.closest('[data-ddate]');
       if (!btn) return;
       S.lf.dDate = btn.dataset.ddate || '';
+      S.lf.dPage = 1;
+      renderListings();
+    });
+    $('#ldWalkChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dwalk]');
+      if (!btn) return;
+      S.lf.dWalk = btn.dataset.dwalk || '';
+      S.lf.dPage = 1;
+      renderListings();
+    });
+    $('#ldBathChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dbath]');
+      if (!btn) return;
+      S.lf.dBath = btn.dataset.dbath || '';
       S.lf.dPage = 1;
       renderListings();
     });
@@ -2664,7 +2808,7 @@
       if (e.target.closest('[data-lsumscroll]')) $('#listingsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
       else if (e.target.closest('[data-lsumclear]')) {
         if (S.lt === 'detail') {
-          S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dPage = 1; S.lf.dDate = '';
+          S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dPage = 1; S.lf.dDate = ''; S.lf.dWalk = ''; S.lf.dBath = '';
           $('#ldq').value = ''; $('#ldStation').value = ''; $('#ldSafeOnly').checked = false;
         } else {
           S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.page = 1;
@@ -2722,19 +2866,25 @@
     });
   }
 
-  /* ══════════════════ TAB 2: 보수적 순수익 계산기 ══════════════════ */
-  function roomRowHtml(rt) {
-    rt = rt || {};
-    return '<div class="room-row">' +
-      '<input class="r-label" type="text" placeholder="타입 (예: 미니룸)" value="' + esc(rt.label || '') + '" aria-label="방 타입">' +
-      '<input class="r-count" type="number" min="0" step="1" inputmode="numeric" placeholder="방수" value="' + (rt.count != null ? esc(rt.count) : '') + '" aria-label="방수">' +
-      '<input class="r-min" type="number" min="0" step="1" inputmode="numeric" placeholder="최저 입실료(만원)" value="' + (rt.minFee != null ? esc(rt.minFee) : '') + '" aria-label="최저 입실료">' +
-      '<button class="r-del" type="button" aria-label="방 타입 삭제">✕</button>' +
-    '</div>';
-  }
+  /* ══════════════════ TAB 2: 보수적 순수익 계산기 (v3.2 방 타입별 · 단일가) ══════════════════ */
+  const CALC_ROOM_TYPES = [
+    { key: 'mini', label: '미니룸', countId: 'ctMiniCount', feeId: 'ctMiniFee', subId: 'ctMiniSub' },
+    { key: 'shower', label: '샤워룸', countId: 'ctShowerCount', feeId: 'ctShowerFee', subId: 'ctShowerSub' },
+    { key: 'one', label: '원룸(개별욕실)', countId: 'ctOneCount', feeId: 'ctOneFee', subId: 'ctOneSub' }
+  ];
+  const rateText = (v) => Number(v || 0).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
 
-  function addRoomRow(rt) {
-    $('#roomRows').insertAdjacentHTML('beforeend', roomRowHtml(rt));
+  function setCalcMode(mode) {
+    S.calcMode = mode === 'single' ? 'single' : 'type';
+    const isSingle = S.calcMode === 'single';
+    $$('.calc-mode-btn', $('#calcCard')).forEach((b) => {
+      const on = b.dataset.calcmode === S.calcMode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#calcTypePanel').hidden = isSingle;
+    $('#calcSinglePanel').hidden = !isSingle;
+    recalc();
   }
 
   function calcData() {
@@ -2743,39 +2893,61 @@
     const rent = numi($('#cRent').value);
     const mgmt = numi($('#cMgmt').value);
     const util = numi($('#cUtility').value);
+    const vacancyRaw = parseFloat($('#cVacancy').value);
+    const vacancy = isFinite(vacancyRaw) ? Math.min(100, Math.max(0, vacancyRaw)) : 0;
     const vat = $('#cVat').checked;
     const mgmtSep = $('#cMgmtSep').checked;
-    const rows = $$('.room-row', $('#roomRows')).map((row) => ({
-      label: $('.r-label', row).value.trim(),
-      count: numi($('.r-count', row).value),
-      minFee: numi($('.r-min', row).value)
-    })).filter((r) => r.count > 0);
+    const mode = S.calcMode === 'single' ? 'single' : 'type';
+    let rows;
+    if (mode === 'type') {
+      rows = CALC_ROOM_TYPES.map((rt) => {
+        const count = numi($('#' + rt.countId).value);
+        const fee = numi($('#' + rt.feeId).value);
+        return { key: rt.key, label: rt.label, count, fee, sub: count * fee };
+      });
+    } else {
+      const count = numi($('#csCount').value);
+      const fee = numi($('#csFee').value);
+      rows = [{ key: 'single', label: '단일가', count, fee, sub: count * fee }];
+    }
     const totalRooms = rows.reduce((s, r) => s + r.count, 0);
-    const revenue = rows.reduce((s, r) => s + r.count * r.minFee, 0);
+    const fullRevenue = rows.reduce((s, r) => s + r.sub, 0);
+    const avgFee = totalRooms > 0 ? fullRevenue / totalRooms : 0;
+    const occupiedRevenue = fullRevenue * (1 - vacancy / 100);
+    const vacancyLoss = fullRevenue - occupiedRevenue;
     const vatAmt = vat ? rent * 0.1 : 0;
     const mgmtAmt = mgmtSep ? mgmt : 0;
     const utilAmt = totalRooms * util;
     const costs = rent + vatAmt + mgmtAmt + utilAmt;
-    const net = revenue - costs;
-    const net10 = revenue * 0.9 - costs;
+    const net = occupiedRevenue - costs;
     const payback = prem > 0 && net > 0 ? prem / net : null;
-    const payback10 = prem > 0 && net10 > 0 ? prem / net10 : null;
     const invest = dep + prem;
     const yieldPct = invest > 0 && net > 0 ? net * 12 / invest * 100 : null;
-    return { dep, prem, rent, mgmt, util, vat, mgmtSep, rows, totalRooms, revenue, vatAmt, mgmtAmt, utilAmt, costs, net, net10, payback, payback10, invest, yieldPct };
+    return { dep, prem, rent, mgmt, util, vacancy, vat, mgmtSep, mode, rows, totalRooms, fullRevenue, avgFee, occupiedRevenue, vacancyLoss, vatAmt, mgmtAmt, utilAmt, costs, net, payback, invest, yieldPct };
   }
 
   function recalc() {
     const d = calcData();
+    if (d.mode === 'type') {
+      CALC_ROOM_TYPES.forEach((rt) => {
+        const row = d.rows.find((r) => r.key === rt.key);
+        const el = $('#' + rt.subId);
+        if (el) el.textContent = (row.count > 0 && row.fee > 0) ? fmtMan(row.sub) + ' 원' : '—';
+      });
+    }
     const box = $('#calcResult');
-    if (!d.totalRooms || d.revenue <= 0) {
+    if (!d.totalRooms || d.fullRevenue <= 0) {
       box.innerHTML = '<div class="cr-row"><span>입력 안내</span></div>' +
-        '<p style="font-size:13px;color:var(--muted);margin:4px 0 0">방 타입의 <b>방수</b>와 <b>최저 입실료(만원)</b>를 입력하면<br>보수적 월매출·순수익·권리금 회수 개월수가 자동으로 계산됩니다.</p>' +
-        '<p class="cr-note">공식: 보수적 월매출 = Σ(방수 × 최저 입실료) · 차감 = 월세 + 부가세 10%(별도 시) + 관리비(별도 시) + 전체 방수 × 방당 공과금</p>';
+        '<p style="font-size:13px;color:var(--muted);margin:4px 0 0">' +
+        (d.mode === 'type'
+          ? '<b>미니룸 · 샤워룸 · 원룸(개별욕실)</b>의 <b>개수</b>와 <b>월 입실료(만원)</b>를 입력하면<br>총 방 수 · 방 타입별 매출 소계 · 평균 단가 · 보수적 순수익 · 회수 개월수가 자동으로 계산됩니다.'
+          : '<b>총 방 수</b>와 <b>방당 월 입실료(만원)</b>를 입력하면<br>만실 총매출 · 평균 단가 · 보수적 순수익 · 회수 개월수가 자동으로 계산됩니다.') + '</p>' +
+        '<p class="cr-note">공식: 만실 총매출 = Σ(개수 × 월 입실료) · 보수적 월매출 = 만실 총매출 × (1 − 공실률) · 차감 = 월세 + 부가세 10%(별도 시) + 관리비(별도 시) + 전체 방 수 × 방당 공과금</p>';
       return;
     }
     const pay = d.payback;
-    const badge = pay == null ? '<span class="badge over">회수 불가</span>' : paybackBadge(pay);
+    const payText = d.prem <= 0 ? '권리금 입력' : (pay == null ? '회수 불가' : fmtDec(pay, 1) + '개월');
+    const badge = d.prem <= 0 ? '' : (pay == null ? '<span class="badge over">회수 불가</span>' : paybackBadge(pay));
     const scaleMax = Math.max(48, (pay || 0) * 1.15, 36 * 1.15);
     const pct = (x) => Math.min(100, Math.max(0, x / scaleMax * 100));
     const pbHtml = '<div class="pb-track" aria-hidden="true">' +
@@ -2783,20 +2955,32 @@
       '<span class="pb-mark" style="left:' + pct(24.36).toFixed(1) + '%">24.36</span>' +
       '<span class="pb-mark" style="left:' + pct(36).toFixed(1) + '%">36</span>' +
     '</div>';
+    const rowsWithCount = d.rows.filter((r) => r.count > 0);
+    const subRows = rowsWithCount.map((r) =>
+      '<div class="cr-type"><span>' + esc(r.label) + ' ' + fmtInt(r.count) + '개 × ' + rateText(r.fee) + '만 원</span><b>' + fmtMan(r.sub) + ' 원</b></div>'
+    ).join('');
+    const countHint = d.mode === 'type'
+      ? ' (' + rowsWithCount.map((r) => r.label.split('(')[0] + ' ' + fmtInt(r.count)).join(' + ') + ')'
+      : '';
 
     box.innerHTML =
-      '<div class="cr-row"><span>보수적 월매출 (최저 입실료 기준)</span><b>' + fmtMan(d.revenue) + ' 원</b></div>' +
-      '<div class="cr-row neg"><span>− 월세' + (d.vat ? ' + 부가세 10% (' + fmtMan(d.vatAmt) + ')' : '') + '</span><b>' + fmtMan(d.rent + d.vatAmt) + ' 원</b></div>' +
+      '<div class="cr-row"><span>총 방 수</span><b>' + fmtInt(d.totalRooms) + '개' + esc(countHint) + '</b></div>' +
+      subRows +
+      '<div class="cr-row"><span>만실 총매출 (100%)</span><b>' + fmtMan(d.fullRevenue) + ' 원</b></div>' +
+      '<div class="cr-row"><span>평균 단가 (만실 총매출 ÷ 총 방 수)</span><b>' + fmtDec(d.avgFee, 1) + '만 원</b></div>' +
+      (d.vacancy > 0 ? '<div class="cr-row neg"><span>− 공실률 ' + rateText(d.vacancy) + '% 차감</span><b>−' + fmtMan(d.vacancyLoss) + ' 원</b></div>' : '') +
+      '<div class="cr-row"><span>보수적 월매출' + (d.vacancy > 0 ? ' (공실 ' + rateText(d.vacancy) + '% 반영)' : '') + '</span><b>' + fmtMan(d.occupiedRevenue) + ' 원</b></div>' +
+      '<div class="cr-row neg"><span>− 월세' + (d.vat ? ' + 부가세 10% (' + fmtMan(d.vatAmt) + ' 원)' : '') + '</span><b>' + fmtMan(d.rent + d.vatAmt) + ' 원</b></div>' +
       (d.mgmtSep ? '<div class="cr-row neg"><span>− 관리비 (별도)</span><b>' + fmtMan(d.mgmtAmt) + ' 원</b></div>' : '') +
-      '<div class="cr-row neg"><span>− 공과금 (' + fmtInt(d.totalRooms) + '방 × ' + fmtDec(d.util, 0) + '만 원)</span><b>' + fmtMan(d.utilAmt) + ' 원</b></div>' +
+      '<div class="cr-row neg"><span>− 공과금·용품비 (' + fmtInt(d.totalRooms) + '방 × ' + rateText(d.util) + '만 원)</span><b>' + fmtMan(d.utilAmt) + ' 원</b></div>' +
       '<div class="cr-row"><span>차감 합계</span><b>' + fmtMan(d.costs) + ' 원</b></div>' +
       '<div class="cr-net"><div class="lbl">보수적 월순수익</div><div class="val' + (d.net <= 0 ? ' bad' : '') + '">' + fmtMan(d.net) + ' 원</div></div>' +
-      '<div class="cr-payback"><div class="pb-head"><div><div class="lbl" style="font-size:12px;color:var(--muted);font-weight:700">권리금 회수 개월수</div><div class="pb-num">' + (pay == null ? '회수 불가' : fmtDec(pay, 1) + '개월') + '</div></div>' + badge + '</div>' + pbHtml + '</div>' +
+      '<div class="cr-payback"><div class="pb-head"><div><div class="lbl" style="font-size:12px;color:var(--muted);font-weight:700">권리금 회수 개월수 (권리금 ÷ 보수적 월순수익)</div><div class="pb-num">' + payText + '</div></div>' + badge + '</div>' + pbHtml + '</div>' +
       '<div class="cr-grid">' +
-        '<div>36개월 벤치마크 권리금<b>' + fmtMan((d.net > 0 ? d.net * 36 : 0)) + ' 원</b>실제 ' + fmtMan(d.prem) + ' 원</div>' +
+        '<div>36개월 벤치마크 권리금<b>' + fmtMan((d.net > 0 ? d.net * 36 : 0)) + ' 원</b>실제 권리금 ' + fmtMan(d.prem) + ' 원</div>' +
         '<div>연환산 수익률<b>' + (d.yieldPct != null ? fmtDec(d.yieldPct, 2) + '%' : '—') + '</b>(월순수익×12) ÷ (보증금+권리금)</div>' +
       '</div>' +
-      '<p class="cr-note">공실 10% 참고: 월순수익 ' + fmtMan(d.net10) + ' 원' + (d.payback10 != null ? ' · 회수 ' + fmtDec(d.payback10, 1) + '개월' : '') + '<br>방 수·최저 입실료·월세·관리비는 매물 원문과 계약서로 꼭 다시 확인하세요.</p>';
+      '<p class="cr-note">방 수·월 입실료·월세·관리비·공과금은 매물 원문과 계약서로 꼭 다시 확인하세요. 공실률을 0으로 두면 만실(100%) 기준으로 계산됩니다.</p>';
   }
 
   function resetCalc() {
@@ -2804,11 +2988,13 @@
     $('#cRent').value = '0';
     $('#cMgmt').value = '0';
     $('#cUtility').value = '5';
+    $('#cVacancy').value = '10';
     $('#cVat').checked = false;
     $('#cMgmtSep').checked = false;
-    $('#roomRows').innerHTML = '';
-    addRoomRow();
-    recalc();
+    CALC_ROOM_TYPES.forEach((rt) => { $('#' + rt.countId).value = ''; $('#' + rt.feeId).value = ''; });
+    $('#csCount').value = '';
+    $('#csFee').value = '';
+    setCalcMode('type');
   }
 
   function loadListingToCalc(id) {
@@ -2821,30 +3007,45 @@
     $('#cUtility').value = 5;
     $('#cVat').checked = !!l.vatSeparate;
     $('#cMgmtSep').checked = !!l.mgmtSeparate;
-    $('#roomRows').innerHTML = '';
-    if (l.roomTypes.length) l.roomTypes.forEach((rt) => addRoomRow(rt));
-    else addRoomRow({ count: l.rooms || '', minFee: '' });
-    recalc();
+    CALC_ROOM_TYPES.forEach((rt) => { $('#' + rt.countId).value = ''; $('#' + rt.feeId).value = ''; });
+    $('#csCount').value = '';
+    $('#csFee').value = '';
+    let mode = 'single';
+    let matchedTypes = 0;
+    if (Array.isArray(l.roomTypes) && l.roomTypes.length) {
+      l.roomTypes.forEach((rt) => {
+        const label = String(rt.label || rt.name || rt.type || '');
+        let key = '';
+        if (/미니/.test(label)) key = 'mini';
+        else if (/샤워/.test(label)) key = 'shower';
+        else if (/원룸|개별|전실/.test(label)) key = 'one';
+        if (!key) return;
+        const def = CALC_ROOM_TYPES.find((x) => x.key === key);
+        $('#' + def.countId).value = rt.count || '';
+        $('#' + def.feeId).value = rt.minFee != null ? rt.minFee : '';
+        matchedTypes++;
+      });
+      if (matchedTypes) mode = 'type';
+    }
+    if (mode === 'single') {
+      $('#csCount').value = l.rooms || '';
+      $('#csFee').value = l.minFee != null ? l.minFee : '';
+    }
+    setCalcMode(mode);
     $('#calcCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    toast('🧮 매물 #' + l.id + ' 값을 계산기에 불러왔어요');
+    toast('🧮 매물 #' + l.id + ' 값을 계산기에 불러왔어요' + (mode === 'single' ? ' · 방당 입실료를 입력해 주세요' : ''));
   }
 
   function initCalc() {
-    addRoomRow();
-    recalc();
     const card = $('#calcCard');
     card.addEventListener('input', recalc);
     card.addEventListener('change', recalc);
-    $('#addRoomBtn').addEventListener('click', () => { addRoomRow(); recalc(); });
-    $('#calcReset').addEventListener('click', resetCalc);
-    $('#roomRows').addEventListener('click', (e) => {
-      const btn = e.target.closest('.r-del');
-      if (!btn) return;
-      const row = btn.closest('.room-row');
-      if (row) row.remove();
-      if (!$('.room-row', $('#roomRows'))) addRoomRow();
-      recalc();
+    card.addEventListener('click', (e) => {
+      const modeBtn = e.target.closest('[data-calcmode]');
+      if (modeBtn) setCalcMode(modeBtn.dataset.calcmode);
     });
+    $('#calcReset').addEventListener('click', resetCalc);
+    setCalcMode('type');
   }
 
   /* ══════════════════ TAB 3: 추천 부동산 ══════════════════ */
@@ -3185,7 +3386,7 @@
     return {
       app: '서울 고시원 매물 노트',
       schema: 'gosiwon-hub.backup',
-      version: '3.1',
+      version: '3.2',
       exportedAt: new Date().toISOString(),
       source: { recordsKey: LS_RECORDS, favoritesKey: LS_FAVORITES },
       recordCount: recs.length,
@@ -3373,7 +3574,7 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = '고시원_매물노트_백업_v3.1_' + fmtDateISO(new Date()) + '.json';
+      a.download = '고시원_매물노트_백업_v3.2_' + fmtDateISO(new Date()) + '.json';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
       toast('💾 백업 파일을 내려받았어요 (기록 ' + payload.recordCount + '건 · 찜 ' + payload.favoriteCount + '건)');
