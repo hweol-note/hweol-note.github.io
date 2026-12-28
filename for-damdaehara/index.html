@@ -925,7 +925,8 @@
   .asset-lock.is-shake{animation:assetShake .34s ease}
   @keyframes assetShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 
-  .asset-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin:2px 2px 10px}
+  .asset-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 8px; margin:2px 2px 10px}
+  .asset-top-btns{display:flex; gap:6px; flex:none; margin-left:auto}
   .asset-top p{margin:0; min-width:0; font-size:12.5px; font-weight:700; line-height:1.55; color:var(--ink-2)}
   .asset-top p b{font-weight:800; color:var(--ink)}
   .asset-lock-btn{flex:none; min-height:40px; padding:0 12px; border-radius:999px; font-size:12.5px; white-space:nowrap}
@@ -1048,6 +1049,71 @@
   .asset-backup-msg{margin:9px 2px 0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-2)}
   .asset-reset-base{display:block; margin:10px 2px 0; padding:6px 2px; border:0; background:transparent; color:var(--ink-3); font-size:11.5px; font-weight:700; text-decoration:underline; text-underline-offset:2px; text-align:left}
   .asset-reset-base.is-confirm{color:var(--red-deep); font-weight:800}
+  .asset-acc-note{margin:8px 2px 0; padding:8px 10px; border-radius:12px; background:var(--card-2); border:1px solid var(--line); font-size:11px; font-weight:700; line-height:1.55; color:var(--ink-2); overflow-wrap:anywhere}
+  .asset-prov-tag{display:inline-block; margin-left:4px; padding:1px 6px 0; border-radius:999px; background:var(--gold-soft); border:1px solid var(--gold); font-size:10px; font-weight:800; color:var(--ink); vertical-align:1px}
+
+  /* ---------- 탭5 · 시장 지표 3종 ---------- */
+  .asset-mkt-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:10px}
+  .asset-mkt{min-width:0; padding:10px 9px 9px; border-radius:15px; background:var(--card-2); border:1px solid var(--line)}
+  .asset-mkt-k{display:block; font-size:10.5px; font-weight:800; line-height:1.35; color:var(--ink-3); letter-spacing:-.01em}
+  .asset-mkt-k small{font-weight:700}
+  .asset-mkt-v{display:block; margin-top:2px; font-size:17px; font-weight:800; letter-spacing:-.03em; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .asset-mkt-v.is-blank{color:var(--ink-3)}
+  .asset-mkt-tag{display:inline-block; margin-top:4px; padding:1px 6px 0; border-radius:999px; background:var(--card); border:1px solid var(--line-2); font-size:10px; font-weight:800; color:var(--ink-2); white-space:nowrap}
+  .asset-mkt-tag.is-hot{background:var(--red-soft); border-color:var(--red); color:var(--red-deep)}
+  .asset-mkt-tag.is-warm{background:var(--gold-soft); border-color:var(--gold); color:var(--ink)}
+  .asset-mkt-tip{margin:9px 2px 0; padding:7px 10px; border-radius:11px; background:var(--red-tint); border:1px dashed var(--line-2); font-size:11.5px; font-weight:800; line-height:1.45; color:var(--red-deep)}
+  .asset-mkt-asof{margin:6px 2px 0; font-size:10.5px; font-weight:700; line-height:1.5; color:var(--ink-3)}
+  .asset-mkt-form{margin-top:11px; padding:10px 10px 10px; border-radius:15px; background:var(--card-2); border:1px solid var(--line)}
+  .asset-mkt-form-head{display:flex; align-items:center; gap:8px}
+  .asset-mkt-form-head .reno-label{margin:0; flex:none; font-size:11.5px}
+  .asset-mkt-form-head select{min-height:42px; font-size:13px; padding:0 8px}
+  .asset-mkt-fields{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 7px}
+  .asset-mkt-fields .reno-label{margin:8px 2px 4px; font-size:11px}
+  .asset-mkt-fields .reno-input{min-height:42px; font-size:13px; padding:0 8px; font-variant-numeric:tabular-nums}
+  .asset-mkt-save{width:100%; min-height:44px; margin-top:9px; font-size:13.5px}
+
+  /* ---------- 탭5 · 인쇄 / PDF 저장 ---------- */
+  .asset-print-head{display:none}
+  .asset-print-foot{margin-top:16px}
+  .asset-print-foot .btn{width:100%; min-height:50px; font-size:14.5px}
+  @media print{
+    @page{size:A4; margin:10mm 9mm}
+    html, body{background:#fff !important}
+    body{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .masthead, .intro-note, .pwa-banner, .tabbar, .toast, .foot-note, .app-foot, .panel-head,
+    #assetLock, .asset-top, .asset-noprint, #assetEditCard, #assetBackupCard, #assetNoteForm,
+    .asset-chart-hint, .asset-print-foot, .asset-tip, #assetNewMonthRow{display:none !important}
+    .app{max-width:none; margin:0; padding:0}
+    .asset-print-head{display:block !important; margin:0 0 7px; padding:0 2px 6px; border-bottom:2px solid #9C2226}
+    .asset-print-brand{margin:0; font-size:15px; font-weight:800; letter-spacing:-.02em; color:#9C2226}
+    .asset-print-sub{margin:3px 0 0; font-size:10px; font-weight:700; line-height:1.45; color:#5B3F3E}
+    .asset-card{margin-top:7px !important; padding:9px 11px !important; border:1px solid #D9CCC6 !important; border-radius:12px !important; box-shadow:none !important; background:#fff !important; break-inside:avoid; page-break-inside:avoid}
+    .asset-card.is-hero{border:1.5px solid #9C2226 !important}
+    .asset-hero-value strong{font-size:23px !important}
+    .asset-deltas{gap:6px !important; margin-top:7px !important}
+    .asset-delta{padding:6px 8px !important; background:#FAF4EF !important}
+    .asset-kv{padding:5px 2px !important}
+    .asset-legend{margin-top:4px !important}
+    #assetChart{max-height:78mm}
+    .asset-mix-bar{height:24px !important}
+    .asset-mix-list{display:grid !important; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1px 12px !important; margin-top:7px !important}
+    .asset-mix-list li{font-size:10.5px !important}
+    .asset-debtbar{margin-top:7px !important; padding-top:7px !important}
+    .asset-mkt-grid{gap:6px !important; margin-top:6px !important}
+    .asset-mkt{padding:7px 8px !important; background:#FAF4EF !important}
+    .asset-mkt-v{font-size:15px !important}
+    .asset-mkt-tip{margin-top:6px !important; padding:5px 8px !important}
+    .asset-note-list{gap:5px !important; margin-top:6px !important}
+    .asset-note{padding:7px 9px !important; background:#FAF4EF !important}
+    .asset-note-del{display:none !important}
+    .asset-note-main strong{font-size:14px !important}
+    .asset-note-main{margin-top:3px !important}
+    .asset-note-memo{margin-top:1px !important}
+    .asset-pending{padding:5px 8px !important}
+    .fund-block-head h3{font-size:14px !important}
+    .fund-date-chip{font-size:10px !important}
+  }
 
   /* ---------- 토스트 ---------- */
   .toast{
@@ -1667,12 +1733,19 @@
       </section>
 
       <div id="assetUnlocked" hidden>
+        <div class="asset-print-head" aria-hidden="true">
+          <p class="asset-print-brand">담대하라 · 💰 자산·주식 노트</p>
+          <p class="asset-print-sub" id="assetPrintSub"></p>
+        </div>
         <div class="asset-top">
           <p id="assetUpdated">—</p>
-          <button type="button" class="btn btn-ghost asset-lock-btn" id="assetLockBtn">🔒 다시 잠그기</button>
+          <div class="asset-top-btns">
+            <button type="button" class="btn btn-ghost asset-lock-btn asset-noprint" id="assetPrintBtn">🖨️ 인쇄 / PDF</button>
+            <button type="button" class="btn btn-ghost asset-lock-btn" id="assetLockBtn">🔒 다시 잠그기</button>
+          </div>
         </div>
 
-        <section class="asset-card is-hero" aria-labelledby="assetHeroTitle">
+        <section class="asset-card is-hero" id="assetSummaryCard" aria-labelledby="assetHeroTitle">
           <div class="fund-block-head">
             <h3 id="assetHeroTitle">청약 제외 순자산</h3>
             <span class="fund-date-chip" id="assetHeroChip">—</span>
@@ -1681,7 +1754,7 @@
           <p class="asset-hero-exact" id="assetHeroExact"></p>
           <div class="asset-deltas">
             <div class="asset-delta">
-              <span class="asset-delta-k">전월 대비</span>
+              <span class="asset-delta-k" id="assetDPrevK">전월 대비</span>
               <b id="assetDPrevVal">—</b>
               <small id="assetDPrevEx"></small>
             </div>
@@ -1699,7 +1772,7 @@
           <p class="asset-pending" id="assetPendingNote" hidden></p>
         </section>
 
-        <section class="asset-card" aria-labelledby="assetChartTitle">
+        <section class="asset-card" id="assetChartCard" aria-labelledby="assetChartTitle">
           <div class="fund-block-head">
             <h3 id="assetChartTitle">📈 순자산 추이</h3>
             <span class="fund-date-chip is-soft" id="assetChartRange">—</span>
@@ -1716,7 +1789,7 @@
           <p class="asset-chart-hint">그래프를 누르거나 손가락으로 문지르면 그 달의 숫자가 보여요.</p>
         </section>
 
-        <section class="asset-card" aria-labelledby="assetMixTitle">
+        <section class="asset-card" id="assetMixCard" aria-labelledby="assetMixTitle">
           <div class="fund-block-head">
             <h3 id="assetMixTitle">🍰 최신 월 비중</h3>
             <span class="fund-date-chip is-soft" id="assetMixChip">—</span>
@@ -1730,7 +1803,45 @@
           </div>
         </section>
 
-        <section class="asset-card" aria-labelledby="assetEditTitle">
+        <section class="asset-card" id="assetMarketCard" aria-labelledby="assetMarketTitle">
+          <div class="fund-block-head">
+            <h3 id="assetMarketTitle">📊 시장 지표 3종</h3>
+            <span class="fund-date-chip" id="assetMarketChip">—</span>
+          </div>
+          <div class="asset-mkt-grid">
+            <div class="asset-mkt">
+              <span class="asset-mkt-k">VIX</span>
+              <strong class="asset-mkt-v" id="assetMktVix">—</strong>
+              <span class="asset-mkt-tag" id="assetMktVixTag">—</span>
+            </div>
+            <div class="asset-mkt">
+              <span class="asset-mkt-k">국내 금 <small>원/돈</small></span>
+              <strong class="asset-mkt-v" id="assetMktGold">—</strong>
+              <span class="asset-mkt-tag" id="assetMktGoldTag">—</span>
+            </div>
+            <div class="asset-mkt">
+              <span class="asset-mkt-k">CNN F&amp;G</span>
+              <strong class="asset-mkt-v" id="assetMktFg">—</strong>
+              <span class="asset-mkt-tag" id="assetMktFgTag">—</span>
+            </div>
+          </div>
+          <p class="asset-mkt-tip">VIX 30↑ 기회 / 40↑ 10년에 2번 기회</p>
+          <p class="asset-mkt-asof" id="assetMktAsof"></p>
+          <form class="asset-mkt-form asset-noprint" id="assetMktForm" autocomplete="off">
+            <div class="asset-mkt-form-head">
+              <label class="reno-label" for="assetMktMonth">월별 수정</label>
+              <select id="assetMktMonth" class="reno-input"></select>
+            </div>
+            <div class="asset-mkt-fields">
+              <div><label class="reno-label" for="assetMktInVix">VIX</label><input type="text" inputmode="decimal" class="reno-input" id="assetMktInVix" placeholder="예: 15.5" autocomplete="off"></div>
+              <div><label class="reno-label" for="assetMktInGold">국내 금(원/돈)</label><input type="text" inputmode="numeric" class="reno-input" id="assetMktInGold" placeholder="예: 600,000" autocomplete="off"></div>
+              <div><label class="reno-label" for="assetMktInFg">Fear &amp; Greed</label><input type="text" inputmode="decimal" class="reno-input" id="assetMktInFg" placeholder="0~100" autocomplete="off"></div>
+            </div>
+            <button type="submit" class="btn btn-primary asset-mkt-save" id="assetMktSaveBtn">지표 저장</button>
+          </form>
+        </section>
+
+        <section class="asset-card" id="assetEditCard" aria-labelledby="assetEditTitle">
           <div class="fund-block-head">
             <h3 id="assetEditTitle">📝 월별 간편 입력·수정</h3>
             <span class="fund-date-chip is-soft" id="assetEditChip">—</span>
@@ -1745,6 +1856,7 @@
           <div class="asset-form-grid" id="assetFormGrid"></div>
           <div class="asset-live" id="assetLive" aria-live="polite"></div>
           <p class="asset-cx-note" id="assetCxNote" hidden></p>
+          <p class="asset-acc-note" id="assetAccNote" hidden></p>
           <div class="reno-form-actions">
             <button type="button" class="btn btn-primary" id="assetSaveBtn">저장</button>
             <button type="button" class="btn btn-ghost" id="assetReloadBtn">되돌리기</button>
@@ -1752,7 +1864,7 @@
           <p class="fund-foot-note">저장하면 이 기기에 다시 암호화되어 보관되고, 요약·그래프·비중이 바로 바뀌어요. 원본 시트에는 자동으로 쓰지 않아요.</p>
         </section>
 
-        <section class="asset-card" aria-labelledby="assetNotesTitle">
+        <section class="asset-card" id="assetNotesCard" aria-labelledby="assetNotesTitle">
           <div class="fund-block-head">
             <h3 id="assetNotesTitle">💸 주식·매도/출금 메모</h3>
             <span class="fund-date-chip" id="assetNotesChip">—</span>
@@ -1795,10 +1907,10 @@
             </datalist>
             <button type="submit" class="btn btn-primary asset-note-add" id="assetNoteAddBtn">＋ 메모 추가</button>
           </form>
-          <p class="fund-foot-note">내부 이체는 빼고 실제 은행으로 나간 금액만 적어요. 구분은 매도 · 출금 · 입금 · 리밸런싱.</p>
+          <p class="fund-foot-note asset-noprint">내부 이체는 빼고 실제 은행으로 나간 금액만 적어요. 구분은 매도 · 출금 · 입금 · 리밸런싱.</p>
         </section>
 
-        <section class="asset-card" aria-labelledby="assetBackupTitle">
+        <section class="asset-card" id="assetBackupCard" aria-labelledby="assetBackupTitle">
           <div class="fund-block-head">
             <h3 id="assetBackupTitle">🔐 보안 · 백업</h3>
             <span class="fund-date-chip is-soft">AES-256-GCM</span>
@@ -1813,6 +1925,10 @@
           <p class="asset-backup-msg" id="assetBackupMsg"></p>
           <button type="button" class="asset-reset-base" id="assetResetBaseBtn">처음 데이터로 되돌리기</button>
         </section>
+
+        <div class="asset-print-foot asset-noprint">
+          <button type="button" class="btn btn-ghost" id="assetPrintBtn2">🖨️ 인쇄 / PDF 저장</button>
+        </div>
       </div>
     </section>
 
@@ -4560,6 +4676,7 @@
   var assetNoteDelId = null;
   var assetNoteDelTimer = null;
   var assetResetArmed = false;
+  var assetMktYM = "";
 
   /* ---- Web Crypto: PBKDF2(SHA-256, 200,000) + AES-256-GCM ---- */
   function assetB64ToBytes(b64) {
@@ -4644,6 +4761,7 @@
   function assetMerge(base, saved) {
     var out = assetClone(base || { v: 1, months: {}, notes: [], pending: [] });
     if (!out.months) out.months = {};
+    if (!out.market) out.market = {};
     if (!out.notes) out.notes = [];
     if (!out.removedNoteIds) out.removedNoteIds = [];
     if (!saved || typeof saved !== "object") return out;
@@ -4651,6 +4769,11 @@
       Object.keys(saved.months).forEach(function (ym) {
         var m = saved.months[ym];
         if (/^\d{4}-\d{2}$/.test(ym) && m && typeof m === "object" && isFinite(Number(m.total))) out.months[ym] = m;
+      });
+    }
+    if (saved.market && typeof saved.market === "object") {
+      Object.keys(saved.market).forEach(function (ym) {
+        if (/^\d{4}-\d{2}$/.test(ym) && saved.market[ym] && typeof saved.market[ym] === "object") out.market[ym] = saved.market[ym];
       });
     }
     if (Array.isArray(saved.notes)) {
@@ -4690,7 +4813,7 @@
   function assetSaveVault() {
     if (!assetKey || !assetState) return Promise.resolve(false);
     var snap = {
-      v: 1, months: assetState.months, notes: assetState.notes || [],
+      v: 1, months: assetState.months, market: assetState.market || {}, notes: assetState.notes || [],
       removedNoteIds: assetState.removedNoteIds || []
     };
     return assetEncryptObj(assetKey, snap).then(function (enc) {
@@ -4754,6 +4877,7 @@
     $("#assetLock").hidden = true;
     $("#assetUnlocked").hidden = false;
     assetSelectedYM = assetLatestYM();
+    assetMktYM = "";
     assetNoteDelId = null;
     assetResetArmed = false;
     var rb = $("#assetResetBaseBtn");
@@ -4763,7 +4887,7 @@
   }
   function assetLock() {
     assetState = null; assetBase = null; assetKey = null; assetKeySalt = ""; assetPinMem = null;
-    assetSelectedYM = ""; assetNoteDelId = null;
+    assetSelectedYM = ""; assetNoteDelId = null; assetMktYM = "";
     clearTimeout(assetNoteDelTimer);
     assetClearSensitiveDom();
     $("#assetUnlocked").hidden = true;
@@ -4778,17 +4902,21 @@
     ["assetHeroVal", "assetHeroExact", "assetDPrevVal", "assetDPrevEx", "assetDFirstVal", "assetDFirstEx",
      "assetKVNet", "assetKVNetEx", "assetKVTotal", "assetKVTotalEx", "assetKVDebt", "assetKVDebtEx",
      "assetDebtAmt", "assetDebtPct", "assetHeroChip", "assetChartRange", "assetMixChip", "assetEditChip",
-     "assetNotesChip", "assetUpdated"].forEach(function (id) {
+     "assetNotesChip", "assetUpdated", "assetMarketChip", "assetMktVix", "assetMktVixTag", "assetMktGold",
+     "assetMktGoldTag", "assetMktFg", "assetMktFgTag", "assetMktAsof", "assetPrintSub"].forEach(function (id) {
       var el = document.getElementById(id); if (el) el.textContent = "—";
     });
     ["assetChart", "assetMixBar", "assetMixList", "assetNoteList", "assetLive"].forEach(function (id) {
       var el = document.getElementById(id); if (el) el.innerHTML = "";
     });
+    ["assetMktInVix", "assetMktInGold", "assetMktInFg"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; });
+    var msel = $("#assetMktMonth"); if (msel) msel.innerHTML = "";
     var tip = $("#assetTip"); if (tip) { tip.innerHTML = ""; tip.classList.add("is-hidden"); }
     ASSET_FIELDS.forEach(function (f) { var el = document.getElementById("assetF_" + f[0]); if (el) el.value = ""; });
     var sel = $("#assetMonthSel"); if (sel) sel.innerHTML = "";
     var pn = $("#assetPendingNote"); if (pn) { pn.hidden = true; pn.textContent = ""; }
     var cn = $("#assetCxNote"); if (cn) { cn.hidden = true; cn.textContent = ""; }
+    var an = $("#assetAccNote"); if (an) { an.hidden = true; an.textContent = ""; }
     var fn = $("#assetFormNote"); if (fn) { fn.hidden = true; fn.textContent = ""; }
     assetBackupMsg("");
     assetChartPts = [];
@@ -4803,12 +4931,19 @@
     if (!yms.length) return;
     var last = yms[yms.length - 1];
     var pc = (assetState.pending || []).filter(function (p) { return !assetState.months[p]; });
-    var txt = "최신 <b>" + assetYmNum(last) + "</b> 기준 · 시트 확정 " + yms.length + "개월";
+    var provN = 0;
+    yms.forEach(function (y) { if (assetState.months[y].prov) provN++; });
+    var txt = "최신 <b>" + assetYmNum(last) + (assetState.months[last].prov ? ' <span class="asset-prov-tag">잠정</span>' : "") + "</b> 기준 · 확정 " + (yms.length - provN) + "개월" + (provN ? " · 잠정 " + provN + "개월" : "");
     if (pc.length) {
       var range = pc.length > 1 ? assetYmNum(pc[0]) + " ~ " + Number(pc[pc.length - 1].slice(5, 7)) + "월" : assetYmNum(pc[0]);
       txt += "<br>🕓 " + range + " · 입력 대기";
     }
     $("#assetUpdated").innerHTML = txt;
+  }
+  function assetPrevCalYM(ym) {
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) - 1;
+    if (m < 1) { m = 12; y -= 1; }
+    return y + "-" + (m < 10 ? "0" : "") + m;
   }
   function assetRenderSummary() {
     var yms = assetMonthsSorted();
@@ -4816,9 +4951,11 @@
     var last = yms[yms.length - 1], first = yms[0];
     var m = assetState.months[last], f = assetState.months[first];
     var prev = yms.length > 1 ? assetState.months[yms[yms.length - 2]] : null;
-    $("#assetHeroChip").textContent = assetYmNum(last);
+    $("#assetHeroChip").textContent = assetYmNum(last) + (m.prov ? " · 잠정" : "");
     $("#assetHeroVal").textContent = assetShort(m.netEx);
     $("#assetHeroExact").textContent = "₩" + assetFmt(m.netEx) + " · " + assetYmNum(last) + " 기준";
+    var dk = $("#assetDPrevK");
+    if (dk) dk.textContent = (prev && yms[yms.length - 2] === assetPrevCalYM(last)) ? "전월 대비" : "직전 기록 대비";
     if (prev) {
       var d = m.netEx - prev.netEx;
       var dv = $("#assetDPrevVal");
@@ -4838,12 +4975,15 @@
     var debt = m.total - m.net;
     $("#assetKVDebt").textContent = assetShort(debt);
     $("#assetKVDebtEx").textContent = assetFmt(debt) + "원";
+    var ps = $("#assetPrintSub");
+    if (ps) ps.textContent = assetYmNum(last) + " 기준 · 청약 제외 순자산 " + assetShort(m.netEx) + "원 · 순자산 " + assetShort(m.net) + "원 · 총자산 " + assetShort(m.total) + "원 · 부채 " + assetShort(debt) + "원 · " + todayStr + " 출력";
     var pn = $("#assetPendingNote");
     var pc = (assetState.pending || []).filter(function (p) { return !assetState.months[p]; });
-    if (pc.length) {
-      pn.hidden = false;
-      pn.textContent = "🕓 " + pc.map(assetYmNum).join(" · ") + " — 시트 확정값이 아직 없어 입력 대기로 두었어요. 아래 ‘월별 간편 입력’에서 채워 저장하면 그래프에 바로 붙어요.";
-    } else { pn.hidden = true; pn.textContent = ""; }
+    var provList = yms.filter(function (y) { return assetState.months[y].prov; });
+    var pnotes = [];
+    if (pc.length) pnotes.push("🕓 " + pc.map(assetYmNum).join(" · ") + " — 시트 확정값이 아직 없어 입력 대기로 두었어요. 아래 ‘월별 간편 입력’에서 채워 저장하면 그래프에 바로 붙어요.");
+    if (provList.length) pnotes.push("⚠️ " + provList.map(assetYmNum).join(" · ") + "은 잠정치예요 — 공무원연금·현금 공란, 주식은 12월 확정 계좌 반영.");
+    if (pnotes.length) { pn.hidden = false; pn.textContent = pnotes.join(" "); } else { pn.hidden = true; pn.textContent = ""; }
   }
 
   /* ---- 추이 그래프 (SVG 직접 그리기) ---- */
@@ -4963,7 +5103,7 @@
     var yms = assetMonthsSorted();
     if (!yms.length) return;
     var last = yms[yms.length - 1], m = assetState.months[last];
-    $("#assetMixChip").textContent = assetYmNum(last);
+    $("#assetMixChip").textContent = assetYmNum(last) + (m.prov ? " · 잠정" : "");
     var bar = $("#assetMixBar"), list = $("#assetMixList");
     var b = m.b;
     if (!b) {
@@ -4998,6 +5138,79 @@
     $("#assetDebtAmt").textContent = assetShort(debt);
     $("#assetDebtPct").textContent = dp.toFixed(1) + "%";
     $("#assetDebtFill").style.width = Math.min(100, Math.max(0, dp)).toFixed(1) + "%";
+  }
+
+  /* ---- 시장 지표 3종 (VIX · 국내 금 · CNN Fear & Greed) ---- */
+  function assetMktKeys() {
+    if (!assetState || !assetState.market) return [];
+    return Object.keys(assetState.market).filter(function (k) { return /^\d{4}-\d{2}$/.test(k); }).sort();
+  }
+  function assetMktLatestYM() { var a = assetMktKeys(); return a.length ? a[a.length - 1] : ""; }
+  function assetVixTag(v) {
+    if (v == null) return ["미입력", ""];
+    if (v < 15) return ["평온", ""];
+    if (v < 20) return ["보통", ""];
+    if (v < 30) return ["주의", "is-warm"];
+    if (v < 40) return ["공포", "is-hot"];
+    return ["극단 공포", "is-hot"];
+  }
+  function assetFgTag(v) {
+    if (v == null) return ["미입력", ""];
+    if (v < 25) return ["극단적 공포", "is-warm"];
+    if (v < 45) return ["공포", "is-warm"];
+    if (v <= 55) return ["중립", ""];
+    if (v < 75) return ["탐욕", "is-hot"];
+    return ["극단적 탐욕", "is-hot"];
+  }
+  function assetRenderMarket() {
+    if (!assetState) return;
+    var keys = assetMktKeys();
+    var all = {};
+    assetMonthsSorted().forEach(function (m) { all[m] = 1; });
+    keys.forEach(function (m) { all[m] = 1; });
+    var list = Object.keys(all).sort().reverse();
+    if (!assetMktYM || list.indexOf(assetMktYM) < 0) assetMktYM = keys.length ? keys[keys.length - 1] : (list.length ? list[0] : "");
+    var sel = $("#assetMktMonth");
+    if (sel) {
+      sel.innerHTML = list.map(function (m) {
+        return '<option value="' + m + '">' + assetYmNum(m) + (keys.indexOf(m) < 0 ? " · 미입력" : "") + "</option>";
+      }).join("");
+      sel.value = assetMktYM;
+    }
+    var rec = (assetState.market || {})[assetMktYM] || {};
+    var vix = (rec.vix == null || rec.vix === "") ? null : Number(rec.vix);
+    var gold = (rec.gold == null || rec.gold === "") ? null : Number(rec.gold);
+    var fg = (rec.fg == null || rec.fg === "") ? null : Number(rec.fg);
+    $("#assetMarketChip").textContent = assetMktYM ? assetYmNum(assetMktYM) : "—";
+    var vEl = $("#assetMktVix");
+    vEl.textContent = vix == null ? "—" : vix.toFixed(2);
+    vEl.classList.toggle("is-blank", vix == null);
+    var vt = assetVixTag(vix);
+    $("#assetMktVixTag").textContent = vt[0];
+    $("#assetMktVixTag").className = "asset-mkt-tag " + vt[1];
+    var gEl = $("#assetMktGold");
+    gEl.textContent = gold == null ? "—" : assetFmt(gold) + "원";
+    gEl.classList.toggle("is-blank", gold == null);
+    $("#assetMktGoldTag").textContent = gold == null ? "미입력" : "g당 " + assetFmt(Math.round(gold / 3.75)) + "원";
+    var fEl = $("#assetMktFg");
+    fEl.textContent = fg == null ? "—" : (Math.round(fg * 10) / 10).toFixed(1);
+    fEl.classList.toggle("is-blank", fg == null);
+    var ft = assetFgTag(fg);
+    $("#assetMktFgTag").textContent = ft[0];
+    $("#assetMktFgTag").className = "asset-mkt-tag " + ft[1];
+    var asof = rec.asof ? "기준일 " + rec.asof + " · " : "";
+    $("#assetMktAsof").textContent = asof + "VIX·CNN F&G 최근 미국장 종가 · 국내 금 한국거래소 금시장";
+    var iv = $("#assetMktInVix"), ig = $("#assetMktInGold"), ifg = $("#assetMktInFg");
+    if (iv) iv.value = vix == null ? "" : String(vix);
+    if (ig) ig.value = gold == null ? "" : assetFmt(gold);
+    if (ifg) ifg.value = fg == null ? "" : String(fg);
+  }
+  function assetPrint() {
+    if (!assetState) return;
+    var lk = assetMktLatestYM();
+    if (lk) { assetMktYM = lk; assetRenderMarket(); }
+    assetChartHide();
+    try { window.print(); } catch (e) {}
   }
 
   /* ---- 월별 간편 입력·수정 ---- */
@@ -5089,6 +5302,9 @@
     } else if (!m.b) {
       note.hidden = false;
       note.textContent = "이 달은 요약(총자산·순자산)만 저장돼 있어요. 항목을 입력해 저장하면 항목별로 관리돼요.";
+    } else if (m.prov) {
+      note.hidden = false;
+      note.textContent = "잠정치예요 — 공무원연금·현금이 공란(미확인)이에요. 항목을 채워 저장하면 잠정 표시가 풀려요.";
     } else {
       note.hidden = true; note.textContent = "";
     }
@@ -5103,7 +5319,18 @@
       cxNote.hidden = false;
       cxNote.textContent = "※ 이 달은 원본 시트 기준대로 현금(저축)을 총자산에서 빼고 계산해요.";
     } else { cxNote.hidden = true; cxNote.textContent = ""; }
-    $("#assetEditChip").textContent = pend ? "입력 대기" : (m.b ? "편집 가능" : "요약값만");
+    var accNote = $("#assetAccNote");
+    if (accNote) {
+      if (m && m.acc) {
+        var accKeys = ["남편1", "남편2", "남편3", "남편4", "아내1", "아내2", "아내3", "아내4", "아내5", "아내6"];
+        var accSeen = {}, accParts = [], accTot = 0;
+        accKeys.forEach(function (k) { if (m.acc[k] != null) { accSeen[k] = 1; accParts.push(k + " " + assetFmt(m.acc[k])); accTot += Number(m.acc[k]) || 0; } });
+        Object.keys(m.acc).forEach(function (k) { if (!accSeen[k]) { accParts.push(k + " " + assetFmt(m.acc[k])); accTot += Number(m.acc[k]) || 0; } });
+        accNote.hidden = false;
+        accNote.textContent = "계좌별 주식 잔액 · " + accParts.join(" · ") + " · 합계 " + assetFmt(accTot) + "원";
+      } else { accNote.hidden = true; accNote.textContent = ""; }
+    }
+    $("#assetEditChip").textContent = pend ? "입력 대기" : (m.prov ? "잠정" : (m.b ? "편집 가능" : "요약값만"));
     assetLivePreview();
   }
 
@@ -5177,7 +5404,7 @@
   function assetExportBackup() {
     if (!assetKey || !assetState) return;
     var snap = {
-      v: 1, months: assetState.months, notes: assetState.notes || [],
+      v: 1, months: assetState.months, market: assetState.market || {}, notes: assetState.notes || [],
       removedNoteIds: assetState.removedNoteIds || []
     };
     assetEncryptObj(assetKey, snap).then(function (enc) {
@@ -5238,6 +5465,7 @@
     assetRenderSummary();
     assetRenderChart();
     assetRenderWeights();
+    assetRenderMarket();
     var sel = $("#assetMonthSel");
     if (sel && sel.value && /^\d{4}-\d{2}$/.test(sel.value)) assetSelectedYM = sel.value;
     assetMonthOptions();
@@ -5412,6 +5640,60 @@
     var nd = $("#assetNoteDate");
     if (nd && !nd.value) nd.value = todayStr;
 
+    var mktSel = $("#assetMktMonth");
+    if (mktSel) mktSel.addEventListener("change", function () { assetMktYM = mktSel.value; assetRenderMarket(); });
+    var mktVix = $("#assetMktInVix"), mktFg = $("#assetMktInFg"), mktGold = $("#assetMktInGold");
+    function assetNumOnly(el) {
+      if (!el) return;
+      el.addEventListener("input", function () {
+        var v = el.value.replace(/[^0-9.]/g, "");
+        var i = v.indexOf(".");
+        if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, "");
+        if (el.value !== v) el.value = v;
+      });
+    }
+    assetNumOnly(mktVix);
+    assetNumOnly(mktFg);
+    if (mktGold) {
+      mktGold.addEventListener("input", function () {
+        var raw = mktGold.value.replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "");
+        mktGold.value = raw ? Number(raw).toLocaleString("ko-KR") : "";
+      });
+    }
+    var mktForm = $("#assetMktForm");
+    if (mktForm) {
+      mktForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!assetState) return;
+        var ym = mktSel ? mktSel.value : assetMktYM;
+        if (!/^\d{4}-\d{2}$/.test(ym)) return;
+        var vixRaw = mktVix ? mktVix.value.trim() : "";
+        var goldRaw = mktGold ? mktGold.value.replace(/[^0-9]/g, "") : "";
+        var fgRaw = mktFg ? mktFg.value.trim() : "";
+        var vix = vixRaw === "" ? null : Number(vixRaw);
+        var gold = goldRaw === "" ? null : parseInt(goldRaw, 10);
+        var fg = fgRaw === "" ? null : Number(fgRaw);
+        if (vix !== null && (!isFinite(vix) || vix < 0 || vix > 200)) { toast("VIX는 0~200 사이 숫자로 적어 주세요"); return; }
+        if (fg !== null && (!isFinite(fg) || fg < 0 || fg > 100)) { toast("Fear & Greed는 0~100 사이 숫자로 적어 주세요"); return; }
+        if (!assetState.market) assetState.market = {};
+        var cleared = false;
+        if (vix === null && gold === null && fg === null) {
+          if (assetState.market[ym]) { delete assetState.market[ym]; cleared = true; }
+        } else {
+          assetState.market[ym] = { vix: vix, gold: gold, fg: fg, asof: todayStr };
+        }
+        assetMktYM = ym;
+        assetSaveVault().then(function (ok) {
+          if (!ok) toast("저장하지 못했어요 · 기기 저장 공간을 확인해 주세요");
+          else toast(cleared ? assetYmNum(ym) + " 시장 지표를 비웠어요" : assetYmNum(ym) + " 시장 지표 저장 · 기기에 다시 암호화해 보관했어요");
+          assetRenderMarket();
+        });
+      });
+    }
+    var pb1 = $("#assetPrintBtn"), pb2 = $("#assetPrintBtn2");
+    if (pb1) pb1.addEventListener("click", assetPrint);
+    if (pb2) pb2.addEventListener("click", assetPrint);
+
     var exp = $("#assetExportBtn");
     if (exp) exp.addEventListener("click", assetExportBackup);
     var imp = $("#assetImportBtn"), impFile = $("#assetImportFile");
@@ -5436,6 +5718,7 @@
         store.del(ASSET_VAULT_KEY);
         assetState = assetClone(assetBase);
         assetSelectedYM = assetLatestYM();
+        assetMktYM = "";
         assetRenderAll();
         assetBackupMsg("처음 데이터로 되돌렸어요. 기기에 저장된 편집본을 지웠어요.");
         toast("처음 데이터로 되돌렸어요");
