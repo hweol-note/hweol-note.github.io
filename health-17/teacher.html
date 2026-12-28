@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko" class="teacher">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#56389F">
+  <meta name="robots" content="noindex, nofollow">
+  <title>선생님 대시보드 · 중1 보건 17차시</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="teacher-body t-locked">
+  <header class="topbar t-topbar" id="t-topbar">
+    <div class="topbar-inner">
+      <span class="brand" aria-label="선생님 대시보드"><span class="brand-mark">👩‍🏫</span><span class="brand-name">선생님 대시보드 <b>· 중1 보건 17차시</b></span></span>
+      <nav class="t-tabs" id="t-tabs" aria-label="선생님 대시보드 메뉴">
+        <button type="button" class="chip" data-tab="guide">📋 17차시 수업 가이드</button>
+        <button type="button" class="chip" data-tab="inbox">💬 승인 대기함</button>
+        <button type="button" class="chip" data-tab="board">🖥️ 전자칠판 보드</button>
+        <button type="button" class="chip" data-tab="settings">⚙️ 실시간 서버 설정</button>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="t-lock" class="toggle-btn" title="대시보드 잠그기">🔒 <span>잠금</span></button>
+      </div>
+    </div>
+    <div class="t-timer-bar" id="t-timer-bar" aria-label="수업 타이머"></div>
+  </header>
+
+  <main id="t-app" tabindex="-1"></main>
+  <div id="t-modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="wrap"><p class="fb warn">이 화면은 자바스크립트가 필요해요.</p></div></noscript>
+
+  <script src="qr.js"></script>
+  <script src="data.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>

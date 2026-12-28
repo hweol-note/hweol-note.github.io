@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7CE0C3"/><stop offset="1" stop-color="#9FD5FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#g)"/>
+  <circle cx="256" cy="220" r="138" fill="#fff"/>
+  <rect x="232" y="128" width="48" height="184" rx="16" fill="#177D70"/>
+  <rect x="164" y="196" width="184" height="48" rx="16" fill="#177D70"/>
+  <text x="256" y="436" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="98" fill="#0B5C52">17차시</text>
+</svg>

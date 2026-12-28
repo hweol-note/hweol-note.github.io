@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#12A594">
+  <meta name="description" content="중학교 1학년 보건 17차시 인터랙티브 학습 미니웹 — 지구문화사 「보건」 교과서 차례 기반">
+  <title>중1 보건 17차시</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">본문으로 건너뛰기</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="홈으로"><span class="brand-mark">🩺</span><span class="brand-name">중1 보건 <b>17차시</b></span></a>
+      <nav class="mainnav" id="mainnav" aria-label="주요 메뉴">
+        <a href="#/" data-nav="home">🏠 홈</a>
+        <a href="#/random" data-nav="random">🎲 랜덤 복습</a>
+        <a href="#/about" data-nav="about">ℹ️ 앱 정보</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="btn-big" class="toggle-btn t-big" aria-pressed="false" title="전자칠판 큰 글씨" aria-label="글자 크게 보기">🔠 <span>큰 글씨</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <!-- 🆘 도움 필요할 때: 모든 화면(집중 잠금 모드 포함) 하단 고정 -->
+  <button type="button" id="help-fab" class="help-fab" aria-haspopup="dialog" aria-controls="help-modal">🆘 도움 필요할 때</button>
+
+  <div id="help-modal" class="modal-backdrop help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card help-card" role="document">
+      <div class="help-head">
+        <div>
+          <p class="eyebrow" style="margin:0">🆘 도움 필요할 때</p>
+          <h2 id="help-title">24시간 전문 상담·신고 기관</h2>
+          <p class="small muted" style="margin:2px 0 0">전화번호를 누르면 바로 전화를 걸 수 있어요.</p>
+        </div>
+        <button type="button" class="btn ghost small" data-help-close aria-label="도움 안내 닫기">✕ 닫기</button>
+      </div>
+
+      <section class="help-sec help-urgent" aria-label="긴급 상황">
+        <h3>🚨 긴급 상황 <span class="small">성범죄·협박·학교폭력·자살충동 등 위기</span></h3>
+        <div class="help-tels">
+          <a class="help-tel" href="tel:112"><b>112</b><span>경찰 · 범죄·신변 위협</span></a>
+          <a class="help-tel" href="tel:109"><b>109</b><span>자살예방 상담 (24시간)</span></a>
+          <a class="help-tel" href="tel:117"><b>117</b><span>학교폭력 신고</span></a>
+          <a class="help-tel" href="tel:027358994"><b>02-735-8994</b><span>디지털 성범죄 삭제지원</span></a>
+          <a class="help-tel" href="tel:1388"><b>1388</b><span>청소년전화 (24시간)</span></a>
+        </div>
+        <p class="help-line">혼자 버티거나 지우지 말고 <b>증거 캡처 후 즉시 연락!</b></p>
+      </section>
+
+      <section class="help-sec help-emergency" aria-label="응급 상황">
+        <h3>🚑 응급 상황 <span class="small">의식 없음·호흡 정지·큰 출혈·화상·기도폐쇄·화재 등</span></h3>
+        <div class="help-grid">
+          <div class="help-sit">
+            <div class="hs-top"><b>의식 없음·호흡 정지</b><a class="help-tel mini" href="tel:119">119</a></div>
+            <p>가슴압박(100~120회/분) + AED! <span class="small muted">(15차시 연계)</span></p>
+          </div>
+          <div class="help-sit">
+            <div class="hs-top"><b>목에 걸림(기도폐쇄)</b><a class="help-tel mini" href="tel:119">119</a></div>
+            <p>말·기침 못 하면 하임리히법! <span class="small muted">(14차시 연계)</span></p>
+          </div>
+          <div class="help-sit">
+            <div class="hs-top"><b>심한 출혈</b><a class="help-tel mini" href="tel:119">119</a></div>
+            <p>깨끗한 거즈로 강하게 직접 압박! <span class="small muted">(14·16차시 연계)</span></p>
+          </div>
+          <div class="help-sit">
+            <div class="hs-top"><b>화상</b></div>
+            <p>흐르는 찬물에 15~20분 식히기(얼음 X, 물집 터뜨리기 X)! <span class="small muted">(14차시 연계)</span></p>
+          </div>
+          <div class="help-sit">
+            <div class="hs-top"><b>골절·염좌 의심</b><a class="help-tel mini" href="tel:119">119</a></div>
+            <p>움직이지 말고 부목·고정! <span class="small muted">(14·16차시 연계)</span></p>
+          </div>
+        </div>
+        <p class="help-line">119는 <b>현재 위치부터 먼저 말하고</b>, 전화 끊지 말고 지시 따르며 응급처치를 시작해요!</p>
+      </section>
+
+      <section class="help-sec help-counsel" aria-label="일반 고민 상담">
+        <h3>💬 일반 고민 상담 <span class="small">스트레스·스마트폰·게임·도박 등</span></h3>
+        <div class="help-tels">
+          <a class="help-tel" href="tel:1388"><b>1388</b><span>청소년전화 (24시간)</span></a>
+          <a class="help-tel" href="tel:15990075"><b>1599-0075</b><span>스마트쉼센터</span></a>
+          <a class="help-tel" href="tel:1336"><b>1336</b><span>도박문제 예방치유</span></a>
+        </div>
+        <p class="help-line">비밀 보장되니 <b>부담 없이 먼저 이야기하기!</b></p>
+      </section>
+
+      <p class="help-foot">※ 익명으로 글 남기는 것보다 전문 상담원이나 학교 보건실·Wee클래스 선생님께 직접 이야기하는 게 가장 빠르고 안전해요.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="wrap"><p class="fb warn">이 앱은 자바스크립트가 필요해요. 브라우저에서 JavaScript를 허용해 주세요.</p></div></noscript>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
