@@ -885,8 +885,8 @@
 
   /* ---------- 하단 탭바 ---------- */
   .tabbar{
-    position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:3px;
-    padding:8px 8px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
+    position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:2px;
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
     background:var(--tabbar-bg); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
   }
   .tab-btn{
@@ -905,6 +905,149 @@
       padding:8px; border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow);
     }
   }
+
+  /* ---------- 탭5 · 💰 자산·주식 (PIN 잠금) ---------- */
+  .asset-lock{position:relative; margin-top:4px; padding:22px 16px 18px; border-radius:26px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); text-align:center}
+  .asset-lock-badge{width:62px; height:62px; margin:0 auto 10px; border-radius:20px; display:grid; place-items:center; font-size:29px; line-height:1; background-color:var(--card-2); background-image:radial-gradient(120px 90px at 100% 0%, rgba(229,96,74,.18), transparent 70%); border:1px solid var(--line)}
+  .asset-lock h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-.02em}
+  .asset-lock-sub{margin:4px 0 0; font-size:12.5px; font-weight:600; line-height:1.55; color:var(--ink-2)}
+  .asset-pin-input{display:block; width:100%; max-width:280px; min-height:54px; margin:15px auto 0; padding:0 10px 0 22px; border-radius:16px; border:1.5px solid var(--line-2); background:var(--card-2); color:var(--ink); font-size:24px; font-weight:800; letter-spacing:.5em; text-align:center; font-variant-numeric:tabular-nums}
+  .asset-pin-input::placeholder{font-size:13px; font-weight:700; letter-spacing:-.01em; color:var(--ink-3)}
+  .asset-pin-input:focus{outline:none; border-color:var(--red); box-shadow:0 0 0 3px var(--red-tint)}
+  .asset-keypad{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; max-width:280px; margin:13px auto 0}
+  .asset-key{min-height:50px; border-radius:14px; border:1.5px solid var(--line-2); background:var(--card); color:var(--ink); font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; line-height:1; transition:transform .1s ease, border-color .15s ease, background .15s ease, color .15s ease}
+  .asset-key:active{transform:scale(.96); background:var(--red-soft); border-color:var(--red); color:var(--red-deep)}
+  .asset-key.is-fn{font-size:13px; letter-spacing:-.02em; color:var(--ink-2)}
+  .asset-key:disabled{opacity:.5}
+  .asset-pin-go{display:block; width:100%; max-width:280px; min-height:50px; margin:11px auto 0; font-size:15px}
+  .asset-pin-err{min-height:21px; margin:8px 0 0; font-size:13px; font-weight:800; color:var(--red-deep)}
+  .asset-lock-note{margin:6px 4px 0; font-size:11.5px; line-height:1.6; color:var(--ink-3)}
+  .asset-lock.is-shake{animation:assetShake .34s ease}
+  @keyframes assetShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+  .asset-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin:2px 2px 10px}
+  .asset-top p{margin:0; min-width:0; font-size:12.5px; font-weight:700; line-height:1.55; color:var(--ink-2)}
+  .asset-top p b{font-weight:800; color:var(--ink)}
+  .asset-lock-btn{flex:none; min-height:40px; padding:0 12px; border-radius:999px; font-size:12.5px; white-space:nowrap}
+  .asset-card{margin-top:14px; padding:16px 14px 14px; border-radius:24px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+  .asset-card.is-hero{border:1.5px solid var(--red)}
+  .asset-card .fund-block-head{align-items:flex-start; flex-wrap:wrap; row-gap:5px}
+  .asset-hero-value{margin:8px 0 0; display:flex; align-items:baseline; gap:4px; font-size:13px; font-weight:800; color:var(--ink-2)}
+  .asset-hero-value strong{font-size:31px; font-weight:800; line-height:1.1; letter-spacing:-.03em; color:var(--red-deep); font-variant-numeric:tabular-nums}
+  .asset-hero-exact{margin:5px 0 0; font-size:12px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .asset-deltas{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:12px}
+  .asset-delta{min-width:0; padding:9px 10px 8px; border-radius:14px; background:var(--card-2); border:1px solid var(--line)}
+  .asset-delta-k{display:block; font-size:11px; font-weight:800; color:var(--ink-3)}
+  .asset-delta b{display:block; margin-top:2px; font-size:13px; font-weight:800; line-height:1.35; color:var(--ink-2); font-variant-numeric:tabular-nums}
+  .asset-delta b.is-up{color:var(--red-deep)}
+  .asset-delta small{display:block; margin-top:2px; font-size:11px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .asset-kvs{margin-top:8px}
+  .asset-kv{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:8px 2px; border-top:1px solid var(--line)}
+  .asset-kv-k{flex:none; font-size:12.5px; font-weight:800; color:var(--ink-3)}
+  .asset-kv-v{min-width:0; display:flex; align-items:baseline; justify-content:flex-end; flex-wrap:wrap; gap:1px 7px; text-align:right}
+  .asset-kv-v b{font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .asset-kv-v small{font-size:11.5px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .asset-pending{margin:9px 0 0; padding:8px 10px; border-radius:12px; background:var(--gold-soft); font-size:11.5px; font-weight:700; line-height:1.55; color:var(--ink-2)}
+
+  .asset-legend{display:flex; flex-wrap:wrap; gap:4px 12px; margin:8px 2px 0}
+  .asset-lg{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; color:var(--ink-2)}
+  .asset-lg-dot{display:inline-block; width:14px; height:0; border-top:3px solid var(--ink-3); border-radius:2px}
+  .asset-lg-dot.is-total{border-top-color:var(--gold)}
+  .asset-lg-dot.is-net{border-top-color:var(--coral)}
+  .asset-lg-dot.is-netex{border-top-color:var(--red-deep); border-top-style:dashed}
+  .asset-chart-wrap{position:relative; margin-top:6px}
+  #assetChart{display:block; width:100%; height:auto; overflow:visible; touch-action:pan-y; cursor:crosshair; -webkit-user-select:none; user-select:none}
+  #assetChart text{font-family:var(--sans)}
+  #assetChart .asset-grid{stroke:var(--line); stroke-width:1}
+  #assetChart .asset-axis{fill:var(--ink-3); font-size:10px; font-weight:700; font-variant-numeric:tabular-nums}
+  #assetChart .asset-xlab{fill:var(--ink-3); font-size:10px; font-weight:700; font-variant-numeric:tabular-nums}
+  #assetChart .asset-line{fill:none; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round}
+  #assetChart .asset-line.is-total{stroke:var(--gold)}
+  #assetChart .asset-line.is-net{stroke:var(--coral)}
+  #assetChart .asset-line.is-netex{stroke:var(--red-deep); stroke-dasharray:5 3.5}
+  #assetChart .asset-end{stroke:var(--card); stroke-width:1.5}
+  #assetChart .asset-end.is-total{fill:var(--gold)}
+  #assetChart .asset-end.is-net{fill:var(--coral)}
+  #assetChart .asset-end.is-netex{fill:var(--red-deep)}
+  #assetChart .asset-guide{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:3 3}
+  #assetChart .asset-hot{stroke:var(--card); stroke-width:1.5}
+  #assetChart .asset-hot.is-total{fill:var(--gold)}
+  #assetChart .asset-hot.is-net{fill:var(--coral)}
+  #assetChart .asset-hot.is-netex{fill:var(--red-deep)}
+  .asset-tip{position:absolute; top:2px; left:50%; transform:translateX(-50%); z-index:5; min-width:150px; max-width:230px; padding:8px 10px 7px; border-radius:13px; background:var(--toast-bg); color:var(--toast-fg); box-shadow:0 10px 22px rgba(40,10,10,.24); pointer-events:none}
+  .asset-tip.is-hidden{visibility:hidden}
+  .asset-tip b{display:block; font-size:11.5px; font-weight:800; opacity:.85; text-align:center}
+  .asset-tip-row{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:3px; font-size:11.5px; font-weight:700; white-space:nowrap}
+  .asset-tip-row i{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px}
+  .asset-tip-row span{font-weight:800; font-variant-numeric:tabular-nums}
+  .asset-tip-row i.is-total{background:var(--gold)} .asset-tip-row i.is-net{background:var(--coral)} .asset-tip-row i.is-netex{background:var(--red-deep)}
+  .asset-chart-hint{margin:6px 2px 0; font-size:11.5px; line-height:1.5; color:var(--ink-3)}
+
+  .asset-mix-bar{display:flex; height:40px; margin-top:10px; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--card-2)}
+  .asset-mix-bar i{display:block; height:100%; min-width:2px}
+  .asset-mix-bar .is-re{background:var(--red-deep)} .asset-mix-bar .is-pen{background:var(--gold)} .asset-mix-bar .is-stock{background:var(--coral)} .asset-mix-bar .is-gold{background:rgba(217,164,143,.92)}
+  .asset-mix-list{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:5px}
+  .asset-mix-list li{display:flex; align-items:baseline; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink-2)}
+  .asset-mix-list li i{flex:none; width:9px; height:9px; border-radius:3px; align-self:center}
+  .asset-mix-list li i.is-re{background:var(--red-deep)} .asset-mix-list li i.is-pen{background:var(--gold)} .asset-mix-list li i.is-stock{background:var(--coral)} .asset-mix-list li i.is-gold{background:rgba(217,164,143,.92)}
+  .asset-mix-list li .asset-mix-name{flex:1; min-width:0}
+  .asset-mix-list li .asset-mix-note{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+  .asset-mix-list li b{flex:none; font-size:12.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .asset-mix-list li .asset-mix-pct{flex:none; width:46px; text-align:right; font-weight:800; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .asset-mix-empty{display:block !important; font-size:12px !important; line-height:1.5; color:var(--ink-3) !important}
+  .asset-debtbar{display:flex; align-items:center; gap:8px; margin-top:11px; padding-top:10px; border-top:1px dashed var(--line-2)}
+  .asset-debtbar-k{flex:none; font-size:11.5px; font-weight:800; color:var(--ink-3); white-space:nowrap}
+  .asset-debtbar-k b{margin-left:3px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+  .asset-debtbar-track{flex:1; min-width:0; height:10px; border-radius:999px; background:var(--card-3); overflow:hidden}
+  .asset-debtbar-track i{display:block; height:100%; border-radius:999px; background:var(--ink-3); opacity:.7}
+  .asset-debtbar > b{flex:none; font-size:12.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+
+  .asset-newmonth{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:8px}
+  .asset-newmonth .reno-input{min-height:48px}
+  .asset-newmonth-btn{min-height:48px; padding:0 14px; white-space:nowrap; font-size:13.5px}
+  .asset-form-note{margin:9px 2px 0; padding:8px 10px; border-radius:12px; background:var(--gold-soft); font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+  .asset-form-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 10px; margin-top:2px}
+  .asset-field{min-width:0}
+  .asset-field .reno-label{margin:9px 2px 5px; font-size:12px}
+  .asset-field .reno-input{min-height:44px; font-size:14px; padding:0 30px 0 11px; font-variant-numeric:tabular-nums}
+  .asset-field .reno-unit{right:11px; font-size:11.5px}
+  .asset-live{display:flex; flex-wrap:wrap; gap:4px 6px; margin-top:12px; padding:10px 10px 9px; border-radius:15px; background:var(--card-2); border:1px solid var(--line)}
+  .asset-live span{display:inline-flex; align-items:baseline; gap:4px; font-size:11.5px; font-weight:700; color:var(--ink-3); white-space:nowrap}
+  .asset-live span b{font-size:12.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+  .asset-live span.is-main b{color:var(--red-deep)}
+  .asset-cx-note{margin:8px 2px 0; font-size:11px; font-weight:700; line-height:1.5; color:var(--ink-3)}
+
+  .asset-note-list{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
+  .asset-note{padding:11px 12px 10px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .asset-note-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .asset-note-tags{display:inline-flex; align-items:center; gap:6px; min-width:0}
+  .asset-note-type{flex:none; padding:2px 8px 1px; border-radius:999px; font-size:10.5px; font-weight:800; line-height:1.55; border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); white-space:nowrap}
+  .asset-note-type.is-out{background:var(--red-soft); border-color:var(--red); color:var(--red-deep)}
+  .asset-note-type.is-in{background:var(--gold-soft); border-color:var(--gold); color:var(--ink)}
+  .asset-note-type.is-sell{background:var(--red); border-color:var(--red); color:var(--on-red)}
+  .asset-note-date{font-size:11.5px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .asset-note-del{flex:none; min-height:34px; padding:0 10px; border-radius:10px; border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); font-size:11.5px; font-weight:800; transition:border-color .15s ease, color .15s ease}
+  .asset-note-del.is-confirm{background:var(--red); border-color:var(--red); color:var(--on-red)}
+  .asset-note-main{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 8px; margin:6px 2px 0}
+  .asset-note-main b{min-width:0; font-size:13.5px; font-weight:800; line-height:1.4; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
+  .asset-note-main strong{flex:none; font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .asset-note-memo{margin:3px 2px 0; font-size:11.5px; font-weight:600; line-height:1.5; color:var(--ink-3); overflow-wrap:anywhere}
+  .asset-note-empty{margin:0; padding:14px 12px; border-radius:14px; border:1.5px dashed var(--line-2); text-align:center; font-size:12.5px; color:var(--ink-3)}
+  .asset-note-form{margin-top:12px; padding:12px 12px 11px; border-radius:18px; background:var(--card-2); border:1px solid var(--line)}
+  .asset-note-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 9px}
+  .asset-note-form .reno-label{margin:8px 2px 5px; font-size:11.5px}
+  .asset-note-form .reno-input{min-height:44px; font-size:13px; padding:0 10px}
+  .asset-note-form input[type="date"].reno-input{line-height:42px}
+  .asset-note-form .reno-price-wrap .reno-input{padding-right:30px}
+  .asset-note-add{width:100%; min-height:46px; margin-top:12px; font-size:14px}
+
+  .asset-sec-note{margin:10px 2px 0; font-size:12px; line-height:1.6; color:var(--ink-2)}
+  .asset-sec-note b{font-weight:800; color:var(--ink)}
+  .asset-backup-actions{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:12px}
+  .asset-backup-actions .btn{min-height:46px; font-size:13px; padding:0 10px}
+  .asset-backup-msg{margin:9px 2px 0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-2)}
+  .asset-reset-base{display:block; margin:10px 2px 0; padding:6px 2px; border:0; background:transparent; color:var(--ink-3); font-size:11.5px; font-weight:700; text-decoration:underline; text-underline-offset:2px; text-align:left}
+  .asset-reset-base.is-confirm{color:var(--red-deep); font-weight:800}
 
   /* ---------- 토스트 ---------- */
   .toast{
@@ -1493,6 +1636,186 @@
         <div class="extra-list" id="extraList"></div>
       </section>
     </section>
+    <!-- ================= 탭 5 · 💰 자산·주식 (PIN 잠금) ================= -->
+    <section class="panel" id="panel-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
+      <div class="panel-head">
+        <h2 id="assetPanelTitle">💰 자산·주식</h2>
+        <p>부부 자산 흐름과 주식·출금 기록 — 6자리 PIN으로만 열려요.</p>
+      </div>
+
+      <section class="asset-lock" id="assetLock" aria-labelledby="assetLockTitle">
+        <div class="asset-lock-badge" aria-hidden="true">🔒</div>
+        <h2 id="assetLockTitle">잠금 화면</h2>
+        <p class="asset-lock-sub">둘만의 숫자, 6자리 PIN을 입력해 주세요.</p>
+        <input type="password" class="asset-pin-input" id="assetPin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="숫자 6자리" aria-label="6자리 PIN">
+        <div class="asset-keypad" id="assetKeypad" role="group" aria-label="숫자 키패드">
+          <button type="button" class="asset-key" data-key="1">1</button>
+          <button type="button" class="asset-key" data-key="2">2</button>
+          <button type="button" class="asset-key" data-key="3">3</button>
+          <button type="button" class="asset-key" data-key="4">4</button>
+          <button type="button" class="asset-key" data-key="5">5</button>
+          <button type="button" class="asset-key" data-key="6">6</button>
+          <button type="button" class="asset-key" data-key="7">7</button>
+          <button type="button" class="asset-key" data-key="8">8</button>
+          <button type="button" class="asset-key" data-key="9">9</button>
+          <button type="button" class="asset-key is-fn" data-key="del" aria-label="지우기">⌫ 지우기</button>
+          <button type="button" class="asset-key" data-key="0">0</button>
+        </div>
+        <button type="button" class="btn btn-primary asset-pin-go" id="assetPinGo">열기</button>
+        <p class="asset-pin-err" id="assetPinErr" role="alert"></p>
+        <p class="asset-lock-note">자산·주식 내용은 PIN으로 암호화된 파일로만 내려받아요.<br>PIN을 모르면 열 수 없어요.</p>
+      </section>
+
+      <div id="assetUnlocked" hidden>
+        <div class="asset-top">
+          <p id="assetUpdated">—</p>
+          <button type="button" class="btn btn-ghost asset-lock-btn" id="assetLockBtn">🔒 다시 잠그기</button>
+        </div>
+
+        <section class="asset-card is-hero" aria-labelledby="assetHeroTitle">
+          <div class="fund-block-head">
+            <h3 id="assetHeroTitle">청약 제외 순자산</h3>
+            <span class="fund-date-chip" id="assetHeroChip">—</span>
+          </div>
+          <p class="asset-hero-value"><strong id="assetHeroVal">—</strong><span>원</span></p>
+          <p class="asset-hero-exact" id="assetHeroExact"></p>
+          <div class="asset-deltas">
+            <div class="asset-delta">
+              <span class="asset-delta-k">전월 대비</span>
+              <b id="assetDPrevVal">—</b>
+              <small id="assetDPrevEx"></small>
+            </div>
+            <div class="asset-delta">
+              <span class="asset-delta-k">첫 달 대비</span>
+              <b id="assetDFirstVal">—</b>
+              <small id="assetDFirstEx"></small>
+            </div>
+          </div>
+          <div class="asset-kvs">
+            <div class="asset-kv"><span class="asset-kv-k">순자산</span><span class="asset-kv-v"><b id="assetKVNet">—</b><small id="assetKVNetEx"></small></span></div>
+            <div class="asset-kv"><span class="asset-kv-k">총자산</span><span class="asset-kv-v"><b id="assetKVTotal">—</b><small id="assetKVTotalEx"></small></span></div>
+            <div class="asset-kv"><span class="asset-kv-k">부채</span><span class="asset-kv-v"><b id="assetKVDebt">—</b><small id="assetKVDebtEx"></small></span></div>
+          </div>
+          <p class="asset-pending" id="assetPendingNote" hidden></p>
+        </section>
+
+        <section class="asset-card" aria-labelledby="assetChartTitle">
+          <div class="fund-block-head">
+            <h3 id="assetChartTitle">📈 순자산 추이</h3>
+            <span class="fund-date-chip is-soft" id="assetChartRange">—</span>
+          </div>
+          <div class="asset-legend" aria-hidden="true">
+            <span class="asset-lg"><i class="asset-lg-dot is-total"></i>총자산</span>
+            <span class="asset-lg"><i class="asset-lg-dot is-net"></i>순자산</span>
+            <span class="asset-lg"><i class="asset-lg-dot is-netex"></i>청약 제외 순자산</span>
+          </div>
+          <div class="asset-chart-wrap" id="assetChartWrap">
+            <svg id="assetChart" viewBox="0 0 340 220" role="img" aria-label="월별 자산 추이 그래프"></svg>
+            <div class="asset-tip is-hidden" id="assetTip" aria-hidden="true"></div>
+          </div>
+          <p class="asset-chart-hint">그래프를 누르거나 손가락으로 문지르면 그 달의 숫자가 보여요.</p>
+        </section>
+
+        <section class="asset-card" aria-labelledby="assetMixTitle">
+          <div class="fund-block-head">
+            <h3 id="assetMixTitle">🍰 최신 월 비중</h3>
+            <span class="fund-date-chip is-soft" id="assetMixChip">—</span>
+          </div>
+          <div class="asset-mix-bar" id="assetMixBar" role="img" aria-label="최신 월 자산 구성 비중"></div>
+          <ul class="asset-mix-list" id="assetMixList"></ul>
+          <div class="asset-debtbar">
+            <span class="asset-debtbar-k">부채 <b id="assetDebtAmt">—</b></span>
+            <div class="asset-debtbar-track"><i id="assetDebtFill"></i></div>
+            <b id="assetDebtPct">—</b>
+          </div>
+        </section>
+
+        <section class="asset-card" aria-labelledby="assetEditTitle">
+          <div class="fund-block-head">
+            <h3 id="assetEditTitle">📝 월별 간편 입력·수정</h3>
+            <span class="fund-date-chip is-soft" id="assetEditChip">—</span>
+          </div>
+          <label class="reno-label" for="assetMonthSel">연월</label>
+          <select id="assetMonthSel" class="reno-input"></select>
+          <div class="asset-newmonth" id="assetNewMonthRow" hidden>
+            <input type="month" id="assetNewMonth" class="reno-input" min="2024-06" max="2036-12" aria-label="새로 추가할 연월">
+            <button type="button" class="btn btn-ghost asset-newmonth-btn" id="assetNewMonthBtn">이 달 열기</button>
+          </div>
+          <p class="asset-form-note" id="assetFormNote" hidden></p>
+          <div class="asset-form-grid" id="assetFormGrid"></div>
+          <div class="asset-live" id="assetLive" aria-live="polite"></div>
+          <p class="asset-cx-note" id="assetCxNote" hidden></p>
+          <div class="reno-form-actions">
+            <button type="button" class="btn btn-primary" id="assetSaveBtn">저장</button>
+            <button type="button" class="btn btn-ghost" id="assetReloadBtn">되돌리기</button>
+          </div>
+          <p class="fund-foot-note">저장하면 이 기기에 다시 암호화되어 보관되고, 요약·그래프·비중이 바로 바뀌어요. 원본 시트에는 자동으로 쓰지 않아요.</p>
+        </section>
+
+        <section class="asset-card" aria-labelledby="assetNotesTitle">
+          <div class="fund-block-head">
+            <h3 id="assetNotesTitle">💸 주식·매도/출금 메모</h3>
+            <span class="fund-date-chip" id="assetNotesChip">—</span>
+          </div>
+          <ul class="asset-note-list" id="assetNoteList"></ul>
+          <form class="asset-note-form" id="assetNoteForm" autocomplete="off">
+            <div class="asset-note-grid">
+              <div>
+                <label class="reno-label" for="assetNoteDate">날짜</label>
+                <input type="date" id="assetNoteDate" class="reno-input">
+              </div>
+              <div>
+                <label class="reno-label" for="assetNoteType">구분</label>
+                <select id="assetNoteType" class="reno-input">
+                  <option value="매도">매도</option>
+                  <option value="출금">출금</option>
+                  <option value="입금">입금</option>
+                  <option value="리밸런싱">리밸런싱</option>
+                </select>
+              </div>
+              <div>
+                <label class="reno-label" for="assetNoteAccount">계좌</label>
+                <input type="text" id="assetNoteAccount" class="reno-input" list="assetAcctHints" placeholder="예: 아내6" maxlength="40">
+              </div>
+              <div>
+                <label class="reno-label" for="assetNoteAmount">금액</label>
+                <div class="reno-price-wrap"><input type="text" id="assetNoteAmount" class="reno-input" inputmode="numeric" placeholder="0"><span class="reno-unit">원</span></div>
+              </div>
+            </div>
+            <label class="reno-label" for="assetNoteMemo">메모</label>
+            <input type="text" id="assetNoteMemo" class="reno-input" placeholder="예: 케이뱅크 저축액" maxlength="120">
+            <datalist id="assetAcctHints">
+              <option value="남편1"></option>
+              <option value="남편2"></option>
+              <option value="남편1·2 → 국민은행"></option>
+              <option value="아내4"></option>
+              <option value="아내5"></option>
+              <option value="아내6"></option>
+              <option value="아내4·5·6 → 케이뱅크"></option>
+            </datalist>
+            <button type="submit" class="btn btn-primary asset-note-add" id="assetNoteAddBtn">＋ 메모 추가</button>
+          </form>
+          <p class="fund-foot-note">내부 이체는 빼고 실제 은행으로 나간 금액만 적어요. 구분은 매도 · 출금 · 입금 · 리밸런싱.</p>
+        </section>
+
+        <section class="asset-card" aria-labelledby="assetBackupTitle">
+          <div class="fund-block-head">
+            <h3 id="assetBackupTitle">🔐 보안 · 백업</h3>
+            <span class="fund-date-chip is-soft">AES-256-GCM</span>
+          </div>
+          <p class="asset-sec-note">자산·주식 내용은 PIN으로 키를 만드는(<b>PBKDF2 20만 회</b>) <b>AES-256-GCM</b> 암호문만 기기에 내려받아요. 평문은 서버·저장소 어디에도 남지 않고, 잠그면 메모리에서 바로 지워져요.</p>
+          <div class="asset-backup-actions">
+            <button type="button" class="btn btn-primary" id="assetExportBtn">암호화 JSON 내보내기</button>
+            <button type="button" class="btn btn-ghost" id="assetImportBtn">가져오기</button>
+            <button type="button" class="btn btn-ghost" id="assetLockBtn2">🔒 잠그기</button>
+          </div>
+          <input type="file" id="assetImportFile" accept="application/json,.json" hidden>
+          <p class="asset-backup-msg" id="assetBackupMsg"></p>
+          <button type="button" class="asset-reset-base" id="assetResetBaseBtn">처음 데이터로 되돌리기</button>
+        </section>
+      </div>
+    </section>
+
   </main>
 
   <p class="foot-note">⚛️ 아이콘의 의미: 힘차게 도는 양자 궤도처럼, 담대한 생각과 긍정의 주파수가 현실로 퍼져 나가는 모습을 담았어요.</p>
@@ -1503,19 +1826,23 @@
 <nav class="tabbar" role="tablist" aria-label="화면 이동">
   <button type="button" class="tab-btn" id="tab-quantum" data-tab="quantum" role="tab" aria-controls="panel-quantum" aria-selected="true">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1.7-4.5 3.4-4.5 5 0s3.3 4.5 5 0 3.3-4.5 5 0 3.3 4.5 5 0"/></svg>
-    <span>오늘의 주파수</span>
+    <span>주파수</span>
   </button>
   <button type="button" class="tab-btn" id="tab-heal" data-tab="heal" role="tab" aria-controls="panel-heal" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.4-7.2-10.1A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7.2 2.6c0 5.7-7.2 10.1-7.2 10.1z"/></svg>
-    <span>정민의 응원</span>
+    <span>쿠폰</span>
   </button>
   <button type="button" class="tab-btn" id="tab-vision" data-tab="vision" role="tab" aria-controls="panel-vision" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 10v9.3h11.6V10"/><path d="M10 19.3v-5.2h4v5.2"/></svg>
-    <span>리모델링 노트</span>
+    <span>리모델링</span>
   </button>
   <button type="button" class="tab-btn" id="tab-fund" data-tab="fund" role="tab" aria-controls="panel-fund" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17"/><path d="M7 14.5h4"/></svg>
-    <span>자금·차용증</span>
+    <span>자금</span>
+  </button>
+  <button type="button" class="tab-btn" id="tab-assets" data-tab="assets" role="tab" aria-controls="panel-assets" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7" ry="2.8"/><path d="M5 6.2v5.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6.2"/><path d="M5 11.4v5.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7v-5.2"/></svg>
+    <span>자산</span>
   </button>
 </nav>
 
@@ -4211,6 +4538,911 @@
     extraRender();
   }
 
+  /* ================= 탭 5 · 💰 자산·주식 (PIN 암호화) ================= */
+  var ASSET_VAULT_KEY = "damdae.asset.vault";
+  var ASSET_AAD = "damdaehara-assets-v1";
+  var ASSET_FIELDS = [
+    ["re", "부동산"], ["pension", "노후/연금"], ["cheongyak", "청약"], ["cash", "현금"],
+    ["hstock", "남편 주식합계"], ["wstock", "아내 주식합계"], ["gold", "금·코인·공제회"], ["debt", "부채"]
+  ];
+  var ASSET_NOTE_TYPES = ["매도", "출금", "입금", "리밸런싱"];
+  var assetBlob = null;
+  var assetBase = null;
+  var assetState = null;
+  var assetKey = null;
+  var assetKeySalt = "";
+  var assetPinMem = null;
+  var assetBusy = false;
+  var assetSelectedYM = "";
+  var assetChartPts = [];
+  var assetChartGeo = null;
+  var assetChartPinned = false;
+  var assetNoteDelId = null;
+  var assetNoteDelTimer = null;
+  var assetResetArmed = false;
+
+  /* ---- Web Crypto: PBKDF2(SHA-256, 200,000) + AES-256-GCM ---- */
+  function assetB64ToBytes(b64) {
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function assetBytesToB64(buf) {
+    var bytes = new Uint8Array(buf), s = "";
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s);
+  }
+  function assetHasSubtle() {
+    return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
+  }
+  function assetDeriveKey(pin, saltBytes, iterations) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(String(pin)), "PBKDF2", false, ["deriveKey"]).then(function (baseKey) {
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations: iterations || 200000, hash: "SHA-256" },
+        baseKey, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]
+      );
+    });
+  }
+  function assetAad() { return new TextEncoder().encode(ASSET_AAD); }
+  function assetEncryptObj(key, obj) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var pt = new TextEncoder().encode(JSON.stringify(obj));
+    return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: assetAad() }, key, pt).then(function (ct) {
+      return { iv: assetBytesToB64(iv), ct: assetBytesToB64(ct) };
+    });
+  }
+  function assetDecryptObj(key, ivB64, ctB64) {
+    return crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: assetB64ToBytes(ivB64), additionalData: assetAad() },
+      key, assetB64ToBytes(ctB64)
+    ).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+
+  /* ---- 숫자·날짜 표기 ---- */
+  function assetFmt(n) {
+    n = Math.round(Number(n) || 0);
+    try { return n.toLocaleString("ko-KR"); } catch (e) { return String(n); }
+  }
+  function assetShort(n) {
+    n = Math.round(Number(n) || 0);
+    var neg = n < 0, a = Math.abs(n);
+    if (a < 10000) return (neg ? "-" : "") + assetFmt(a) + "원";
+    var eok = Math.floor(a / 100000000), man = Math.round((a % 100000000) / 10000);
+    if (man === 10000) { eok += 1; man = 0; }
+    var parts = [];
+    if (eok) parts.push(assetFmt(eok) + "억");
+    if (man) parts.push(assetFmt(man) + "만");
+    return (neg ? "-" : "") + parts.join(" ");
+  }
+  function assetSigned(n) {
+    n = Math.round(Number(n) || 0);
+    return (n > 0 ? "+" : "") + assetShort(n);
+  }
+  function assetPctTxt(diff, prev) {
+    if (!prev) return "";
+    var p = diff / Math.abs(prev) * 100;
+    var arrow = p > 0 ? "▲" : (p < 0 ? "▼" : "");
+    return arrow + Math.abs(p).toFixed(1) + "%";
+  }
+  function assetYmNum(ym) { return Number(ym.slice(0, 4)) + "년 " + Number(ym.slice(5, 7)) + "월"; }
+  function assetYmShort(ym) { return ym.slice(2, 4) + "." + ym.slice(5, 7); }
+  function assetClone(o) { return JSON.parse(JSON.stringify(o)); }
+  function assetMonthsSorted() {
+    if (!assetState || !assetState.months) return [];
+    return Object.keys(assetState.months).sort();
+  }
+  function assetLatestYM() { var a = assetMonthsSorted(); return a.length ? a[a.length - 1] : ""; }
+  function assetNextYM(ym) {
+    if (!/^\d{4}-\d{2}$/.test(ym)) return "";
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) + 1;
+    if (m > 12) { m = 1; y += 1; }
+    return y + "-" + (m < 10 ? "0" : "") + m;
+  }
+
+  /* ---- 상태 병합(기본 암호문 + 기기 편집본) ---- */
+  function assetMerge(base, saved) {
+    var out = assetClone(base || { v: 1, months: {}, notes: [], pending: [] });
+    if (!out.months) out.months = {};
+    if (!out.notes) out.notes = [];
+    if (!out.removedNoteIds) out.removedNoteIds = [];
+    if (!saved || typeof saved !== "object") return out;
+    if (saved.months && typeof saved.months === "object") {
+      Object.keys(saved.months).forEach(function (ym) {
+        var m = saved.months[ym];
+        if (/^\d{4}-\d{2}$/.test(ym) && m && typeof m === "object" && isFinite(Number(m.total))) out.months[ym] = m;
+      });
+    }
+    if (Array.isArray(saved.notes)) {
+      var removed = Array.isArray(saved.removedNoteIds) ? saved.removedNoteIds.slice() : [];
+      var notes = saved.notes.filter(function (n) { return n && typeof n === "object" && n.id; }).slice();
+      var have = {};
+      notes.forEach(function (n) { have[n.id] = true; });
+      (base && base.notes ? base.notes : []).forEach(function (n) {
+        if (!have[n.id] && removed.indexOf(n.id) < 0) notes.push(n);
+      });
+      out.notes = notes;
+      out.removedNoteIds = removed;
+    }
+    return out;
+  }
+
+  function assetFetchBlob() {
+    if (assetBlob) return Promise.resolve(assetBlob);
+    return fetch("./assets_enc.json").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) { assetBlob = j; return j; });
+  }
+  function assetReadVault(key, baseSalt) {
+    var raw = store.get(ASSET_VAULT_KEY);
+    if (!raw) return Promise.resolve(null);
+    var v;
+    try { v = JSON.parse(raw); } catch (e) { return Promise.resolve(null); }
+    if (!v || !v.iv || !v.ct) return Promise.resolve(null);
+    var p = (v.salt && v.salt !== baseSalt)
+      ? assetDeriveKey(assetPinMem, assetB64ToBytes(v.salt), v.iter || 200000)
+      : Promise.resolve(key);
+    return p.then(function (k) {
+      return assetDecryptObj(k, v.iv, v.ct).catch(function () { return null; });
+    }).catch(function () { return null; });
+  }
+  function assetSaveVault() {
+    if (!assetKey || !assetState) return Promise.resolve(false);
+    var snap = {
+      v: 1, months: assetState.months, notes: assetState.notes || [],
+      removedNoteIds: assetState.removedNoteIds || []
+    };
+    return assetEncryptObj(assetKey, snap).then(function (enc) {
+      var rec = { v: 1, salt: assetKeySalt, iter: 200000, iv: enc.iv, ct: enc.ct, savedAt: Date.now() };
+      return store.set(ASSET_VAULT_KEY, JSON.stringify(rec));
+    }).catch(function () { return false; });
+  }
+
+  /* ---- 잠금 화면 ---- */
+  function assetPinErr(msg) {
+    var el = $("#assetPinErr");
+    if (el) el.textContent = msg || "";
+    if (msg) {
+      var lock = $("#assetLock");
+      if (lock) { lock.classList.remove("is-shake"); void lock.offsetWidth; lock.classList.add("is-shake"); }
+    }
+  }
+  function assetSetBusy(busy, label) {
+    assetBusy = !!busy;
+    var go = $("#assetPinGo");
+    if (go) { go.disabled = !!busy; go.textContent = busy ? (label || "확인 중…") : "열기"; }
+    $$("#assetKeypad .asset-key").forEach(function (k) { k.disabled = !!busy; });
+    var pin = $("#assetPin");
+    if (pin) pin.disabled = !!busy;
+  }
+  function assetTryUnlock(pin) {
+    if (assetBusy) return;
+    pin = String(pin || "").replace(/[^0-9]/g, "");
+    if (pin.length !== 6) { assetPinErr("6자리 숫자를 입력해 주세요"); return; }
+    if (!assetHasSubtle()) { assetPinErr("이 브라우저에서는 암호화를 열 수 없어요"); return; }
+    assetPinErr("");
+    assetSetBusy(true, "확인 중…");
+    assetFetchBlob().then(function (blob) {
+      var kdf = blob.kdf || {}, cipher = blob.cipher || {};
+      if (!kdf.salt || !cipher.iv || !cipher.ct) throw new Error("bad blob");
+      return assetDeriveKey(pin, assetB64ToBytes(kdf.salt), kdf.iterations || 200000).then(function (key) {
+        return assetDecryptObj(key, cipher.iv, cipher.ct).then(function (base) {
+          return { key: key, salt: kdf.salt, base: base };
+        });
+      });
+    }).then(function (res) {
+      assetPinMem = pin;
+      return assetReadVault(res.key, res.salt).then(function (saved) {
+        assetKey = res.key;
+        assetKeySalt = res.salt;
+        assetBase = res.base;
+        assetState = assetMerge(res.base, saved);
+        assetAfterUnlock();
+      });
+    }).catch(function () {
+      assetKey = null; assetState = null; assetBase = null; assetPinMem = null;
+      assetSetBusy(false);
+      var pinEl = $("#assetPin");
+      if (pinEl) { pinEl.value = ""; try { pinEl.focus(); } catch (e) {} }
+      assetPinErr("비밀번호가 맞지 않습니다");
+    });
+  }
+  function assetAfterUnlock() {
+    assetSetBusy(false);
+    var pinEl = $("#assetPin"); if (pinEl) pinEl.value = "";
+    $("#assetLock").hidden = true;
+    $("#assetUnlocked").hidden = false;
+    assetSelectedYM = assetLatestYM();
+    assetNoteDelId = null;
+    assetResetArmed = false;
+    var rb = $("#assetResetBaseBtn");
+    if (rb) { rb.classList.remove("is-confirm"); rb.textContent = "처음 데이터로 되돌리기"; }
+    assetBackupMsg("");
+    assetRenderAll();
+  }
+  function assetLock() {
+    assetState = null; assetBase = null; assetKey = null; assetKeySalt = ""; assetPinMem = null;
+    assetSelectedYM = ""; assetNoteDelId = null;
+    clearTimeout(assetNoteDelTimer);
+    assetClearSensitiveDom();
+    $("#assetUnlocked").hidden = true;
+    $("#assetLock").hidden = false;
+    var pinEl = $("#assetPin"); if (pinEl) pinEl.value = "";
+    assetPinErr("");
+    assetSetBusy(false);
+    try { window.scrollTo(0, 0); } catch (e) {}
+    toast("다시 잠갔어요 🔒");
+  }
+  function assetClearSensitiveDom() {
+    ["assetHeroVal", "assetHeroExact", "assetDPrevVal", "assetDPrevEx", "assetDFirstVal", "assetDFirstEx",
+     "assetKVNet", "assetKVNetEx", "assetKVTotal", "assetKVTotalEx", "assetKVDebt", "assetKVDebtEx",
+     "assetDebtAmt", "assetDebtPct", "assetHeroChip", "assetChartRange", "assetMixChip", "assetEditChip",
+     "assetNotesChip", "assetUpdated"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.textContent = "—";
+    });
+    ["assetChart", "assetMixBar", "assetMixList", "assetNoteList", "assetLive"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.innerHTML = "";
+    });
+    var tip = $("#assetTip"); if (tip) { tip.innerHTML = ""; tip.classList.add("is-hidden"); }
+    ASSET_FIELDS.forEach(function (f) { var el = document.getElementById("assetF_" + f[0]); if (el) el.value = ""; });
+    var sel = $("#assetMonthSel"); if (sel) sel.innerHTML = "";
+    var pn = $("#assetPendingNote"); if (pn) { pn.hidden = true; pn.textContent = ""; }
+    var cn = $("#assetCxNote"); if (cn) { cn.hidden = true; cn.textContent = ""; }
+    var fn = $("#assetFormNote"); if (fn) { fn.hidden = true; fn.textContent = ""; }
+    assetBackupMsg("");
+    assetChartPts = [];
+    assetChartGeo = null;
+    var svg = $("#assetChart");
+    if (svg) svg.setAttribute("aria-label", "월별 자산 추이 그래프");
+  }
+
+  /* ---- 요약 카드 ---- */
+  function assetRenderTop() {
+    var yms = assetMonthsSorted();
+    if (!yms.length) return;
+    var last = yms[yms.length - 1];
+    var pc = (assetState.pending || []).filter(function (p) { return !assetState.months[p]; });
+    var txt = "최신 <b>" + assetYmNum(last) + "</b> 기준 · 시트 확정 " + yms.length + "개월";
+    if (pc.length) {
+      var range = pc.length > 1 ? assetYmNum(pc[0]) + " ~ " + Number(pc[pc.length - 1].slice(5, 7)) + "월" : assetYmNum(pc[0]);
+      txt += "<br>🕓 " + range + " · 입력 대기";
+    }
+    $("#assetUpdated").innerHTML = txt;
+  }
+  function assetRenderSummary() {
+    var yms = assetMonthsSorted();
+    if (!yms.length) return;
+    var last = yms[yms.length - 1], first = yms[0];
+    var m = assetState.months[last], f = assetState.months[first];
+    var prev = yms.length > 1 ? assetState.months[yms[yms.length - 2]] : null;
+    $("#assetHeroChip").textContent = assetYmNum(last);
+    $("#assetHeroVal").textContent = assetShort(m.netEx);
+    $("#assetHeroExact").textContent = "₩" + assetFmt(m.netEx) + " · " + assetYmNum(last) + " 기준";
+    if (prev) {
+      var d = m.netEx - prev.netEx;
+      var dv = $("#assetDPrevVal");
+      dv.textContent = assetSigned(d) + " 원 " + assetPctTxt(d, prev.netEx);
+      dv.className = d > 0 ? "is-up" : "";
+      $("#assetDPrevEx").textContent = (d > 0 ? "+" : "") + assetFmt(d) + "원 · " + assetYmNum(yms[yms.length - 2]) + " 대비";
+    }
+    var df = m.netEx - f.netEx;
+    var fv = $("#assetDFirstVal");
+    fv.textContent = assetSigned(df) + " 원 " + assetPctTxt(df, f.netEx);
+    fv.className = df > 0 ? "is-up" : "";
+    $("#assetDFirstEx").textContent = (df > 0 ? "+" : "") + assetFmt(df) + "원 · " + assetYmNum(first) + " 대비";
+    $("#assetKVNet").textContent = assetShort(m.net);
+    $("#assetKVNetEx").textContent = assetFmt(m.net) + "원";
+    $("#assetKVTotal").textContent = assetShort(m.total);
+    $("#assetKVTotalEx").textContent = assetFmt(m.total) + "원";
+    var debt = m.total - m.net;
+    $("#assetKVDebt").textContent = assetShort(debt);
+    $("#assetKVDebtEx").textContent = assetFmt(debt) + "원";
+    var pn = $("#assetPendingNote");
+    var pc = (assetState.pending || []).filter(function (p) { return !assetState.months[p]; });
+    if (pc.length) {
+      pn.hidden = false;
+      pn.textContent = "🕓 " + pc.map(assetYmNum).join(" · ") + " — 시트 확정값이 아직 없어 입력 대기로 두었어요. 아래 ‘월별 간편 입력’에서 채워 저장하면 그래프에 바로 붙어요.";
+    } else { pn.hidden = true; pn.textContent = ""; }
+  }
+
+  /* ---- 추이 그래프 (SVG 직접 그리기) ---- */
+  function assetRenderChart() {
+    var svg = $("#assetChart");
+    var yms = assetMonthsSorted();
+    if (!svg || !yms.length) return;
+    var pts = yms.map(function (ym) {
+      var m = assetState.months[ym];
+      return { ym: ym, total: Number(m.total), net: Number(m.net), netEx: Number(m.netEx) };
+    });
+    assetChartPts = pts;
+    var W = 340, H = 220, L = 42, R = 12, T = 12, B = 30;
+    var pw = W - L - R, ph = H - T - B;
+    var vals = [];
+    pts.forEach(function (p) { vals.push(p.total, p.net, p.netEx); });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    var steps = [50000000, 100000000, 200000000, 300000000, 500000000, 1000000000];
+    var step = steps[steps.length - 1];
+    for (var si = 0; si < steps.length; si++) { if ((mx - mn) / steps[si] <= 5) { step = steps[si]; break; } }
+    var lo = Math.floor(mn / step) * step, hi = Math.ceil(mx / step) * step;
+    if (hi - lo < step) hi = lo + step * 2;
+    var n = pts.length;
+    function X(i) { return n === 1 ? L + pw / 2 : L + pw * i / (n - 1); }
+    function Y(v) { return T + ph * (1 - (v - lo) / (hi - lo)); }
+    assetChartGeo = { L: L, pw: pw, W: W, H: H, T: T, ph: ph, lo: lo, hi: hi, n: n };
+    var parts = [];
+    for (var tv = lo; tv <= hi + 1; tv += step) {
+      var yy = Y(tv);
+      parts.push('<line class="asset-grid" x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) + '"/>');
+      var lbl = step >= 100000000 ? (Math.round(tv / 10000000) / 10) + "억" : Math.round(tv / 10000000) + "천만";
+      parts.push('<text class="asset-axis" x="' + (L - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end">' + lbl + '</text>');
+    }
+    var series = [["total", "is-total"], ["net", "is-net"], ["netEx", "is-netex"]];
+    series.forEach(function (s) {
+      var d = "";
+      pts.forEach(function (p, i) { d += (i ? " L" : "M") + X(i).toFixed(1) + " " + Y(p[s[0]]).toFixed(1); });
+      parts.push('<path class="asset-line ' + s[1] + '" d="' + d + '"/>');
+    });
+    series.forEach(function (s) {
+      parts.push('<circle class="asset-end ' + s[1] + '" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(pts[n - 1][s[0]]).toFixed(1) + '" r="3.4"/>');
+    });
+    var idxs = [];
+    if (n <= 6) { for (var a = 0; a < n; a++) idxs.push(a); }
+    else {
+      var st = Math.ceil((n - 1) / 4);
+      for (var b2 = 0; b2 < n; b2 += st) idxs.push(b2);
+      if (idxs[idxs.length - 1] !== n - 1) {
+        if ((n - 1) - idxs[idxs.length - 1] < st * 0.6) idxs.pop();
+        idxs.push(n - 1);
+      }
+    }
+    idxs.forEach(function (i) {
+      var anchor = i === 0 ? "start" : (i === n - 1 ? "end" : "middle");
+      var tx = i === 0 ? L - 8 : (i === n - 1 ? W - R + 4 : X(i));
+      parts.push('<text class="asset-xlab" x="' + tx.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="' + anchor + '">' + assetYmShort(pts[i].ym) + '</text>');
+    });
+    parts.push('<line class="asset-guide" id="assetGuide" x1="0" y1="' + T + '" x2="0" y2="' + (T + ph) + '" visibility="hidden"/>');
+    series.forEach(function (s, k) {
+      parts.push('<circle class="asset-hot ' + s[1] + '" id="assetHot' + k + '" cx="0" cy="0" r="4.2" visibility="hidden"/>');
+    });
+    svg.innerHTML = parts.join("");
+    svg.setAttribute("aria-label", "월별 자산 추이 그래프 · " + assetYmNum(yms[0]) + "부터 " + assetYmNum(yms[n - 1]) + "까지");
+    $("#assetChartRange").textContent = yms[0].replace("-", ".") + " ~ " + yms[n - 1].replace("-", ".");
+    assetChartHide();
+  }
+  function assetChartShowIdx(idx) {
+    if (!assetChartGeo) return;
+    var g = assetChartGeo, pts = assetChartPts;
+    if (!pts.length) return;
+    idx = Math.max(0, Math.min(pts.length - 1, idx));
+    var p = pts[idx];
+    var x = g.n === 1 ? g.L + g.pw / 2 : g.L + g.pw * idx / (g.n - 1);
+    function Y(v) { return g.T + g.ph * (1 - (v - g.lo) / (g.hi - g.lo)); }
+    var guide = document.getElementById("assetGuide");
+    if (guide) { guide.setAttribute("x1", x.toFixed(1)); guide.setAttribute("x2", x.toFixed(1)); guide.setAttribute("visibility", "visible"); }
+    var vals = [p.total, p.net, p.netEx];
+    for (var k = 0; k < 3; k++) {
+      var hot = document.getElementById("assetHot" + k);
+      if (hot) { hot.setAttribute("cx", x.toFixed(1)); hot.setAttribute("cy", Y(vals[k]).toFixed(1)); hot.setAttribute("visibility", "visible"); }
+    }
+    var tip = $("#assetTip");
+    if (!tip) return;
+    tip.innerHTML = '<b>' + assetYmNum(p.ym) + '</b>' +
+      '<div class="asset-tip-row"><span><i class="is-netex"></i>청약 제외</span><span>' + assetShort(p.netEx) + '</span></div>' +
+      '<div class="asset-tip-row"><span><i class="is-net"></i>순자산</span><span>' + assetShort(p.net) + '</span></div>' +
+      '<div class="asset-tip-row"><span><i class="is-total"></i>총자산</span><span>' + assetShort(p.total) + '</span></div>';
+    tip.classList.remove("is-hidden");
+    var wrap = $("#assetChartWrap"), svg = $("#assetChart");
+    if (wrap && svg) {
+      var rw = wrap.clientWidth, sw = svg.getBoundingClientRect().width || rw;
+      var xpx = (x / g.W) * sw;
+      var tw = tip.offsetWidth || 150;
+      var left = Math.max(tw / 2 + 2, Math.min(rw - tw / 2 - 2, xpx));
+      tip.style.left = left + "px";
+    }
+  }
+  function assetChartHide() {
+    var tip = $("#assetTip");
+    if (tip) tip.classList.add("is-hidden");
+    ["assetGuide", "assetHot0", "assetHot1", "assetHot2"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.setAttribute("visibility", "hidden");
+    });
+  }
+  function assetChartIdxFromX(clientX) {
+    var svg = $("#assetChart"), g = assetChartGeo;
+    if (!svg || !g) return 0;
+    var rect = svg.getBoundingClientRect();
+    var xs = (clientX - rect.left) / rect.width * g.W;
+    var f2 = (xs - g.L) / g.pw;
+    f2 = Math.max(0, Math.min(1, f2));
+    return Math.round(f2 * (g.n - 1));
+  }
+
+  /* ---- 최신 월 비중 ---- */
+  function assetRenderWeights() {
+    var yms = assetMonthsSorted();
+    if (!yms.length) return;
+    var last = yms[yms.length - 1], m = assetState.months[last];
+    $("#assetMixChip").textContent = assetYmNum(last);
+    var bar = $("#assetMixBar"), list = $("#assetMixList");
+    var b = m.b;
+    if (!b) {
+      bar.innerHTML = "";
+      list.innerHTML = '<li class="asset-mix-empty">이 달은 항목별 비중이 없어요. 월별 입력에서 항목을 저장하면 비중이 보여요.</li>';
+      $("#assetDebtAmt").textContent = assetShort(m.total - m.net);
+      $("#assetDebtPct").textContent = "—";
+      $("#assetDebtFill").style.width = "0%";
+      return;
+    }
+    var groups = [
+      { cls: "is-re", name: "부동산", val: Number(b.re) || 0, note: "" },
+      { cls: "is-pen", name: "노후·연금", val: Number(b.pension) || 0, note: "" },
+      { cls: "is-stock", name: "주식", val: (Number(b.hstock) || 0) + (Number(b.wstock) || 0), note: "" },
+      { cls: "is-gold", name: "금·코인·저축", val: (Number(b.gold) || 0) + (Number(b.cash) || 0) + (Number(b.cheongyak) || 0), note: "청약·현금 포함" }
+    ];
+    var sum = 0;
+    groups.forEach(function (g) { sum += g.val; });
+    if (!sum) sum = m.total || 1;
+    var bh = "", lh = "";
+    groups.forEach(function (g) {
+      var pc = g.val / sum * 100;
+      bh += '<i class="' + g.cls + '" style="width:' + pc.toFixed(2) + '%"></i>';
+      lh += '<li><i class="' + g.cls + '"></i><span class="asset-mix-name">' + g.name +
+        (g.note ? ' <span class="asset-mix-note">' + g.note + '</span>' : '') +
+        '</span><b>' + assetShort(g.val) + '</b><span class="asset-mix-pct">' + pc.toFixed(1) + '%</span></li>';
+    });
+    bar.innerHTML = bh;
+    list.innerHTML = lh;
+    var debt = b.debt != null ? Number(b.debt) : (m.total - m.net);
+    var dp = m.total ? debt / m.total * 100 : 0;
+    $("#assetDebtAmt").textContent = assetShort(debt);
+    $("#assetDebtPct").textContent = dp.toFixed(1) + "%";
+    $("#assetDebtFill").style.width = Math.min(100, Math.max(0, dp)).toFixed(1) + "%";
+  }
+
+  /* ---- 월별 간편 입력·수정 ---- */
+  function assetBuildFormInputs() {
+    var grid = $("#assetFormGrid");
+    if (!grid) return;
+    var html = "";
+    ASSET_FIELDS.forEach(function (f) {
+      html += '<div class="asset-field"><label class="reno-label" for="assetF_' + f[0] + '">' + f[1] + '</label>' +
+        '<div class="reno-price-wrap"><input type="text" inputmode="numeric" autocomplete="off" class="reno-input asset-num" id="assetF_' + f[0] + '" data-key="' + f[0] + '" placeholder="0"><span class="reno-unit">원</span></div></div>';
+    });
+    grid.innerHTML = html;
+    grid.addEventListener("input", function (e) {
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains("asset-num")) return;
+      var raw = t.value.replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "");
+      t.value = raw ? Number(raw).toLocaleString("ko-KR") : "";
+      assetLivePreview();
+    });
+  }
+  function assetReadForm() {
+    var b = {};
+    ASSET_FIELDS.forEach(function (f) {
+      var el = document.getElementById("assetF_" + f[0]);
+      var raw = el ? (el.value || "").replace(/[^0-9]/g, "") : "";
+      b[f[0]] = raw ? parseInt(raw, 10) : 0;
+    });
+    return b;
+  }
+  function assetCalc(b, cx) {
+    var raw = b.re + b.pension + b.cheongyak + b.cash + b.hstock + b.wstock + b.gold;
+    var total = cx ? raw - b.cash : raw;
+    var net = total - b.debt;
+    return { total: total, net: net, netEx: net - b.cheongyak };
+  }
+  function assetLivePreview() {
+    var el = $("#assetLive");
+    if (!el || !assetState) return;
+    var sel = $("#assetMonthSel");
+    var ym = sel ? sel.value : "";
+    var m = (ym && /^\d{4}-\d{2}$/.test(ym)) ? assetState.months[ym] : null;
+    var cx = !!(m && m.cx);
+    var r = assetCalc(assetReadForm(), cx);
+    el.innerHTML = '<span>총자산 <b>' + assetShort(r.total) + '</b></span>' +
+      '<span>순자산 <b>' + assetShort(r.net) + '</b></span>' +
+      '<span class="is-main">청약 제외 순자산 <b>' + assetShort(r.netEx) + '</b></span>';
+  }
+  function assetMonthOptions() {
+    var sel = $("#assetMonthSel");
+    if (!sel) return;
+    var yms = assetMonthsSorted();
+    var pend = (assetState.pending || []).filter(function (p) { return !assetState.months[p]; });
+    var html = "";
+    for (var i = yms.length - 1; i >= 0; i--) {
+      html += '<option value="' + yms[i] + '">' + assetYmNum(yms[i]) + '</option>';
+    }
+    pend.forEach(function (p) {
+      html += '<option value="' + p + '">' + assetYmNum(p) + ' · 입력 대기</option>';
+    });
+    html += '<option value="__new__">＋ 새 달 추가…</option>';
+    sel.innerHTML = html;
+    var want = assetSelectedYM || yms[yms.length - 1];
+    sel.value = want;
+    if (sel.value !== want) sel.value = yms[yms.length - 1];
+  }
+  function assetLoadMonth(ym) {
+    if (!assetState) return;
+    var isNew = ym === "__new__";
+    var m = (!isNew && assetState.months[ym]) ? assetState.months[ym] : null;
+    var pend = !isNew && !m;
+    $("#assetNewMonthRow").hidden = !isNew;
+    var note = $("#assetFormNote");
+    if (isNew) {
+      var next = assetNextYM(assetLatestYM());
+      var inp = $("#assetNewMonth");
+      if (inp && (!inp.value || inp.value <= assetLatestYM())) inp.value = next;
+      note.hidden = false;
+      note.textContent = "새로 추가할 연월을 고르고 ‘이 달 열기’를 누르면 아래 칸이 열려요.";
+      ASSET_FIELDS.forEach(function (f) { var el = document.getElementById("assetF_" + f[0]); if (el) el.value = ""; });
+      $("#assetCxNote").hidden = true;
+      $("#assetLive").innerHTML = "";
+      $("#assetEditChip").textContent = "새 달 추가";
+      return;
+    }
+    assetSelectedYM = ym;
+    if (pend) {
+      note.hidden = false;
+      note.textContent = "아직 확정되지 않은 달이에요 · 입력 대기. 항목을 채워 저장하면 그래프에 붙어요.";
+    } else if (!m.b) {
+      note.hidden = false;
+      note.textContent = "이 달은 요약(총자산·순자산)만 저장돼 있어요. 항목을 입력해 저장하면 항목별로 관리돼요.";
+    } else {
+      note.hidden = true; note.textContent = "";
+    }
+    ASSET_FIELDS.forEach(function (f) {
+      var el = document.getElementById("assetF_" + f[0]);
+      if (!el) return;
+      var v = (m && m.b) ? Number(m.b[f[0]] || 0) : 0;
+      el.value = v ? v.toLocaleString("ko-KR") : "";
+    });
+    var cxNote = $("#assetCxNote");
+    if (m && m.cx) {
+      cxNote.hidden = false;
+      cxNote.textContent = "※ 이 달은 원본 시트 기준대로 현금(저축)을 총자산에서 빼고 계산해요.";
+    } else { cxNote.hidden = true; cxNote.textContent = ""; }
+    $("#assetEditChip").textContent = pend ? "입력 대기" : (m.b ? "편집 가능" : "요약값만");
+    assetLivePreview();
+  }
+
+  /* ---- 주식·매도/출금 메모 ---- */
+  function assetTypeClass(t) {
+    if (t === "출금") return "is-out";
+    if (t === "입금") return "is-in";
+    if (t === "매도") return "is-sell";
+    return "";
+  }
+  function assetRenderNotes() {
+    var list = $("#assetNoteList");
+    if (!list) return;
+    var notes = (assetState.notes || []).slice();
+    notes.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (String(a.id) < String(b.id) ? 1 : -1); });
+    var out = 0;
+    notes.forEach(function (n) { if (n.type === "출금") out += Number(n.amount) || 0; });
+    $("#assetNotesChip").textContent = "출금 누계 ₩" + assetFmt(out);
+    list.innerHTML = "";
+    if (!notes.length) {
+      var e = document.createElement("li");
+      e.className = "asset-note-empty";
+      e.textContent = "아직 기록이 없어요. 아래에서 매도·출금·입금을 추가해 보세요.";
+      list.appendChild(e);
+      return;
+    }
+    notes.forEach(function (n) {
+      var li = document.createElement("li");
+      li.className = "asset-note";
+      var top = document.createElement("div"); top.className = "asset-note-top";
+      var tags = document.createElement("span"); tags.className = "asset-note-tags";
+      var ty = document.createElement("span"); ty.className = "asset-note-type " + assetTypeClass(n.type); ty.textContent = n.type || "기타";
+      var dt = document.createElement("span"); dt.className = "asset-note-date"; dt.textContent = n.date || "";
+      tags.appendChild(ty); tags.appendChild(dt);
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "asset-note-del" + (assetNoteDelId === n.id ? " is-confirm" : "");
+      del.setAttribute("data-id", n.id);
+      del.textContent = assetNoteDelId === n.id ? "정말 삭제?" : "삭제";
+      top.appendChild(tags); top.appendChild(del);
+      var main = document.createElement("p"); main.className = "asset-note-main";
+      var acct = document.createElement("b"); acct.textContent = n.account || "";
+      var amt = document.createElement("strong"); amt.textContent = "₩" + assetFmt(Math.abs(Number(n.amount) || 0));
+      main.appendChild(acct); main.appendChild(amt);
+      li.appendChild(top); li.appendChild(main);
+      if (n.memo) {
+        var mm = document.createElement("p"); mm.className = "asset-note-memo"; mm.textContent = n.memo;
+        li.appendChild(mm);
+      }
+      list.appendChild(li);
+    });
+  }
+  function assetDeleteNote(id) {
+    if (!assetState) return;
+    var before = (assetState.notes || []).length;
+    assetState.notes = (assetState.notes || []).filter(function (n) { return n.id !== id; });
+    if (assetState.notes.length === before) return;
+    if (!assetState.removedNoteIds) assetState.removedNoteIds = [];
+    if (assetState.removedNoteIds.indexOf(id) < 0) assetState.removedNoteIds.push(id);
+    assetSaveVault().then(function (ok) {
+      toast(ok ? "메모를 삭제했어요" : "삭제했지만 기기 저장에 실패했어요");
+      assetRenderNotes();
+    });
+  }
+
+  /* ---- 보안·백업 ---- */
+  function assetBackupMsg(t) {
+    var el = $("#assetBackupMsg");
+    if (el) el.textContent = t || "";
+  }
+  function assetExportBackup() {
+    if (!assetKey || !assetState) return;
+    var snap = {
+      v: 1, months: assetState.months, notes: assetState.notes || [],
+      removedNoteIds: assetState.removedNoteIds || []
+    };
+    assetEncryptObj(assetKey, snap).then(function (enc) {
+      var out = {
+        app: "damdaehara-assets", v: 1, alg: "PBKDF2-HMAC-SHA256/AES-256-GCM",
+        kdf: { name: "PBKDF2", hash: "SHA-256", iterations: 200000, salt: assetKeySalt },
+        cipher: { name: "AES-GCM", iv: enc.iv, ct: enc.ct },
+        exported: todayStr
+      };
+      var blob = new Blob([JSON.stringify(out)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "damdaehara-assets-backup-" + todayStr.replace(/-/g, "") + ".json";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      assetBackupMsg("암호화 백업을 내보냈어요 · 이 파일만으로는 PIN 없이 열 수 없어요.");
+      toast("암호화 JSON을 내보냈어요");
+    }).catch(function () { toast("내보내지 못했어요"); });
+  }
+  function assetImportFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var j;
+      try { j = JSON.parse(String(reader.result || "")); }
+      catch (e) { assetBackupMsg("가져오지 못했어요 · JSON 파일이 아니에요."); toast("가져오지 못했어요"); return; }
+      var kdf = (j && j.kdf) || {}, cipher = (j && j.cipher) || {};
+      if (!kdf.salt || !cipher.iv || !cipher.ct) {
+        assetBackupMsg("가져오지 못했어요 · 이 앱의 암호화 백업 형식이 아니에요."); toast("가져오지 못했어요"); return;
+      }
+      var salt = kdf.salt, iter = kdf.iterations || 200000;
+      var pKey = (salt === assetKeySalt) ? Promise.resolve(assetKey)
+        : assetDeriveKey(assetPinMem, assetB64ToBytes(salt), iter);
+      pKey.then(function (k) { return assetDecryptObj(k, cipher.iv, cipher.ct); })
+        .then(function (data) {
+          if (!data || typeof data !== "object" || !data.months) throw new Error("bad");
+          assetState = assetMerge(assetBase, data);
+          assetSelectedYM = assetLatestYM();
+          return assetSaveVault();
+        }).then(function () {
+          assetRenderAll();
+          assetBackupMsg("암호화 백업을 가져왔어요. 이 기기에 다시 암호화해 저장했어요.");
+          toast("암호화 백업을 가져왔어요");
+        }).catch(function () {
+          assetBackupMsg("가져오지 못했어요 · 같은 PIN으로 만든 백업 파일인지 확인해 주세요.");
+          toast("가져오지 못했어요 · PIN 또는 파일을 확인해 주세요");
+        });
+    };
+    reader.onerror = function () { toast("파일을 읽지 못했어요"); };
+    reader.readAsText(file);
+  }
+
+  /* ---- 전체 렌더 ---- */
+  function assetRenderAll() {
+    if (!assetState) return;
+    assetRenderTop();
+    assetRenderSummary();
+    assetRenderChart();
+    assetRenderWeights();
+    var sel = $("#assetMonthSel");
+    if (sel && sel.value && /^\d{4}-\d{2}$/.test(sel.value)) assetSelectedYM = sel.value;
+    assetMonthOptions();
+    assetLoadMonth(sel ? sel.value : assetSelectedYM);
+    assetRenderNotes();
+  }
+
+  /* ---- 초기화 ---- */
+  function assetInit() {
+    assetBuildFormInputs();
+    var pinEl = $("#assetPin");
+    if (pinEl) {
+      pinEl.addEventListener("input", function () {
+        var v = pinEl.value.replace(/[^0-9]/g, "").slice(0, 6);
+        if (pinEl.value !== v) pinEl.value = v;
+        var err = $("#assetPinErr");
+        if (err && err.textContent) err.textContent = "";
+        if (v.length === 6) assetTryUnlock(v);
+      });
+      pinEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (pinEl.value.replace(/[^0-9]/g, "").length === 6) assetTryUnlock(pinEl.value);
+          else assetPinErr("6자리 숫자를 입력해 주세요");
+        }
+      });
+    }
+    var kp = $("#assetKeypad");
+    if (kp) {
+      kp.addEventListener("click", function (e) {
+        var b = (e.target && e.target.closest) ? e.target.closest("button[data-key]") : null;
+        if (!b || assetBusy || !pinEl) return;
+        var k = b.getAttribute("data-key");
+        if (k === "del") { pinEl.value = pinEl.value.slice(0, -1); try { pinEl.focus(); } catch (e2) {} return; }
+        if (pinEl.value.length >= 6) return;
+        pinEl.value = pinEl.value + k;
+        var err = $("#assetPinErr");
+        if (err && err.textContent) err.textContent = "";
+        if (pinEl.value.length === 6) assetTryUnlock(pinEl.value);
+      });
+    }
+    var go = $("#assetPinGo");
+    if (go) go.addEventListener("click", function () { assetTryUnlock(pinEl ? pinEl.value : ""); });
+    var lb1 = $("#assetLockBtn"), lb2 = $("#assetLockBtn2");
+    if (lb1) lb1.addEventListener("click", assetLock);
+    if (lb2) lb2.addEventListener("click", assetLock);
+
+    var svg = $("#assetChart");
+    if (svg) {
+      svg.addEventListener("pointerdown", function (e) {
+        assetChartPinned = true;
+        assetChartShowIdx(assetChartIdxFromX(e.clientX));
+      });
+      svg.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "mouse" || assetChartPinned) assetChartShowIdx(assetChartIdxFromX(e.clientX));
+      });
+      svg.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") assetChartHide();
+      });
+      svg.addEventListener("pointerup", function () { assetChartPinned = false; });
+      svg.addEventListener("pointercancel", function () { assetChartPinned = false; assetChartHide(); });
+    }
+
+    var sel = $("#assetMonthSel");
+    if (sel) {
+      sel.addEventListener("change", function () {
+        var v = sel.value;
+        assetLoadMonth(v);
+      });
+    }
+    var nmb = $("#assetNewMonthBtn");
+    if (nmb) {
+      nmb.addEventListener("click", function () {
+        if (!assetState) return;
+        var v = $("#assetNewMonth").value;
+        if (!/^\d{4}-\d{2}$/.test(v)) { toast("연월을 먼저 골라 주세요"); return; }
+        if (v < "2024-06") { toast("2024년 6월 이후만 넣을 수 있어요"); return; }
+        var selEl = $("#assetMonthSel");
+        if (!assetState.months[v] && (assetState.pending || []).indexOf(v) < 0 && !selEl.querySelector('option[value="' + v + '"]')) {
+          var opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = assetYmNum(v) + " · 새 달";
+          selEl.insertBefore(opt, selEl.querySelector('option[value="__new__"]'));
+        }
+        selEl.value = v;
+        assetLoadMonth(v);
+      });
+    }
+    var saveBtn = $("#assetSaveBtn");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", function () {
+        if (!assetState) return;
+        var selEl = $("#assetMonthSel");
+        var ym = selEl ? selEl.value : "";
+        if (ym === "__new__") { toast("연월을 고르고 ‘이 달 열기’를 먼저 눌러 주세요"); return; }
+        if (!/^\d{4}-\d{2}$/.test(ym)) return;
+        var b = assetReadForm();
+        var existing = assetState.months[ym];
+        var cx = !!(existing && existing.cx);
+        var r = assetCalc(b, cx);
+        var rec = { total: r.total, net: r.net, netEx: r.netEx, b: b };
+        if (cx) rec.cx = true;
+        assetState.months[ym] = rec;
+        assetSelectedYM = ym;
+        assetSaveVault().then(function (ok) {
+          toast(ok ? assetYmNum(ym) + " 저장 · 기기에 다시 암호화해 보관했어요" : "저장하지 못했어요 · 기기 저장 공간을 확인해 주세요");
+          assetRenderAll();
+        });
+      });
+    }
+    var reloadBtn = $("#assetReloadBtn");
+    if (reloadBtn) {
+      reloadBtn.addEventListener("click", function () {
+        var selEl = $("#assetMonthSel");
+        assetLoadMonth(selEl ? selEl.value : "");
+        toast("불러온 값으로 되돌렸어요");
+      });
+    }
+
+    var nlist = $("#assetNoteList");
+    if (nlist) {
+      nlist.addEventListener("click", function (e) {
+        var btn = (e.target && e.target.closest) ? e.target.closest(".asset-note-del") : null;
+        if (!btn || !assetState) return;
+        var id = btn.getAttribute("data-id");
+        if (assetNoteDelId !== id) {
+          assetNoteDelId = id;
+          clearTimeout(assetNoteDelTimer);
+          assetNoteDelTimer = setTimeout(function () { assetNoteDelId = null; assetRenderNotes(); }, 3000);
+          assetRenderNotes();
+          return;
+        }
+        clearTimeout(assetNoteDelTimer);
+        assetNoteDelId = null;
+        assetDeleteNote(id);
+      });
+    }
+    var nform = $("#assetNoteForm");
+    if (nform) {
+      nform.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!assetState) return;
+        var date = ($("#assetNoteDate").value || "").trim();
+        var type = $("#assetNoteType").value;
+        var account = ($("#assetNoteAccount").value || "").trim();
+        var amtRaw = ($("#assetNoteAmount").value || "").replace(/[^0-9]/g, "");
+        var amt = amtRaw ? parseInt(amtRaw, 10) : 0;
+        var memo = ($("#assetNoteMemo").value || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast("날짜를 골라 주세요"); return; }
+        if (!account) { toast("계좌 이름을 적어 주세요"); return; }
+        if (!amt) { toast("금액을 적어 주세요"); return; }
+        if (ASSET_NOTE_TYPES.indexOf(type) < 0) type = "출금";
+        var id = "n-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+        if (!assetState.notes) assetState.notes = [];
+        assetState.notes.push({ id: id, date: date, account: account.slice(0, 60), type: type, amount: amt, memo: memo.slice(0, 160) });
+        assetSaveVault().then(function (ok) {
+          toast(ok ? "메모를 추가했어요" : "추가했지만 기기 저장에 실패했어요");
+          $("#assetNoteAccount").value = "";
+          $("#assetNoteAmount").value = "";
+          $("#assetNoteMemo").value = "";
+          assetRenderNotes();
+        });
+      });
+    }
+    var na = $("#assetNoteAmount");
+    if (na) {
+      na.addEventListener("input", function () {
+        var raw = na.value.replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "");
+        na.value = raw ? Number(raw).toLocaleString("ko-KR") : "";
+      });
+    }
+    var nd = $("#assetNoteDate");
+    if (nd && !nd.value) nd.value = todayStr;
+
+    var exp = $("#assetExportBtn");
+    if (exp) exp.addEventListener("click", assetExportBackup);
+    var imp = $("#assetImportBtn"), impFile = $("#assetImportFile");
+    if (imp && impFile) imp.addEventListener("click", function () { impFile.click(); });
+    if (impFile) impFile.addEventListener("change", function () {
+      if (impFile.files && impFile.files[0]) { assetImportFile(impFile.files[0]); impFile.value = ""; }
+    });
+    var rb = $("#assetResetBaseBtn");
+    if (rb) {
+      rb.addEventListener("click", function () {
+        if (!assetState) return;
+        if (!assetResetArmed) {
+          assetResetArmed = true;
+          rb.classList.add("is-confirm");
+          rb.textContent = "한 번 더 누르면 기기 편집본을 지우고 처음 데이터로 돌아가요";
+          setTimeout(function () {
+            if (assetResetArmed) { assetResetArmed = false; rb.classList.remove("is-confirm"); rb.textContent = "처음 데이터로 되돌리기"; }
+          }, 4000);
+          return;
+        }
+        assetResetArmed = false; rb.classList.remove("is-confirm"); rb.textContent = "처음 데이터로 되돌리기";
+        store.del(ASSET_VAULT_KEY);
+        assetState = assetClone(assetBase);
+        assetSelectedYM = assetLatestYM();
+        assetRenderAll();
+        assetBackupMsg("처음 데이터로 되돌렸어요. 기기에 저장된 편집본을 지웠어요.");
+        toast("처음 데이터로 되돌렸어요");
+      });
+    }
+  }
+
   /* ================= PWA: 서비스 워커 + 설치 배너 ================= */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
@@ -4285,8 +5517,9 @@
   renoInit();
   moveCheckInit();
   fundInit();
+  assetInit();
   var savedTab = sess.get(K.tab);
-  showTab(savedTab === "heal" || savedTab === "vision" || savedTab === "fund" ? savedTab : "quantum", true);
+  showTab(savedTab === "heal" || savedTab === "vision" || savedTab === "fund" || savedTab === "assets" ? savedTab : "quantum", true);
 })();
 </script>
 </body>
