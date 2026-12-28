@@ -1887,7 +1887,7 @@
               </div>
               <div>
                 <label class="reno-label" for="assetNoteAccount">계좌</label>
-                <input type="text" id="assetNoteAccount" class="reno-input" list="assetAcctHints" placeholder="예: 아내6" maxlength="40">
+                <input type="text" id="assetNoteAccount" class="reno-input" list="assetAcctHints" placeholder="예: 계좌 이름" maxlength="40">
               </div>
               <div>
                 <label class="reno-label" for="assetNoteAmount">금액</label>
@@ -1896,15 +1896,7 @@
             </div>
             <label class="reno-label" for="assetNoteMemo">메모</label>
             <input type="text" id="assetNoteMemo" class="reno-input" placeholder="예: 케이뱅크 저축액" maxlength="120">
-            <datalist id="assetAcctHints">
-              <option value="남편1"></option>
-              <option value="남편2"></option>
-              <option value="남편1·2 → 국민은행"></option>
-              <option value="아내4"></option>
-              <option value="아내5"></option>
-              <option value="아내6"></option>
-              <option value="아내4·5·6 → 케이뱅크"></option>
-            </datalist>
+            <datalist id="assetAcctHints"></datalist>
             <button type="submit" class="btn btn-primary asset-note-add" id="assetNoteAddBtn">＋ 메모 추가</button>
           </form>
           <p class="fund-foot-note asset-noprint">내부 이체는 빼고 실제 은행으로 나간 금액만 적어요. 구분은 매도 · 출금 · 입금 · 리밸런싱.</p>
@@ -4662,6 +4654,16 @@
     ["hstock", "남편 주식합계"], ["wstock", "아내 주식합계"], ["gold", "금·코인·공제회"], ["debt", "부채"]
   ];
   var ASSET_NOTE_TYPES = ["매도", "출금", "입금", "리밸런싱"];
+  function assetLabels() {
+    var l = (assetState && assetState.labels) || {};
+    return { p1: l.p1 || "남편", p2: l.p2 || "아내" };
+  }
+  function assetFieldLabel(f) {
+    var lb = assetLabels();
+    if (f[0] === "hstock") return lb.p1 + " 주식합계";
+    if (f[0] === "wstock") return lb.p2 + " 주식합계";
+    return f[1];
+  }
   var assetBlob = null;
   var assetBase = null;
   var assetState = null;
@@ -4787,6 +4789,11 @@
       out.notes = notes;
       out.removedNoteIds = removed;
     }
+    if (saved.labels && typeof saved.labels === "object") {
+      if (!out.labels || typeof out.labels !== "object") out.labels = {};
+      if (saved.labels.p1) out.labels.p1 = saved.labels.p1;
+      if (saved.labels.p2) out.labels.p2 = saved.labels.p2;
+    }
     return out;
   }
 
@@ -4813,7 +4820,7 @@
   function assetSaveVault() {
     if (!assetKey || !assetState) return Promise.resolve(false);
     var snap = {
-      v: 1, months: assetState.months, market: assetState.market || {}, notes: assetState.notes || [],
+      v: 1, labels: assetState.labels || {}, months: assetState.months, market: assetState.market || {}, notes: assetState.notes || [],
       removedNoteIds: assetState.removedNoteIds || []
     };
     return assetEncryptObj(assetKey, snap).then(function (enc) {
@@ -4898,6 +4905,29 @@
     try { window.scrollTo(0, 0); } catch (e) {}
     toast("다시 잠갔어요 🔒");
   }
+  function assetSyncLabels() {
+    var lb = assetLabels();
+    var dl = document.getElementById("assetAcctHints");
+    if (dl) {
+      var opts = [], seen = {};
+      function addHint(v) {
+        v = String(v == null ? "" : v).trim();
+        if (!v || seen[v]) return;
+        seen[v] = 1;
+        opts.push('<option value="' + v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;") + '"></option>');
+      }
+      if (assetState) {
+        var lastYM = assetLatestYM();
+        var acc = (lastYM && assetState.months[lastYM] && assetState.months[lastYM].acc) || {};
+        Object.keys(acc).forEach(addHint);
+        (assetState.notes || []).forEach(function (n) { if (n && n.account) addHint(n.account); });
+      }
+      dl.innerHTML = opts.join("");
+    }
+    var na = document.getElementById("assetNoteAccount");
+    if (na) na.setAttribute("placeholder", assetState ? ("예: " + lb.p2 + "6") : "예: 계좌 이름");
+    assetBuildFormInputs();
+  }
   function assetClearSensitiveDom() {
     ["assetHeroVal", "assetHeroExact", "assetDPrevVal", "assetDPrevEx", "assetDFirstVal", "assetDFirstEx",
      "assetKVNet", "assetKVNetEx", "assetKVTotal", "assetKVTotalEx", "assetKVDebt", "assetKVDebtEx",
@@ -4923,6 +4953,7 @@
     assetChartGeo = null;
     var svg = $("#assetChart");
     if (svg) svg.setAttribute("aria-label", "월별 자산 추이 그래프");
+    assetSyncLabels();
   }
 
   /* ---- 요약 카드 ---- */
@@ -5219,10 +5250,12 @@
     if (!grid) return;
     var html = "";
     ASSET_FIELDS.forEach(function (f) {
-      html += '<div class="asset-field"><label class="reno-label" for="assetF_' + f[0] + '">' + f[1] + '</label>' +
+      html += '<div class="asset-field"><label class="reno-label" for="assetF_' + f[0] + '">' + assetFieldLabel(f) + '</label>' +
         '<div class="reno-price-wrap"><input type="text" inputmode="numeric" autocomplete="off" class="reno-input asset-num" id="assetF_' + f[0] + '" data-key="' + f[0] + '" placeholder="0"><span class="reno-unit">원</span></div></div>';
     });
     grid.innerHTML = html;
+    if (grid.getAttribute("data-bound") === "1") return;
+    grid.setAttribute("data-bound", "1");
     grid.addEventListener("input", function (e) {
       var t = e.target;
       if (!t || !t.classList || !t.classList.contains("asset-num")) return;
@@ -5322,7 +5355,8 @@
     var accNote = $("#assetAccNote");
     if (accNote) {
       if (m && m.acc) {
-        var accKeys = ["남편1", "남편2", "남편3", "남편4", "아내1", "아내2", "아내3", "아내4", "아내5", "아내6"];
+        var lb = assetLabels();
+        var accKeys = [lb.p1 + "1", lb.p1 + "2", lb.p1 + "3", lb.p1 + "4", lb.p2 + "1", lb.p2 + "2", lb.p2 + "3", lb.p2 + "4", lb.p2 + "5", lb.p2 + "6"];
         var accSeen = {}, accParts = [], accTot = 0;
         accKeys.forEach(function (k) { if (m.acc[k] != null) { accSeen[k] = 1; accParts.push(k + " " + assetFmt(m.acc[k])); accTot += Number(m.acc[k]) || 0; } });
         Object.keys(m.acc).forEach(function (k) { if (!accSeen[k]) { accParts.push(k + " " + assetFmt(m.acc[k])); accTot += Number(m.acc[k]) || 0; } });
@@ -5404,7 +5438,7 @@
   function assetExportBackup() {
     if (!assetKey || !assetState) return;
     var snap = {
-      v: 1, months: assetState.months, market: assetState.market || {}, notes: assetState.notes || [],
+      v: 1, labels: assetState.labels || {}, months: assetState.months, market: assetState.market || {}, notes: assetState.notes || [],
       removedNoteIds: assetState.removedNoteIds || []
     };
     assetEncryptObj(assetKey, snap).then(function (enc) {
@@ -5461,6 +5495,7 @@
   /* ---- 전체 렌더 ---- */
   function assetRenderAll() {
     if (!assetState) return;
+    assetSyncLabels();
     assetRenderTop();
     assetRenderSummary();
     assetRenderChart();
