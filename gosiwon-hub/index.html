@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서울 고시원 매물 노트</title>
-<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,349건(전체 매물 목록 + 2.5~4.5억 상세 2705) 분석·보수적 순수익 계산기 · 추천 부동산 38곳 · 현장 임장 기록장 · 찜 비교 · 백업">
+<meta name="description" content="서울 25개구 고시원 5,180곳 공공데이터 검색 + 고시원넷 매물 9,491건(전체 매물 목록 + 2.5~4.5억 상세 2705) 분석·보수적 순수익 계산기 · 환산보증금 9억 이하 안전 필터 · 신규 매물 동기화 배지 · 추천 부동산 38곳 · 현장 임장 기록장 · 찜 비교 · 백업">
 <meta name="theme-color" content="#F6A98E">
-<meta name="app-version" content="2026-12-28-v3.2">
+<meta name="app-version" content="2026-12-28-v3.3">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -791,6 +791,18 @@
   /* ── v3.2: 🚶 도보 배지 · 방 타입별 계산기 ── */
   .badge.walk { background: var(--mint-soft); color: var(--ok); border: 1px solid #BFE6D4; }
   @media (prefers-color-scheme: dark) { .badge.walk { color: #7FD4AA; border-color: #2F5747; } }
+
+  /* ── v3.3: 🆕 신규·최종 동기화 배지 · 🛡️ 환산보증금 9억 이하 필터 · 빠른 필터 바 ── */
+  .badge.new { background: #FFE9D6; color: #B4531F; border: 1px solid #F6C29B; }
+  .badge.safe { background: var(--ok-bg); color: var(--ok); border: 1px solid #BFE6D4; }
+  @media (prefers-color-scheme: dark) { .badge.new { background: #4A2F1F; color: #FFC08F; border-color: #7A4A2B; } .badge.safe { color: #7FD4AA; border-color: #2F5747; } }
+  .sync-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 12px; background: var(--lav-soft); color: #6E5AB0; border: 1px solid #D9CEF6; white-space: normal; line-height: 1.4; }
+  @media (prefers-color-scheme: dark) { .sync-pill { color: #C9BEF0; border-color: #4A3E6A; background: #2E2740; } }
+  .quick-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 9px 12px; border-radius: 14px; background: var(--peach-soft); border: 1px solid var(--peach-strong); position: sticky; top: 0; z-index: 6; }
+  .quick-count { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.35; }
+  .quick-count b { color: var(--peach-strong); font-variant-numeric: tabular-nums; }
+  .quick-count .qc-sub { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .quick-reset-btn { flex: none; }
   .calc-mode { display: inline-flex; gap: 4px; margin: 0 0 12px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; flex-wrap: wrap; }
   .calc-mode-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 13px; border-radius: 999px; cursor: pointer; line-height: 1.3; white-space: nowrap; }
   .calc-mode-btn.active { background: var(--peach-strong); color: #fff; }
@@ -948,6 +960,7 @@
           <h2>🏷️ 고시원 매물 <span class="sub">서울 25개구 고시원넷 매물 · 전체 매물 목록 + 2.5~4.5억 상세</span></h2>
           <span class="status-pill" id="listingsStatus">불러오는 중…</span>
         </div>
+        <div id="syncBadgeRow" style="margin:8px 0 0" hidden><span class="sync-pill" id="syncBadge"></span></div>
 
         <div id="listingsPending" class="pending-box" hidden>
           <div class="pending-icon">🏷️</div>
@@ -959,6 +972,11 @@
           <div class="subtab-row" role="tablist" aria-label="매물 보기 탭">
             <button type="button" class="subtab active" role="tab" id="ltab-all" data-ltab="all" aria-selected="true">📋 전체 매물 목록<b id="ltabAllCount">전체 가격대 · 전수</b></button>
             <button type="button" class="subtab" role="tab" id="ltab-detail" data-ltab="detail" aria-selected="false">🔍 2.5~4.5억 상세<b id="ltabDetailCount">상세 조회 매물</b></button>
+          </div>
+
+          <div class="quick-bar" id="quickBar">
+            <span class="quick-count" id="quickCount" role="status" aria-live="polite">조건 매물 계산 중…</span>
+            <button type="button" class="btn small quick-reset-btn" id="quickResetBtn">🔄 필터 초기화</button>
           </div>
 
           <div class="fav-bar" id="favBar">
@@ -987,11 +1005,18 @@
                   <option value="dateDesc">최신 등록순</option>
                   <option value="totalAsc">매물가총액 낮은순</option>
                   <option value="totalDesc">매물가총액 높은순</option>
+                  <option value="premiumAsc">권리금 낮은순 (상세)</option>
+                  <option value="premiumDesc">권리금 높은순 (상세)</option>
+                  <option value="rentAsc">월세 부담 낮은순 (상세)</option>
+                  <option value="convAsc">환산보증금 낮은순 (상세)</option>
+                  <option value="walkAsc">도보 가까운순 (상세)</option>
                   <option value="roomsDesc">방수 많은순</option>
                   <option value="areaDesc">면적 큰 순</option>
                 </select>
               </label>
             </div>
+            <div class="chip-row" id="lSafeChips" style="margin-top:10px"></div>
+            <div class="chip-row" id="lNewChips" style="margin-top:10px"></div>
             <div class="chip-row" id="lTotalChips" style="margin-top:10px"></div>
             <p class="result-count" id="listingsCount" style="margin:10px 0 0"></p>
           </div>
@@ -1017,6 +1042,9 @@
                   <option value="totalDesc">총액 높은순</option>
                   <option value="convAsc">환산보증금 낮은순</option>
                   <option value="premiumAsc">권리금 낮은순</option>
+                  <option value="premiumDesc">권리금 높은순</option>
+                  <option value="rentAsc">월세 부담 낮은순</option>
+                  <option value="walkAsc">도보 가까운순</option>
                   <option value="netDesc">보수적 순수익 높은순</option>
                   <option value="roomsDesc">방수 많은순</option>
                   <option value="areaDesc">면적 큰 순</option>
@@ -1025,6 +1053,7 @@
               </label>
               <label class="check"><input type="checkbox" id="ldSafeOnly"> 환산보증금 9억 이하만</label>
             </div>
+            <div class="chip-row" id="ldSafeChips" style="margin-top:10px"></div>
             <div class="chip-row" id="ldDemand" style="margin-top:10px">
               <span class="chip-label">수요 축</span>
               <button class="chip toggle" type="button" data-daxis="school" aria-pressed="false">🏫 학교</button>
@@ -1247,7 +1276,7 @@
     <p>📚 <b>출처</b> · 서울특별시 고시원 정보 — 공공데이터포털 <a href="https://www.data.go.kr/data/15030030/fileData.do" target="_blank" rel="noopener">data.go.kr/data/15030030</a> · 서울 열린데이터광장 <a href="https://data.seoul.go.kr/dataList/OA-22217/S/1/detail.do" target="_blank" rel="noopener">OA-22217</a> (2026년도 고시원 현황.xlsx, 기준일 2025-12-31)</p>
     <p>공공데이터 공공저작물 출처표시 제1유형. 공공데이터는 신고 기준이므로 실제 영업 상태·면적·층과 다를 수 있습니다.</p>
     <p>📲 앱 설치 · 안드로이드는 상단 설치 배너의 📲 앱 설치 버튼(설치 후 바탕화면에 안 보이면 앱 서랍에서 아이콘을 꾹 눌러 홈 화면에 추가), 아이폰 사파리는 공유 → 홈 화면에 추가. 카페·메신저 인앱 브라우저에서는 크롬·사파리로 열어 주세요.</p>
-    <p class="credit">만든 사람 덜빨간사춘기 🍑 · v3.2 · 2026.12</p>
+    <p class="credit">만든 사람 덜빨간사춘기 🍑 · v3.3 · 2026.12</p>
   </footer>
 </div>
 
@@ -1379,7 +1408,7 @@
     filters: { q: '', guSet: [], state: '', floor: '', year: '', sort: 'no', page: 1 },
     pageSize: 30,
     lt: 'all',
-    lf: { tier: '', totalSet: [], sort: 'dateDesc', q: '', page: 1, dSort: 'totalAsc', dStation: '', dSafeOnly: false, dAxes: [], dq: '', dPage: 1, dDate: '', dWalk: '', dBath: '' },
+    lf: { tier: '', totalSet: [], sort: 'dateDesc', q: '', page: 1, dSort: 'totalAsc', dStation: '', dSafe: '', dAxes: [], dq: '', dPage: 1, dDate: '', dWalk: '', dBath: '', safe: '', newOnly: false },
     calcMode: 'type',
     lPageSize: 24,
     editingId: null,
@@ -2203,7 +2232,8 @@
       station: '', lines: '', walkMin: null, stationZone: '', bath: '', pros: [], cons: [], badges: [],
       demand: null,
       url: 'https://www.gosi1.net/bmemeboard/searchview.php3?&number=' + encodeURIComponent(id),
-      mobileUrl: 'https://me.gosi1.net/m_searchview_com.php3?number=' + encodeURIComponent(id)
+      mobileUrl: 'https://me.gosi1.net/m_searchview_com.php3?number=' + encodeURIComponent(id),
+      isNew: false, firstSeenDate: ''
     };
     l.hay = [id, l.name, l.gu, l.regionHint, l.totalRaw].join(' ').toLowerCase();
     return l;
@@ -2222,7 +2252,15 @@
         return normalizeListRow(o);
       });
     }
-    return { meta: meta, deep: deep, list: list, items: deep.concat(list) };
+    const all = deep.concat(list);
+    // v3.3 동기화: meta.sync.newIds에 있는 매물은 isNew=true · firstSeenDate=동기화 일자
+    const syn = (meta && meta.sync && Array.isArray(meta.sync.newIds)) ? meta.sync : null;
+    if (syn) {
+      const newSet = new Set(syn.newIds.map(String));
+      const syncDate = syn.syncedAt || '';
+      all.forEach((l) => { if (newSet.has(l.id)) { l.isNew = true; l.firstSeenDate = syncDate; } });
+    }
+    return { meta: meta, deep: deep, list: list, items: all };
   }
 
   function paybackBadge(m) {
@@ -2309,6 +2347,15 @@
     if (key === 'none') return l.walkMin == null;
     return true;
   }
+  /* ── v3.3: 🛡️ 환산보증금 9억 이하(안전) 판정 — 보증금·월세 둘 다 확인되는 매물만 판정, 미기재는 안전으로 분류하지 않음 ── */
+  function safeStateOf(l) {
+    if (l.deposit == null || l.monthlyRent == null) return 'unreported';
+    return (l.deposit + l.monthlyRent * 100 <= 90000) ? 'safe' : 'over';
+  }
+  function safeFilterOk(l, key) {
+    if (!key) return true;
+    return safeStateOf(l) === key;
+  }
   function detailCommonOk(l) {
     const f = S.lf;
     if (S.filters.guSet.length && S.filters.guSet.indexOf(l.gu) === -1) return false;
@@ -2318,7 +2365,6 @@
       if (f.dStation === 'walk' && l.stationZone !== '도보권') return false;
       if (f.dStation === 'non' && l.stationZone !== '비역세권') return false;
     }
-    if (f.dSafeOnly && !(l.convertedDeposit > 0 && l.convertedDeposit <= 90000)) return false;
     for (let i = 0; i < f.dAxes.length; i++) { if (!l.demand || !l.demand[f.dAxes[i]]) return false; }
     if (f.dq) {
       const dtokens = f.dq.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -2335,6 +2381,23 @@
       if (except !== 'date' && dcut && (!l.regDate || l.regDate < dcut)) return false;
       if (except !== 'walk' && f.dWalk && !walkFilterOk(l, f.dWalk)) return false;
       if (except !== 'bath' && f.dBath && bathKeyOf(l) !== f.dBath) return false;
+      if (except !== 'safe' && f.dSafe && !safeFilterOk(l, f.dSafe)) return false;
+      return true;
+    });
+  }
+  // 전체 탭 칩 건수용 — 특정 축(except)만 빼고 자치구·데이터 구분·매물가총액·검색·안전·신규 필터 적용
+  function allScope(except) {
+    const f = S.lf;
+    return S.listings.items.filter((l) => {
+      if (S.filters.guSet.length && S.filters.guSet.indexOf(l.gu) === -1) return false;
+      if (except !== 'tier' && f.tier && l.tier !== f.tier) return false;
+      if (except !== 'total' && f.totalSet.length && f.totalSet.indexOf(totalBucket(l)) === -1) return false;
+      if (except !== 'q' && f.q) {
+        const tokens = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        for (let i = 0; i < tokens.length; i++) { if (l.hay.indexOf(tokens[i]) === -1) return false; }
+      }
+      if (except !== 'safe' && f.safe && !safeFilterOk(l, f.safe)) return false;
+      if (except !== 'new' && f.newOnly && !l.isNew) return false;
       return true;
     });
   }
@@ -2348,6 +2411,7 @@
       if (f.dDate) { const dcut = detailDateCutoff(f.dDate); if (dcut && (!l.regDate || l.regDate < dcut)) return false; }
       if (f.dWalk && !walkFilterOk(l, f.dWalk)) return false;
       if (f.dBath && bathKeyOf(l) !== f.dBath) return false;
+      if (f.dSafe && !safeFilterOk(l, f.dSafe)) return false;
       return true;
     }
     if (f.tier && l.tier !== f.tier) return false;
@@ -2356,18 +2420,25 @@
       const tokens = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
       for (let i = 0; i < tokens.length; i++) { if (l.hay.indexOf(tokens[i]) === -1) return false; }
     }
+    if (f.safe && !safeFilterOk(l, f.safe)) return false;
+    if (f.newOnly && !l.isNew) return false;
     return true;
   }
 
   function listingSorter(a, b) {
     const posAsc = (x) => (x != null && x > 0 ? x : Infinity);
     const posDesc = (x) => (x != null && x > 0 ? x : -Infinity);
+    const nnAsc = (x) => (x != null && x >= 0 ? x : Infinity);
+    const nnDesc = (x) => (x != null && x >= 0 ? x : -Infinity);
     const sem = (x, y) => (x < y ? -1 : (x > y ? 1 : 0));
     const sort = S.lt === 'detail' ? S.lf.dSort : S.lf.sort;
     if (sort === 'totalAsc') return posAsc(a.total) - posAsc(b.total) || a.id.localeCompare(b.id);
     if (sort === 'totalDesc') return posDesc(b.total) - posDesc(a.total) || a.id.localeCompare(b.id);
     if (sort === 'convAsc') return posAsc(a.convertedDeposit) - posAsc(b.convertedDeposit) || a.id.localeCompare(b.id);
-    if (sort === 'premiumAsc') return posAsc(a.premium) - posAsc(b.premium) || a.id.localeCompare(b.id);
+    if (sort === 'premiumAsc') return nnAsc(a.premium) - nnAsc(b.premium) || a.id.localeCompare(b.id);
+    if (sort === 'premiumDesc') return nnDesc(b.premium) - nnDesc(a.premium) || a.id.localeCompare(b.id);
+    if (sort === 'rentAsc') return nnAsc(a.monthlyRent) - nnAsc(b.monthlyRent) || a.id.localeCompare(b.id);
+    if (sort === 'walkAsc') return nnAsc(a.walkMin) - nnAsc(b.walkMin) || a.id.localeCompare(b.id);
     if (sort === 'roomsDesc') return (b.rooms || 0) - (a.rooms || 0) || a.id.localeCompare(b.id);
     if (sort === 'areaDesc') return (b.areaM2 || 0) - (a.areaM2 || 0) || a.id.localeCompare(b.id);
     if (sort === 'netDesc') return posDesc(b.conservativeNet) - posDesc(a.conservativeNet) || a.id.localeCompare(b.id);
@@ -2420,6 +2491,17 @@
     pendingEl.hidden = true;
     controlsEl.hidden = false;
     legendEl.hidden = false;
+
+    // v3.3 🔄 최상단 최종 동기화 일자 배지 — meta.sync (일자 · 신규 · 마감 추정 · 변동 요약)
+    const synBadgeRow = $('#syncBadgeRow'), synBadge = $('#syncBadge');
+    const syn = meta.sync || null;
+    if (syn && syn.syncedAt) {
+      synBadgeRow.hidden = false;
+      synBadge.textContent = '🔄 최종 동기화 ' + syn.syncedAt + ' · 신규 +' + fmtInt(syn.newCount || 0) + ' · 마감(추정) -' + fmtInt(syn.removedEstimate || 0) + ' · 가격 변동 ' + fmtInt(syn.priceChangeCount || 0) + ((syn.changedCount || 0) ? ' · 내용 변경 ' + fmtInt(syn.changedCount) : '');
+    } else {
+      synBadgeRow.hidden = true;
+      synBadge.textContent = '';
+    }
 
     // 보기 탭: 전체 매물 목록 / 2.5~4.5억 상세
     $$('#listingsControls .subtab').forEach((b) => {
@@ -2502,12 +2584,62 @@
       bChip('', '전체', bScoped.length) +
       BATH_TYPES.map((b) => bChip(b.key, b.label, bCounts[b.key] || 0)).join('');
 
+    // v3.3 🛡️ 환산보증금 9억 이하(안전) 칩 (상세 탭) — 보증금·월세 둘 다 확인되는 매물만 판정 · 미기재는 안전 아님으로 별도 구분
+    const dsScoped = detailScope('safe');
+    const dsCounts = { safe: 0, over: 0, unreported: 0 };
+    dsScoped.forEach((l) => { const st = safeStateOf(l); dsCounts[st] = (dsCounts[st] || 0) + 1; });
+    const dsChip = (key, label, cnt) => {
+      const on = (S.lf.dSafe || '') === key;
+      return '<button type="button" class="chip sm' + (on ? ' active' : '') + '" data-dsafe="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '<b>' + fmtInt(cnt) + '</b></button>';
+    };
+    $('#ldSafeChips').innerHTML =
+      '<span class="chip-label">🛡️ 환산보증금 9억 이하(안전)</span>' +
+      dsChip('', '전체', dsScoped.length) +
+      dsChip('safe', '9억 이하(안전)', dsCounts.safe) +
+      dsChip('over', '9억 초과', dsCounts.over) +
+      dsChip('unreported', '미기재(안전 아님)', dsCounts.unreported) +
+      '<span class="tiny" style="margin:0">보증금·월세 모두 확인되는 매물만 판정 · 미기재는 안전에 포함하지 않음</span>';
+    { const cb = $('#ldSafeOnly'); if (cb) cb.checked = (S.lf.dSafe === 'safe'); }
+
+    // v3.3 🛡️ 환산보증금 9억 이하(안전) 칩 · 🆕 신규 매물만 칩 (전체 매물 목록 탭)
+    const sScoped = allScope('safe');
+    const sCounts = { safe: 0, over: 0, unreported: 0 };
+    sScoped.forEach((l) => { const st = safeStateOf(l); sCounts[st] = (sCounts[st] || 0) + 1; });
+    const sChip = (key, label, cnt) => {
+      const on = (S.lf.safe || '') === key;
+      return '<button type="button" class="chip sm' + (on ? ' active' : '') + '" data-lsafe="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '<b>' + fmtInt(cnt) + '</b></button>';
+    };
+    $('#lSafeChips').innerHTML =
+      '<span class="chip-label">🛡️ 환산보증금 9억 이하(안전)</span>' +
+      sChip('', '전체', sScoped.length) +
+      sChip('safe', '9억 이하(안전)', sCounts.safe) +
+      sChip('over', '9억 초과', sCounts.over) +
+      sChip('unreported', '미기재(안전 아님)', sCounts.unreported) +
+      '<span class="tiny" style="margin:0">보증금·월세 모두 확인되는 매물만 판정 · 미기재(목록 전용 등)는 안전에 포함하지 않음</span>';
+
+    const nScoped = allScope('new');
+    const nNew = nScoped.filter((l) => l.isNew).length;
+    const nOn = !!S.lf.newOnly;
+    const syncNewTotal = (syn && syn.newCount) ? syn.newCount : 0;
+    $('#lNewChips').innerHTML =
+      '<span class="chip-label">🆕 동기화</span>' +
+      '<button type="button" class="chip sm' + (nOn ? ' active' : '') + '" data-lnew="1" aria-pressed="' + (nOn ? 'true' : 'false') + '">🆕 신규 매물만<b>' + fmtInt(nNew) + '</b></button>' +
+      (syncNewTotal > 0
+        ? '<span class="tiny" style="margin:0">최종 동기화 ' + esc(syn.syncedAt) + ' 기준 신규 ' + fmtInt(syncNewTotal) + '건 · 모두 목록 요약(상세 미조회)이라 상세 탭에는 없음</span>'
+        : '<span class="tiny" id="lNewEmptyHint" style="margin:0">이번 동기화에서 잡힌 신규 매물 0건 — 새로 올라온 매물이 없습니다</span>');
+
     // 매물가총액 구간 칩 — 선택 지역·데이터 구분 기준 건수 표시
     const scopeItems = items.filter((l) => (!S.lf.tier || l.tier === S.lf.tier) && (!S.filters.guSet.length || S.filters.guSet.indexOf(l.gu) !== -1));
     renderTotalChips(scopeItems);
 
     const list = items.filter(listingMatches).slice().sort(listingSorter);
     const total = list.length;
+    // v3.3 📊 현재 조건 매물 수 — 모바일에서도 한눈에 보이는 상단 빠른 바
+    const qc = $('#quickCount');
+    if (qc) {
+      if (S.lt === 'detail') qc.innerHTML = '조건 매물 <b>' + fmtInt(total) + '</b>건 <span class="qc-sub">상세 매물 전체 ' + fmtInt(detailN) + '건 기준</span>';
+      else qc.innerHTML = '조건 매물 <b>' + fmtInt(total) + '</b>곳 <span class="qc-sub">전체 ' + fmtInt(items.length) + '곳 (상세 ' + fmtInt(detailN) + ' · 목록 ' + fmtInt(listN) + ')</span>';
+    }
     const pageKey = S.lt === 'detail' ? 'dPage' : 'page';
     const pages = Math.max(1, Math.ceil(total / S.lPageSize));
     if (S.lf[pageKey] > pages) S.lf[pageKey] = pages;
@@ -2648,10 +2780,11 @@
       '<div class="lc-top">' +
         '<div class="lc-rank">매물 #' + esc(l.id) + '</div>' +
         '<div class="lc-top-r">' + favBtnHtml(l.id) +
-          '<div class="lc-tags"><span class="badge deep">🔍 상세 정보 포함</span>' + (l.walkMin != null ? '<span class="badge walk">🚶 도보 ' + esc(l.walkMin) + '분</span>' : '') + zoneBadge(l.stationZone) + (l.bath ? '<span class="badge">' + esc(l.bath) + '</span>' : '') + (l.rooms ? '<span class="badge">' + fmtInt(l.rooms) + '룸</span>' : '') + '</div>' +
+          '<div class="lc-tags"><span class="badge deep">🔍 상세 정보 포함</span>' + (l.isNew ? '<span class="badge new">🆕 신규 ' + esc(l.firstSeenDate || '') + '</span>' : '') + (l.walkMin != null ? '<span class="badge walk">🚶 도보 ' + esc(l.walkMin) + '분</span>' : '') + zoneBadge(l.stationZone) + (l.bath ? '<span class="badge">' + esc(l.bath) + '</span>' : '') + (l.rooms ? '<span class="badge">' + fmtInt(l.rooms) + '룸</span>' : '') + '</div>' +
         '</div>' +
       '</div>' +
       '<h3 class="lc-title">' + esc(l.name || ('매물 ' + l.id)) + '</h3>' +
+      (l.isNew ? '<p class="lc-lines"><span class="badge new">🆕 신규 매물</span> 최초 확인 ' + esc(l.firstSeenDate || '') + ' 동기화에서 새로 잡힘</p>' : '') +
       (l.titleRaw ? '<p class="lc-rawtitle"><b>상세 설명</b> · 고시원넷 원문 제목: ' + esc(l.titleRaw) + '</p>' : '') +
       '<p class="lc-loc">📍 ' + esc(loc) + '</p>' +
       (l.regDate ? '<p class="lc-lines">📅 등록 ' + esc(l.regDate) + (detailElapsedText(l.regDate) ? ' · ' + esc(detailElapsedText(l.regDate)) : '') + '</p>' : '<p class="lc-lines">📅 등록일 미기재</p>') +
@@ -2690,10 +2823,11 @@
       '<div class="lc-top">' +
         '<div class="lc-rank">매물 #' + esc(l.id) + '</div>' +
         '<div class="lc-top-r">' + favBtnHtml(l.id) +
-          '<div class="lc-tags"><span class="badge list-only">📋 목록 요약</span>' + (l.total > 0 ? '<span class="badge amount">투자금 ' + esc(bLabel) + '</span>' : '<span class="badge unk">가격 미기재</span>') + '</div>' +
+          '<div class="lc-tags"><span class="badge list-only">📋 목록 요약</span>' + (l.isNew ? '<span class="badge new">🆕 신규 ' + esc(l.firstSeenDate || '') + '</span>' : '') + (l.total > 0 ? '<span class="badge amount">투자금 ' + esc(bLabel) + '</span>' : '<span class="badge unk">가격 미기재</span>') + '</div>' +
         '</div>' +
       '</div>' +
       '<h3 class="lc-title">' + esc(l.name) + '</h3>' +
+      (l.isNew ? '<p class="lc-lines"><span class="badge new">🆕 신규 매물</span> 최초 확인 ' + esc(l.firstSeenDate || '') + ' 동기화에서 새로 잡힘</p>' : '') +
       '<p class="lc-loc">📍 ' + esc(locBits) + '</p>' +
       '<div class="lc-demand">' + facts.join('') + '</div>' +
       '<div class="lc-money">' +
@@ -2748,12 +2882,37 @@
       lqTimer = setTimeout(() => { S.lf.q = v; S.lf.page = 1; renderListings(); }, 140);
     });
     $('#lResetBtn').addEventListener('click', () => {
-      S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.sort = 'dateDesc'; S.lf.page = 1;
+      S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.sort = 'dateDesc'; S.lf.page = 1; S.lf.safe = ''; S.lf.newOnly = false;
       $('#lq').value = '';
       $('#lSort').value = 'dateDesc';
       renderListings();
     });
     $('#lSort').addEventListener('change', (e) => { S.lf.sort = e.target.value; S.lf.page = 1; renderListings(); });
+    // v3.3 🛡️ 환산보증금 9억 이하(안전) · 🆕 신규 매물만 (전체 매물 목록 탭)
+    $('#lSafeChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lsafe]');
+      if (!btn) return;
+      const key = btn.dataset.lsafe || '';
+      S.lf.safe = (S.lf.safe === key) ? '' : key;
+      S.lf.page = 1;
+      renderListings();
+    });
+    $('#lNewChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lnew]');
+      if (!btn) return;
+      S.lf.newOnly = !S.lf.newOnly;
+      S.lf.page = 1;
+      renderListings();
+    });
+    // v3.3 🔄 원터치 필터 초기화 — 두 탭의 모든 매물 필터 + 자치구 선택까지 한 번에 비움
+    $('#quickResetBtn').addEventListener('click', () => {
+      S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.sort = 'dateDesc'; S.lf.page = 1; S.lf.safe = ''; S.lf.newOnly = false;
+      S.lf.dStation = ''; S.lf.dSafe = ''; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dSort = 'totalAsc'; S.lf.dPage = 1; S.lf.dDate = ''; S.lf.dWalk = ''; S.lf.dBath = '';
+      $('#lq').value = ''; $('#lSort').value = 'dateDesc';
+      $('#ldq').value = ''; $('#ldStation').value = ''; $('#ldSort').value = 'totalAsc'; $('#ldSafeOnly').checked = false;
+      if (S.filters.guSet.length) setGuSet([]); else renderListings();
+      toast('🔄 필터를 초기화했어요');
+    });
 
     // 2.5~4.5억 상세 탭
     let ldqTimer = null;
@@ -2763,7 +2922,7 @@
       ldqTimer = setTimeout(() => { S.lf.dq = v; S.lf.dPage = 1; renderListings(); }, 140);
     });
     $('#ldResetBtn').addEventListener('click', () => {
-      S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dSort = 'totalAsc'; S.lf.dPage = 1; S.lf.dDate = ''; S.lf.dWalk = ''; S.lf.dBath = '';
+      S.lf.dStation = ''; S.lf.dSafe = ''; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dSort = 'totalAsc'; S.lf.dPage = 1; S.lf.dDate = ''; S.lf.dWalk = ''; S.lf.dBath = '';
       $('#ldq').value = '';
       $('#ldStation').value = '';
       $('#ldSort').value = 'totalAsc';
@@ -2772,7 +2931,16 @@
     });
     $('#ldStation').addEventListener('change', (e) => { S.lf.dStation = e.target.value; S.lf.dPage = 1; renderListings(); });
     $('#ldSort').addEventListener('change', (e) => { S.lf.dSort = e.target.value; S.lf.dPage = 1; renderListings(); });
-    $('#ldSafeOnly').addEventListener('change', (e) => { S.lf.dSafeOnly = e.target.checked; S.lf.dPage = 1; renderListings(); });
+    $('#ldSafeOnly').addEventListener('change', (e) => { S.lf.dSafe = e.target.checked ? 'safe' : ''; S.lf.dPage = 1; renderListings(); });
+    // v3.3 🛡️ 환산보증금 9억 이하(안전) 칩 (상세 탭) — 체크박스·칩 동기화
+    $('#ldSafeChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dsafe]');
+      if (!btn) return;
+      const key = btn.dataset.dsafe || '';
+      S.lf.dSafe = (S.lf.dSafe === key) ? '' : key;
+      S.lf.dPage = 1;
+      renderListings();
+    });
     $('#ldDateChips').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-ddate]');
       if (!btn) return;
@@ -2808,10 +2976,10 @@
       if (e.target.closest('[data-lsumscroll]')) $('#listingsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
       else if (e.target.closest('[data-lsumclear]')) {
         if (S.lt === 'detail') {
-          S.lf.dStation = ''; S.lf.dSafeOnly = false; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dPage = 1; S.lf.dDate = ''; S.lf.dWalk = ''; S.lf.dBath = '';
+          S.lf.dStation = ''; S.lf.dSafe = ''; S.lf.dAxes = []; S.lf.dq = ''; S.lf.dPage = 1; S.lf.dDate = ''; S.lf.dWalk = ''; S.lf.dBath = '';
           $('#ldq').value = ''; $('#ldStation').value = ''; $('#ldSafeOnly').checked = false;
         } else {
-          S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.page = 1;
+          S.lf.tier = ''; S.lf.totalSet = []; S.lf.q = ''; S.lf.page = 1; S.lf.safe = ''; S.lf.newOnly = false;
           $('#lq').value = '';
         }
         setGuSet([]);
@@ -3386,7 +3554,7 @@
     return {
       app: '서울 고시원 매물 노트',
       schema: 'gosiwon-hub.backup',
-      version: '3.2',
+      version: '3.3',
       exportedAt: new Date().toISOString(),
       source: { recordsKey: LS_RECORDS, favoritesKey: LS_FAVORITES },
       recordCount: recs.length,
@@ -3574,7 +3742,7 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = '고시원_매물노트_백업_v3.2_' + fmtDateISO(new Date()) + '.json';
+      a.download = '고시원_매물노트_백업_v3.3_' + fmtDateISO(new Date()) + '.json';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
       toast('💾 백업 파일을 내려받았어요 (기록 ' + payload.recordCount + '건 · 찜 ' + payload.favoriteCount + '건)');
