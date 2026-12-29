@@ -885,7 +885,7 @@
 
   /* ---------- 하단 탭바 ---------- */
   .tabbar{
-    position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:2px;
+    position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:2px;
     padding:8px 6px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
     background:var(--tabbar-bg); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
   }
@@ -1145,6 +1145,108 @@
     .asset-detail-sum-row{padding:2px 0 !important}
     .fund-block-head h3{font-size:14px !important}
     .fund-date-chip{font-size:10px !important}
+  }
+
+  /* ---------- 탭6 · 🗺️ 부부 부동산 로드맵 (PIN 잠금) ---------- */
+  .rm-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 8px; margin:2px 2px 10px}
+  .rm-top p{margin:0; min-width:0; font-size:12.5px; font-weight:700; line-height:1.55; color:var(--ink-2)}
+  .rm-top p b{font-weight:800; color:var(--ink)}
+  .rm-hero{position:relative; margin-top:4px; padding:18px 15px 15px; border-radius:24px; border:1.5px solid var(--red); background:var(--card); box-shadow:var(--shadow-soft); overflow:hidden}
+  .rm-hero::before{content:""; position:absolute; left:0; right:0; top:0; height:5px; background:linear-gradient(90deg, var(--red-deep), var(--coral))}
+  .rm-kicker{display:inline-block; margin:0; padding:3px 9px 2px; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:11px; font-weight:800; line-height:1.5; letter-spacing:-.01em}
+  .rm-title{margin:9px 0 0; font-size:21px; font-weight:800; line-height:1.25; letter-spacing:-.03em; color:var(--ink)}
+  .rm-sub{margin:3px 0 0; font-size:13px; font-weight:700; color:var(--ink-2)}
+  .rm-note{margin:10px 0 0; padding-top:9px; border-top:1px dashed var(--line-2); font-size:12.8px; line-height:1.65; color:var(--ink-2)}
+  .rm-note b{color:var(--ink); font-weight:800}
+  .rm-card{margin-top:14px; padding:15px 13px 14px; border-radius:22px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+  .rm-card.is-key{border-color:var(--red)}
+  .rm-head{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+  .rm-num{flex:none; display:inline-grid; place-items:center; width:25px; height:25px; border-radius:8px; background:var(--red-soft); color:var(--red-deep); border:1px solid var(--red); font-size:12px; font-weight:800; line-height:1}
+  .rm-head h3{margin:0; font-size:15.5px; font-weight:800; line-height:1.35; letter-spacing:-.02em; color:var(--ink)}
+  .rm-mini{display:inline-block; margin-left:3px; padding:1px 7px 0; border-radius:999px; background:var(--card-2); border:1px solid var(--line-2); color:var(--ink-2); font-size:10.5px; font-weight:800; line-height:1.6; vertical-align:1px; white-space:nowrap}
+  .rm-desc{margin:0 0 8px; font-size:11.8px; font-weight:600; line-height:1.55; color:var(--ink-3)}
+  .rm-desc small{font-size:11px; font-weight:600}
+  .rm-desc-2{margin-top:12px; padding-top:9px; border-top:1px dashed var(--line-2); font-size:12px; font-weight:800; color:var(--ink-2)}
+  .rm-desc-2 small{font-weight:600; color:var(--ink-3)}
+  .rm-steps{display:grid; gap:7px}
+  .rm-step{display:grid; grid-template-columns:70px minmax(0,1fr); gap:8px; align-items:start; padding:9px 10px; border-radius:14px; background:var(--card-2); border:1px solid var(--line)}
+  .rm-step-year{display:inline-block; padding:3px 0 2px; border-radius:8px; background:var(--red-soft); color:var(--red-deep); font-size:11.5px; font-weight:800; text-align:center; line-height:1.4; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .rm-step p{margin:0; font-size:12.8px; line-height:1.55; color:var(--ink)}
+  .rm-step p b{font-weight:800}
+  .rm-tbl-wrap{overflow-x:auto; margin:0 -2px}
+  .rm-tbl{width:100%; border-collapse:collapse; font-size:12px; line-height:1.45}
+  .rm-tbl th{padding:4px 5px 6px; border-bottom:1.5px solid var(--line-2); color:var(--ink-3); font-size:10.8px; font-weight:800; text-align:right; white-space:nowrap}
+  .rm-tbl td{padding:7px 5px; border-bottom:1px dashed var(--line); text-align:right; color:var(--ink-2); vertical-align:top; font-variant-numeric:tabular-nums}
+  .rm-tbl th:first-child, .rm-tbl td:first-child{text-align:left}
+  .rm-tbl-center th, .rm-tbl-center td{text-align:center}
+  .rm-tbl tbody tr:last-child td{border-bottom:0}
+  .rm-tbl td b{font-weight:800; color:var(--ink)}
+  .rm-tbl small{display:block; margin-top:1px; font-size:10.3px; font-weight:600; line-height:1.4; color:var(--ink-3); white-space:normal}
+  .rm-tbl tr.is-base td{background:var(--red-tint)}
+  .rm-tbl tr.is-sub td{color:var(--ink-3); font-size:11.5px}
+  .rm-pill{display:inline-block; padding:1px 6px 0; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:9.5px; font-weight:800; line-height:1.5; vertical-align:1px; white-space:nowrap}
+  .rm-calc{margin:8px 2px 0; font-size:11px; line-height:1.6; color:var(--ink-3)}
+  .rm-calc b{color:var(--ink-2); font-weight:800}
+  .rm-deal{margin-top:9px; padding:10px 10px 9px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .rm-deal.is-good{border-color:var(--red); background:var(--red-tint)}
+  .rm-deal.rm-subdeal{margin-top:6px; margin-left:10px; position:relative}
+  .rm-deal-top{display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px}
+  .rm-deal-name{font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .rm-badge{margin-left:auto; display:inline-block; padding:2px 8px 1px; border-radius:999px; background:var(--card); border:1px solid var(--line-2); color:var(--ink-2); font-size:10.5px; font-weight:800; line-height:1.55; white-space:nowrap}
+  .rm-badge.is-ok{background:var(--red-soft); border-color:var(--red); color:var(--red-deep)}
+  .rm-badge.is-short{background:var(--card-3); border-color:var(--line-2); color:var(--ink-2)}
+  .rm-deal-foot{margin:6px 0 0; font-size:11px; font-weight:800; color:var(--red-deep); text-align:right}
+  .rm-stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; margin-top:8px}
+  .rm-stats.rm-stats-4{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .rm-stat{padding:7px 8px 6px; border-radius:11px; background:var(--card); border:1px solid var(--line); min-width:0}
+  .rm-stat span{display:block; font-size:10px; font-weight:700; line-height:1.35; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rm-stat b{display:block; margin-top:2px; font-size:12.8px; font-weight:800; line-height:1.3; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; word-break:keep-all}
+  .rm-stat.is-hot b{color:var(--red-deep)}
+  .rm-list{margin:8px 0 0; padding:0; list-style:none; display:grid; gap:5px}
+  .rm-list li{position:relative; padding-left:13px; font-size:12.5px; line-height:1.6; color:var(--ink-2)}
+  .rm-list li::before{content:""; position:absolute; left:2px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--red)}
+  .rm-list li b{color:var(--ink); font-weight:800}
+  .rm-list li small{font-size:11.3px; color:var(--ink-3)}
+  .rm-callout{margin-top:10px; padding:10px 12px; border-radius:14px; background:var(--red-soft); border:1px solid var(--red); font-size:12.3px; line-height:1.65; color:var(--ink)}
+  .rm-callout b{color:var(--red-deep); font-weight:800}
+  .rm-groups{display:grid; gap:9px}
+  .rm-group{padding:10px 10px 8px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .rm-group h4{margin:0; font-size:13px; font-weight:800; letter-spacing:-.02em; color:var(--red-deep)}
+  .rm-group-sub{margin:2px 0 5px; font-size:10.8px; font-weight:700; color:var(--ink-3)}
+  .rm-place{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:1px 8px; padding:6px 1px; border-bottom:1px dashed var(--line)}
+  .rm-place:last-child{border-bottom:0; padding-bottom:2px}
+  .rm-place b{font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink)}
+  .rm-place > span{flex:none; margin-left:auto; max-width:62%; font-size:10.8px; font-weight:600; line-height:1.45; color:var(--ink-3); text-align:right}
+  .rm-plan{margin-top:9px; padding:10px 11px 11px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .rm-plan:first-of-type{margin-top:0}
+  .rm-plan-title{margin:0; font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .rm-plan-title span{display:inline-block; margin-left:3px; padding:1px 7px 0; border-radius:999px; background:var(--card); border:1px solid var(--line-2); font-size:10.3px; font-weight:800; color:var(--ink-2); vertical-align:1px; white-space:nowrap}
+  .rm-tl{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px}
+  .rm-tl li{display:grid; grid-template-columns:74px minmax(0,1fr); gap:7px; align-items:start; font-size:12px; line-height:1.55; color:var(--ink-2)}
+  .rm-tl li > b{color:var(--red-deep); font-size:11.5px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; padding-top:1px}
+  .rm-tl li span b{color:var(--ink); font-weight:800; white-space:normal}
+  .rm-formula{margin-top:10px; padding:11px 12px 10px; border-radius:16px; background:var(--red-soft); border:1.5px solid var(--red)}
+  .rm-formula-title{margin:0 0 6px; font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:var(--red-deep)}
+  .rm-formula ol{margin:0; padding:0; list-style:none; counter-reset:rmf; display:grid; gap:6px}
+  .rm-formula li{position:relative; padding-left:23px; font-size:12.3px; line-height:1.55; color:var(--ink); counter-increment:rmf}
+  .rm-formula li::before{content:counter(rmf); position:absolute; left:0; top:1px; width:17px; height:17px; border-radius:50%; background:var(--card); border:1px solid var(--red); color:var(--red-deep); font-size:10px; font-weight:800; line-height:16px; text-align:center}
+  .rm-formula li b{font-weight:800}
+  .rm-check{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+  .rm-check li{position:relative; padding:8px 10px 8px 30px; border-radius:12px; background:var(--card-2); border:1px solid var(--line); font-size:12.3px; line-height:1.55; color:var(--ink)}
+  .rm-check li::before{content:"✓"; position:absolute; left:10px; top:8px; width:14px; height:14px; color:var(--red-deep); font-size:11px; font-weight:800; line-height:14px}
+  .rm-check li small{display:block; margin-top:1px; font-size:10.8px; color:var(--ink-3)}
+  .rm-final{margin:14px 0 0; padding:15px 14px; border-radius:20px; background:linear-gradient(135deg, var(--red-soft), var(--coral-soft)); border:1.5px solid var(--red); text-align:center; font-family:var(--serif); font-weight:700; font-size:13.8px; line-height:1.65; color:var(--ink); letter-spacing:-.01em}
+  .rm-disc{margin:10px 4px 2px; font-size:10.8px; line-height:1.55; color:var(--ink-3)}
+  @media (min-width:560px){
+    .rm-stats.rm-stats-4{grid-template-columns:repeat(4, minmax(0,1fr))}
+    .rm-groups{grid-template-columns:repeat(2, minmax(0,1fr)); align-items:start}
+  }
+  @media (max-width:480px){
+    #rm-sec2 .rm-stats{grid-template-columns:repeat(2, minmax(0,1fr))}
+  }
+  @media (max-width:380px){
+    .tab-btn{font-size:10px; letter-spacing:-.05em}
+    .rm-stats{grid-template-columns:repeat(2, minmax(0,1fr))}
   }
 
   /* ---------- 토스트 ---------- */
@@ -1963,6 +2065,47 @@
       </div>
     </section>
 
+    <!-- ================= 탭 6 · 🗺️ 부부 부동산 로드맵 (PIN 잠금) ================= -->
+    <section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden>
+      <div class="panel-head">
+        <h2>🗺️ 부부 부동산 로드맵</h2>
+        <p>2027~2039 우리 부부 실전 로드맵·단지 후보 v2 — 6자리 PIN으로만 열려요.</p>
+      </div>
+
+      <section class="asset-lock" id="rmLock" aria-labelledby="rmLockTitle">
+        <div class="asset-lock-badge" aria-hidden="true">🗺️</div>
+        <h2 id="rmLockTitle">잠금 화면</h2>
+        <p class="asset-lock-sub">우리 부부의 로드맵, 6자리 PIN을 입력해 주세요.</p>
+        <input type="password" class="asset-pin-input" id="rmPin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="숫자 6자리" aria-label="6자리 PIN">
+        <div class="asset-keypad" id="rmKeypad" role="group" aria-label="숫자 키패드">
+          <button type="button" class="asset-key" data-key="1">1</button>
+          <button type="button" class="asset-key" data-key="2">2</button>
+          <button type="button" class="asset-key" data-key="3">3</button>
+          <button type="button" class="asset-key" data-key="4">4</button>
+          <button type="button" class="asset-key" data-key="5">5</button>
+          <button type="button" class="asset-key" data-key="6">6</button>
+          <button type="button" class="asset-key" data-key="7">7</button>
+          <button type="button" class="asset-key" data-key="8">8</button>
+          <button type="button" class="asset-key" data-key="9">9</button>
+          <button type="button" class="asset-key is-fn" data-key="del" aria-label="지우기">⌫ 지우기</button>
+          <button type="button" class="asset-key" data-key="0">0</button>
+        </div>
+        <button type="button" class="btn btn-primary asset-pin-go" id="rmPinGo">열기</button>
+        <p class="asset-pin-err" id="rmPinErr" role="alert"></p>
+        <p class="asset-lock-note">부부 로드맵은 PIN으로 키를 만드는(<b>PBKDF2 20만 회</b>) <b>AES-256-GCM</b> 암호문만 기기에 내려받아요. ‘자산·주식’ 탭과 같은 6자리 PIN이고, 잠그면 메모리에서 바로 지워져요.</p>
+      </section>
+
+      <div id="rmUnlocked" hidden>
+        <div class="rm-top">
+          <p id="rmUpdated">2026-12-29 기준 · <b>부부 부동산 로드맵 v2</b></p>
+          <div class="asset-top-btns">
+            <button type="button" class="btn btn-ghost asset-lock-btn" id="rmLockBtn">🔒 다시 잠그기</button>
+          </div>
+        </div>
+        <div id="rmBody"></div>
+      </div>
+    </section>
+
   </main>
 
   <p class="foot-note">⚛️ 아이콘의 의미: 힘차게 도는 양자 궤도처럼, 담대한 생각과 긍정의 주파수가 현실로 퍼져 나가는 모습을 담았어요.</p>
@@ -1990,6 +2133,10 @@
   <button type="button" class="tab-btn" id="tab-assets" data-tab="assets" role="tab" aria-controls="panel-assets" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7" ry="2.8"/><path d="M5 6.2v5.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6.2"/><path d="M5 11.4v5.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7v-5.2"/></svg>
     <span>자산</span>
+  </button>
+  <button type="button" class="tab-btn" id="tab-roadmap" data-tab="roadmap" role="tab" aria-controls="panel-roadmap" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg>
+    <span>로드맵</span>
   </button>
 </nav>
 
@@ -5866,6 +6013,127 @@
     }
   }
 
+  /* ================= 탭 6 · 🗺️ 부부 부동산 로드맵 (PIN 암호화) ================= */
+  var RM_AAD = "damdaehara-roadmap-v1";
+  var rmBlob = null;
+  var rmData = null;
+  var rmBusy = false;
+
+  function rmFetchBlob() {
+    if (rmBlob) return Promise.resolve(rmBlob);
+    return fetch("./roadmap_enc.json").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) { rmBlob = j; return j; });
+  }
+  function rmAad() { return new TextEncoder().encode(RM_AAD); }
+  function rmDecryptObj(key, ivB64, ctB64) {
+    return crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: assetB64ToBytes(ivB64), additionalData: rmAad() },
+      key, assetB64ToBytes(ctB64)
+    ).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function rmPinErr(msg) {
+    var el = $("#rmPinErr");
+    if (el) el.textContent = msg || "";
+    if (msg) {
+      var lock = $("#rmLock");
+      if (lock) { lock.classList.remove("is-shake"); void lock.offsetWidth; lock.classList.add("is-shake"); }
+    }
+  }
+  function rmSetBusy(busy, label) {
+    rmBusy = !!busy;
+    var go = $("#rmPinGo");
+    if (go) { go.disabled = !!busy; go.textContent = busy ? (label || "확인 중…") : "열기"; }
+    $$("#rmKeypad .asset-key").forEach(function (k) { k.disabled = !!busy; });
+    var pin = $("#rmPin");
+    if (pin) pin.disabled = !!busy;
+  }
+  function rmRender() {
+    var body = $("#rmBody");
+    if (!body || !rmData) return;
+    body.innerHTML = rmData.html || "";
+  }
+  function rmTryUnlock(pin) {
+    if (rmBusy) return;
+    pin = String(pin || "").replace(/[^0-9]/g, "");
+    if (pin.length !== 6) { rmPinErr("6자리 숫자를 입력해 주세요"); return; }
+    if (!assetHasSubtle()) { rmPinErr("이 브라우저에서는 암호화를 열 수 없어요"); return; }
+    rmPinErr("");
+    rmSetBusy(true, "확인 중…");
+    rmFetchBlob().then(function (blob) {
+      var kdf = blob.kdf || {}, cipher = blob.cipher || {};
+      if (!kdf.salt || !cipher.iv || !cipher.ct) throw new Error("bad blob");
+      return assetDeriveKey(pin, assetB64ToBytes(kdf.salt), kdf.iterations || 200000).then(function (key) {
+        return rmDecryptObj(key, cipher.iv, cipher.ct).then(function (data) {
+          return { key: key, data: data };
+        });
+      });
+    }).then(function (res) {
+      rmData = res.data;
+      rmSetBusy(false);
+      var pinEl = $("#rmPin"); if (pinEl) pinEl.value = "";
+      $("#rmLock").hidden = true;
+      $("#rmUnlocked").hidden = false;
+      rmRender();
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }).catch(function () {
+      rmData = null;
+      rmSetBusy(false);
+      var pinEl = $("#rmPin");
+      if (pinEl) { pinEl.value = ""; try { pinEl.focus(); } catch (e) {} }
+      rmPinErr("비밀번호가 맞지 않습니다");
+    });
+  }
+  function rmLock() {
+    rmData = null;
+    var body = $("#rmBody"); if (body) body.innerHTML = "";
+    $("#rmUnlocked").hidden = true;
+    $("#rmLock").hidden = false;
+    var pinEl = $("#rmPin"); if (pinEl) pinEl.value = "";
+    rmPinErr("");
+    rmSetBusy(false);
+    try { window.scrollTo(0, 0); } catch (e) {}
+    toast("로드맵을 다시 잠갔어요 🔒");
+  }
+  function rmInit() {
+    var pinEl = $("#rmPin");
+    if (pinEl) {
+      pinEl.addEventListener("input", function () {
+        var v = pinEl.value.replace(/[^0-9]/g, "").slice(0, 6);
+        if (pinEl.value !== v) pinEl.value = v;
+        var err = $("#rmPinErr");
+        if (err && err.textContent) err.textContent = "";
+        if (v.length === 6) rmTryUnlock(v);
+      });
+      pinEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (pinEl.value.replace(/[^0-9]/g, "").length === 6) rmTryUnlock(pinEl.value);
+          else rmPinErr("6자리 숫자를 입력해 주세요");
+        }
+      });
+    }
+    var kp = $("#rmKeypad");
+    if (kp) {
+      kp.addEventListener("click", function (e) {
+        var b = (e.target && e.target.closest) ? e.target.closest("button[data-key]") : null;
+        if (!b || rmBusy || !pinEl) return;
+        var k = b.getAttribute("data-key");
+        if (k === "del") { pinEl.value = pinEl.value.slice(0, -1); try { pinEl.focus(); } catch (e2) {} return; }
+        if (pinEl.value.length >= 6) return;
+        pinEl.value = pinEl.value + k;
+        var err = $("#rmPinErr");
+        if (err && err.textContent) err.textContent = "";
+        if (pinEl.value.length === 6) rmTryUnlock(pinEl.value);
+      });
+    }
+    var go = $("#rmPinGo");
+    if (go) go.addEventListener("click", function () { rmTryUnlock(pinEl ? pinEl.value : ""); });
+    var lb = $("#rmLockBtn");
+    if (lb) lb.addEventListener("click", rmLock);
+  }
+
   /* ================= PWA: 서비스 워커 + 설치 배너 ================= */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
@@ -5941,8 +6209,9 @@
   moveCheckInit();
   fundInit();
   assetInit();
+  rmInit();
   var savedTab = sess.get(K.tab);
-  showTab(savedTab === "heal" || savedTab === "vision" || savedTab === "fund" || savedTab === "assets" ? savedTab : "quantum", true);
+  showTab(savedTab === "heal" || savedTab === "vision" || savedTab === "fund" || savedTab === "assets" || savedTab === "roadmap" ? savedTab : "quantum", true);
 })();
 </script>
 </body>
