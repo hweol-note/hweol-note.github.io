@@ -21,36 +21,36 @@
    읽는 글은 산세리프(Pretendard), 한 줄 인사이트와 응원 카드는 명조(Hahmlet)로 무게를 준다. */
   :root{
     color-scheme: light dark;
-    --bg:#FBF8F4; --bg-2:#F6EFE9;
-    --card:#FFFFFF; --card-2:#FAF4EF; --card-3:#F5EBE4;
-    --ink:#2A1518; --ink-2:#5B3F3E; --ink-3:#7C605D;
-    --line:rgba(72,28,24,.10); --line-2:rgba(72,28,24,.20);
-    --red:#C43632; --red-deep:#9C2226; --red-soft:#FBE6E2; --red-tint:rgba(196,54,50,.08);
-    --coral:#E5604A; --coral-deep:#C2412F; --coral-soft:#FCE9E2;
-    --gold:#B07C36; --gold-soft:#F7ECDC;
+    --bg:#FDF8FA; --bg-2:#F7EEF2;
+    --card:#FFFFFF; --card-2:#FBF2F6; --card-3:#F5E8EE;
+    --ink:#2F2A33; --ink-2:#5B5260; --ink-3:#857A87;
+    --line:rgba(120,70,90,.10); --line-2:rgba(120,70,90,.20);
+    --red:#B4667F; --red-deep:#8E3F58; --red-soft:#F7E4EA; --red-tint:rgba(217,143,163,.12);
+    --coral:#E9A8B8; --coral-deep:#C97B92; --coral-soft:#FBEDF1;
+    --gold:#B9936C; --gold-soft:#F7EFE4;
     --on-red:#FFFFFF;
-    --toast-bg:#2A1518; --toast-fg:#FFF7F2;
-    --stamp-bg:rgba(255,252,250,.86);
-    --tabbar-bg:rgba(255,252,250,.9);
-    --shadow:0 18px 40px rgba(110,36,28,.10), 0 2px 0 rgba(110,36,28,.03);
-    --shadow-soft:0 6px 18px rgba(110,36,28,.07);
-    --shadow-hero:0 22px 46px rgba(143,27,42,.28);
+    --toast-bg:#3A2E38; --toast-fg:#FFF6F9;
+    --stamp-bg:rgba(255,250,252,.88);
+    --tabbar-bg:rgba(255,250,252,.92);
+    --shadow:0 18px 40px rgba(140,80,100,.12), 0 2px 0 rgba(140,80,100,.03);
+    --shadow-soft:0 6px 18px rgba(140,80,100,.08);
+    --shadow-hero:0 22px 46px rgba(160,90,110,.26);
     --sans:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
     --serif:Hahmlet, "Nanum Myeongjo", "Noto Serif KR", "Batang", Georgia, serif;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#150E0E; --bg-2:#1E1414;
-      --card:#211717; --card-2:#291C1B; --card-3:#332321;
-      --ink:#F8EEEB; --ink-2:#DCC7C3; --ink-3:#B29B96;
-      --line:rgba(248,238,235,.10); --line-2:rgba(248,238,235,.22);
-      --red:#FF8C7D; --red-deep:#FFB5A8; --red-soft:#3D1F1D; --red-tint:rgba(255,140,125,.12);
-      --coral:#FF9C80; --coral-deep:#FFB199; --coral-soft:#3F241E;
-      --gold:#E8BA78; --gold-soft:#3A2A17;
-      --on-red:#2A0E0C;
-      --toast-bg:#F8EEEB; --toast-fg:#150E0E;
-      --stamp-bg:rgba(30,20,20,.86);
-      --tabbar-bg:rgba(24,15,15,.88);
+      --bg:#161116; --bg-2:#201820;
+      --card:#241C23; --card-2:#2D232B; --card-3:#382C34;
+      --ink:#F7F0F4; --ink-2:#DCCAD2; --ink-3:#B29DA7;
+      --line:rgba(246,236,242,.10); --line-2:rgba(246,236,242,.22);
+      --red:#F0A8BC; --red-deep:#FFC2D3; --red-soft:#432A33; --red-tint:rgba(240,168,188,.12);
+      --coral:#F5B3C4; --coral-deep:#FFC2D3; --coral-soft:#442C35;
+      --gold:#E3BE93; --gold-soft:#3A2E22;
+      --on-red:#2F1A22;
+      --toast-bg:#F7F0F4; --toast-fg:#161116;
+      --stamp-bg:rgba(32,22,28,.86);
+      --tabbar-bg:rgba(26,18,24,.88);
       --shadow:0 16px 38px rgba(0,0,0,.44), 0 2px 0 rgba(0,0,0,.25);
       --shadow-soft:0 4px 16px rgba(0,0,0,.36);
       --shadow-hero:0 22px 46px rgba(0,0,0,.5);
@@ -425,6 +425,12 @@
   .coupon-add input::placeholder{color:var(--ink-3); opacity:.9}
   .coupon-add input:focus{outline:none; border-color:var(--red); box-shadow:0 0 0 3px var(--red-tint)}
   .coupon-add .btn{width:100%; margin-top:10px}
+  .coupon-filter-tabs{margin-bottom:10px}
+  .coupon-sender{display:flex; align-items:center; gap:6px; margin-top:10px; flex-wrap:wrap}
+  .coupon-sender-k{font-size:11.5px; font-weight:800; color:var(--ink-3); margin-right:2px}
+  .coupon-sender-btn{min-height:38px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-2); background:var(--card-2); color:var(--ink-2); font-size:12.5px; font-weight:800}
+  .coupon-sender-btn.is-on{border-color:var(--red); background:var(--red-soft); color:var(--red-deep)}
+  .coupon-from{display:inline-block; margin-top:2px; padding:1px 7px 0; border-radius:999px; background:var(--pastel-blush); color:var(--ink-2); font-size:10.5px; font-weight:800; white-space:nowrap}
 
   /* ---------- 정민에게 한마디 카드 ---------- */
   .msg-card{margin-top:22px; padding:20px 18px 18px; border-radius:26px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
@@ -1414,6 +1420,102 @@
   }
   .toast.is-on{opacity:1; transform:translate(-50%, 0)}
   @media (min-width:640px){ .toast{bottom:104px} }
+
+  /* ================= v24 · 4탭 · 서브탭 · 밀키 파스텔 팔레트 ================= */
+  :root{ --pastel-blush:#F2E4EC; --pastel-sky:#E8F0F8; --pastel-mint:#E4F3EC; }
+  body{
+    background-image:
+      radial-gradient(900px 480px at 8% -6%, rgba(233,168,184,.22), transparent 62%),
+      radial-gradient(820px 440px at 102% 2%, rgba(205,170,225,.16), transparent 60%),
+      radial-gradient(760px 440px at 50% 108%, rgba(175,210,238,.16), transparent 62%);
+  }
+  @media (prefers-color-scheme: dark){
+    body{
+      background-image:
+        radial-gradient(900px 480px at 8% -6%, rgba(240,168,188,.10), transparent 62%),
+        radial-gradient(820px 440px at 102% 2%, rgba(200,150,230,.12), transparent 60%),
+        radial-gradient(760px 440px at 50% 108%, rgba(140,180,220,.08), transparent 62%);
+    }
+  }
+  .btn-primary{background:var(--red); box-shadow:0 8px 18px rgba(142,63,88,.22)}
+  .view-tabs{display:flex; gap:5px; margin:0 0 10px; padding:4px; border-radius:999px; background:var(--card-2); border:1px solid var(--line)}
+  .view-tab{flex:1; min-width:0; min-height:42px; padding:0 4px; border:0; border-radius:999px; background:transparent; color:var(--ink-2); font-size:13px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; cursor:pointer; transition:background .15s ease, color .15s ease, box-shadow .15s ease}
+  .view-tab.is-on{background:var(--card); color:var(--red-deep); box-shadow:var(--shadow-soft)}
+  .view-tab:focus-visible{outline:2px solid var(--red); outline-offset:1px}
+  @media (prefers-color-scheme: dark){ .view-tab.is-on{background:var(--red-soft); color:var(--red-deep); box-shadow:none} }
+  .view-pane[hidden], .view[hidden]{display:none !important}
+  .tabbar{grid-template-columns:repeat(4, minmax(0,1fr))}
+  .ast-acc-name{flex:0 0 auto; width:auto; max-width:56%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; color:var(--ink-2)}
+  .ast-note-sum{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-bottom:8px}
+  .ast-note-sum-item{min-width:0; padding:9px 10px 8px; border-radius:14px; background:var(--card-2); border:1px solid var(--line); display:flex; flex-direction:column; gap:1px}
+  .ast-note-sum-item span{font-size:11px; font-weight:800; color:var(--ink-3)}
+  .ast-note-sum-item b{font-size:14.5px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-note-item .ast-trade-head{flex-wrap:wrap; row-gap:2px}
+  .ast-note-item .ast-trade-acct{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  /* 꿈의숲 체크리스트 */
+  .dc-note{margin:8px 2px 0; font-size:11.5px; line-height:1.55; color:var(--ink-3)}
+  #dcGroups .move-group{margin-top:12px}
+  /* 엠투(고시원) */
+  .gw-p{margin:8px 2px 0; font-size:12.5px; line-height:1.6; color:var(--ink-2)}
+  .gw-note{margin:8px 2px 0; font-size:11.5px; line-height:1.55; color:var(--ink-3)}
+  .gw-link-btn{display:flex; width:100%; margin-top:10px; text-decoration:none}
+  .gw-visit-main{margin:8px 2px 0; font-size:13.5px; font-weight:700; line-height:1.55; color:var(--ink)}
+  .gw-kv{margin:8px 0 0; padding:0}
+  .gw-kv > div{display:flex; gap:8px; padding:6px 2px; border-top:1px dashed var(--line)}
+  .gw-kv dt{flex:none; width:62px; font-size:11.5px; font-weight:800; color:var(--ink-3)}
+  .gw-kv dd{margin:0; min-width:0; font-size:12.5px; font-weight:700; line-height:1.5; color:var(--ink)}
+  .gw-kv dd small{display:block; font-size:11px; font-weight:600; color:var(--ink-3)}
+  .gw-tel{display:inline-block; font-weight:800; color:var(--red-deep); text-decoration:none; border-bottom:1px dashed var(--line-2)}
+  .gw-check-list{display:grid; gap:6px; margin-top:8px}
+  .gw-check-list .move-row{width:100%}
+  .gw-tbl-wrap{margin-top:8px; overflow-x:auto}
+  .gw-tbl{width:100%; border-collapse:collapse; font-size:12px}
+  .gw-tbl th{font-size:10.8px; font-weight:800; color:var(--ink-3); padding:4px 4px 6px; border-bottom:1.5px solid var(--line-2); text-align:right; white-space:nowrap}
+  .gw-tbl th:first-child, .gw-tbl td:first-child{text-align:left}
+  .gw-tbl td{padding:7px 4px; border-bottom:1px dashed var(--line); text-align:right; font-variant-numeric:tabular-nums; color:var(--ink-2); white-space:nowrap}
+  .gw-tbl td b{color:var(--ink); font-weight:800}
+  .gw-calcbox{margin-top:9px; padding:9px 11px; border-radius:14px; background:var(--red-tint); border:1px dashed var(--line-2)}
+  .gw-calcbox p{margin:0; display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:3px 0; font-size:12px; font-weight:700; color:var(--ink-2)}
+  .gw-calcbox p b{font-size:14px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .gw-calcbox p.is-main{border-top:1px dashed var(--line-2); margin-top:3px; padding-top:6px}
+  .gw-calcbox p.is-main b{color:var(--red-deep); font-size:15.5px}
+  .gw-timeline{margin:8px 0 0; padding:0 0 0 4px; list-style:none; display:grid; gap:7px}
+  .gw-timeline li{display:flex; gap:9px; align-items:baseline; padding:6px 2px; border-top:1px dashed var(--line); font-size:12.5px; color:var(--ink-2)}
+  .gw-timeline li:first-child{border-top:0}
+  .gw-timeline b{flex:none; min-width:70px; font-weight:800; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .gw-timeline span{min-width:0; line-height:1.5}
+  .gw-check-group h4{margin:12px 2px 2px; font-size:12.5px; font-weight:800; color:var(--ink)}
+  .gw-check-group h4:first-child{margin-top:4px}
+  .gw-ledger-sum{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:9px}
+  .gw-ledger-sum-item{min-width:0; padding:10px 11px 9px; border-radius:15px; background:var(--card-2); border:1px solid var(--line)}
+  .gw-ledger-sum-item.is-wide{grid-column:1 / -1; border-color:var(--red); background:var(--red-tint)}
+  .gw-ledger-sum-item span{display:block; font-size:11px; font-weight:800; color:var(--ink-3)}
+  .gw-ledger-sum-item b{display:block; margin-top:2px; font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .gw-ledger-sum-item.is-wide b{font-size:20px; color:var(--red-deep)}
+  .gw-ledger-sum-item small{display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--ink-3)}
+  .gw-ledger-form{margin-top:12px; padding:12px 12px 11px; border-radius:18px; background:var(--card-2); border:1px solid var(--line)}
+  .gw-ledger-form h4{margin:0 0 4px; font-size:13px; font-weight:800; color:var(--ink)}
+  .gw-form-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 9px}
+  .gw-field{display:block; min-width:0}
+  .gw-field span{display:block; margin:8px 2px 4px; font-size:11px; font-weight:800; color:var(--ink-3)}
+  .gw-field .reno-input{min-height:44px; font-size:13.5px; padding:0 10px; font-variant-numeric:tabular-nums}
+  .gw-form-actions{display:flex; gap:8px; margin-top:10px}
+  .gw-form-actions .btn{flex:1; min-height:46px; font-size:13.5px}
+  .gw-ledger-list{display:grid; gap:8px; margin-top:10px}
+  .gw-led-row{padding:11px 12px 10px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .gw-led-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .gw-led-top b{font-size:13.5px; font-weight:800; color:var(--ink)}
+  .gw-led-top span{font-size:11px; font-weight:700; color:var(--ink-3)}
+  .gw-led-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2px 10px; margin-top:6px}
+  .gw-led-grid p{margin:0; display:flex; justify-content:space-between; gap:6px; font-size:11.5px; font-weight:600; color:var(--ink-3)}
+  .gw-led-grid p b{font-weight:800; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .gw-led-net{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:7px; padding-top:7px; border-top:1px dashed var(--line-2); font-size:12px; font-weight:800; color:var(--ink-2)}
+  .gw-led-net b{font-size:15.5px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .gw-led-memo{margin:5px 0 0; font-size:11.5px; font-weight:600; color:var(--ink-3)}
+  .gw-led-actions{display:flex; gap:6px; margin-top:7px}
+  .gw-led-actions button{flex:none; min-height:34px; padding:0 11px; border-radius:10px; border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); font-size:11.5px; font-weight:800}
+  .gw-led-actions button.is-del{color:var(--red-deep)}
+  .gw-empty{margin:0; padding:14px 12px; border-radius:14px; border:1.5px dashed var(--line-2); text-align:center; font-size:12.5px; color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -1460,8 +1562,16 @@
   </aside>
 
   <main>
-    <!-- ================= 탭 1 · 오늘의 주파수 ================= -->
-    <section class="panel" id="panel-quantum" role="tabpanel" aria-labelledby="tab-quantum" hidden>
+    <!-- ================= 탭 1 · 🧠 마인드 (주파수 · 쿠폰) ================= -->
+    <section class="view" id="view-home" role="tabpanel" aria-labelledby="tab-home" hidden>
+      <div class="view-tabs" id="homeViewTabs" role="tablist" aria-label="마인드 보기 전환">
+        <button type="button" class="view-tab is-on" id="subtab-quantum" data-home-sub="quantum" role="tab" aria-selected="true" aria-controls="panel-quantum">🧠 주파수</button>
+        <button type="button" class="view-tab" id="subtab-heal" data-home-sub="heal" role="tab" aria-selected="false" aria-controls="panel-heal">🎟️ 쿠폰</button>
+      </div>
+      <div id="homeSubPanels">
+
+    <!-- 오늘의 주파수 -->
+    <section class="panel" id="panel-quantum" role="tabpanel" aria-labelledby="subtab-quantum" hidden>
       <p class="today-date" id="todayDate"></p>
 
       <article class="quote-card" id="quoteCard">
@@ -1566,8 +1676,8 @@
       </section>
     </section>
 
-    <!-- ================= 탭 2 · 정민의 응원 ================= -->
-    <section class="panel" id="panel-heal" role="tabpanel" aria-labelledby="tab-heal" hidden>
+    <!-- 응원·쿠폰 -->
+    <section class="panel" id="panel-heal" role="tabpanel" aria-labelledby="subtab-heal" hidden>
       <div class="panel-head">
         <h2>정민의 응원</h2>
         <p>근무·당직 끝난 여보에게 한 장씩 꺼내 쓰는 힐링 &amp; 유머 카드.</p>
@@ -1591,7 +1701,12 @@
       <section class="coupons" aria-labelledby="couponTitle">
         <div class="sec-head">
           <h2 id="couponTitle">소소한 응원 쿠폰</h2>
-          <p>쓸 때 콕 눌러 도장을 찍어. 다시 누르면 취소돼.</p>
+          <p>쓸 때 콕 눌러 도장을 찍어. 다시 누르면 취소돼. · 서로 주고받는 쿠폰도 만들 수 있어.</p>
+        </div>
+        <div class="view-tabs coupon-filter-tabs" id="couponFilterTabs" role="group" aria-label="쿠폰 보기 전환">
+          <button type="button" class="view-tab is-on" data-coupon-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="view-tab" data-coupon-filter="given" aria-pressed="false">내가 준</button>
+          <button type="button" class="view-tab" data-coupon-filter="received" aria-pressed="false">내가 받은</button>
         </div>
         <div class="coupon-grid" id="couponGrid"></div>
       </section>
@@ -1602,6 +1717,11 @@
         <input type="text" id="couponTitleInput" maxlength="24" placeholder="쿠폰 제목 (예: 오늘 저녁 내가 요리하기)" autocomplete="off">
         <label class="sr-only" for="couponDescInput">쿠폰 설명</label>
         <input type="text" id="couponDescInput" maxlength="60" placeholder="어떤 쿠폰인지 한 줄로 적어 주세요" autocomplete="off">
+        <div class="coupon-sender" id="couponSender" role="group" aria-label="보내는 사람">
+          <span class="coupon-sender-k">보내는 사람</span>
+          <button type="button" class="coupon-sender-btn is-on" data-coupon-from="아내" aria-pressed="true">아내</button>
+          <button type="button" class="coupon-sender-btn" data-coupon-from="남편" aria-pressed="false">남편</button>
+        </div>
         <button type="submit" class="btn btn-primary" id="couponAddBtn">쿠폰 추가</button>
       </form>
 
@@ -1618,8 +1738,37 @@
       </section>
     </section>
 
-    <!-- ================= 탭 3 · 우리의 비전 ================= -->
-    <section class="panel" id="panel-vision" role="tabpanel" aria-labelledby="tab-vision" hidden>
+      </div>
+    </section>
+
+    <!-- ================= 탭 2 · 🏡 꿈의숲 (캘린더 · 리모델링 · 자금) ================= -->
+    <section class="view" id="view-dreams" role="tabpanel" aria-labelledby="tab-dreams" hidden>
+      <div class="view-tabs" id="dreamsViewTabs" role="tablist" aria-label="꿈의숲 보기 전환">
+        <button type="button" class="view-tab is-on" id="subtab-dreamcheck" data-dreams-sub="dreamcheck" role="tab" aria-selected="true" aria-controls="panel-dreamcheck">📅 캘린더·체크리스트</button>
+        <button type="button" class="view-tab" id="subtab-vision" data-dreams-sub="vision" role="tab" aria-selected="false" aria-controls="panel-vision">🛠️ 리모델링·이사</button>
+        <button type="button" class="view-tab" id="subtab-fund" data-dreams-sub="fund" role="tab" aria-selected="false" aria-controls="panel-fund">💳 자금·차용증</button>
+      </div>
+      <div id="dreamsSubPanels">
+
+    <!-- 꿈의숲 · ① 캘린더·체크리스트 (v24 신규) -->
+    <section class="panel" id="panel-dreamcheck" role="tabpanel" aria-labelledby="subtab-dreamcheck" hidden>
+      <div class="panel-head">
+        <h2>📅 꿈의숲 캘린더 · 체크리스트</h2>
+        <p>1/4 ~ 1/19 잔금·등기·리모델링·입주 일정을 날짜별로 눌러 체크해요. 체크는 이 기기에 저장돼요.</p>
+      </div>
+      <section class="asset-card ast-card" id="dcSummaryCard" aria-labelledby="dcSumTitle">
+        <div class="fund-block-head">
+          <h3 id="dcSumTitle">✅ 전체 진행률</h3>
+          <span class="fund-date-chip is-soft" id="dcCount">0 / 0</span>
+        </div>
+        <div class="move-check-progress" aria-hidden="true"><span id="dcBar"></span></div>
+        <p class="dc-note">‘리모델링·이사’와 ‘자금·차용증’의 일정을 날짜 순서대로 그대로 모았어요.</p>
+      </section>
+      <div id="dcGroups"></div>
+    </section>
+
+    <!-- 꿈의숲 · ② 리모델링·이사 (기존 리모델링 화면 그대로) -->
+    <section class="panel" id="panel-vision" role="tabpanel" aria-labelledby="subtab-vision" hidden>
       <div class="panel-head">
         <h2>리모델링 작업 노트</h2>
         <p>벽지·전등·줄눈… 할 작업과 날짜, 가격, 주의점을 함께 적어 두는 우리 집 작업 기록장.</p>
@@ -1992,8 +2141,11 @@
         <div class="extra-list" id="extraList"></div>
       </section>
     </section>
-    <!-- ================= 탭 5 · 💰 자산·주식 (PIN 잠금) ================= -->
-    <section class="panel" id="panel-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
+      </div>
+    </section>
+
+    <!-- ================= 탭 3 · 💰 자산 (한눈에 · 거래내역 · 상세·편집 · 로드맵 / PIN 잠금) ================= -->
+    <section class="panel view" id="panel-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
       <div class="panel-head">
         <h2 id="assetPanelTitle">💰 자산·주식</h2>
         <p>부부 자산 흐름과 주식·출금 기록 — 6자리 PIN으로만 열려요.</p>
@@ -2035,11 +2187,12 @@
           </div>
         </div>
 
-        <!-- v23 서브탭 · 한눈에 보기 / 📊 거래내역 / 상세·편집 -->
+        <!-- v24 서브탭 · 한눈에 보기 / 📊 거래내역 / 상세·편집 / 🗺️ 로드맵 -->
         <div class="asset-subtabs asset-noprint" role="tablist" aria-label="자산·주식 보기 전환">
           <button type="button" class="asset-subtab is-on" id="assetSubGlance" data-ast-sub="glance" role="tab" aria-selected="true" aria-controls="assetSubPanelGlance">한눈에 보기</button>
           <button type="button" class="asset-subtab" id="assetSubTrades" data-ast-sub="trades" role="tab" aria-selected="false" aria-controls="assetSubPanelTrades">📊 거래내역</button>
           <button type="button" class="asset-subtab" id="assetSubDetail" data-ast-sub="detail" role="tab" aria-selected="false" aria-controls="assetSubPanelDetail">상세·편집</button>
+          <button type="button" class="asset-subtab" id="assetSubRoadmap" data-ast-sub="roadmap" role="tab" aria-selected="false" aria-controls="assetSubPanelRoadmap">🗺️ 로드맵</button>
         </div>
 
         <!-- ==== 서브탭 ① 한눈에 보기 ==== -->
@@ -2109,6 +2262,7 @@
               <div class="ast-seg" id="astTrViewSeg" role="group" aria-label="보기 방식">
                 <button type="button" class="ast-seg-btn is-on" data-ast-view="month" aria-pressed="true">월별</button>
                 <button type="button" class="ast-seg-btn" data-ast-view="account" aria-pressed="false">계좌별</button>
+                <button type="button" class="ast-seg-btn" data-ast-view="notes" aria-pressed="false">입출금</button>
               </div>
               <div class="ast-tr-tools">
                 <button type="button" class="ast-mini-btn" id="astTrSortBtn">최신순 ▾</button>
@@ -2331,14 +2485,8 @@
         </section>
         </div><!-- /assetSubPanelDetail -->
 
-        <div class="asset-print-foot asset-noprint">
-          <button type="button" class="btn btn-ghost" id="assetPrintBtn2">🖨️ 인쇄 / PDF 저장</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 탭 6 · 🗺️ 부부 부동산 로드맵 (PIN 잠금) ================= -->
-    <section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden>
+        <!-- ==== 서브탭 ④ 🗺️ 부부 부동산 로드맵 (기존 6탭 화면 그대로) ==== -->
+        <div class="asset-subpanel" id="assetSubPanelRoadmap" role="tabpanel" aria-labelledby="assetSubRoadmap" hidden>
       <div class="panel-head">
         <h2>🗺️ 부부 부동산 로드맵</h2>
         <p>2027~2039 우리 부부 실전 로드맵·단지 후보 v2 — 6자리 PIN으로만 열려요.</p>
@@ -2376,6 +2524,57 @@
         </div>
         <div id="rmBody"></div>
       </div>
+        </div><!-- /assetSubPanelRoadmap -->
+
+        <div class="asset-print-foot asset-noprint">
+          <button type="button" class="btn btn-ghost" id="assetPrintBtn2">🖨️ 인쇄 / PDF 저장</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 탭 4 · 🏪 엠투 · 고시원 찾기 & 운영 (PIN 잠금) ================= -->
+    <section class="panel view" id="panel-gosiwon" role="tabpanel" aria-labelledby="tab-gosiwon" hidden>
+      <div class="panel-head">
+        <h2>🏪 엠투 · 고시원 찾기 &amp; 운영</h2>
+        <p>고시원 1호기(안암) 매물 찾기와 실제 운영 장부 — 6자리 PIN으로만 열려요.</p>
+      </div>
+
+      <section class="asset-lock" id="gwLock" aria-labelledby="gwLockTitle">
+        <div class="asset-lock-badge" aria-hidden="true">🏪</div>
+        <h2 id="gwLockTitle">잠금 화면</h2>
+        <p class="asset-lock-sub">엠투 고시원 노트, 6자리 PIN을 입력해 주세요.</p>
+        <input type="password" class="asset-pin-input" id="gwPin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="숫자 6자리" aria-label="6자리 PIN">
+        <div class="asset-keypad" id="gwKeypad" role="group" aria-label="숫자 키패드">
+          <button type="button" class="asset-key" data-key="1">1</button>
+          <button type="button" class="asset-key" data-key="2">2</button>
+          <button type="button" class="asset-key" data-key="3">3</button>
+          <button type="button" class="asset-key" data-key="4">4</button>
+          <button type="button" class="asset-key" data-key="5">5</button>
+          <button type="button" class="asset-key" data-key="6">6</button>
+          <button type="button" class="asset-key" data-key="7">7</button>
+          <button type="button" class="asset-key" data-key="8">8</button>
+          <button type="button" class="asset-key" data-key="9">9</button>
+          <button type="button" class="asset-key is-fn" data-key="del" aria-label="지우기">⌫ 지우기</button>
+          <button type="button" class="asset-key" data-key="0">0</button>
+        </div>
+        <button type="button" class="btn btn-primary asset-pin-go" id="gwPinGo">열기</button>
+        <p class="asset-pin-err" id="gwPinErr" role="alert"></p>
+        <p class="asset-lock-note">고시원 매물·운영 내용은 PIN으로 키를 만드는(<b>PBKDF2 20만 회</b>) <b>AES-256-GCM</b> 암호문만 기기에 내려받아요. ‘자산·주식’ 탭과 같은 6자리 PIN이고, 잠그면 메모리에서 바로 지워져요.</p>
+      </section>
+
+      <div id="gwUnlocked" hidden>
+        <div class="rm-top">
+          <p id="gwUpdated">—</p>
+          <div class="asset-top-btns">
+            <button type="button" class="btn btn-ghost asset-lock-btn" id="gwLockBtn">🔒 다시 잠그기</button>
+          </div>
+        </div>
+        <div class="view-tabs" id="gwSubTabs" role="tablist" aria-label="엠투 보기 전환">
+          <button type="button" class="view-tab is-on" id="gwSubListing" data-gw-sub="listing" role="tab" aria-selected="true" aria-controls="gwPaneListing">📍 매물 찾기</button>
+          <button type="button" class="view-tab" id="gwSubOps" data-gw-sub="ops" role="tab" aria-selected="false" aria-controls="gwPaneOps">📒 실제 운영</button>
+        </div>
+        <div id="gwBody"></div>
+      </div>
     </section>
 
   </main>
@@ -2386,29 +2585,21 @@
 </div>
 
 <nav class="tabbar" role="tablist" aria-label="화면 이동">
-  <button type="button" class="tab-btn" id="tab-quantum" data-tab="quantum" role="tab" aria-controls="panel-quantum" aria-selected="true">
+  <button type="button" class="tab-btn" id="tab-home" data-tab="home" role="tab" aria-controls="view-home" aria-selected="true">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1.7-4.5 3.4-4.5 5 0s3.3 4.5 5 0 3.3-4.5 5 0 3.3 4.5 5 0"/></svg>
-    <span>주파수</span>
+    <span>마인드</span>
   </button>
-  <button type="button" class="tab-btn" id="tab-heal" data-tab="heal" role="tab" aria-controls="panel-heal" aria-selected="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.4-7.2-10.1A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7.2 2.6c0 5.7-7.2 10.1-7.2 10.1z"/></svg>
-    <span>쿠폰</span>
-  </button>
-  <button type="button" class="tab-btn" id="tab-vision" data-tab="vision" role="tab" aria-controls="panel-vision" aria-selected="false">
+  <button type="button" class="tab-btn" id="tab-dreams" data-tab="dreams" role="tab" aria-controls="view-dreams" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 10v9.3h11.6V10"/><path d="M10 19.3v-5.2h4v5.2"/></svg>
-    <span>리모델링</span>
-  </button>
-  <button type="button" class="tab-btn" id="tab-fund" data-tab="fund" role="tab" aria-controls="panel-fund" aria-selected="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17"/><path d="M7 14.5h4"/></svg>
-    <span>자금</span>
+    <span>꿈의숲</span>
   </button>
   <button type="button" class="tab-btn" id="tab-assets" data-tab="assets" role="tab" aria-controls="panel-assets" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7" ry="2.8"/><path d="M5 6.2v5.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6.2"/><path d="M5 11.4v5.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7v-5.2"/></svg>
     <span>자산</span>
   </button>
-  <button type="button" class="tab-btn" id="tab-roadmap" data-tab="roadmap" role="tab" aria-controls="panel-roadmap" aria-selected="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg>
-    <span>로드맵</span>
+  <button type="button" class="tab-btn" id="tab-gosiwon" data-tab="gosiwon" role="tab" aria-controls="panel-gosiwon" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7.5L12 3l8 4.5V21"/><path d="M9 21v-5h6v5"/><path d="M8 10h2M14 10h2M8 13.5h2M14 13.5h2"/></svg>
+    <span>엠투</span>
   </button>
 </nav>
 
@@ -2727,21 +2918,65 @@
     return { idx: (from + 1) % total, cycled: true };
   }
 
-  /* ================= 탭 전환 ================= */
+  /* ================= 탭 전환 (v24 · 4탭 + 서브탭) ================= */
   var tabBtns = $$(".tab-btn");
-  var panels = $$(".panel");
+  var views = [document.getElementById("view-home"), document.getElementById("view-dreams"), document.getElementById("panel-assets"), document.getElementById("panel-gosiwon")];
+  var homeSubName = "quantum";
+  var dreamsSubName = "dreamcheck";
+  function syncHomeSub() {
+    var q = document.getElementById("panel-quantum"), h = document.getElementById("panel-heal");
+    if (q) q.hidden = homeSubName !== "quantum";
+    if (h) h.hidden = homeSubName !== "heal";
+    $$("#homeViewTabs .view-tab").forEach(function (b) {
+      var on = b.getAttribute("data-home-sub") === homeSubName;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  function syncDreamsSub() {
+    var map = { dreamcheck: "panel-dreamcheck", vision: "panel-vision", fund: "panel-fund" };
+    Object.keys(map).forEach(function (k) { var el = document.getElementById(map[k]); if (el) el.hidden = k !== dreamsSubName; });
+    $$("#dreamsViewTabs .view-tab").forEach(function (b) {
+      var on = b.getAttribute("data-dreams-sub") === dreamsSubName;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  function refreshAmbient() {
+    var home = document.getElementById("view-home"), q = document.getElementById("panel-quantum");
+    if (home && !home.hidden && q && !q.hidden) startTuneLoop(); else { stopTuneLoop(); stopBreath(true); }
+  }
+  function showHomeSub(name) {
+    homeSubName = name === "heal" ? "heal" : "quantum";
+    syncHomeSub();
+    refreshAmbient();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function showDreamsSub(name) {
+    dreamsSubName = (name === "vision" || name === "fund") ? name : "dreamcheck";
+    syncDreamsSub();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function wireSubTabs() {
+    $$("#homeViewTabs .view-tab").forEach(function (b) {
+      b.addEventListener("click", function () { showHomeSub(b.getAttribute("data-home-sub")); });
+    });
+    $$("#dreamsViewTabs .view-tab").forEach(function (b) {
+      b.addEventListener("click", function () { showDreamsSub(b.getAttribute("data-dreams-sub")); });
+    });
+  }
   function showTab(name, keepScroll) {
-    var found = false;
-    panels.forEach(function (p) { if (p.id === "panel-" + name) found = true; });
-    if (!found) name = "quantum";
+    if (["home", "dreams", "assets", "gosiwon"].indexOf(name) < 0) name = "home";
+    var onId = name === "home" ? "view-home" : (name === "dreams" ? "view-dreams" : (name === "assets" ? "panel-assets" : "panel-gosiwon"));
+    views.forEach(function (v) { if (v) v.hidden = v.id !== onId; });
     tabBtns.forEach(function (b) {
       var on = b.getAttribute("data-tab") === name;
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.tabIndex = on ? 0 : -1;
     });
-    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + name; });
     sess.set(K.tab, name);
-    if (name === "quantum") startTuneLoop(); else { stopTuneLoop(); stopBreath(true); }
+    refreshAmbient();
+    if (name === "assets" && astSubNow === "trades") astTrRender();
     if (!keepScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
   }
   tabBtns.forEach(function (b, i) {
@@ -3111,7 +3346,7 @@
   });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { stopTuneLoop(); stopBreath(true); }
-    else if (!$("#panel-quantum").hidden) startTuneLoop();
+    else if (!$("#view-home").hidden && !$("#panel-quantum").hidden) startTuneLoop();
   });
 
   function startTune() {
@@ -3319,7 +3554,19 @@
     this.textContent = open ? "전체 카드 접기" : "전체 카드 보기 (" + LOVE_CARDS.length + "장)";
   });
 
-  /* 응원 쿠폰 (기본 9종 + 직접 만든 쿠폰) */
+  /* 응원 쿠폰 (기본 9종 + 직접 만든 쿠폰 · v24 쌍방 쿠폰: 보내는 사람 아내/남편) */
+  var couponFilter = "all";
+  var couponFormFrom = "아내";
+  function couponFromOf(c) {
+    var f = c && c.from ? String(c.from) : "아내";
+    return f === "남편" ? "남편" : "아내";
+  }
+  function couponFilterMatch(c) {
+    var from = couponFromOf(c);
+    if (couponFilter === "given") return from === "아내";
+    if (couponFilter === "received") return from === "남편";
+    return true;
+  }
   function loadCustomCoupons() {
     try {
       var raw = store.get(K.customCoupons);
@@ -3332,14 +3579,18 @@
     try { localStorage.setItem(K.customCoupons, JSON.stringify(arr)); return true; } catch (e) { return false; }
   }
   function allCoupons() {
-    return COUPONS.concat(loadCustomCoupons().map(function (c) {
-      return { id: c.id, title: c.title, desc: c.desc || "여보가 직접 만든 우리만의 쿠폰", custom: true };
-    }));
+    return COUPONS.map(function (c) { return { id: c.id, title: c.title, desc: c.desc, from: couponFromOf(c) }; })
+      .concat(loadCustomCoupons().map(function (c) {
+        return { id: c.id, title: c.title, desc: c.desc || "여보가 직접 만든 우리만의 쿠폰", custom: true, from: couponFromOf(c) };
+      }));
   }
   function renderCoupons(focusId, stampId) {
     var grid = $("#couponGrid");
     grid.innerHTML = "";
+    var shown = 0;
     allCoupons().forEach(function (c) {
+      if (!couponFilterMatch(c)) return;
+      shown++;
       var usedAt = store.get(K.coupon(c.id));
       var cell = document.createElement("div");
       cell.className = "coupon-cell";
@@ -3350,12 +3601,15 @@
       btn.setAttribute("data-id", c.id);
       var t = document.createElement("span");
       t.className = "coupon-title"; t.textContent = c.title;
+      var gv = document.createElement("span");
+      gv.className = "coupon-from";
+      gv.textContent = couponFromOf(c) === "남편" ? "남편 → 아내" : "아내 → 남편";
       var d = document.createElement("span");
       d.className = "coupon-desc"; d.textContent = c.desc || "여보가 직접 만든 우리만의 쿠폰";
       var f = document.createElement("span");
       f.className = "coupon-foot";
       f.textContent = usedAt ? "사용일 " + usedAt.replace(/-/g, ".") : "탭해서 사용";
-      btn.appendChild(t); btn.appendChild(d); btn.appendChild(f);
+      btn.appendChild(gv); btn.appendChild(t); btn.appendChild(d); btn.appendChild(f);
       if (usedAt) {
         var st = document.createElement("span");
         st.className = "coupon-stamp"; st.textContent = "정민 승인 · 사용완료 💮";
@@ -3379,6 +3633,7 @@
       grid.appendChild(cell);
       if (focusId && focusId === c.id) { try { btn.focus(); } catch (e) {} }
     });
+    if (!shown) grid.innerHTML = '<p class="ast-empty" style="grid-column:1 / -1">이 구분의 쿠폰이 아직 없어요. 아래에서 새 쿠폰을 추가해 보세요.</p>';
   }
   function toggleCoupon(id) {
     var cur = store.get(K.coupon(id));
@@ -3401,7 +3656,7 @@
     var arr = loadCustomCoupons();
     if (arr.length >= 20) { toast("쿠폰은 20개까지 만들 수 있어요"); return; }
     var id = "cus" + Date.now().toString(36) + Math.floor(Math.random() * 1000);
-    arr.push({ id: id, title: title.slice(0, 24), desc: desc.slice(0, 60) });
+    arr.push({ id: id, title: title.slice(0, 24), desc: desc.slice(0, 60), from: couponFormFrom === "남편" ? "남편" : "아내" });
     if (!saveCustomCoupons(arr)) { toast("이 화면에서는 저장되지 않아요"); return; }
     titleEl.value = ""; descEl.value = "";
     renderCoupons();
@@ -3415,6 +3670,31 @@
     toast("‘" + title + "’ 쿠폰을 삭제했어요");
   }
   $("#couponAddForm").addEventListener("submit", addCustomCoupon);
+  (function wireCouponMutual() {
+    var ft = $("#couponFilterTabs");
+    if (ft) ft.addEventListener("click", function (e) {
+      var b = (e.target && e.target.closest) ? e.target.closest("button[data-coupon-filter]") : null;
+      if (!b) return;
+      couponFilter = b.getAttribute("data-coupon-filter") || "all";
+      $$("#couponFilterTabs .view-tab").forEach(function (x) {
+        var on = x.getAttribute("data-coupon-filter") === couponFilter;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderCoupons();
+    });
+    var sb = $("#couponSender");
+    if (sb) sb.addEventListener("click", function (e) {
+      var b = (e.target && e.target.closest) ? e.target.closest("button[data-coupon-from]") : null;
+      if (!b) return;
+      couponFormFrom = b.getAttribute("data-coupon-from") === "남편" ? "남편" : "아내";
+      $$("#couponSender .coupon-sender-btn").forEach(function (x) {
+        var on = (x.getAttribute("data-coupon-from") === "남편" ? "남편" : "아내") === couponFormFrom;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+  })();
 
   /* ----- 정민에게 한마디 카드 만들기 ----- */
   (function buildMsgChips() {
@@ -5218,6 +5498,16 @@
     return y + "-" + (m < 10 ? "0" : "") + m;
   }
 
+  /* v24 · 삭제한 메모(잔고 메모가 주식 메모에 잘못 들어간 것)는 기기 저장본에서도 숨긴다 */
+  var ASSET_REMOVED_NOTE_IDS = ["n-2026-12-28-a"];
+  function assetNoteVisible(n) { return !!(n && n.id) && ASSET_REMOVED_NOTE_IDS.indexOf(n.id) < 0; }
+  function assetVisibleNotes() {
+    var raw = (assetState && Array.isArray(assetState.notes)) ? assetState.notes.slice() : [];
+    return raw.filter(assetNoteVisible).sort(function (a, b) {
+      return a.date < b.date ? 1 : a.date > b.date ? -1 : (String(a.id) < String(b.id) ? 1 : -1);
+    });
+  }
+
   /* ---- 상태 병합(기본 암호문 + 기기 편집본) ---- */
   function assetMerge(base, saved) {
     var out = assetClone(base || { v: 1, months: {}, notes: [], pending: [] });
@@ -5245,7 +5535,7 @@
       (base && base.notes ? base.notes : []).forEach(function (n) {
         if (!have[n.id] && removed.indexOf(n.id) < 0) notes.push(n);
       });
-      out.notes = notes;
+      out.notes = notes.filter(assetNoteVisible);
       out.removedNoteIds = removed;
     }
     if (saved.labels && typeof saved.labels === "object") {
@@ -5363,6 +5653,7 @@
     var pinEl = $("#assetPin"); if (pinEl) pinEl.value = "";
     assetPinErr("");
     assetSetBusy(false);
+    if (typeof rmReset === "function") rmReset();
     try { window.scrollTo(0, 0); } catch (e) {}
     toast("다시 잠갔어요 🔒");
   }
@@ -5878,8 +6169,8 @@
         var lb = assetLabels();
         var accKeys = [lb.p1 + "1", lb.p1 + "2", lb.p1 + "3", lb.p1 + "4", lb.p2 + "1", lb.p2 + "2", lb.p2 + "3", lb.p2 + "4", lb.p2 + "5", lb.p2 + "6"];
         var accSeen = {}, accParts = [], accTot = 0;
-        accKeys.forEach(function (k) { if (m.acc[k] != null) { accSeen[k] = 1; accParts.push(k + " " + assetFmt(m.acc[k])); accTot += Number(m.acc[k]) || 0; } });
-        Object.keys(m.acc).forEach(function (k) { if (!accSeen[k]) { accParts.push(k + " " + assetFmt(m.acc[k])); accTot += Number(m.acc[k]) || 0; } });
+        accKeys.forEach(function (k) { if (m.acc[k] != null) { accSeen[k] = 1; accParts.push(assetAcctFull(k) + " " + assetFmt(m.acc[k])); accTot += Number(m.acc[k]) || 0; } });
+        Object.keys(m.acc).forEach(function (k) { if (!accSeen[k]) { accParts.push(assetAcctFull(k) + " " + assetFmt(m.acc[k])); accTot += Number(m.acc[k]) || 0; } });
         accNote.hidden = false;
         accNote.textContent = "계좌별 주식 잔액 · " + accParts.join(" · ") + " · 합계 " + assetFmt(accTot) + "원";
       } else { accNote.hidden = true; accNote.textContent = ""; }
@@ -6357,9 +6648,9 @@
 
   /* ---- 서브탭 전환 ---- */
   function astSetSub(name) {
-    if (name !== "glance" && name !== "trades" && name !== "detail") name = "glance";
+    if (name !== "glance" && name !== "trades" && name !== "detail" && name !== "roadmap") name = "glance";
     astSubNow = name;
-    var ids = { glance: "assetSubPanelGlance", trades: "assetSubPanelTrades", detail: "assetSubPanelDetail" };
+    var ids = { glance: "assetSubPanelGlance", trades: "assetSubPanelTrades", detail: "assetSubPanelDetail", roadmap: "assetSubPanelRoadmap" };
     Object.keys(ids).forEach(function (k) { var el = document.getElementById(ids[k]); if (el) el.hidden = (k !== name); });
     $$(".asset-subtab").forEach(function (b) {
       var on = b.getAttribute("data-ast-sub") === name;
@@ -6368,6 +6659,7 @@
     });
     if (name === "glance") astRenderGlance();
     if (name === "trades") astTrRender();
+    if (name === "roadmap" && typeof rmOnShow === "function") rmOnShow();
   }
 
   /* ---- 한눈에 보기 ---- */
@@ -6473,6 +6765,8 @@
     }
     astRenderGlanceAcc(m, lb);
   }
+  var ASSET_ACCT_NICK = { "영민1": "TLP", "영민2": "총알", "영민3": "저축금", "영민4": "VR3기", "정민1": "TLP", "정민2": "총알", "정민3": "주식창고", "정민4": "VR1 0.5", "정민5": "무매", "정민6": "여유금300목표" };
+  function assetAcctFull(k) { var n = ASSET_ACCT_NICK[k]; return n ? (k + " " + n) : k; }
   function astRenderGlanceAcc(m, lb) {
     var box = document.getElementById("astAccGroups"), tot = document.getElementById("astAccTotal");
     if (!box || !tot) return;
@@ -6496,7 +6790,7 @@
       keys.forEach(function (k) {
         var v = Number(acc[k]) || 0;
         var w = max ? Math.max(2, v / max * 100) : 0;
-        h += '<li class="ast-acc-row"><span class="ast-acc-name">' + astEsc(k) + '</span><span class="ast-acc-track"><i style="width:' + w.toFixed(1) + '%"></i></span><b class="ast-acc-val">' + astWonNoDup(v) + '</b></li>';
+        h += '<li class="ast-acc-row"><span class="ast-acc-name">' + astEsc(assetAcctFull(k)) + '</span><span class="ast-acc-track"><i style="width:' + w.toFixed(1) + '%"></i></span><b class="ast-acc-val">' + astWonNoDup(v) + '</b></li>';
       });
       return h + '</ul>';
     }
@@ -6539,6 +6833,27 @@
     return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: astTrAad() }, key, pt)
       .then(function (ct) { return { iv: assetBytesToB64(iv), ct: assetBytesToB64(ct) }; });
   }
+  /* v24 · 계좌명 정규화 — 시트의 옛 표기·공백 차이를 정규 계좌명으로 통일 (build_trades_v24.py / .gs 와 같은 규칙) */
+  var ACCOUNT_ALIAS = {
+    "정민TLP1": "정민1TLP", "영민TLP1": "영민1TLP",
+    "정민총알": "정민2총알", "영민총알": "영민2총알",
+    "정민무매": "정민5무매", "영민무매": "영민3저축금"
+  };
+  var ACCOUNT_CANON = {
+    "정민1TLP": "정민1 TLP", "정민2총알": "정민2 총알", "정민5무매": "정민5 무매", "정민6여유금300목표": "정민6 여유금300목표",
+    "정민TLP2": "정민 TLP2", "정민TLP": "정민 TLP", "정민영혼법": "정민 영혼법", "정민(계좌미기재)": "정민 (계좌 미기재)",
+    "영민1TLP": "영민1 TLP", "영민2총알": "영민2 총알", "영민3저축금": "영민3 저축금", "영민4VR3기": "영민4 VR3기"
+  };
+  function normalizeAccount(owner, account) {
+    var raw = String(account == null ? "" : account).trim().replace(/\s+/g, " ");
+    if (!raw) {
+      var ow = String(owner == null ? "" : owner).trim();
+      raw = ow ? (ow + " (계좌 미기재)") : "—";
+    }
+    var key = raw.replace(/\s+/g, "");
+    key = ACCOUNT_ALIAS[key] || key;
+    return ACCOUNT_CANON[key] || raw;
+  }
   function astTrSanitize(raw) {
     if (!Array.isArray(raw)) return [];
     var out = [];
@@ -6557,7 +6872,7 @@
       out.push({
         id: String(t.id || ("x-" + i)),
         owner: owner, date: date,
-        account: String(t.account || "").trim() || "—",
+        account: normalizeAccount(owner, t.account),
         ticker: ticker || "—",
         rate: rate, usd: usd, krw: krw,
         note: String(t.note || "").trim(),
@@ -6832,11 +7147,51 @@
     }
     return groups;
   }
+  function astRenderNotesView() {
+    var box = document.getElementById("astTrGroups");
+    var hint = document.getElementById("astTrHint");
+    var chip = document.getElementById("astTrCountChip");
+    if (!box) return;
+    if (!assetState) {
+      if (hint) hint.textContent = "주식 계좌 입출금·이체 메모예요.";
+      if (chip) chip.textContent = "—";
+      box.innerHTML = '<p class="ast-empty">자산 데이터를 불러오는 중…</p>';
+      return;
+    }
+    var notes = assetVisibleNotes();
+    if (hint) hint.textContent = "주식 계좌 입출금·이체 메모예요. ‘상세·편집’의 메모와 같은 내용이라 수정하면 바로 반영돼요.";
+    if (chip) chip.textContent = notes.length + "건";
+    if (!notes.length) { box.innerHTML = '<p class="ast-empty">입출금 메모가 없어요. ‘상세·편집’에서 추가할 수 있어요.</p>'; return; }
+    var inSum = 0, outSum = 0;
+    notes.forEach(function (n) { if (n.type === "출금") outSum += Number(n.amount) || 0; else if (n.type !== "매도") inSum += Number(n.amount) || 0; });
+    var h = '<div class="ast-note-sum" role="group" aria-label="입출금 누계">' +
+      '<div class="ast-note-sum-item"><span>입금 누계</span><b class="ast-up">+' + assetFmt(inSum) + '원</b></div>' +
+      '<div class="ast-note-sum-item"><span>출금 누계</span><b class="ast-down">−' + assetFmt(outSum) + '원</b></div>' +
+      '</div>';
+    notes.forEach(function (n) {
+      var isOut = n.type === "출금";
+      var isSell = n.type === "매도";
+      var cls = isOut ? "ast-down" : (isSell ? "" : "ast-up");
+      var sign = isOut ? "−" : (isSell ? "" : "+");
+      var amt = Number(n.amount) || 0;
+      h += '<div class="ast-trade ast-note-item">' +
+        '<div class="ast-trade-head">' +
+          '<span class="ast-trade-date">' + String(n.date || "").replace(/-/g, ".") + '</span>' +
+          '<span class="ast-note-type ' + (isOut ? "is-out" : (isSell ? "is-sell" : "is-in")) + '">' + astEsc(n.type || "입금") + '</span>' +
+          '<span class="ast-trade-acct">' + astEsc(n.account || "—") + '</span>' +
+          '<b class="ast-trade-krw ' + cls + '">' + sign + assetFmt(amt) + '원</b>' +
+        '</div>' +
+        (n.memo ? '<div class="ast-trade-note">' + astEsc(n.memo) + '</div>' : '') +
+      '</div>';
+    });
+    box.innerHTML = h;
+  }
   function astRenderGroups(list) {
     var box = document.getElementById("astTrGroups");
     var hint = document.getElementById("astTrHint");
     var chip = document.getElementById("astTrCountChip");
     if (!box) return;
+    if (astTr.view === "notes") { astRenderNotesView(); return; }
     if (hint) hint.textContent = astTr.view === "account" ? "계좌 헤더를 누르면 그 계좌의 거래가 월별로 펼쳐져요." : "월 헤더를 누르면 그 달의 거래가 펼쳐져요.";
     if (chip) chip.textContent = list.length + "건 / " + astTr.trades.length + "건";
     if (!list.length) { box.innerHTML = '<p class="ast-empty">조건에 맞는 거래가 없어요. 필터를 바꿔 보세요.</p>'; return; }
@@ -6921,6 +7276,10 @@
       sub.textContent = years.length ? (years[0] + "~" + years[years.length - 1] + "년 실제 매도 " + astTr.trades.length + "건 · " + tks.join(" · ")) : "거래 기록이 없어요";
     }
     astRenderFilters();
+    var isNotesView = astTr.view === "notes";
+    var sumEl = document.getElementById("astTrSummary"); if (sumEl) sumEl.hidden = isNotesView;
+    var mbHead = document.querySelector(".ast-mbars-head"); if (mbHead) mbHead.hidden = isNotesView;
+    var mbWrap = document.querySelector(".ast-mbars-wrap"); if (mbWrap) mbWrap.hidden = isNotesView;
     var list = astTrFiltered();
     astTr._list = list;
     astRenderSummary(list);
@@ -7019,6 +7378,7 @@
     astTr.view = "month"; astTr.sort = "desc"; astTr.open = {};
     astTr.syncing = false; astTr.msg = ""; astTr.msgKind = ""; astTr._list = [];
     astSubNow = "glance";
+    if (typeof rmReset === "function") rmReset();
     astSetSub("glance");
     astTrSyncToolbar();
     astSyncLoadFields();
@@ -7076,7 +7436,7 @@
       var b = (e.target && e.target.closest) ? e.target.closest("button[data-ast-view]") : null;
       if (!b) return;
       var v = b.getAttribute("data-ast-view");
-      if (v !== "month" && v !== "account") return;
+      if (v !== "month" && v !== "account" && v !== "notes") return;
       astTr.view = v; astTr.open = {}; astTrRender();
     });
     var sbtn = document.getElementById("astTrSortBtn");
@@ -7146,10 +7506,29 @@
     var pin = $("#rmPin");
     if (pin) pin.disabled = !!busy;
   }
+  var rmNeedPin = false;
   function rmRender() {
     var body = $("#rmBody");
     if (!body || !rmData) return;
     body.innerHTML = rmData.html || "";
+  }
+  function rmReset() {
+    rmNeedPin = false;
+    rmData = null;
+    var body = $("#rmBody"); if (body) body.innerHTML = "";
+    $("#rmUnlocked").hidden = true;
+    $("#rmLock").hidden = false;
+    var pinEl = $("#rmPin"); if (pinEl) pinEl.value = "";
+    rmPinErr("");
+    rmSetBusy(false);
+  }
+  function rmOnShow() {
+    if (rmData) { rmRender(); return; }
+    if (rmNeedPin) return;
+    if (assetPinMem && !rmBusy) {
+      var p = String(assetPinMem).replace(/[^0-9]/g, "");
+      if (p.length === 6) rmTryUnlock(p);
+    }
   }
   function rmTryUnlock(pin) {
     if (rmBusy) return;
@@ -7168,6 +7547,7 @@
       });
     }).then(function (res) {
       rmData = res.data;
+      rmNeedPin = false;
       rmSetBusy(false);
       var pinEl = $("#rmPin"); if (pinEl) pinEl.value = "";
       $("#rmLock").hidden = true;
@@ -7183,6 +7563,7 @@
     });
   }
   function rmLock() {
+    rmNeedPin = true;
     rmData = null;
     var body = $("#rmBody"); if (body) body.innerHTML = "";
     $("#rmUnlocked").hidden = true;
@@ -7229,6 +7610,451 @@
     if (go) go.addEventListener("click", function () { rmTryUnlock(pinEl ? pinEl.value : ""); });
     var lb = $("#rmLockBtn");
     if (lb) lb.addEventListener("click", rmLock);
+  }
+
+
+  /* ================= v24 · 꿈의숲 캘린더·체크리스트 ================= */
+  var DREAM_CHECK_KEY = "damdae.dreams.checklist.v1";
+  var DREAM_CHECK_GROUPS = [
+    { title: "📅 1/4 (월)", sub: "D-4", items: [
+      { id: "d04-1", text: "신용대출 실행 `5,210만` (케이뱅크 · 09:00)" },
+      { id: "d04-2", text: "ETAX 무이자 공지 확인 (09:30)" }
+    ] },
+    { title: "📅 1/5 (화)", sub: "보관이사 · 아르코 입실", items: [
+      { id: "d05-1", text: "삼익 보관이사 `08:00` (로젠 · 약 3시간)" },
+      { id: "d05-2", text: "아르코 하우스 102호 입실 `15:00` — 여분 침구·전기매트 챙기기" },
+      { id: "d05-3", text: "기존 집 계량기·공과금 정리 (전출 정산)" },
+      { id: "d05-4", text: "잔금 D-3 점검 — 서태석 법무사 · 신한 주담대 · 전출 약속 · 이체 한도" },
+      { id: "d05-5", text: "차용증 재정산 (`1억 8,700만`) 확인" }
+    ] },
+    { title: "📅 1/8 (금)", sub: "잔금 · 등기 · 전출입 · 하자 권리유보", items: [
+      { id: "d08-1", text: "등기부 재열람" },
+      { id: "d08-2", text: "`이광윤` 당일 전출 확인" },
+      { id: "d08-3", text: "잔금 송금" },
+      { id: "d08-4", text: "법무사 등기접수증 확인" },
+      { id: "d08-5", text: "ETAX 취득세 `3,712만 5,000원` 납부" },
+      { id: "d08-6", text: "전입신고" },
+      { id: "d08-7", text: "권리유보 문자·사진/영상 원형 보존" },
+      { id: "d08-8", text: "`13:00` 1차 점검 (14:00 누수뚝 · 16:00 도장의정석)" },
+      { id: "d08-9", text: "타일복구 업체 결정 (화장실·데코타일)" }
+    ] },
+    { title: "📅 1/9 (토)", sub: "단독 재점검", items: [
+      { id: "d09-1", text: "단독 재점검 실시" },
+      { id: "d09-2", text: "기술소견서 · 상세견적서 (전유부/공용부 구분)" },
+      { id: "d09-3", text: "시트지·필름 1차 (나오상사 · 주말 출입 관리사무소 확인)" }
+    ] },
+    { title: "📅 1/10 (일) ~ 1/12 (화)", sub: "리모델링", items: [
+      { id: "d10-1", text: "1/10 시트지·필름 2차 (나오상사)" },
+      { id: "d11-1", text: "1/11 전등·전기 1차 (포커스조명)" },
+      { id: "d12-1", text: "1/12 화장실 (세면대·수전·변기·전체유리)" }
+    ] },
+    { title: "📅 1/13 (수) ~ 1/14 (목)", sub: "리모델링", items: [
+      { id: "d13-1", text: "벽지(도배) — 종로벽지 · 1/13~14 확정" },
+      { id: "d13-2", text: "강북구청 종량제 75L×5장 · 폐기물신고 확인" }
+    ] },
+    { title: "📅 1/15 (목)", sub: "리모델링", items: [
+      { id: "d15-1", text: "줄눈 (신발장·화장실2·주방·베란다)" },
+      { id: "d15-2", text: "전등·전기 2차 (포커스조명)" }
+    ] },
+    { title: "📅 1/16 (금)", sub: "입주청소", items: [
+      { id: "d16-1", text: "입주청소 — 삐까뻔쩍 (전체청소 25만 + 에어컨 분해 25만)" }
+    ] },
+    { title: "📅 1/18 (월)", sub: "입주 이사 · 아르코 퇴실", items: [
+      { id: "d18-1", text: "아르코 하우스 `11:00` 퇴실" },
+      { id: "d18-2", text: "입주 이사 (오는 날 · 짐 보관+이사) — 로젠 `10:00` 전후 도착" },
+      { id: "d18-3", text: "도착지 관리사무소 1/18 오전 주차공간 확보" }
+    ] },
+    { title: "📅 1/19 (화)", sub: "리모델링", items: [
+      { id: "d19-1", text: "중문 (업체·견적 미정)" }
+    ] }
+  ];
+  function dreamCheckLoad() {
+    var raw = null;
+    try { raw = JSON.parse(store.get(DREAM_CHECK_KEY) || "[]"); } catch (e) { raw = []; }
+    var map = {};
+    if (Array.isArray(raw)) raw.forEach(function (id) { if (typeof id === "string") map[id] = true; });
+    return map;
+  }
+  function dreamCheckSave(map) {
+    var arr = [];
+    DREAM_CHECK_GROUPS.forEach(function (g) { g.items.forEach(function (it) { if (map[it.id]) arr.push(it.id); }); });
+    store.set(DREAM_CHECK_KEY, JSON.stringify(arr));
+  }
+  function dreamCheckPaint() {
+    var map = dreamCheckLoad();
+    var total = 0, done = 0;
+    $$("#dcGroups button[data-dc-id]").forEach(function (btn) {
+      var id = btn.getAttribute("data-dc-id");
+      total++;
+      var on = !!map[id];
+      if (on) done++;
+      btn.classList.toggle("is-done", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var mk = btn.querySelector(".move-mark");
+      if (mk) mk.textContent = on ? "✓" : "";
+    });
+    var count = document.getElementById("dcCount");
+    if (count) count.textContent = done + " / " + total + " 완료";
+    var bar = document.getElementById("dcBar");
+    if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+  }
+  function dreamCheckToggle(id) {
+    var map = dreamCheckLoad();
+    if (map[id]) delete map[id]; else map[id] = true;
+    dreamCheckSave(map);
+    dreamCheckPaint();
+  }
+  function dreamCheckRender() {
+    var box = document.getElementById("dcGroups");
+    if (!box) return;
+    box.innerHTML = "";
+    DREAM_CHECK_GROUPS.forEach(function (g) {
+      var sec = document.createElement("section");
+      sec.className = "asset-card ast-card move-group";
+      var h = document.createElement("h4");
+      h.className = "move-group-title";
+      h.appendChild(document.createTextNode(g.title));
+      if (g.sub) { var sp = document.createElement("span"); sp.textContent = g.sub; h.appendChild(sp); }
+      sec.appendChild(h);
+      var ul = document.createElement("ul");
+      ul.className = "move-list";
+      g.items.forEach(function (it) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "move-row";
+        btn.setAttribute("data-dc-id", it.id);
+        btn.setAttribute("aria-pressed", "false");
+        var mark = document.createElement("span");
+        mark.className = "move-mark"; mark.setAttribute("aria-hidden", "true");
+        var tx = document.createElement("span");
+        tx.className = "move-text";
+        movePaintText(tx, it.text);
+        btn.appendChild(mark); btn.appendChild(tx);
+        btn.addEventListener("click", function () { dreamCheckToggle(it.id); });
+        li.appendChild(btn); ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      box.appendChild(sec);
+    });
+    dreamCheckPaint();
+  }
+  function dreamCheckInit() { dreamCheckRender(); }
+
+  /* ================= 탭 4 · 🏪 엠투 (고시원) PIN 암호화 ================= */
+  var GW_AAD = "damdaehara-gosiwon-v1";
+  var GW_CHECK_KEY = "damdae.gosiwon.checklist.v1";
+  var GW_LEDGER_KEY = "damdae.gosiwon.ledger.v1";
+  var gwBlob = null, gwData = null, gwBusy = false, gwSub = "listing", gwEditId = null;
+
+  function gwFetchBlob() {
+    if (gwBlob) return Promise.resolve(gwBlob);
+    return fetch("./gosiwon_enc.json").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) { gwBlob = j; return j; });
+  }
+  function gwAad() { return new TextEncoder().encode(GW_AAD); }
+  function gwDecryptObj(key, ivB64, ctB64) {
+    return crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: assetB64ToBytes(ivB64), additionalData: gwAad() },
+      key, assetB64ToBytes(ctB64)
+    ).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function gwPinErr(msg) {
+    var el = $("#gwPinErr");
+    if (el) el.textContent = msg || "";
+    if (msg) {
+      var lock = $("#gwLock");
+      if (lock) { lock.classList.remove("is-shake"); void lock.offsetWidth; lock.classList.add("is-shake"); }
+    }
+  }
+  function gwSetBusy(busy, label) {
+    gwBusy = !!busy;
+    var go = $("#gwPinGo");
+    if (go) { go.disabled = !!busy; go.textContent = busy ? (label || "확인 중…") : "열기"; }
+    $$("#gwKeypad .asset-key").forEach(function (k) { k.disabled = !!busy; });
+    var pin = $("#gwPin");
+    if (pin) pin.disabled = !!busy;
+  }
+  function gwEsc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function gwNum(v) {
+    if (v === null || v === undefined) return 0;
+    var n = Number(String(v).replace(/,/g, "").replace(/[^0-9.-]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+  function gwFmt(v) {
+    var n = Math.round(Number(v) || 0);
+    try { return n.toLocaleString("ko-KR"); } catch (e) { return String(n); }
+  }
+  function gwSyncSub() {
+    var l = document.getElementById("gwPaneListing"), o = document.getElementById("gwPaneOps");
+    if (l) l.hidden = gwSub !== "listing";
+    if (o) o.hidden = gwSub !== "ops";
+    $$("#gwSubTabs .view-tab").forEach(function (b) {
+      var on = b.getAttribute("data-gw-sub") === gwSub;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  function gwSetSub(name) { gwSub = name === "ops" ? "ops" : "listing"; gwSyncSub(); }
+  function gwCheckLoad() {
+    var raw = null;
+    try { raw = JSON.parse(store.get(GW_CHECK_KEY) || "[]"); } catch (e) { raw = []; }
+    var map = {};
+    if (Array.isArray(raw)) raw.forEach(function (id) { if (typeof id === "string") map[id] = true; });
+    return map;
+  }
+  function gwCheckSave(map) {
+    var arr = [];
+    Object.keys(map).forEach(function (k) { if (map[k]) arr.push(k); });
+    store.set(GW_CHECK_KEY, JSON.stringify(arr));
+  }
+  function gwCheckPaint() {
+    var map = gwCheckLoad();
+    if (!document.getElementById("gwBody")) return;
+    var groups = { im: [0, 0], ac: [0, 0], tx: [0, 0] };
+    $$("#gwBody button[data-gw-check]").forEach(function (btn) {
+      var id = btn.getAttribute("data-gw-check");
+      var on = !!map[id];
+      btn.classList.toggle("is-done", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var mk = btn.querySelector(".move-mark");
+      if (mk) mk.textContent = on ? "✓" : "";
+      var g = id.split("-")[0];
+      if (groups[g]) { groups[g][1]++; if (on) groups[g][0]++; }
+    });
+    $$("#gwBody [data-gw-count]").forEach(function (el) {
+      var g = el.getAttribute("data-gw-count");
+      if (!groups[g]) return;
+      el.textContent = groups[g][0] + " / " + groups[g][1];
+      el.classList.toggle("is-all", groups[g][1] > 0 && groups[g][0] === groups[g][1]);
+    });
+  }
+  function gwCheckToggle(id) {
+    var map = gwCheckLoad();
+    if (map[id]) delete map[id]; else map[id] = true;
+    gwCheckSave(map);
+    gwCheckPaint();
+  }
+  function gwLedgerLoad() {
+    var raw = null;
+    try { raw = JSON.parse(store.get(GW_LEDGER_KEY) || "[]"); } catch (e) { raw = []; }
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (r) { return r && typeof r === "object" && typeof r.id === "string" && /^\d{4}-\d{2}$/.test(String(r.ym || "")); });
+  }
+  function gwLedgerSave(list) { return store.set(GW_LEDGER_KEY, JSON.stringify(list)); }
+  function gwLedgerCalc(r) {
+    var income = gwNum(r.income), fixed = gwNum(r.fixed), interest = gwNum(r.interest), other = gwNum(r.other);
+    return { income: income, fixed: fixed, interest: interest, other: other, vacancy: gwNum(r.vacancy), net: income - (fixed + interest + other) };
+  }
+  function gwLedgerRender() {
+    var sum = document.getElementById("gwLedgerSum");
+    var listEl = document.getElementById("gwLedgerList");
+    var chip = document.getElementById("gwLedgerChip");
+    if (!sum || !listEl) return;
+    var rows = gwLedgerLoad().slice().sort(function (a, b) { return a.ym < b.ym ? 1 : a.ym > b.ym ? -1 : 0; });
+    if (chip) chip.textContent = "기록 " + rows.length + "개월";
+    if (!rows.length) {
+      sum.innerHTML = '<div class="gw-ledger-sum-item is-wide"><span>누적 순수익</span><b>+0원</b><small>아직 기록이 없어요 — 인수 후 매월 실제 숫자만 넣어 주세요.</small></div>';
+      listEl.innerHTML = '<p class="gw-empty">아직 월별 운영 기록이 없어요. 위 입력칸에서 첫 달을 추가해 보세요.</p>';
+      return;
+    }
+    var cumNet = 0, vacSum = 0, vacN = 0;
+    rows.forEach(function (r) { var c = gwLedgerCalc(r); cumNet += c.net; if (c.vacancy) { vacSum += c.vacancy; vacN++; } });
+    var lastNet = gwLedgerCalc(rows[0]).net;
+    sum.innerHTML =
+      '<div class="gw-ledger-sum-item is-wide"><span>누적 순수익 (' + rows.length + '개월)</span><b>' + (cumNet >= 0 ? "+" : "−") + gwFmt(Math.abs(cumNet)) + '원</b><small>월 순수익 = 수입 − (고정 지출 + 사대 이자 + 기타)</small></div>' +
+      '<div class="gw-ledger-sum-item"><span>최근 달 순수익</span><b>' + (lastNet >= 0 ? "+" : "−") + gwFmt(Math.abs(lastNet)) + '원</b><small>' + rows[0].ym + '</small></div>' +
+      '<div class="gw-ledger-sum-item"><span>평균 공실률</span><b>' + (vacN ? (Math.round(vacSum / vacN * 10) / 10) + '%' : '—') + '</b><small>' + (vacN ? vacN + '개월 기록' : '공실률 미입력') + '</small></div>';
+    var html = "";
+    rows.forEach(function (r) {
+      var c = gwLedgerCalc(r);
+      var cls = c.net >= 0 ? "ast-up" : "ast-down";
+      html += '<div class="gw-led-row" data-gw-row="' + gwEsc(r.id) + '">' +
+        '<div class="gw-led-top"><b>' + gwEsc(r.ym.slice(0, 4)) + '년 ' + Number(r.ym.slice(5, 7)) + '월</b><span>' + (r.vacancy !== "" && r.vacancy !== undefined ? '공실률 ' + gwFmt(c.vacancy) + '%' : '공실률 —') + '</span></div>' +
+        '<div class="gw-led-grid">' +
+          '<p><span>총 수입</span><b>+' + gwFmt(c.income) + '원</b></p>' +
+          '<p><span>고정 지출</span><b>−' + gwFmt(c.fixed) + '원</b></p>' +
+          '<p><span>사대 이자</span><b>−' + gwFmt(c.interest) + '원</b></p>' +
+          '<p><span>기타 비용</span><b>−' + gwFmt(c.other) + '원</b></p>' +
+        '</div>' +
+        '<div class="gw-led-net"><span>월 순수익</span><b class="' + cls + '">' + (c.net >= 0 ? '+' : '−') + gwFmt(Math.abs(c.net)) + '원</b></div>' +
+        (r.memo ? '<p class="gw-led-memo">' + gwEsc(r.memo) + '</p>' : '') +
+        '<div class="gw-led-actions"><button type="button" data-gw-led-edit="' + gwEsc(r.id) + '">수정</button><button type="button" class="is-del" data-gw-led-del="' + gwEsc(r.id) + '">삭제</button></div>' +
+        '</div>';
+    });
+    listEl.innerHTML = html;
+  }
+  function gwLedgerResetForm() {
+    gwEditId = null;
+    ["gwLedMonth", "gwLedVacancy", "gwLedIncome", "gwLedFixed", "gwLedInterest", "gwLedOther", "gwLedMemo"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.value = "";
+    });
+    var t = document.getElementById("gwLedgerFormTitle"); if (t) t.textContent = "월 기록 추가";
+    var b = document.getElementById("gwLedSave"); if (b) b.textContent = "저장";
+    var c = document.getElementById("gwLedCancel"); if (c) c.hidden = true;
+  }
+  function gwLedgerEdit(id) {
+    var r = null;
+    gwLedgerLoad().forEach(function (x) { if (x.id === id) r = x; });
+    if (!r) return;
+    gwEditId = id;
+    var put = function (eid, v) { var el = document.getElementById(eid); if (el) el.value = (v === null || v === undefined) ? "" : v; };
+    put("gwLedMonth", r.ym); put("gwLedVacancy", r.vacancy); put("gwLedIncome", r.income);
+    put("gwLedFixed", r.fixed); put("gwLedInterest", r.interest); put("gwLedOther", r.other); put("gwLedMemo", r.memo || "");
+    var t = document.getElementById("gwLedgerFormTitle"); if (t) t.textContent = "월 기록 수정";
+    var b = document.getElementById("gwLedSave"); if (b) b.textContent = "수정 저장";
+    var c = document.getElementById("gwLedCancel"); if (c) c.hidden = false;
+    var form = document.getElementById("gwLedgerForm");
+    if (form && form.scrollIntoView) { try { form.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+  }
+  function gwLedgerDelete(id) {
+    var rows = gwLedgerLoad().filter(function (x) { return x.id !== id; });
+    gwLedgerSave(rows);
+    if (gwEditId === id) gwLedgerResetForm();
+    gwLedgerRender();
+    toast("월 기록을 삭제했어요");
+  }
+  function gwLedgerSubmit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var monthEl = document.getElementById("gwLedMonth");
+    var ym = monthEl ? String(monthEl.value || "") : "";
+    if (!/^\d{4}-\d{2}$/.test(ym)) { toast("월을 골라 주세요"); return; }
+    var val = function (id) { var el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+    var row = {
+      id: gwEditId || ("g" + Date.now().toString(36) + Math.floor(Math.random() * 1000)),
+      ym: ym,
+      income: val("gwLedIncome"), fixed: val("gwLedFixed"), interest: val("gwLedInterest"),
+      vacancy: val("gwLedVacancy"), other: val("gwLedOther"), memo: val("gwLedMemo").slice(0, 80)
+    };
+    if (gwNum(row.income) === 0 && gwNum(row.fixed) === 0 && gwNum(row.interest) === 0 && gwNum(row.other) === 0) {
+      toast("금액을 하나 이상 넣어 주세요"); return;
+    }
+    var rows = gwLedgerLoad();
+    var idx = -1;
+    rows.forEach(function (x, i) { if (x.id === row.id) idx = i; });
+    if (idx >= 0) rows[idx] = row;
+    else {
+      var dup = rows.some(function (x) { return x.ym === row.ym; });
+      if (dup) { toast("이 달 기록이 이미 있어요 · 수정을 눌러 고쳐 주세요"); return; }
+      rows.push(row);
+    }
+    if (!gwLedgerSave(rows)) { toast("이 화면에서는 저장되지 않아요"); return; }
+    gwLedgerResetForm();
+    gwLedgerRender();
+    toast(idx >= 0 ? "월 기록을 수정했어요" : "월 기록을 추가했어요");
+  }
+  function gwAfterRender() {
+    var upd = document.getElementById("gwUpdated");
+    if (upd) upd.textContent = (gwData && gwData.updated ? gwData.updated : "—") + " 기준 · 엠투 고시원 노트";
+    gwSyncSub();
+    gwCheckPaint();
+    gwLedgerRender();
+    gwLedgerResetForm();
+  }
+  function gwTryUnlock(pin) {
+    if (gwBusy) return;
+    pin = String(pin || "").replace(/[^0-9]/g, "");
+    if (pin.length !== 6) { gwPinErr("6자리 숫자를 입력해 주세요"); return; }
+    if (!assetHasSubtle()) { gwPinErr("이 브라우저에서는 암호화를 열 수 없어요"); return; }
+    gwPinErr("");
+    gwSetBusy(true, "확인 중…");
+    gwFetchBlob().then(function (blob) {
+      var kdf = blob.kdf || {}, cipher = blob.cipher || {};
+      if (!kdf.salt || !cipher.iv || !cipher.ct) throw new Error("bad blob");
+      return assetDeriveKey(pin, assetB64ToBytes(kdf.salt), kdf.iterations || 200000).then(function (key) {
+        return gwDecryptObj(key, cipher.iv, cipher.ct).then(function (data) { return { key: key, data: data }; });
+      });
+    }).then(function (res) {
+      gwData = res.data;
+      gwSetBusy(false);
+      var pinEl = $("#gwPin"); if (pinEl) pinEl.value = "";
+      $("#gwLock").hidden = true;
+      $("#gwUnlocked").hidden = false;
+      var body = $("#gwBody"); if (body) body.innerHTML = gwData.html || "";
+      gwAfterRender();
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }).catch(function () {
+      gwData = null;
+      gwSetBusy(false);
+      var pinEl = $("#gwPin");
+      if (pinEl) { pinEl.value = ""; try { pinEl.focus(); } catch (e) {} }
+      gwPinErr("비밀번호가 맞지 않습니다");
+    });
+  }
+  function gwLock() {
+    gwData = null;
+    var body = $("#gwBody"); if (body) body.innerHTML = "";
+    $("#gwUnlocked").hidden = true;
+    $("#gwLock").hidden = false;
+    var pinEl = $("#gwPin"); if (pinEl) pinEl.value = "";
+    gwPinErr("");
+    gwSetBusy(false);
+    try { window.scrollTo(0, 0); } catch (e) {}
+    toast("엠투 고시원 노트를 다시 잠갔어요 🔒");
+  }
+  function gwInit() {
+    var pinEl = $("#gwPin");
+    if (pinEl) {
+      pinEl.addEventListener("input", function () {
+        var v = pinEl.value.replace(/[^0-9]/g, "").slice(0, 6);
+        if (pinEl.value !== v) pinEl.value = v;
+        var err = $("#gwPinErr");
+        if (err && err.textContent) err.textContent = "";
+        if (v.length === 6) gwTryUnlock(v);
+      });
+      pinEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (pinEl.value.replace(/[^0-9]/g, "").length === 6) gwTryUnlock(pinEl.value);
+          else gwPinErr("6자리 숫자를 입력해 주세요");
+        }
+      });
+    }
+    var kp = $("#gwKeypad");
+    if (kp) {
+      kp.addEventListener("click", function (e) {
+        var b = (e.target && e.target.closest) ? e.target.closest("button[data-key]") : null;
+        if (!b || gwBusy || !pinEl) return;
+        var k = b.getAttribute("data-key");
+        if (k === "del") { pinEl.value = pinEl.value.slice(0, -1); try { pinEl.focus(); } catch (e2) {} return; }
+        if (pinEl.value.length >= 6) return;
+        pinEl.value = pinEl.value + k;
+        var err = $("#gwPinErr");
+        if (err && err.textContent) err.textContent = "";
+        if (pinEl.value.length === 6) gwTryUnlock(pinEl.value);
+      });
+    }
+    var go = $("#gwPinGo");
+    if (go) go.addEventListener("click", function () { gwTryUnlock(pinEl ? pinEl.value : ""); });
+    var lb = $("#gwLockBtn");
+    if (lb) lb.addEventListener("click", gwLock);
+    var tabs = $("#gwSubTabs");
+    if (tabs) tabs.addEventListener("click", function (e) {
+      var b = (e.target && e.target.closest) ? e.target.closest("button[data-gw-sub]") : null;
+      if (!b) return;
+      gwSetSub(b.getAttribute("data-gw-sub"));
+    });
+    var body = $("#gwBody");
+    if (body) {
+      body.addEventListener("click", function (e) {
+        var t = e.target;
+        var chk = (t && t.closest) ? t.closest("button[data-gw-check]") : null;
+        if (chk) { gwCheckToggle(chk.getAttribute("data-gw-check")); return; }
+        var ed = (t && t.closest) ? t.closest("button[data-gw-led-edit]") : null;
+        if (ed) { gwLedgerEdit(ed.getAttribute("data-gw-led-edit")); return; }
+        var dl = (t && t.closest) ? t.closest("button[data-gw-led-del]") : null;
+        if (dl) { gwLedgerDelete(dl.getAttribute("data-gw-led-del")); return; }
+        var cancel = (t && t.closest) ? t.closest("#gwLedCancel") : null;
+        if (cancel) { gwLedgerResetForm(); return; }
+      });
+      body.addEventListener("submit", function (e) {
+        if (e.target && e.target.id === "gwLedgerForm") gwLedgerSubmit(e);
+      });
+    }
   }
 
   /* ================= PWA: 서비스 워커 + 설치 배너 ================= */
@@ -7308,8 +8134,15 @@
   assetInit();
   astInit();
   rmInit();
+  dreamCheckInit();
+  gwInit();
+  wireSubTabs();
   var savedTab = sess.get(K.tab);
-  showTab(savedTab === "heal" || savedTab === "vision" || savedTab === "fund" || savedTab === "assets" || savedTab === "roadmap" ? savedTab : "quantum", true);
+  if (savedTab === "heal") { homeSubName = "heal"; }
+  else if (savedTab === "vision" || savedTab === "fund") { dreamsSubName = savedTab; }
+  syncHomeSub();
+  syncDreamsSub();
+  showTab(savedTab === "dreams" ? "dreams" : (savedTab === "assets" || savedTab === "roadmap" ? "assets" : (savedTab === "gosiwon" ? "gosiwon" : "home")), true);
 })();
 </script>
 </body>

@@ -1,11 +1,12 @@
 /* 담대하라 — Service Worker (네트워크 우선 + 오프라인 캐시 폴백) */
-const CACHE_NAME = "damdaehara-v23";
+const CACHE_NAME = "damdaehara-v24";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./assets_enc.json",
   "./roadmap_enc.json",
   "./trades_enc.json",
+  "./gosiwon_enc.json",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
