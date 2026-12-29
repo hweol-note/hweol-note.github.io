@@ -1572,7 +1572,7 @@
     --v26-thumb:#FFFFFF;
     --v26-thumb-shadow:0 2px 8px rgba(35,48,56,.08), 0 0 0 .5px rgba(35,48,56,.04);
     --v26-tabbar:rgba(255,255,255,.92);
-    --v26-topbar:rgba(246,250,252,.88);
+    --v26-topbar:rgba(246,250,252,.92);
     --v26-hair:rgba(35,75,92,.07);
     --v26-grid:rgba(35,75,92,.06);
   }
@@ -1601,7 +1601,7 @@
   .masthead.topbar{display:block; padding:0; margin:0; position:sticky; top:0; z-index:70; background:transparent;
     border-bottom:1px solid transparent; padding-top:env(safe-area-inset-top);
     transition:background .22s ease, box-shadow .22s ease, border-color .22s ease}
-  .masthead.topbar.is-scrolled{background:var(--v26-topbar); -webkit-backdrop-filter:blur(24px) saturate(1.6); backdrop-filter:blur(24px) saturate(1.6);
+  .masthead.topbar.is-scrolled{background:var(--v26-topbar); -webkit-backdrop-filter:blur(20px) saturate(1.6); backdrop-filter:blur(20px) saturate(1.6);
     border-bottom-color:var(--v26-hair); box-shadow:0 6px 24px rgba(29,82,102,.05)}
   .topbar-inner{max-width:760px; margin:0 auto; min-height:54px; padding:6px 16px; display:flex; align-items:center; gap:10px}
   .topbar .brand-mark{width:30px; height:30px; flex:none; border-radius:9px; filter:drop-shadow(0 2px 6px rgba(40,105,135,.14))}
@@ -1757,7 +1757,7 @@
   /* ---- 하단 내비게이션: 프로스티드 글래스 + 작은 활성 필 ---- */
   .tabbar{
     padding:6px 10px calc(6px + env(safe-area-inset-bottom)); gap:2px; background:var(--v26-tabbar);
-    -webkit-backdrop-filter:blur(24px) saturate(1.7); backdrop-filter:blur(24px) saturate(1.7);
+    -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7);
     border-top:1px solid var(--v26-hair); box-shadow:0 -8px 30px rgba(29,82,102,.06)}
   .tab-btn{min-height:48px; margin:2px 8px; padding:5px 4px 4px; gap:3px; border-radius:16px; font-size:11px; font-weight:700;
     letter-spacing:-.02em; line-height:1.2; color:var(--ink-3); transition:background .18s ease, color .18s ease, transform .12s ease}
