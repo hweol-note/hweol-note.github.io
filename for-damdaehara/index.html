@@ -1100,6 +1100,162 @@
   .asset-mkt-fields .reno-input{min-height:42px; font-size:13px; padding:0 8px; font-variant-numeric:tabular-nums}
   .asset-mkt-save{width:100%; min-height:44px; margin-top:9px; font-size:13.5px}
 
+  /* ---------- 탭5 · v23 서브탭 · 한눈에 보기 · 거래내역 ---------- */
+  :root{ --ast-re:#9C2226; --ast-pen:#C08A3E; --ast-stock:#E5604A; --ast-gold:#C29A88; --ast-cheong:#6C8FB3; --ast-cash:#9C968E; --ast-up:#C43632; --ast-down:#2E66A6; }
+  @media (prefers-color-scheme: dark){
+    :root{ --ast-re:#FF9C8E; --ast-pen:#E0B16A; --ast-stock:#FF8C70; --ast-gold:#B98C7A; --ast-cheong:#8FB2D8; --ast-cash:#A9A29A; --ast-up:#FF8C7D; --ast-down:#8FB7E8; }
+  }
+  .ast-up{color:var(--ast-up)}
+  .ast-down{color:var(--ast-down)}
+  .ast-card{margin-top:12px}
+  .asset-subtabs{display:flex; gap:5px; margin:2px 0 2px; padding:4px; border-radius:999px; background:var(--card-2); border:1px solid var(--line)}
+  .asset-subtab{flex:1; min-width:0; min-height:40px; padding:0 4px; border:0; border-radius:999px; background:transparent; color:var(--ink-2); font-size:12.6px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; cursor:pointer; transition:background .15s ease, color .15s ease, box-shadow .15s ease}
+  .asset-subtab.is-on{background:var(--card); color:var(--red-deep); box-shadow:var(--shadow-soft)}
+  .asset-subtab:focus-visible{outline:2px solid var(--red); outline-offset:1px}
+  @media (prefers-color-scheme: dark){
+    .asset-subtab.is-on{background:var(--red-soft); color:var(--red-deep); box-shadow:none}
+  }
+  .asset-subpanel[hidden]{display:none !important}
+  .ast-kpi-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:10px}
+  .ast-kpi{min-width:0; padding:10px 11px 9px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .ast-kpi.is-main{border:1.5px solid var(--red); background:var(--red-tint)}
+  .ast-kpi-k{display:block; font-size:11px; font-weight:800; line-height:1.35; color:var(--ink-3)}
+  .ast-kpi-v{display:block; margin-top:2px; font-size:19px; font-weight:800; line-height:1.2; letter-spacing:-.03em; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-kpi.is-main .ast-kpi-v{color:var(--red-deep)}
+  .ast-kpi-ex{display:block; margin-top:1px; font-size:10.5px; font-weight:700; line-height:1.4; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ast-kpi-d{display:block; margin-top:4px; font-size:10.5px; font-weight:800; line-height:1.4; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .ast-kpi-sub{margin:9px 2px 0; font-size:11px; font-weight:700; line-height:1.5; color:var(--ink-3)}
+  .ast-c-re{--c:var(--ast-re)} .ast-c-pen{--c:var(--ast-pen)} .ast-c-stock{--c:var(--ast-stock)} .ast-c-gold{--c:var(--ast-gold)} .ast-c-cheong{--c:var(--ast-cheong)} .ast-c-cash{--c:var(--ast-cash)}
+  .ast-gmix-bar{display:flex; height:40px; margin-top:10px; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--card-2)}
+  .ast-gmix-bar i{display:block; height:100%; min-width:2px; background:var(--c)}
+  .ast-gmix-list{list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:7px}
+  .ast-gmix-item{min-width:0; padding:9px 10px 8px; border-radius:14px; background:var(--card-2); border:1px solid var(--line); border-left:3px solid var(--c)}
+  .ast-gmix-top{display:flex; align-items:center; gap:5px; min-width:0}
+  .ast-gmix-top i{flex:none; width:8px; height:8px; border-radius:3px; background:var(--c)}
+  .ast-gmix-name{flex:1; min-width:0; font-size:11.5px; font-weight:800; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ast-gmix-pct{flex:none; font-size:11.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-gmix-val{display:block; margin-top:4px; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.25; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-gmix-ex{display:block; margin-top:1px; font-size:10px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ast-gmix-delta{display:block; margin-top:4px; font-size:10.5px; font-weight:800; line-height:1.4; font-variant-numeric:tabular-nums}
+  .ast-gmix-delta small{font-size:9.5px; font-weight:700; color:var(--ink-3)}
+  .ast-gmix-memo{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:3px; font-size:10px; font-weight:600; line-height:1.45; color:var(--ink-3); word-break:keep-all; overflow-wrap:anywhere}
+  .ast-acc-groups{display:grid; gap:10px; margin-top:10px}
+  .ast-acc-group{padding:10px 11px 9px; border-radius:16px; background:var(--card-2); border:1px solid var(--line)}
+  .ast-acc-ghead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:5px}
+  .ast-acc-ghead b{font-size:13px; font-weight:800; color:var(--ink)}
+  .ast-acc-ghead span{font-size:11px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-acc-list{list-style:none; margin:0; padding:0; display:grid; gap:5px}
+  .ast-acc-row{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--ink-2)}
+  .ast-acc-name{flex:none; width:44px; white-space:nowrap}
+  .ast-acc-track{flex:1; min-width:0; height:8px; border-radius:999px; background:var(--card-3); overflow:hidden}
+  .ast-acc-track i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--coral), var(--red)); min-width:3px}
+  .ast-acc-val{flex:none; min-width:74px; text-align:right; font-size:12px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-acc-total{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 8px; margin-top:10px; padding:10px 11px 9px; border-radius:16px; background:var(--red-tint); border:1.5px solid var(--red)}
+  .ast-acc-total span{font-size:12px; font-weight:800; color:var(--ink-2)}
+  .ast-acc-total b{font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--red-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-acc-total small{flex-basis:100%; text-align:right; font-size:10.5px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .ast-tr-sub{margin:2px 2px 0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-3)}
+  .ast-flt{margin-top:10px; padding:10px 10px 9px; border-radius:16px; background:var(--card-2); border:1px solid var(--line); display:grid; gap:7px}
+  .ast-flt-row{display:flex; align-items:flex-start; gap:7px; min-width:0}
+  .ast-flt-row[hidden]{display:none}
+  .ast-flt-k{flex:none; width:42px; padding-top:8px; font-size:11px; font-weight:800; color:var(--ink-3); line-height:1.2}
+  .ast-pills{flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:5px}
+  .ast-pills-scroll{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:3px; scrollbar-width:thin}
+  .ast-pill{flex:none; min-height:32px; padding:0 10px; border-radius:999px; border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); font-size:11.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; cursor:pointer; transition:background .15s ease, border-color .15s ease, color .15s ease}
+  .ast-pill.is-on{background:var(--red); border-color:var(--red); color:var(--on-red)}
+  .ast-pill.is-empty{opacity:.42}
+  .ast-pill:focus-visible{outline:2px solid var(--red); outline-offset:1px}
+  .ast-tr-sum{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; margin-top:10px}
+  .ast-sum-item{min-width:0; padding:8px 10px 7px; border-radius:13px; background:var(--card-2); border:1px solid var(--line)}
+  .ast-sum-item.is-wide{grid-column:1 / -1}
+  .ast-sum-k{display:block; font-size:10.5px; font-weight:800; color:var(--ink-3); line-height:1.3}
+  .ast-sum-v{display:block; margin-top:2px; font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.25; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ast-sum-s{display:block; margin-top:1px; font-size:10px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .ast-mbars-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:12px 2px 0}
+  .ast-mbars-head b{font-size:12px; font-weight:800; color:var(--ink-2)}
+  .ast-mbars-head small{font-size:10px; font-weight:700; color:var(--ink-3)}
+  .ast-mbars-wrap{margin-top:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; border-radius:12px; background:var(--card-2); border:1px solid var(--line)}
+  .ast-mbars{display:flex; align-items:stretch; gap:2px; width:max-content; min-width:100%; padding:8px 8px 6px}
+  .ast-mbar{flex:1 0 44px; min-width:44px; display:flex; flex-direction:column; align-items:center; gap:2px}
+  .ast-mbar-top{width:100%; height:46px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center}
+  .ast-mbar.is-neg .ast-mbar-top{justify-content:flex-start}
+  .ast-mbar-top i{display:block; width:18px; border-radius:4px 4px 0 0; min-height:3px}
+  .ast-mbar.is-neg .ast-mbar-top i{border-radius:0 0 4px 4px}
+  .ast-mbar-top i.is-pos{background:var(--ast-stock)}
+  .ast-mbar-top i.is-neg{background:var(--ast-down)}
+  .ast-mbar-top i.is-zero{background:var(--line-2); height:2px !important}
+  .ast-mbar-lbl{font-size:9.5px; font-weight:700; color:var(--ink-3); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .ast-mbar-val{font-size:9.5px; font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .ast-tr-toolbar{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px}
+  .ast-seg{display:inline-flex; padding:3px; border-radius:999px; background:var(--card-2); border:1px solid var(--line)}
+  .ast-seg-btn{min-height:34px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--ink-2); font-size:12px; font-weight:800; cursor:pointer}
+  .ast-seg-btn.is-on{background:var(--red); color:var(--on-red)}
+  .ast-tr-tools{display:flex; flex-wrap:wrap; gap:5px; margin-left:auto}
+  .ast-mini-btn{min-height:34px; padding:0 10px; border-radius:999px; border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); font-size:11px; font-weight:800; white-space:nowrap; cursor:pointer}
+  .ast-mini-btn:active{background:var(--red-soft)}
+  .ast-tr-hint{margin:8px 2px 0; font-size:11px; font-weight:700; line-height:1.5; color:var(--ink-3)}
+  .ast-tr-groups{display:grid; gap:7px; margin-top:9px}
+  .ast-grp{border-radius:16px; border:1px solid var(--line); background:var(--card-2); overflow:hidden}
+  .ast-grp.is-open{border-color:var(--red); background:var(--card)}
+  .ast-grp-btn{display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; width:100%; min-height:52px; padding:10px 11px; border:0; background:transparent; text-align:left; cursor:pointer; color:var(--ink)}
+  .ast-grp-caret{flex:none; width:14px; font-size:12px; color:var(--red-deep); transition:transform .16s ease; display:inline-block}
+  .ast-grp.is-open .ast-grp-caret{transform:rotate(90deg)}
+  .ast-grp-main{flex:1 1 110px; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .ast-grp-title{font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--ink); overflow-wrap:anywhere}
+  .ast-grp-sub{font-size:10.5px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .ast-grp-sums{flex:none; margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:0; text-align:right}
+  .ast-grp-krw{font-size:13px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-grp-usd{font-size:10px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; opacity:.9}
+  .ast-grp-body{padding:2px 9px 9px; border-top:1px dashed var(--line-2)}
+  .ast-mhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:8px 2px 4px; font-size:11px; font-weight:800; color:var(--ink-2)}
+  .ast-mhead span{font-size:10px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-trade{padding:9px 10px 8px; margin-top:6px; border-radius:13px; background:var(--card-2); border:1px solid var(--line)}
+  .ast-trade-head{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; min-width:0}
+  .ast-trade-date{flex:none; font-size:11px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-trade-tk{flex:none; padding:1px 7px 0; border-radius:999px; background:var(--red-soft); border:1px solid var(--red); color:var(--red-deep); font-size:10.5px; font-weight:800; line-height:1.55; white-space:nowrap}
+  .ast-trade-acct{flex:none; max-width:100%; padding:1px 7px 0; border-radius:999px; background:var(--card); border:1px solid var(--line-2); color:var(--ink-2); font-size:10.5px; font-weight:800; line-height:1.55; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ast-trade-rate{flex:none; margin-left:auto; font-size:13.5px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-trade-nums{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:1px 8px; margin-top:5px}
+  .ast-trade-krw{font-size:14px; font-weight:800; letter-spacing:-.01em; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-trade-usd{font-size:11.5px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ast-trade-note{display:inline-block; margin-top:5px; padding:2px 8px 1px; border-radius:999px; background:var(--gold-soft); border:1px solid var(--gold); color:var(--ink-2); font-size:10.5px; font-weight:800; line-height:1.5}
+  .ast-empty{margin:4px 0 0; padding:16px 12px; border-radius:14px; border:1.5px dashed var(--line-2); text-align:center; font-size:12px; font-weight:700; line-height:1.55; color:var(--ink-3)}
+  .ast-go-sync-btn{display:block; width:100%; min-height:44px; margin-top:10px; font-size:12.5px; padding:0 8px}
+  .ast-sync-card{padding:0; overflow:hidden}
+  .ast-sync-summary{display:flex; align-items:center; gap:8px; min-height:52px; padding:0 14px; cursor:pointer; list-style:none; font-size:13.5px; font-weight:800; color:var(--ink)}
+  .ast-sync-summary::-webkit-details-marker{display:none}
+  .ast-sync-summary::after{content:"▾"; flex:none; font-size:11px; color:var(--ink-3); transition:transform .16s ease}
+  .ast-sync-card[open] .ast-sync-summary::after{transform:rotate(180deg)}
+  .ast-sync-badge{flex:none; margin-left:auto; padding:2px 8px 1px; border-radius:999px; background:var(--card-2); border:1px solid var(--line-2); font-size:10.5px; font-weight:800; color:var(--ink-2); white-space:nowrap}
+  .ast-sync-badge.is-live{background:var(--red-soft); border-color:var(--red); color:var(--red-deep)}
+  .ast-sync-body{padding:0 13px 13px; border-top:1px dashed var(--line-2)}
+  .ast-sync-desc{margin:10px 1px 0; font-size:11.5px; line-height:1.6; color:var(--ink-2)}
+  .ast-sync-body .reno-label{margin:9px 2px 5px; font-size:11.5px}
+  .ast-sync-body .reno-label small{font-size:10px; font-weight:700; color:var(--ink-3)}
+  .ast-sync-body .reno-input{width:100%; min-height:44px; font-size:12.5px; padding:0 10px}
+  .ast-sync-actions{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:10px}
+  .ast-sync-btn{min-height:44px; font-size:13px; padding:0 8px}
+  .ast-sync-status{min-height:18px; margin:8px 2px 0; font-size:11.5px; font-weight:700; line-height:1.5; color:var(--ink-2); overflow-wrap:anywhere}
+  .ast-sync-status.is-warn{color:var(--red-deep)}
+  .ast-sync-guide{margin-top:11px; padding:10px 11px 9px; border-radius:13px; background:var(--card-2); border:1px solid var(--line)}
+  .ast-sync-guide-title{margin:0 0 4px; font-size:11.5px; font-weight:800; color:var(--ink-2)}
+  .ast-sync-guide ol{margin:0; padding-left:16px; display:grid; gap:4px}
+  .ast-sync-guide li{font-size:11px; line-height:1.55; color:var(--ink-2)}
+  .ast-sync-guide code{font-size:10.5px; padding:1px 4px; border-radius:5px; background:var(--card-3); color:var(--ink); word-break:break-all}
+  .ast-sync-guide-note{margin:8px 0 0; font-size:10.5px; font-weight:600; line-height:1.55; color:var(--ink-3)}
+  @media (min-width:560px){
+    .ast-kpi-grid{grid-template-columns:repeat(4, minmax(0,1fr))}
+    .ast-gmix-list{grid-template-columns:repeat(3, minmax(0,1fr))}
+    .ast-tr-sum{grid-template-columns:repeat(4, minmax(0,1fr))}
+    .ast-sum-item.is-wide{grid-column:auto}
+  }
+  @media (max-width:359px){
+    .ast-gmix-list{grid-template-columns:1fr}
+    .asset-subtab{font-size:11.5px}
+    .ast-kpi{padding:9px 9px 8px}
+    .ast-kpi-v{font-size:16.5px}
+  }
+
   /* ---------- 탭5 · 인쇄 / PDF 저장 ---------- */
   .asset-print-head{display:none}
   .asset-print-foot{margin-top:16px}
@@ -1879,6 +2035,120 @@
           </div>
         </div>
 
+        <!-- v23 서브탭 · 한눈에 보기 / 📊 거래내역 / 상세·편집 -->
+        <div class="asset-subtabs asset-noprint" role="tablist" aria-label="자산·주식 보기 전환">
+          <button type="button" class="asset-subtab is-on" id="assetSubGlance" data-ast-sub="glance" role="tab" aria-selected="true" aria-controls="assetSubPanelGlance">한눈에 보기</button>
+          <button type="button" class="asset-subtab" id="assetSubTrades" data-ast-sub="trades" role="tab" aria-selected="false" aria-controls="assetSubPanelTrades">📊 거래내역</button>
+          <button type="button" class="asset-subtab" id="assetSubDetail" data-ast-sub="detail" role="tab" aria-selected="false" aria-controls="assetSubPanelDetail">상세·편집</button>
+        </div>
+
+        <!-- ==== 서브탭 ① 한눈에 보기 ==== -->
+        <div class="asset-subpanel" id="assetSubPanelGlance" role="tabpanel" aria-labelledby="assetSubGlance">
+          <section class="asset-card is-hero ast-card" id="astKpiCard" aria-labelledby="astKpiTitle">
+            <div class="fund-block-head">
+              <h3 id="astKpiTitle">💎 자산 한눈에</h3>
+              <span class="fund-date-chip" id="astKpiChip">—</span>
+            </div>
+            <div class="ast-kpi-grid" id="astKpiGrid"></div>
+            <p class="ast-kpi-sub" id="astKpiSub"></p>
+          </section>
+
+          <section class="asset-card ast-card" id="astGlanceMixCard" aria-labelledby="astGmixTitle">
+            <div class="fund-block-head">
+              <h3 id="astGmixTitle">🍰 자산군별 비중</h3>
+              <span class="fund-date-chip is-soft" id="astGmixChip">—</span>
+            </div>
+            <div class="ast-gmix-bar" id="astGmixBar" role="img" aria-label="최신 월 자산군별 비중"></div>
+            <ul class="ast-gmix-list" id="astGmixList"></ul>
+            <div class="asset-debtbar">
+              <span class="asset-debtbar-k">부채 <b id="astGmixDebtAmt">—</b></span>
+              <div class="asset-debtbar-track"><i id="astGmixDebtFill"></i></div>
+              <b id="astGmixDebtPct">—</b>
+            </div>
+          </section>
+
+          <section class="asset-card ast-card" id="astGlanceAccCard" aria-labelledby="astAccTitle">
+            <div class="fund-block-head">
+              <h3 id="astAccTitle">📈 계좌별 주식 잔고</h3>
+              <span class="fund-date-chip is-soft" id="astAccChip">—</span>
+            </div>
+            <div class="ast-acc-groups" id="astAccGroups"></div>
+            <div class="ast-acc-total" id="astAccTotal" hidden></div>
+          </section>
+        </div>
+
+        <!-- ==== 서브탭 ② 📊 거래내역 ==== -->
+        <div class="asset-subpanel" id="assetSubPanelTrades" role="tabpanel" aria-labelledby="assetSubTrades" hidden>
+          <section class="asset-card is-hero ast-card" id="astTrHeroCard" aria-labelledby="astTrTitle">
+            <div class="fund-block-head">
+              <h3 id="astTrTitle">📊 거래내역</h3>
+              <span class="fund-date-chip is-soft" id="astTrChip">—</span>
+            </div>
+            <p class="ast-tr-sub" id="astTrSub">실제 매도 기록</p>
+
+            <div class="ast-flt" id="astTrFilters">
+              <div class="ast-flt-row"><span class="ast-flt-k">소유자</span><div class="ast-pills" id="astTrOwnerPills" role="group" aria-label="소유자 필터"></div></div>
+              <div class="ast-flt-row"><span class="ast-flt-k">연도</span><div class="ast-pills" id="astTrYearPills" role="group" aria-label="연도 필터"></div></div>
+              <div class="ast-flt-row" id="astTrMonthRow" hidden><span class="ast-flt-k">월</span><div class="ast-pills ast-pills-scroll" id="astTrMonthPills" role="group" aria-label="월 필터"></div></div>
+              <div class="ast-flt-row"><span class="ast-flt-k">계좌</span><div class="ast-pills ast-pills-scroll" id="astTrAcctPills" role="group" aria-label="계좌 필터"></div></div>
+              <div class="ast-flt-row"><span class="ast-flt-k">종목</span><div class="ast-pills" id="astTrTickerPills" role="group" aria-label="종목 필터"></div></div>
+            </div>
+
+            <div class="ast-tr-sum" id="astTrSummary" aria-live="polite"></div>
+
+            <div class="ast-mbars-head"><b>월별 실현손익</b><small id="astTrMbarsNote"></small></div>
+            <div class="ast-mbars-wrap"><div class="ast-mbars" id="astTrMbars"></div></div>
+          </section>
+
+          <section class="asset-card ast-card" id="astTrListCard" aria-labelledby="astTrListTitle">
+            <div class="fund-block-head">
+              <h3 id="astTrListTitle">🧾 거래 목록</h3>
+              <span class="fund-date-chip is-soft" id="astTrCountChip">—</span>
+            </div>
+            <div class="ast-tr-toolbar">
+              <div class="ast-seg" id="astTrViewSeg" role="group" aria-label="보기 방식">
+                <button type="button" class="ast-seg-btn is-on" data-ast-view="month" aria-pressed="true">월별</button>
+                <button type="button" class="ast-seg-btn" data-ast-view="account" aria-pressed="false">계좌별</button>
+              </div>
+              <div class="ast-tr-tools">
+                <button type="button" class="ast-mini-btn" id="astTrSortBtn">최신순 ▾</button>
+                <button type="button" class="ast-mini-btn" id="astTrExpandAllBtn">모두 펼치기</button>
+                <button type="button" class="ast-mini-btn" id="astTrCollapseAllBtn">모두 접기</button>
+              </div>
+            </div>
+            <p class="ast-tr-hint" id="astTrHint">월을 누르면 그 달의 거래가 펼쳐져요.</p>
+            <div class="ast-tr-groups" id="astTrGroups"></div>
+          </section>
+
+          <details class="asset-card ast-card ast-sync-card asset-noprint" id="astSyncCard">
+            <summary class="ast-sync-summary"><span>⚙️ 시트 실시간 연동</span><span class="ast-sync-badge" id="astSyncBadge">기본 데이터</span></summary>
+            <div class="ast-sync-body">
+              <p class="ast-sync-desc">Google 스프레드시트 <b>☆주식시트(22~25년)</b>에 줄이 추가되면, 아래 웹 앱 URL로 불러와 앱 거래내역을 바로 바꿔요. URL이 없거나 오프라인이면 암호화된 기본 데이터로 그대로 동작해요.</p>
+              <label class="reno-label" for="astSyncUrl">Apps Script 웹 앱 URL</label>
+              <input type="url" class="reno-input" id="astSyncUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+              <label class="reno-label" for="astSyncToken">토큰 <small>(선택 · 스크립트의 TOKEN 과 같은 값)</small></label>
+              <input type="text" class="reno-input" id="astSyncToken" placeholder="비워도 됨" autocomplete="off" spellcheck="false">
+              <div class="ast-sync-actions">
+                <button type="button" class="btn btn-primary ast-sync-btn" id="astSyncSaveBtn">저장</button>
+                <button type="button" class="btn btn-ghost ast-sync-btn" id="astSyncRefreshBtn">지금 새로고침</button>
+              </div>
+              <p class="ast-sync-status" id="astSyncStatus" role="status"></p>
+              <div class="ast-sync-guide">
+                <p class="ast-sync-guide-title">1분 설정 안내</p>
+                <ol>
+                  <li>시트에서 <b>확장 프로그램 → Apps Script</b> 를 열어요.</li>
+                  <li><code>damdaehara_trades_Code.gs</code> 전체를 붙여넣고 저장해요.</li>
+                  <li><b>배포 → 새 배포 → 웹 앱</b> · 실행 계정 <b>나</b> · 액세스 <b>모든 사용자</b> 로 배포하고 URL을 복사해요.</li>
+                  <li>위 URL 칸에 붙여넣고 <b>저장</b> → <b>지금 새로고침</b>.</li>
+                </ol>
+                <p class="ast-sync-guide-note" id="astSyncBaseNote">※ 연동하지 않아도 암호화된 기본 데이터로 모든 기능이 동작하고, 새로고침한 데이터는 이 기기에만 다시 암호화해 보관해요.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ==== 서브탭 ③ 상세·편집 (기존 5탭 화면 그대로) ==== -->
+        <div class="asset-subpanel" id="assetSubPanelDetail" role="tabpanel" aria-labelledby="assetSubDetail" hidden>
         <section class="asset-card is-hero" id="assetSummaryCard" aria-labelledby="assetHeroTitle">
           <div class="fund-block-head">
             <h3 id="assetHeroTitle">청약 제외 순자산</h3>
@@ -2049,6 +2319,7 @@
             <span class="fund-date-chip is-soft">AES-256-GCM</span>
           </div>
           <p class="asset-sec-note">자산·주식 내용은 PIN으로 키를 만드는(<b>PBKDF2 20만 회</b>) <b>AES-256-GCM</b> 암호문만 기기에 내려받아요. 평문은 서버·저장소 어디에도 남지 않고, 잠그면 메모리에서 바로 지워져요.</p>
+          <button type="button" class="btn btn-ghost ast-go-sync-btn asset-noprint" id="assetGoSyncBtn">⚙️ 시트 실시간 연동 설정 열기 (📊 거래내역)</button>
           <div class="asset-backup-actions">
             <button type="button" class="btn btn-primary" id="assetExportBtn">암호화 JSON 내보내기</button>
             <button type="button" class="btn btn-ghost" id="assetImportBtn">가져오기</button>
@@ -2058,6 +2329,7 @@
           <p class="asset-backup-msg" id="assetBackupMsg"></p>
           <button type="button" class="asset-reset-base" id="assetResetBaseBtn">처음 데이터로 되돌리기</button>
         </section>
+        </div><!-- /assetSubPanelDetail -->
 
         <div class="asset-print-foot asset-noprint">
           <button type="button" class="btn btn-ghost" id="assetPrintBtn2">🖨️ 인쇄 / PDF 저장</button>
@@ -5079,6 +5351,7 @@
     if (rb) { rb.classList.remove("is-confirm"); rb.textContent = "처음 데이터로 되돌리기"; }
     assetBackupMsg("");
     assetRenderAll();
+    astOnUnlock();
   }
   function assetLock() {
     assetState = null; assetBase = null; assetKey = null; assetKeySalt = ""; assetPinMem = null;
@@ -5146,6 +5419,7 @@
     var svg = $("#assetChart");
     if (svg) svg.setAttribute("aria-label", "월별 자산 추이 그래프");
     assetSyncLabels();
+    astClearAll();
   }
 
   /* ---- 요약 카드 ---- */
@@ -5483,6 +5757,7 @@
   }
   function assetPrint() {
     if (!assetState) return;
+    if (astSubNow === "trades") astSetSub("detail");
     var lk = assetMktLatestYM();
     if (lk) { assetMktYM = lk; assetRenderMarket(); }
     assetChartHide();
@@ -5752,6 +6027,7 @@
     assetMonthOptions();
     assetLoadMonth(sel ? sel.value : assetSelectedYM);
     assetRenderNotes();
+    astRenderGlance();
   }
 
   /* ---- 초기화 ---- */
@@ -6013,6 +6289,827 @@
     }
   }
 
+  /* ================= 5탭 v23 · 서브탭(한눈에 보기 / 📊 거래내역 / 상세·편집) ================= */
+  var TRADES_AAD = "damdaehara-trades-v1";
+  var TRADES_VAULT_KEY = "damdae.trades.live";
+  var TRADES_SYNC_URL_KEY = "damdae.trades.sync.url";
+  var TRADES_SYNC_TOKEN_KEY = "damdae.trades.sync.token";
+  var TRADES_SYNC_LAST_KEY = "damdae.trades.sync.last";
+  var AST_MAIN_TICKERS = ["SOXL", "TQQQ", "TECL", "QLD"];
+  var AST_ETC = "__etc";
+
+  var astSubNow = "glance";
+  var astTrBlob = null;
+  var astTrSeq = 0;
+  var astTrLoading = false;
+  var astTrError = "";
+  var astTrBase = null;
+  var astTrLive = null;
+  var astTr = {
+    trades: [], updated: "", source: "base", loaded: false,
+    owner: "all", year: "all", month: "all", account: "all", ticker: "all",
+    view: "month", sort: "desc", open: {},
+    syncing: false, msg: "", msgKind: "", _list: []
+  };
+
+  function astEsc(s) { return assetDetailEsc(s); }
+  function astSignCls(n) { n = Number(n) || 0; return n > 0 ? "ast-up" : (n < 0 ? "ast-down" : ""); }
+  function astWon(n) {
+    n = Math.round(Number(n) || 0);
+    return (n > 0 ? "+" : (n < 0 ? "−" : "")) + assetFmt(Math.abs(n)) + "원";
+  }
+  function astWonNoDup(v) {
+    var s = assetShort(v);
+    return s.indexOf("원") >= 0 ? s : s + "원";
+  }
+  function astWonShort(n) {
+    n = Math.round(Number(n) || 0);
+    var s = assetShort(Math.abs(n));
+    if (s.indexOf("원") < 0) s += "원";
+    return (n > 0 ? "+" : (n < 0 ? "−" : "")) + s;
+  }
+  function astUsdShort(n) {
+    if (n === null || n === undefined || !isFinite(Number(n))) return "—";
+    n = Number(n);
+    var parts = Math.abs(n).toFixed(2).split(".");
+    var head = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (n > 0 ? "+$" : (n < 0 ? "−$" : "$")) + head + "." + parts[1];
+  }
+  function astPct(n) {
+    if (n === null || n === undefined || !isFinite(Number(n))) return "—";
+    n = Number(n);
+    return (n > 0 ? "+" : (n < 0 ? "−" : "")) + Math.abs(n).toFixed(2) + "%";
+  }
+  function astYmShort(ym) { return ym.slice(2, 4) + "." + ym.slice(5, 7); }
+  function astBarShort(n) {
+    n = Math.round(Number(n) || 0);
+    var a = Math.abs(n), sign = n > 0 ? "+" : (n < 0 ? "−" : "");
+    if (a >= 100000000) {
+      var eok = a / 100000000;
+      return sign + (eok >= 10 ? Math.round(eok) : (Math.round(eok * 10) / 10)) + "억";
+    }
+    if (a >= 10000) {
+      var man = a / 10000;
+      return sign + (man >= 100 ? Math.round(man) : (Math.round(man * 10) / 10)) + "만";
+    }
+    return sign + assetFmt(a);
+  }
+
+  /* ---- 서브탭 전환 ---- */
+  function astSetSub(name) {
+    if (name !== "glance" && name !== "trades" && name !== "detail") name = "glance";
+    astSubNow = name;
+    var ids = { glance: "assetSubPanelGlance", trades: "assetSubPanelTrades", detail: "assetSubPanelDetail" };
+    Object.keys(ids).forEach(function (k) { var el = document.getElementById(ids[k]); if (el) el.hidden = (k !== name); });
+    $$(".asset-subtab").forEach(function (b) {
+      var on = b.getAttribute("data-ast-sub") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (name === "glance") astRenderGlance();
+    if (name === "trades") astTrRender();
+  }
+
+  /* ---- 한눈에 보기 ---- */
+  function astDetailItems() {
+    return (assetState && Array.isArray(assetState.detailItems)) ? assetState.detailItems : [];
+  }
+  function astDetailSec(id) {
+    var secs = astDetailItems();
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].id === id) return secs[i]; }
+    return null;
+  }
+  function astDetailNames(id) {
+    var sec = astDetailSec(id);
+    if (!sec || !Array.isArray(sec.items)) return "";
+    return sec.items.map(function (it) { return it.name; }).filter(function (x) { return !!x; }).join(" · ");
+  }
+  function astRenderGlance() {
+    if (!assetState) return;
+    var yms = assetMonthsSorted();
+    if (!yms.length) return;
+    var last = yms[yms.length - 1], m = assetState.months[last];
+    var prevYM = yms.length > 1 ? yms[yms.length - 2] : "";
+    var prev = prevYM ? assetState.months[prevYM] : null;
+    var b = m.b || null;
+    var prevLabel = !prev ? "" : (prevYM === assetPrevCalYM(last) ? "전월 대비" : (prevYM.slice(0, 4) === last.slice(0, 4) ? Number(prevYM.slice(5, 7)) + "월 대비" : prevYM.slice(0, 4) + "년 " + Number(prevYM.slice(5, 7)) + "월 대비"));
+    var chip = assetYmNum(last) + (m.prov ? " · 잠정" : " 확정");
+    var kpiChip = document.getElementById("astKpiChip"); if (kpiChip) kpiChip.textContent = chip;
+    var gmixChip = document.getElementById("astGmixChip"); if (gmixChip) gmixChip.textContent = chip;
+    var accChip = document.getElementById("astAccChip"); if (accChip) accChip.textContent = chip;
+
+    var debt = (b && b.debt != null) ? Number(b.debt) : (Number(m.total) - Number(m.net));
+    var prevDebt = prev ? (Number(prev.total) - Number(prev.net)) : null;
+    var kb = [
+      { k: "총자산", v: Number(m.total), d: prev ? Number(m.total) - Number(prev.total) : null, cls: "" },
+      { k: "부채", v: debt, d: prevDebt === null ? null : debt - prevDebt, cls: "", isDebt: true },
+      { k: "순자산", v: Number(m.net), d: prev ? Number(m.net) - Number(prev.net) : null, cls: "" },
+      { k: "청약 제외 순자산", v: Number(m.netEx), d: prev ? Number(m.netEx) - Number(prev.netEx) : null, cls: " is-main" }
+    ];
+    var kh = "";
+    kb.forEach(function (it) {
+      kh += '<div class="ast-kpi' + it.cls + '">' +
+        '<span class="ast-kpi-k">' + it.k + '</span>' +
+        '<strong class="ast-kpi-v">' + assetShort(it.v) + '</strong>' +
+        '<span class="ast-kpi-ex">₩' + assetFmt(it.v) + '</span>' +
+        (it.d !== null ? '<span class="ast-kpi-d ' + (it.isDebt ? "" : astSignCls(it.d)) + '">' + astWonShort(it.d) + ' <small>' + prevLabel + '</small></span>' : '') +
+        '</div>';
+    });
+    var kg = document.getElementById("astKpiGrid"); if (kg) kg.innerHTML = kh;
+    var ks = document.getElementById("astKpiSub");
+    if (ks) ks.textContent = "최신 " + assetYmNum(last) + (m.prov ? " 잠정" : " 확정") + " 기준" + (prev ? " · 비교 " + assetYmNum(prevYM) + " (" + prevLabel + ")" : "");
+
+    if (b) {
+      var acc = m.acc || {};
+      var accKeys = Object.keys(acc);
+      var lb = assetLabels();
+      var p1n = 0, p2n = 0;
+      accKeys.forEach(function (k) {
+        if (lb.p1 && k.indexOf(lb.p1) === 0) p1n++;
+        else if (lb.p2 && k.indexOf(lb.p2) === 0) p2n++;
+      });
+      var memoRe = astDetailNames("re");
+      var memoPen = astDetailNames("pension");
+      var fixedSec = astDetailSec("fixed");
+      if (fixedSec && fixedSec.items && fixedSec.items.length) memoPen = (memoPen ? memoPen + " · " : "") + fixedSec.items[0].name;
+      var memoStock = accKeys.length ? (accKeys.length + "계좌" + (p1n || p2n ? " (" + lb.p1 + " " + p1n + " · " + lb.p2 + " " + p2n + ")" : "")) : "";
+      var memoGold = astDetailNames("real"); if (memoGold) memoGold += " · 공제회";
+      var cashSec = astDetailSec("cash");
+      var memoCash = "";
+      if (cashSec && cashSec.items && cashSec.items.length) memoCash = cashSec.items[0].name + (cashSec.items[0].note ? " · " + cashSec.items[0].note : "");
+      var pb = (prev && prev.b) ? prev.b : null;
+      var groups = [
+        { cls: "ast-c-re", name: "부동산", val: Number(b.re) || 0, prev: pb ? Number(pb.re) || 0 : null, memo: memoRe },
+        { cls: "ast-c-pen", name: "노후·연금", val: Number(b.pension) || 0, prev: pb ? Number(pb.pension) || 0 : null, memo: memoPen },
+        { cls: "ast-c-stock", name: "주식", val: (Number(b.hstock) || 0) + (Number(b.wstock) || 0), prev: pb ? (Number(pb.hstock) || 0) + (Number(pb.wstock) || 0) : null, memo: memoStock },
+        { cls: "ast-c-gold", name: "금·코인·공제회", val: Number(b.gold) || 0, prev: pb ? Number(pb.gold) || 0 : null, memo: memoGold },
+        { cls: "ast-c-cheong", name: "청약", val: Number(b.cheongyak) || 0, prev: pb ? Number(pb.cheongyak) || 0 : null, memo: astDetailNames("cheongyak") },
+        { cls: "ast-c-cash", name: "현금", val: Number(b.cash) || 0, prev: pb ? Number(pb.cash) || 0 : null, memo: memoCash }
+      ];
+      var gsum = 0; groups.forEach(function (g) { gsum += g.val; });
+      if (!gsum) gsum = Number(m.total) || 1;
+      var gb = "", gl = "";
+      groups.forEach(function (g) {
+        var pc = g.val / gsum * 100;
+        var d = g.prev === null ? null : g.val - g.prev;
+        gb += '<i class="' + g.cls + '" style="width:' + pc.toFixed(2) + '%"></i>';
+        gl += '<li class="ast-gmix-item ' + g.cls + '">' +
+          '<div class="ast-gmix-top"><i></i><span class="ast-gmix-name">' + g.name + '</span><b class="ast-gmix-pct">' + pc.toFixed(1) + '%</b></div>' +
+          '<strong class="ast-gmix-val">' + astWonNoDup(g.val) + '</strong>' +
+          '<span class="ast-gmix-ex">₩' + assetFmt(g.val) + '</span>' +
+          (d !== null ? '<span class="ast-gmix-delta ' + astSignCls(d) + '">' + astWonShort(d) + ' <small>' + prevLabel + '</small></span>' : '') +
+          (g.memo ? '<span class="ast-gmix-memo">' + astEsc(g.memo) + '</span>' : '') +
+          '</li>';
+      });
+      var gbar = document.getElementById("astGmixBar"); if (gbar) gbar.innerHTML = gb;
+      var glist = document.getElementById("astGmixList"); if (glist) glist.innerHTML = gl;
+      var dpc = Number(m.total) ? debt / Number(m.total) * 100 : 0;
+      var dAmt = document.getElementById("astGmixDebtAmt"); if (dAmt) dAmt.textContent = astWonNoDup(debt);
+      var dPct = document.getElementById("astGmixDebtPct"); if (dPct) dPct.textContent = dpc.toFixed(1) + "%";
+      var dFill = document.getElementById("astGmixDebtFill"); if (dFill) dFill.style.width = Math.min(100, Math.max(0, dpc)).toFixed(1) + "%";
+    } else {
+      var gb0 = document.getElementById("astGmixBar"); if (gb0) gb0.innerHTML = "";
+      var gl0 = document.getElementById("astGmixList"); if (gl0) gl0.innerHTML = '<li class="ast-empty">이 달은 항목별 비중이 없어요.</li>';
+    }
+    astRenderGlanceAcc(m, lb);
+  }
+  function astRenderGlanceAcc(m, lb) {
+    var box = document.getElementById("astAccGroups"), tot = document.getElementById("astAccTotal");
+    if (!box || !tot) return;
+    var acc = m && m.acc;
+    if (!acc || !Object.keys(acc).length) {
+      box.innerHTML = '<p class="ast-empty">이 달은 계좌별 주식 잔액이 없어요.</p>';
+      tot.hidden = true; tot.innerHTML = "";
+      return;
+    }
+    lb = lb || assetLabels();
+    var order = [];
+    [lb.p1, lb.p2].forEach(function (p) {
+      if (!p) return;
+      for (var i = 1; i <= 8; i++) { var k = p + i; if (acc[k] != null && order.indexOf(k) < 0) order.push(k); }
+    });
+    Object.keys(acc).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    var max = 0, sum = 0;
+    order.forEach(function (k) { var v = Number(acc[k]) || 0; sum += v; if (v > max) max = v; });
+    function rowsHtml(keys) {
+      var h = '<ul class="ast-acc-list">';
+      keys.forEach(function (k) {
+        var v = Number(acc[k]) || 0;
+        var w = max ? Math.max(2, v / max * 100) : 0;
+        h += '<li class="ast-acc-row"><span class="ast-acc-name">' + astEsc(k) + '</span><span class="ast-acc-track"><i style="width:' + w.toFixed(1) + '%"></i></span><b class="ast-acc-val">' + astWonNoDup(v) + '</b></li>';
+      });
+      return h + '</ul>';
+    }
+    var html = "", used = {};
+    [lb.p1, lb.p2].forEach(function (p) {
+      if (!p) return;
+      var keys = order.filter(function (k) { return k.indexOf(p) === 0 && /^[0-9]/.test(k.slice(p.length)); });
+      if (!keys.length) return;
+      var sub = 0;
+      keys.forEach(function (k) { sub += Number(acc[k]) || 0; used[k] = 1; });
+      html += '<div class="ast-acc-group"><div class="ast-acc-ghead"><b>' + astEsc(p) + '</b><span>' + keys.length + '계좌 · ' + astWonNoDup(sub) + '</span></div>' + rowsHtml(keys) + '</div>';
+    });
+    var rest = order.filter(function (k) { return !used[k]; });
+    if (rest.length) {
+      var rsub = 0;
+      rest.forEach(function (k) { rsub += Number(acc[k]) || 0; });
+      html += '<div class="ast-acc-group"><div class="ast-acc-ghead"><b>기타</b><span>' + rest.length + '계좌 · ' + astWonNoDup(rsub) + '</span></div>' + rowsHtml(rest) + '</div>';
+    }
+    box.innerHTML = html;
+    tot.hidden = false;
+    tot.innerHTML = '<span>주식 합계 · ' + order.length + '계좌</span><b>' + astWonNoDup(sum) + '</b><small>₩' + assetFmt(sum) + '</small>';
+  }
+
+  /* ---- 거래내역: 복호화 · 저장 ---- */
+  function astTrFetchBlob() {
+    if (astTrBlob) return Promise.resolve(astTrBlob);
+    return fetch("./trades_enc.json").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) { astTrBlob = j; return j; });
+  }
+  function astTrAad() { return new TextEncoder().encode(TRADES_AAD); }
+  function astTrDecrypt(key, ivB64, ctB64) {
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: assetB64ToBytes(ivB64), additionalData: astTrAad() }, key, assetB64ToBytes(ctB64))
+      .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function astTrEncrypt(key, obj) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var pt = new TextEncoder().encode(JSON.stringify(obj));
+    return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: astTrAad() }, key, pt)
+      .then(function (ct) { return { iv: assetBytesToB64(iv), ct: assetBytesToB64(ct) }; });
+  }
+  function astTrSanitize(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function (t, i) {
+      if (!t || typeof t !== "object") return;
+      var owner = String(t.owner || "").trim();
+      var date = String(t.date || "").slice(0, 10);
+      if (!owner || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      var krw = Math.round(Number(t.krw));
+      if (!isFinite(krw)) return;
+      var rate = (t.rate === null || t.rate === undefined || t.rate === "") ? null : Number(t.rate);
+      if (rate !== null && !isFinite(rate)) rate = null;
+      var usd = (t.usd === null || t.usd === undefined || t.usd === "") ? null : Number(t.usd);
+      if (usd !== null && !isFinite(usd)) usd = null;
+      var ticker = String(t.ticker || "").trim().toUpperCase();
+      out.push({
+        id: String(t.id || ("x-" + i)),
+        owner: owner, date: date,
+        account: String(t.account || "").trim() || "—",
+        ticker: ticker || "—",
+        rate: rate, usd: usd, krw: krw,
+        note: String(t.note || "").trim(),
+        usdEst: !!t.usdEst
+      });
+    });
+    return out;
+  }
+  function astTrApplyPayload(payload, source) {
+    var list = astTrSanitize(payload && payload.trades);
+    astTr.trades = list;
+    astTr.updated = (payload && payload.updated) ? String(payload.updated) : "";
+    astTr.source = source || "base";
+    astTr.loaded = true;
+    astTr.error = "";
+    astTr.owner = "all"; astTr.year = "all"; astTr.month = "all"; astTr.account = "all"; astTr.ticker = "all";
+    astTr.view = "month"; astTr.sort = "desc"; astTr.open = {};
+  }
+  function astTrReadVault(key, baseSalt) {
+    var raw = store.get(TRADES_VAULT_KEY);
+    if (!raw) return Promise.resolve(null);
+    var v;
+    try { v = JSON.parse(raw); } catch (e) { return Promise.resolve(null); }
+    if (!v || !v.iv || !v.ct) return Promise.resolve(null);
+    var p = (v.salt && v.salt !== baseSalt)
+      ? assetDeriveKey(assetPinMem, assetB64ToBytes(v.salt), v.iter || 200000)
+      : Promise.resolve(key);
+    return p.then(function (k) {
+      return astTrDecrypt(k, v.iv, v.ct).catch(function () { return null; });
+    }).catch(function () { return null; });
+  }
+  function astTrSaveVault(payload) {
+    if (!assetKey || !payload) return Promise.resolve(false);
+    return astTrEncrypt(assetKey, payload).then(function (enc) {
+      var rec = { v: 1, salt: assetKeySalt, iter: 200000, iv: enc.iv, ct: enc.ct, savedAt: Date.now(), updated: payload.updated || "" };
+      return store.set(TRADES_VAULT_KEY, JSON.stringify(rec));
+    }).catch(function () { return false; });
+  }
+  function astTrLoad() {
+    if (!assetHasSubtle() || !assetPinMem) { astTrError = "load"; if (astSubNow === "trades") astTrRender(); return; }
+    var seq = ++astTrSeq;
+    var pin = assetPinMem;
+    astTrLoading = true; astTrError = ""; astTr.loaded = false;
+    if (astSubNow === "trades") astTrRender();
+    astTrFetchBlob().then(function (blob) {
+      if (seq !== astTrSeq || !assetPinMem) throw new Error("stale");
+      var kdf = blob.kdf || {}, cipher = blob.cipher || {};
+      if (!kdf.salt || !cipher.iv || !cipher.ct) throw new Error("bad blob");
+      return assetDeriveKey(pin, assetB64ToBytes(kdf.salt), kdf.iterations || 200000).then(function (key) {
+        if (seq !== astTrSeq || !assetPinMem) throw new Error("stale");
+        return astTrDecrypt(key, cipher.iv, cipher.ct).then(function (base) {
+          if (seq !== astTrSeq || !assetPinMem) throw new Error("stale");
+          return astTrReadVault(key, kdf.salt).then(function (live) {
+            if (seq !== astTrSeq || !assetPinMem) throw new Error("stale");
+            astTrBase = base; astTrLive = live || null;
+            var useLive = !!(live && Array.isArray(live.trades) && String(live.updated || "") >= String(base.updated || ""));
+            astTrApplyPayload(useLive ? live : base, useLive ? "live" : "base");
+          });
+        });
+      });
+    }).then(function () {
+      if (seq !== astTrSeq) return;
+      astTrLoading = false;
+      astSyncRenderStatus();
+      if (astSubNow === "trades") astTrRender();
+    }).catch(function () {
+      if (seq !== astTrSeq) return;
+      astTrLoading = false; astTrError = "load"; astTr.loaded = false;
+      if (astSubNow === "trades") astTrRender();
+    });
+  }
+
+  /* ---- 거래내역: 필터 · 요약 · 목록 ---- */
+  function astTrOwners() {
+    var lb = assetLabels();
+    var out = [];
+    [lb.p1, lb.p2].forEach(function (p) {
+      if (!p) return;
+      var has = astTr.trades.some(function (t) { return t.owner === p; });
+      if (has) out.push(p);
+    });
+    astTr.trades.forEach(function (t) { if (out.indexOf(t.owner) < 0) out.push(t.owner); });
+    return out;
+  }
+  function astTrMainTickers() {
+    var present = {};
+    astTr.trades.forEach(function (t) { present[t.ticker] = (present[t.ticker] || 0) + 1; });
+    var main = AST_MAIN_TICKERS.filter(function (k) { return present[k]; });
+    var etc = Object.keys(present).some(function (k) { return AST_MAIN_TICKERS.indexOf(k) < 0; });
+    return { main: main, etc: etc };
+  }
+  function astTrAccountsFor(owner, year) {
+    var counts = {};
+    astTr.trades.forEach(function (t) {
+      if (owner !== "all" && t.owner !== owner) return;
+      if (year !== "all" && t.date.slice(0, 4) !== year) return;
+      counts[t.account] = (counts[t.account] || 0) + 1;
+    });
+    return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || (a < b ? -1 : a > b ? 1 : 0); });
+  }
+  function astPill(val, label, cur, cls) {
+    return '<button type="button" class="ast-pill' + (val === cur ? " is-on" : "") + (cls ? " " + cls : "") + '" data-val="' + astEsc(val) + '" aria-pressed="' + (val === cur ? "true" : "false") + '">' + astEsc(label) + "</button>";
+  }
+  function astRenderFilters() {
+    var ownersEl = document.getElementById("astTrOwnerPills");
+    var yearEl = document.getElementById("astTrYearPills");
+    var monthEl = document.getElementById("astTrMonthPills");
+    var acctEl = document.getElementById("astTrAcctPills");
+    var tickEl = document.getElementById("astTrTickerPills");
+    var mrow = document.getElementById("astTrMonthRow");
+    if (!ownersEl || !yearEl || !monthEl || !acctEl || !tickEl) return;
+
+    var owners = astTrOwners();
+    if (astTr.owner !== "all" && owners.indexOf(astTr.owner) < 0) astTr.owner = "all";
+    var oh = astPill("all", "전체", astTr.owner);
+    owners.forEach(function (o) { oh += astPill(o, o, astTr.owner); });
+    ownersEl.innerHTML = oh;
+
+    var years = [];
+    astTr.trades.forEach(function (t) { var y = t.date.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
+    years.sort().reverse();
+    if (astTr.year !== "all" && years.indexOf(astTr.year) < 0) astTr.year = "all";
+    var yh = astPill("all", "전체", astTr.year);
+    years.forEach(function (y) { yh += astPill(y, y + "년", astTr.year); });
+    yearEl.innerHTML = yh;
+
+    if (astTr.year === "all") {
+      if (mrow) mrow.hidden = true;
+      monthEl.innerHTML = "";
+      astTr.month = "all";
+    } else {
+      if (mrow) mrow.hidden = false;
+      var hasM = {};
+      astTr.trades.forEach(function (t) {
+        if (t.date.slice(0, 4) !== astTr.year) return;
+        if (astTr.owner !== "all" && t.owner !== astTr.owner) return;
+        hasM[t.date.slice(5, 7)] = 1;
+      });
+      var mh = astPill("all", "전체", astTr.month);
+      for (var mi = 1; mi <= 12; mi++) {
+        var mm = (mi < 10 ? "0" : "") + mi;
+        mh += astPill(mm, mi + "월", astTr.month, hasM[mm] ? "" : "is-empty");
+      }
+      monthEl.innerHTML = mh;
+    }
+
+    var accts = astTrAccountsFor(astTr.owner, astTr.year);
+    if (astTr.account !== "all" && accts.indexOf(astTr.account) < 0) astTr.account = "all";
+    var ah = astPill("all", "전체", astTr.account);
+    accts.forEach(function (a) { ah += astPill(a, a, astTr.account); });
+    acctEl.innerHTML = ah;
+
+    var tk = astTrMainTickers();
+    if (astTr.ticker !== "all") {
+      var valid = (astTr.ticker === AST_ETC && tk.etc) || tk.main.indexOf(astTr.ticker) >= 0;
+      if (!valid) astTr.ticker = "all";
+    }
+    var th = astPill("all", "전체", astTr.ticker);
+    tk.main.forEach(function (k) { th += astPill(k, k, astTr.ticker); });
+    if (tk.etc) th += astPill(AST_ETC, "기타", astTr.ticker);
+    tickEl.innerHTML = th;
+  }
+  function astTrFiltered() {
+    var t = astTr;
+    return t.trades.filter(function (x) {
+      if (t.owner !== "all" && x.owner !== t.owner) return false;
+      if (t.year !== "all" && x.date.slice(0, 4) !== t.year) return false;
+      if (t.month !== "all" && x.date.slice(5, 7) !== t.month) return false;
+      if (t.account !== "all" && x.account !== t.account) return false;
+      if (t.ticker !== "all") {
+        if (t.ticker === AST_ETC) { if (AST_MAIN_TICKERS.indexOf(x.ticker) >= 0) return false; }
+        else if (x.ticker !== t.ticker) return false;
+      }
+      return true;
+    });
+  }
+  function astTrSorted(list) {
+    var arr = list.map(function (t, i) { return { t: t, i: i }; });
+    arr.sort(function (a, b) {
+      if (a.t.date !== b.t.date) return astTr.sort === "asc" ? (a.t.date < b.t.date ? -1 : 1) : (a.t.date > b.t.date ? -1 : 1);
+      return a.i - b.i;
+    });
+    return arr.map(function (o) { return o.t; });
+  }
+  function astTrStats(list) {
+    var st = { n: list.length, krw: 0, usd: 0, win: 0, rateSum: 0, rateN: 0 };
+    list.forEach(function (t) {
+      st.krw += Number(t.krw) || 0;
+      st.usd += Number(t.usd) || 0;
+      if (t.rate !== null && t.rate !== undefined && isFinite(t.rate)) {
+        st.rateN++; st.rateSum += Number(t.rate);
+        if (Number(t.rate) > 0) st.win++;
+      }
+    });
+    st.usd = Math.round(st.usd * 100) / 100;
+    st.winPct = st.n ? st.win / st.n * 100 : 0;
+    st.avgRate = st.rateN ? st.rateSum / st.rateN : null;
+    return st;
+  }
+  function astRenderSummary(list) {
+    var box = document.getElementById("astTrSummary");
+    if (!box) return;
+    var st = astTrStats(list);
+    if (!st.n) {
+      box.innerHTML = '<div class="ast-sum-item is-wide"><span class="ast-sum-k">거래 건수</span><b class="ast-sum-v">0건</b><span class="ast-sum-s">조건에 맞는 거래가 없어요</span></div>';
+      return;
+    }
+    box.innerHTML =
+      '<div class="ast-sum-item"><span class="ast-sum-k">거래 건수</span><b class="ast-sum-v">' + st.n + '건</b></div>' +
+      '<div class="ast-sum-item"><span class="ast-sum-k">승률 (익절/전체)</span><b class="ast-sum-v">' + st.winPct.toFixed(1) + '%</b><span class="ast-sum-s">익절 ' + st.win + ' / ' + st.n + '</span></div>' +
+      '<div class="ast-sum-item is-wide"><span class="ast-sum-k">원화 실현손익 합계</span><b class="ast-sum-v ' + astSignCls(st.krw) + '">' + astWon(st.krw) + '</b></div>' +
+      '<div class="ast-sum-item"><span class="ast-sum-k">달러 실현손익 합계</span><b class="ast-sum-v ' + astSignCls(st.usd) + '">' + astUsdShort(st.usd) + '</b></div>' +
+      '<div class="ast-sum-item"><span class="ast-sum-k">평균 수익률</span><b class="ast-sum-v ' + (st.avgRate === null ? "" : astSignCls(st.avgRate)) + '">' + (st.avgRate === null ? "—" : astPct(st.avgRate)) + '</b><span class="ast-sum-s">수익률 기록 ' + st.rateN + '건 기준</span></div>';
+  }
+  function astRenderMbars(list) {
+    var box = document.getElementById("astTrMbars");
+    var note = document.getElementById("astTrMbarsNote");
+    if (!box) return;
+    if (note) note.textContent = "선택한 필터 기준 · 원화";
+    if (!list.length) { box.innerHTML = '<p class="ast-empty" style="width:100%">표시할 월별 합계가 없어요</p>'; return; }
+    var map = {}, keys = [];
+    list.forEach(function (t) {
+      var ym = t.date.slice(0, 7);
+      if (!map[ym]) { map[ym] = { krw: 0, n: 0 }; keys.push(ym); }
+      map[ym].krw += Number(t.krw) || 0; map[ym].n++;
+    });
+    keys.sort();
+    var max = 0;
+    keys.forEach(function (k) { var a = Math.abs(map[k].krw); if (a > max) max = a; });
+    if (!max) max = 1;
+    var h = "";
+    keys.forEach(function (k) {
+      var v = map[k].krw, a = Math.abs(v);
+      var hh = Math.max(3, Math.round(a / max * 44));
+      var cls = v > 0 ? "is-pos" : (v < 0 ? "is-neg" : "is-zero");
+      h += '<div class="ast-mbar' + (v < 0 ? " is-neg" : "") + '" title="' + k + ' · ' + astWon(v) + ' · ' + map[k].n + '건">' +
+        '<div class="ast-mbar-top"><i class="' + cls + '" style="height:' + hh + 'px"></i></div>' +
+        '<span class="ast-mbar-lbl">' + astYmShort(k) + '</span>' +
+        '<span class="ast-mbar-val ' + astSignCls(v) + '">' + astBarShort(v) + '</span></div>';
+    });
+    box.innerHTML = h;
+  }
+  function astTradeRow(t) {
+    var usdTxt = (t.usd === null || t.usd === undefined) ? "" : '<span class="ast-trade-usd ' + astSignCls(t.usd) + '">' + (t.usdEst ? "≈ " : "") + astUsdShort(t.usd) + '</span>';
+    var note = t.note ? '<div class="ast-trade-note">' + astEsc(t.note) + '</div>' : '';
+    return '<div class="ast-trade">' +
+      '<div class="ast-trade-head">' +
+        '<span class="ast-trade-date">' + t.date.replace(/-/g, ".") + '</span>' +
+        '<span class="ast-trade-tk">' + astEsc(t.ticker) + '</span>' +
+        '<span class="ast-trade-acct">' + astEsc(t.account) + '</span>' +
+        '<b class="ast-trade-rate ' + astSignCls(t.rate) + '">' + astPct(t.rate) + '</b>' +
+      '</div>' +
+      '<div class="ast-trade-nums">' +
+        '<b class="ast-trade-krw ' + astSignCls(t.krw) + '">' + astWon(t.krw) + '</b>' + usdTxt +
+      '</div>' + note + '</div>';
+  }
+  function astTrGroupList(list) {
+    var sorted = astTrSorted(list);
+    var groups = [], byKey = {};
+    sorted.forEach(function (t) {
+      var ym = t.date.slice(0, 7);
+      var key, title;
+      if (astTr.view === "account") { key = "a:" + t.account; title = t.account; }
+      else { key = "m:" + ym; title = assetYmNum(ym); }
+      if (!byKey[key]) { byKey[key] = { key: key, title: title, list: [], ym: ym }; groups.push(byKey[key]); }
+      byKey[key].list.push(t);
+    });
+    if (astTr.view === "account") {
+      groups.sort(function (a, b) { return b.list.length - a.list.length || (a.title < b.title ? -1 : a.title > b.title ? 1 : 0); });
+    } else {
+      groups.sort(function (a, b) { return astTr.sort === "asc" ? (a.ym < b.ym ? -1 : 1) : (a.ym > b.ym ? -1 : 1); });
+    }
+    return groups;
+  }
+  function astRenderGroups(list) {
+    var box = document.getElementById("astTrGroups");
+    var hint = document.getElementById("astTrHint");
+    var chip = document.getElementById("astTrCountChip");
+    if (!box) return;
+    if (hint) hint.textContent = astTr.view === "account" ? "계좌 헤더를 누르면 그 계좌의 거래가 월별로 펼쳐져요." : "월 헤더를 누르면 그 달의 거래가 펼쳐져요.";
+    if (chip) chip.textContent = list.length + "건 / " + astTr.trades.length + "건";
+    if (!list.length) { box.innerHTML = '<p class="ast-empty">조건에 맞는 거래가 없어요. 필터를 바꿔 보세요.</p>'; return; }
+    var groups = astTrGroupList(list);
+    var html = "";
+    groups.forEach(function (g) {
+      var st = astTrStats(g.list);
+      var open = !!astTr.open[g.key];
+      var sub;
+      if (astTr.view === "account") {
+        sub = st.n + "건 · 승률 " + st.winPct.toFixed(0) + "%" + (st.avgRate === null ? "" : " · 평균 " + astPct(st.avgRate));
+      } else {
+        sub = st.n + "건";
+      }
+      html += '<div class="ast-grp' + (open ? " is-open" : "") + '">' +
+        '<button type="button" class="ast-grp-btn" data-ast-grp="' + astEsc(g.key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+          '<span class="ast-grp-caret" aria-hidden="true">▸</span>' +
+          '<span class="ast-grp-main"><b class="ast-grp-title">' + astEsc(g.title) + '</b><small class="ast-grp-sub">' + sub + '</small></span>' +
+          '<span class="ast-grp-sums"><strong class="ast-grp-krw ' + astSignCls(st.krw) + '">' + astWonShort(st.krw) + '</strong><small class="ast-grp-usd ' + astSignCls(st.usd) + '">' + astUsdShort(st.usd) + '</small></span>' +
+        '</button>';
+      if (open) {
+        html += '<div class="ast-grp-body">';
+        if (astTr.view === "account") {
+          var months = [], byM = {};
+          g.list.forEach(function (t) {
+            var ym = t.date.slice(0, 7);
+            if (!byM[ym]) { byM[ym] = []; months.push(ym); }
+            byM[ym].push(t);
+          });
+          months.sort(function (a, b) { return astTr.sort === "asc" ? (a < b ? -1 : 1) : (a > b ? -1 : 1); });
+          months.forEach(function (ym) {
+            var subList = byM[ym];
+            var ms = astTrStats(subList);
+            html += '<div class="ast-mhead"><b>' + assetYmNum(ym) + '</b><span>' + ms.n + '건 · ' + astWonShort(ms.krw) + '</span></div>';
+            subList.forEach(function (t) { html += astTradeRow(t); });
+          });
+        } else {
+          g.list.forEach(function (t) { html += astTradeRow(t); });
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    box.innerHTML = html;
+  }
+  function astTrSyncToolbar() {
+    $$("#astTrViewSeg .ast-seg-btn").forEach(function (b) {
+      var on = b.getAttribute("data-ast-view") === astTr.view;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var sb = document.getElementById("astTrSortBtn");
+    if (sb) sb.textContent = astTr.sort === "asc" ? "과거순 ▴" : "최신순 ▾";
+  }
+  function astTrRender() {
+    if (astSubNow !== "trades") return;
+    astTrSyncToolbar();
+    var chip = document.getElementById("astTrChip");
+    var sub = document.getElementById("astTrSub");
+    var baseNote = document.getElementById("astSyncBaseNote");
+    if (astTrLoading) {
+      if (chip) chip.textContent = "불러오는 중…";
+      var box0 = document.getElementById("astTrGroups");
+      if (box0) box0.innerHTML = '<p class="ast-empty">거래내역을 복호화하는 중…</p>';
+      return;
+    }
+    if (astTrError) {
+      if (chip) chip.textContent = "불러오기 실패";
+      var box1 = document.getElementById("astTrGroups");
+      if (box1) box1.innerHTML = '<p class="ast-empty">거래내역을 불러오지 못했어요. 다시 잠갔다 열어 주세요.</p>';
+      return;
+    }
+    if (!astTr.loaded) { astTrLoad(); return; }
+    astSyncRenderStatus();
+    if (chip) chip.textContent = (astTr.updated || "—") + " · " + (astTr.source === "live" ? "시트 실시간" : "기본 데이터");
+    if (baseNote) baseNote.textContent = "※ 연동하지 않아도 암호화된 기본 데이터(" + astTr.trades.length + "건)로 모든 기능이 동작하고, 새로고침한 데이터는 이 기기에만 다시 암호화해 보관해요.";
+    if (sub) {
+      var years = [], tk = astTrMainTickers();
+      astTr.trades.forEach(function (t) { var y = t.date.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
+      years.sort();
+      var tks = tk.main.slice(); if (tk.etc) tks.push("기타");
+      sub.textContent = years.length ? (years[0] + "~" + years[years.length - 1] + "년 실제 매도 " + astTr.trades.length + "건 · " + tks.join(" · ")) : "거래 기록이 없어요";
+    }
+    astRenderFilters();
+    var list = astTrFiltered();
+    astTr._list = list;
+    astRenderSummary(list);
+    astRenderMbars(list);
+    astRenderGroups(list);
+  }
+
+  /* ---- 시트 실시간 연동 ---- */
+  function astSyncSavedUrl() { return (store.get(TRADES_SYNC_URL_KEY) || "").trim(); }
+  function astSyncSavedToken() { return (store.get(TRADES_SYNC_TOKEN_KEY) || "").trim(); }
+  function astSyncLoadFields() {
+    var u = document.getElementById("astSyncUrl"), tk = document.getElementById("astSyncToken");
+    if (u) u.value = store.get(TRADES_SYNC_URL_KEY) || "";
+    if (tk) tk.value = store.get(TRADES_SYNC_TOKEN_KEY) || "";
+  }
+  function astSyncRenderStatus() {
+    var badge = document.getElementById("astSyncBadge");
+    var st = document.getElementById("astSyncStatus");
+    if (badge) {
+      if (astTr.syncing) { badge.textContent = "불러오는 중…"; badge.className = "ast-sync-badge"; }
+      else if (astTr.source === "live" && astTr.loaded) { badge.textContent = "시트 실시간"; badge.className = "ast-sync-badge is-live"; }
+      else { badge.textContent = "기본 데이터"; badge.className = "ast-sync-badge"; }
+    }
+    if (!st) return;
+    if (astTr.msg) { st.textContent = astTr.msg; st.className = "ast-sync-status" + (astTr.msgKind === "warn" ? " is-warn" : ""); return; }
+    if (astTr.syncing) { st.textContent = "시트에서 불러오는 중…"; st.className = "ast-sync-status"; return; }
+    var last = store.get(TRADES_SYNC_LAST_KEY) || "";
+    if (astTr.source === "live" && astTr.loaded && astTr.updated) {
+      st.textContent = "시트 실시간 데이터 · " + astTr.updated + " 기준" + (last ? " · 마지막 새로고침 " + last.slice(0, 10) : "");
+    } else if (astSyncSavedUrl()) {
+      st.textContent = "웹 앱 URL이 저장돼 있어요. [지금 새로고침]을 누르면 시트에서 불러와요.";
+    } else {
+      st.textContent = "아직 연동 전이에요 · 지금은 암호화된 기본 데이터로 보여요.";
+    }
+    st.className = "ast-sync-status";
+  }
+  function astSyncSave() {
+    var u = document.getElementById("astSyncUrl"), tk = document.getElementById("astSyncToken");
+    var url = (u ? u.value : "").trim();
+    var token = (tk ? tk.value : "").trim();
+    if (url && !/^https:\/\//i.test(url)) {
+      astTr.msg = "https:// 로 시작하는 웹 앱 URL을 넣어 주세요."; astTr.msgKind = "warn"; astSyncRenderStatus(); return;
+    }
+    if (url) {
+      store.set(TRADES_SYNC_URL_KEY, url);
+      if (token) store.set(TRADES_SYNC_TOKEN_KEY, token); else store.del(TRADES_SYNC_TOKEN_KEY);
+      astTr.msg = "URL을 저장했어요. [지금 새로고침]을 누르면 시트에서 불러와요."; astTr.msgKind = "";
+    } else {
+      store.del(TRADES_SYNC_URL_KEY); store.del(TRADES_SYNC_TOKEN_KEY);
+      astTr.msg = "URL을 지웠어요. 암호화된 기본 데이터로 보여요."; astTr.msgKind = "";
+    }
+    astSyncRenderStatus();
+  }
+  function astSyncRefresh() {
+    if (astTr.syncing) return;
+    var url = astSyncSavedUrl();
+    if (!url) { astTr.msg = "먼저 웹 앱 URL을 입력하고 저장해 주세요."; astTr.msgKind = "warn"; astSyncRenderStatus(); return; }
+    if (!/^https:\/\//i.test(url)) { astTr.msg = "https:// 로 시작하는 웹 앱 URL을 넣어 주세요."; astTr.msgKind = "warn"; astSyncRenderStatus(); return; }
+    var token = astSyncSavedToken();
+    var full = token ? (url + (url.indexOf("?") >= 0 ? "&" : "?") + "token=" + encodeURIComponent(token)) : url;
+    astTr.syncing = true; astTr.msg = ""; astTr.msgKind = "";
+    astSyncRenderStatus();
+    var seq = astTrSeq;
+    fetch(full, { method: "GET", cache: "no-store", redirect: "follow" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || j.ok === false) throw new Error((j && j.error) || "bad response");
+        var list = astTrSanitize(j.trades);
+        if (!list.length) throw new Error("empty");
+        if (seq !== astTrSeq || !assetPinMem) { astTr.syncing = false; return; }
+        var payload = { v: 1, updated: String(j.updated || todayStr), trades: list };
+        astTrApplyPayload(payload, "live");
+        astTrLive = payload;
+        return astTrSaveVault(payload).then(function () {
+          store.set(TRADES_SYNC_LAST_KEY, new Date().toISOString());
+          astTr.syncing = false;
+          astTr.msg = "시트에서 " + list.length + "건을 불러왔어요 · " + payload.updated + " 기준";
+          astTr.msgKind = "";
+          astSyncRenderStatus();
+          if (astSubNow === "trades") astTrRender();
+        });
+      }).catch(function (err) {
+        astTr.syncing = false;
+        astTr.msg = "불러오지 못했어요 (" + String((err && err.message) || "오류") + ") · 기본 데이터로 그대로 보여요";
+        astTr.msgKind = "warn";
+        astSyncRenderStatus();
+      });
+  }
+
+  /* ---- 잠금 해제/잠금 연동 ---- */
+  function astOnUnlock() {
+    astTrSeq++;
+    astTrBase = null; astTrLive = null; astTrError = ""; astTrLoading = false;
+    astTr.trades = []; astTr.updated = ""; astTr.source = "base"; astTr.loaded = false;
+    astTr.owner = "all"; astTr.year = "all"; astTr.month = "all"; astTr.account = "all"; astTr.ticker = "all";
+    astTr.view = "month"; astTr.sort = "desc"; astTr.open = {};
+    astTr.syncing = false; astTr.msg = ""; astTr.msgKind = ""; astTr._list = [];
+    astSubNow = "glance";
+    astSetSub("glance");
+    astTrSyncToolbar();
+    astSyncLoadFields();
+    astSyncRenderStatus();
+    astTrLoad();
+  }
+  function astClearAll() {
+    astTrSeq++;
+    astTrBase = null; astTrLive = null; astTrError = ""; astTrLoading = false;
+    astTr.trades = []; astTr.updated = ""; astTr.source = "base"; astTr.loaded = false;
+    astTr.owner = "all"; astTr.year = "all"; astTr.month = "all"; astTr.account = "all"; astTr.ticker = "all";
+    astTr.view = "month"; astTr.sort = "desc"; astTr.open = {};
+    astTr.syncing = false; astTr.msg = ""; astTr.msgKind = ""; astTr._list = [];
+    astSubNow = "glance";
+    astSetSub("glance");
+    ["astKpiGrid", "astGmixBar", "astGmixList", "astAccGroups", "astAccTotal", "astTrOwnerPills", "astTrYearPills", "astTrMonthPills", "astTrAcctPills", "astTrTickerPills", "astTrSummary", "astTrMbars", "astTrGroups"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.innerHTML = "";
+    });
+    ["astKpiChip", "astGmixChip", "astAccChip", "astTrChip", "astTrCountChip", "astTrSub", "astTrMbarsNote", "astTrHint", "astGmixDebtAmt", "astGmixDebtPct"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.textContent = "—";
+    });
+    var df = document.getElementById("astGmixDebtFill"); if (df) df.style.width = "0%";
+    var at = document.getElementById("astAccTotal"); if (at) { at.hidden = true; at.innerHTML = ""; }
+    var mrow = document.getElementById("astTrMonthRow"); if (mrow) mrow.hidden = true;
+    var u = document.getElementById("astSyncUrl"); if (u) u.value = "";
+    var tk = document.getElementById("astSyncToken"); if (tk) tk.value = "";
+    var st = document.getElementById("astSyncStatus"); if (st) { st.textContent = ""; st.className = "ast-sync-status"; }
+    var sb = document.getElementById("astSyncBadge"); if (sb) { sb.textContent = "기본 데이터"; sb.className = "ast-sync-badge"; }
+    var bn = document.getElementById("astSyncBaseNote"); if (bn) bn.textContent = "※ 연동하지 않아도 암호화된 기본 데이터로 모든 기능이 동작하고, 새로고침한 데이터는 이 기기에만 다시 암호화해 보관해요.";
+    var sc = document.getElementById("astSyncCard"); if (sc) sc.open = false;
+    astTrSyncToolbar();
+  }
+
+  /* ---- 초기화 ---- */
+  function astInit() {
+    $$(".asset-subtab").forEach(function (b) {
+      b.addEventListener("click", function () { astSetSub(b.getAttribute("data-ast-sub")); });
+    });
+    var map = [["astTrOwnerPills", "owner"], ["astTrYearPills", "year"], ["astTrMonthPills", "month"], ["astTrAcctPills", "account"], ["astTrTickerPills", "ticker"]];
+    map.forEach(function (pair) {
+      var box = document.getElementById(pair[0]);
+      if (!box) return;
+      box.addEventListener("click", function (e) {
+        var b = (e.target && e.target.closest) ? e.target.closest("button[data-val]") : null;
+        if (!b) return;
+        var key = pair[1], val = b.getAttribute("data-val");
+        if (key === "year") { astTr.year = val; astTr.month = "all"; }
+        else { astTr[key] = val; }
+        astTr.open = {};
+        astTrRender();
+      });
+    });
+    var seg = document.getElementById("astTrViewSeg");
+    if (seg) seg.addEventListener("click", function (e) {
+      var b = (e.target && e.target.closest) ? e.target.closest("button[data-ast-view]") : null;
+      if (!b) return;
+      var v = b.getAttribute("data-ast-view");
+      if (v !== "month" && v !== "account") return;
+      astTr.view = v; astTr.open = {}; astTrRender();
+    });
+    var sbtn = document.getElementById("astTrSortBtn");
+    if (sbtn) sbtn.addEventListener("click", function () { astTr.sort = astTr.sort === "desc" ? "asc" : "desc"; astTrRender(); });
+    var exAll = document.getElementById("astTrExpandAllBtn");
+    if (exAll) exAll.addEventListener("click", function () {
+      var groups = astTrGroupList(astTr._list || []);
+      groups.forEach(function (g) { astTr.open[g.key] = true; });
+      astRenderGroups(astTr._list || []);
+    });
+    var coAll = document.getElementById("astTrCollapseAllBtn");
+    if (coAll) coAll.addEventListener("click", function () { astTr.open = {}; astRenderGroups(astTr._list || []); });
+    var gbox = document.getElementById("astTrGroups");
+    if (gbox) gbox.addEventListener("click", function (e) {
+      var b = (e.target && e.target.closest) ? e.target.closest("button[data-ast-grp]") : null;
+      if (!b) return;
+      var key = b.getAttribute("data-ast-grp");
+      if (astTr.open[key]) delete astTr.open[key]; else astTr.open[key] = true;
+      astRenderGroups(astTr._list || []);
+    });
+    var saveBtn = document.getElementById("astSyncSaveBtn");
+    if (saveBtn) saveBtn.addEventListener("click", astSyncSave);
+    var refBtn = document.getElementById("astSyncRefreshBtn");
+    if (refBtn) refBtn.addEventListener("click", astSyncRefresh);
+    var goSync = document.getElementById("assetGoSyncBtn");
+    if (goSync) goSync.addEventListener("click", function () {
+      astSetSub("trades");
+      var sc = document.getElementById("astSyncCard");
+      if (sc) sc.open = true;
+      if (sc && sc.scrollIntoView) { try { sc.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+    });
+  }
+
   /* ================= 탭 6 · 🗺️ 부부 부동산 로드맵 (PIN 암호화) ================= */
   var RM_AAD = "damdaehara-roadmap-v1";
   var rmBlob = null;
@@ -6209,6 +7306,7 @@
   moveCheckInit();
   fundInit();
   assetInit();
+  astInit();
   rmInit();
   var savedTab = sess.get(K.tab);
   showTab(savedTab === "heal" || savedTab === "vision" || savedTab === "fund" || savedTab === "assets" || savedTab === "roadmap" ? savedTab : "quantum", true);
