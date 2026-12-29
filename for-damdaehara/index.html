@@ -1561,11 +1561,238 @@
   .ast-note-add > summary:focus-visible{outline:2px solid var(--red); outline-offset:-2px; border-radius:16px}
   .ast-note-add .asset-note-form{margin:0; border:0; border-top:1px solid var(--line); border-radius:0; background:transparent}
   .ast-note-add .fund-foot-note{margin:0; padding:0 12px 12px}
+
+  /* ================= v26 · 모던 UI 폴리시 (Toss · Apple Health 감성) ================= */
+  :root{
+    --line:rgba(35,75,92,.07);
+    --line-2:rgba(35,75,92,.15);
+    --shadow:0 8px 28px rgba(29,82,102,.06), 0 1px 2px rgba(29,82,102,.03);
+    --shadow-soft:0 2px 10px rgba(29,82,102,.04), 0 1px 2px rgba(29,82,102,.03);
+    --v26-track:rgba(49,125,158,.06);
+    --v26-thumb:#FFFFFF;
+    --v26-thumb-shadow:0 2px 8px rgba(35,48,56,.08), 0 0 0 .5px rgba(35,48,56,.04);
+    --v26-tabbar:rgba(255,255,255,.92);
+    --v26-topbar:rgba(246,250,252,.88);
+    --v26-hair:rgba(35,75,92,.07);
+    --v26-grid:rgba(35,75,92,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --line:rgba(200,230,240,.10);
+      --line-2:rgba(200,230,240,.20);
+      --shadow:0 16px 38px rgba(0,0,0,.44), 0 2px 0 rgba(0,0,0,.25);
+      --shadow-soft:0 4px 16px rgba(0,0,0,.36);
+      --v26-track:rgba(124,192,222,.08);
+      --v26-thumb:#20363F;
+      --v26-thumb-shadow:0 2px 8px rgba(0,0,0,.35), 0 0 0 .5px rgba(255,255,255,.05);
+      --v26-tabbar:rgba(13,24,30,.90);
+      --v26-topbar:rgba(15,23,28,.88);
+      --v26-hair:rgba(200,230,240,.10);
+      --v26-grid:rgba(200,230,240,.08);
+    }
+  }
+
+  /* ---- 타이포·숫자 ---- */
+  body{font-size:14.5px; line-height:1.6; letter-spacing:-.012em; font-variant-numeric:tabular-nums}
+  h1, h2, h3, h4{letter-spacing:-.025em}
+  strong, b{font-variant-numeric:tabular-nums}
+
+  /* ---- 컴팩트 유리 상단바 ---- */
+  .masthead.topbar{display:block; padding:0; margin:0; position:sticky; top:0; z-index:70; background:transparent;
+    border-bottom:1px solid transparent; padding-top:env(safe-area-inset-top);
+    transition:background .22s ease, box-shadow .22s ease, border-color .22s ease}
+  .masthead.topbar.is-scrolled{background:var(--v26-topbar); -webkit-backdrop-filter:blur(24px) saturate(1.6); backdrop-filter:blur(24px) saturate(1.6);
+    border-bottom-color:var(--v26-hair); box-shadow:0 6px 24px rgba(29,82,102,.05)}
+  .topbar-inner{max-width:760px; margin:0 auto; min-height:54px; padding:6px 16px; display:flex; align-items:center; gap:10px}
+  .topbar .brand-mark{width:30px; height:30px; flex:none; border-radius:9px; filter:drop-shadow(0 2px 6px rgba(40,105,135,.14))}
+  .topbar .brand-text{min-width:0; display:flex; flex-direction:column; justify-content:center}
+  .topbar .title-row{display:flex; align-items:center; gap:7px; flex-wrap:nowrap}
+  .topbar h1{margin:0; font-size:19px; font-weight:800; line-height:1.15; letter-spacing:-.03em; color:var(--ink)}
+  .topbar .hanja-seal{display:inline-flex; align-items:center; justify-content:center; flex:none; font-family:var(--serif); font-weight:700;
+    font-size:10.5px; letter-spacing:.06em; line-height:1.2; padding:3px 7px 2px; border-radius:999px; transform:none;
+    color:var(--red-deep); background:var(--red-soft); border:1px solid rgba(49,125,158,.22)}
+  .topbar .subtitle{margin:1px 0 0; font-size:11px; font-weight:600; line-height:1.35; letter-spacing:-.005em; color:var(--ink-3);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  body:not([data-tab="home"]) .topbar .subtitle{display:none}
+  @media (min-width:640px){
+    .topbar-inner{padding:8px 20px; min-height:58px}
+    .topbar h1{font-size:21px}
+    .topbar .brand-mark{width:32px; height:32px}
+  }
+
+  .app{padding:12px 16px calc(112px + env(safe-area-inset-bottom))}
+  @media (min-width:640px){ .app{padding:18px 20px 124px} }
+
+  /* ---- 마인드 탭 안: 헌정 카드 + 슬림 설치 바 ---- */
+  .intro-note{margin:0 0 10px; padding:12px 14px; border-radius:16px; background:var(--card); border:1px solid var(--v26-hair); box-shadow:var(--shadow-soft)}
+  .intro-reason{margin:0; font-family:var(--serif); font-size:13px; font-weight:700; line-height:1.55; letter-spacing:-.01em; color:var(--ink); text-wrap:balance}
+  .intro-meaning{margin:6px 0 0; padding-top:6px; border-top:1px dashed var(--line); font-size:11px; line-height:1.5; letter-spacing:-.005em; color:var(--ink-3)}
+
+  .pwa-banner{display:grid; grid-template-columns:20px minmax(0,1fr) auto 28px; align-items:center; column-gap:7px; row-gap:0;
+    height:42px; min-height:42px; margin:0 0 12px; padding:0 4px 0 12px; border-radius:999px; overflow:hidden;
+    background:var(--card); border:1px solid var(--line-2); box-shadow:var(--shadow-soft); color:var(--ink)}
+  .pwa-banner[hidden]{display:none !important}
+  .pwa-banner-icon{grid-column:1; grid-row:1; width:20px; height:20px; margin:0; border-radius:6px; box-shadow:none; flex:none}
+  .pwa-banner-text{grid-column:2; grid-row:1; min-width:0; display:flex; align-items:baseline; gap:6px; white-space:nowrap; overflow:hidden}
+  .pwa-banner-title{margin:0; flex:none; font-size:12px; font-weight:800; line-height:1.2; letter-spacing:-.01em; color:var(--ink)}
+  .pwa-banner-desc{margin:0; min-width:0; font-size:11px; font-weight:600; line-height:1.2; letter-spacing:-.005em; color:var(--ink-3);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pwa-banner-desc[hidden]{display:none !important}
+  .pwa-banner-desc b{font-weight:800; color:var(--red-deep); white-space:nowrap}
+  .pwa-banner-desc svg{display:none}
+  .pwa-banner-install{grid-column:3; grid-row:1; width:auto; min-height:30px; height:30px; margin:0; padding:0 11px; border:0; border-radius:999px;
+    background:var(--red); color:var(--on-red); font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+    box-shadow:0 4px 10px rgba(49,125,158,.20)}
+  .pwa-banner-install[hidden]{display:none !important}
+  .pwa-banner-close{grid-column:4; grid-row:1; justify-self:center; width:28px; height:28px; display:grid; place-items:center; padding:0;
+    border:0; border-radius:50%; background:transparent; color:var(--ink-3); font-size:13px; line-height:1}
+  .pwa-banner-close:hover{background:var(--red-tint); color:var(--ink)}
+  .pwa-banner[data-pwa-mode="ios"] .pwa-banner-title{display:none}
+  .pwa-banner[data-pwa-mode="ios"] .pwa-banner-desc{color:var(--ink-2); font-weight:700}
+  @media (min-width:640px){
+    .pwa-banner{grid-template-columns:20px minmax(0,1fr) auto 28px; row-gap:0; padding:0 4px 0 14px; height:42px}
+    .pwa-banner-install{grid-column:3; grid-row:1; width:auto; white-space:nowrap; padding:0 12px}
+    .pwa-banner-close{grid-column:4}
+  }
+
+  /* ---- 섹션·카드 제목 위계 ---- */
+  .panel-head{margin:4px 2px 14px}
+  .panel-head h2{margin:0; font-size:22px; font-weight:800; line-height:1.25; letter-spacing:-.028em}
+  .panel-head p{margin:5px 0 0; font-size:13px; line-height:1.55; letter-spacing:-.01em; color:var(--ink-3)}
+  .sec-head h2{font-size:18px; letter-spacing:-.025em}
+  .sec-head p{font-size:12.5px; color:var(--ink-3)}
+  .fund-block-head h3, .ast-card h3, .reno-form h3, .vision-card h2, .msg-card h2, .reno-cal-title, .arco-title,
+  .move-check-title, .tune-card h2, .breath-card h2, .loan-title, .tax-note h3, .coupon-add h3{margin-top:0; font-size:15px; font-weight:800; letter-spacing:-.022em; line-height:1.35}
+  .today-date{margin:2px 2px 10px; font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--red-deep)}
+
+  /* ---- 카드 표준: 20px 모서리 · 14px 타일 · 헤어라인 · 은은한 그림자 ---- */
+  .quote-card, .tune-card, .breath-card, .love-card, .msg-card, .ddays, .reno-form, .reno-cal, .move-check, .arco-stay,
+  .fund-block, .tax-note, .asset-card, .asset-lock, .vision-card, .reno-item, .reno-stat, .coupon-add, .asset-note-add, .rm-hero, .rm-card{border-radius:20px}
+  .quote-card{padding:22px 18px 20px}
+  .tune-card, .breath-card{padding:20px 18px 18px}
+  .love-card{padding:22px 18px 20px}
+  .msg-card{padding:20px 16px 18px}
+  .ddays{padding:22px 20px 20px}
+  .asset-card, .fund-block{padding:18px 16px 16px}
+  .asset-card.ast-sync-card{padding:0}
+  .asset-card.is-hero{border:1px solid rgba(49,125,158,.22)}
+  .asset-lock{padding:24px 16px 20px}
+  .reno-form{padding:18px 16px 16px}
+  .reno-item{padding:15px 16px 13px}
+  .reno-cal{padding:16px 14px 14px}
+  .arco-stay{padding:16px 16px 14px}
+  .vision-card{padding:18px 16px 16px}
+  .affirm-box, .breath-step, .breath-note, .breath-stage, .reno-note, .reno-split-item, .reno-total-preview, .move-row,
+  .arco-pay, .arco-pay-item, .fund-total, .fund-row, .loan-card, .loan-note, .loan-pay-item, .loan-pay-form, .ast-kpi, .asset-mkt,
+  .ast-gmix-item, .ast-acc-group, .ast-sum-item, .asset-note, .asset-note-form, .asset-delta, .ast-note-sum-item, .ast-flt, .ast-grp,
+  .ast-trade, .ast-mkt-chartwrap, .asset-detail-sec, .ast-sync-guide, .gw-ledger-sum-item, .gw-led-row, .gw-ledger-form, .gw-calcbox,
+  .arco-notes, .move-check-notes, .reno-cal-detail, .asset-live{border-radius:14px}
+
+  /* ---- 세그먼트 컨트롤 (iOS/Toss 스타일) ---- */
+  .view-tabs, .asset-subtabs, .ast-mkt-tabs, .view-toggle, .reno-status{
+    display:flex; gap:4px; padding:4px; border-radius:14px; background:var(--v26-track);
+    border:1px solid rgba(35,75,92,.04); box-shadow:inset 0 1px 2px rgba(29,82,102,.04); overflow:visible}
+  .view-tab, .asset-subtab, .seg, .reno-seg, .ast-mkt-tab{
+    flex:1 1 auto; min-width:0; min-height:36px; padding:0 8px; border:0; border-radius:10px; background:transparent;
+    color:var(--ink-3); font-size:clamp(11px, 3.2vw, 13px); font-weight:700; letter-spacing:-.03em; line-height:1.2;
+    white-space:nowrap; cursor:pointer; transition:background .18s ease, color .18s ease, box-shadow .18s ease}
+  .view-tab.is-on, .asset-subtab.is-on, .seg.is-on, .reno-seg.is-on, .ast-mkt-tab.is-on,
+  .reno-seg[data-status="done"].is-on{
+    background:var(--v26-thumb); color:var(--red-deep); font-weight:800; box-shadow:var(--v26-thumb-shadow)}
+  .view-tab:focus-visible, .asset-subtab:focus-visible, .seg:focus-visible, .reno-seg:focus-visible, .ast-mkt-tab:focus-visible{outline:2px solid var(--red); outline-offset:1px}
+  .ast-mkt-tabs{margin:11px 0 0}
+  .asset-subtabs{margin:2px 0 2px}
+  .reno-filter .seg{font-size:clamp(11px, 3vw, 12.5px); padding:0 6px}
+  .ast-seg{display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:var(--v26-track); border:1px solid rgba(35,75,92,.04)}
+  .ast-seg-btn{min-height:32px; padding:0 12px; border:0; border-radius:9px; background:transparent; color:var(--ink-3); font-size:12px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; cursor:pointer}
+  .ast-seg-btn.is-on{background:var(--v26-thumb); color:var(--red-deep); font-weight:800; box-shadow:var(--v26-thumb-shadow)}
+  .ast-pill.is-on{background:var(--red-soft); border-color:rgba(49,125,158,.28); color:var(--red-deep)}
+  @media (max-width:360px){
+    .view-tabs, .asset-subtabs, .ast-mkt-tabs{padding:3px; gap:3px}
+    .view-tab, .asset-subtab, .ast-mkt-tab{font-size:11px; padding:0 4px; min-height:34px}
+    .ast-seg-btn{padding:0 9px; font-size:11px}
+  }
+  @media (prefers-color-scheme: dark){
+    .view-tab.is-on, .asset-subtab.is-on, .seg.is-on, .reno-seg.is-on, .ast-mkt-tab.is-on,
+    .reno-seg[data-status="done"].is-on, .ast-seg-btn.is-on{color:var(--red-deep); box-shadow:var(--v26-thumb-shadow)}
+  }
+
+  /* ---- 숫자 타이트닝 + 마이크로 라벨 ---- */
+  .ast-kpi-v, .asset-mkt-v, .asset-hero-value strong, .fund-total-value strong, .reno-stat-value strong, .loan-amount strong,
+  .arco-total b, .asset-note-main strong, .ast-gmix-val, .ast-sum-v, .ast-acc-val, .ast-acc-total b, .reno-split-item b,
+  .reno-total-preview b, .gw-ledger-sum-item b, .fund-amount strong, .ddays-num, .breath-sec b, .quote-body, .love-msg{letter-spacing:-.03em}
+  .ast-kpi-k, .asset-mkt-k, .fund-total-label, .ast-sum-k, .asset-delta-k, .ast-acc-ghead span, .reno-stat-label, .arco-pay-label,
+  .asset-mkt-asof, .ast-kpi-ex{letter-spacing:.015em}
+
+  /* ---- KPI · 지표 타일 정리 ---- */
+  .ast-kpi-grid{gap:10px; margin-top:10px}
+  .ast-kpi{padding:12px 12px 11px; border-radius:14px; background:var(--card-2); border:1px solid var(--v26-hair)}
+  .ast-kpi.is-main{background:linear-gradient(180deg, var(--red-soft) 0%, var(--card) 100%); border:1px solid rgba(49,125,158,.20)}
+  .ast-kpi-k{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+  .ast-kpi-v{margin-top:4px; font-size:21px; line-height:1.15}
+  .ast-kpi-ex{margin-top:2px; font-size:10.5px; color:var(--ink-3)}
+  .ast-kpi-d{display:inline-block; margin-top:6px; padding:2px 7px 1px; border-radius:999px; background:var(--card); border:1px solid var(--v26-hair); font-size:10px; font-weight:800; line-height:1.5; color:var(--ink-3); white-space:nowrap}
+  .ast-kpi-d small{font-weight:600; color:var(--ink-3)}
+  .ast-kpi-sub{margin:10px 2px 0; font-size:11px; color:var(--ink-3)}
+  .asset-mkt-grid{gap:8px; margin-top:10px}
+  .asset-mkt{padding:12px 10px 11px; border-radius:14px; background:var(--card-2); border:1px solid var(--v26-hair)}
+  .asset-mkt-k{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+  .asset-mkt-v{margin-top:4px; font-size:18px; line-height:1.15}
+  .asset-mkt-tag{margin-top:6px; padding:2px 7px 1px; border-radius:999px; background:var(--card); border:1px solid var(--v26-hair); font-size:10px; font-weight:800; line-height:1.4; color:var(--ink-2)}
+  .asset-mkt-tag.is-hot{background:var(--red-soft); border-color:rgba(49,125,158,.24); color:var(--red-deep)}
+  .asset-mkt-tag.is-warm{background:var(--gold-soft); border-color:rgba(154,118,60,.25); color:var(--gold)}
+  .asset-mkt-tip{margin:10px 2px 0; padding:8px 11px; border-radius:11px; background:var(--red-tint); border:1px solid rgba(49,125,158,.12); font-weight:800; color:var(--red-deep)}
+  .ast-mkt-chartwrap{padding:8px 6px 4px; border-radius:16px; background:var(--card-2); border:1px solid var(--v26-hair)}
+  .ast-mkt-chartcap{margin:10px 3px 0}
+  .ast-mkt-chartcap b{font-size:13px}
+
+  /* ---- 차트: 크리스프 그리드 · 그라데이션 영역 · 라벨 여유 ---- */
+  #assetMktChart .mk-grid, #assetChart .asset-grid{stroke:var(--v26-grid); stroke-width:1; shape-rendering:crispEdges}
+  #assetMktChart .mk-dot{stroke:var(--card-2); stroke-width:2}
+  #assetMktChart .mk-val{font-size:11.5px; font-weight:800; paint-order:stroke; stroke:var(--card-2); stroke-width:4.5px; stroke-linejoin:round}
+  #assetMktChart .mk-axis, #assetMktChart .mk-xlab{font-size:9.5px; letter-spacing:.01em}
+  #assetMktChart .mk-line{stroke-width:2.4}
+  #assetChart .asset-line{stroke-width:2.1}
+
+  /* ---- 하단 내비게이션: 프로스티드 글래스 + 작은 활성 필 ---- */
+  .tabbar{
+    padding:6px 10px calc(6px + env(safe-area-inset-bottom)); gap:2px; background:var(--v26-tabbar);
+    -webkit-backdrop-filter:blur(24px) saturate(1.7); backdrop-filter:blur(24px) saturate(1.7);
+    border-top:1px solid var(--v26-hair); box-shadow:0 -8px 30px rgba(29,82,102,.06)}
+  .tab-btn{min-height:48px; margin:2px 8px; padding:5px 4px 4px; gap:3px; border-radius:16px; font-size:11px; font-weight:700;
+    letter-spacing:-.02em; line-height:1.2; color:var(--ink-3); transition:background .18s ease, color .18s ease, transform .12s ease}
+  .tab-btn svg{width:21px; height:21px; stroke-width:1.75}
+  .tab-btn:active{transform:scale(.96)}
+  .tab-btn[aria-selected="true"]{background:var(--red-soft); color:var(--red-deep); font-weight:800}
+  @media (max-width:360px){ .tab-btn{margin:2px 5px} }
+  @media (min-width:640px){
+    .tabbar{left:50%; right:auto; bottom:18px; transform:translateX(-50%); width:min(440px, calc(100% - 32px)); padding:6px;
+      border:1px solid var(--v26-hair); border-radius:24px; box-shadow:0 10px 34px rgba(29,82,102,.10)}
+    .tab-btn{margin:0 2px}
+  }
+
+  /* ---- 작은 버튼·칩 다듬기 ---- */
+  .asset-lock-btn{min-height:36px; padding:0 12px; font-size:12px; font-weight:700; border-color:var(--v26-hair); background:var(--card)}
+  .fund-date-chip{padding:3px 9px 2px; font-size:10.5px; font-weight:800; letter-spacing:.01em}
+  .fund-date-chip.is-soft{border-color:var(--v26-hair)}
+  .btn{border-radius:14px; font-weight:700}
+  .btn-primary{box-shadow:0 6px 16px rgba(49,125,158,.20)}
+  .link-btn{font-weight:700}
+  .quote-count{font-variant-numeric:tabular-nums}
+  .concept-chip{min-height:26px; padding:0 11px; font-size:12px; font-weight:800}
+  .ddays-label{letter-spacing:.08em; font-size:11.5px}
+  .ddays-date{font-size:14px}
+  .ast-acc-name, .ast-grp-title{letter-spacing:-.02em}
+
+  /* ---- 인쇄: 새 상단바도 숨김 ---- */
+  @media print{
+    .topbar{display:none !important}
+  }
 </style>
 </head>
-<body>
-<div class="app">
-  <header class="masthead">
+<body data-tab="home">
+<header class="masthead topbar" id="appTopbar">
+  <div class="topbar-inner">
     <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <linearGradient id="bmRed" x1="0" y1="0" x2="1" y2="1">
@@ -1588,30 +1815,30 @@
       </div>
       <p class="subtitle">오늘도 담대하게 · 긍정 주파수 노트</p>
     </div>
-  </header>
+  </div>
+</header>
 
-  <aside class="intro-note" aria-label="담대하라를 만든 이유와 아이콘 의미">
-    <p class="intro-reason">요즘 담대함과 긍정 주파수로 나아가는 영민을 위해, 정민이 마음을 담아 만든 작은 선물 💛</p>
-    <p class="intro-meaning">⚛️ 아이콘의 의미: 힘차게 도는 양자 궤도처럼, 담대한 생각과 긍정의 주파수가 현실로 퍼져 나가는 모습을 담았어요.</p>
-  </aside>
-
-  <aside class="pwa-banner" id="pwaInstallBanner" aria-label="홈 화면 앱 설치 안내" hidden>
-    <img class="pwa-banner-icon" src="./icon-192.png" alt="" width="44" height="44">
-    <div class="pwa-banner-text">
-      <p class="pwa-banner-title">홈 화면에 ‘담대하라’ 설치하기</p>
-      <p class="pwa-banner-desc" data-pwa-desc="default">설치해 두면 한 번에 바로 열려요. 브라우저 메뉴에서 ‘앱으로 설치’ 또는 ‘홈 화면에 추가’를 누르세요.</p>
-      <p class="pwa-banner-desc" data-pwa-desc="ios" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사파리 하단 <b>[공유]</b> 버튼 → <b>[홈 화면에 추가]</b>를 누르면 앱처럼 실행돼요</p>
-    </div>
-    <button type="button" class="pwa-banner-install" id="pwaInstallBtn" hidden>앱으로 설치하기</button>
-    <button type="button" class="pwa-banner-close" id="pwaInstallClose" aria-label="설치 안내 닫기">✕</button>
-  </aside>
-
+<div class="app">
   <main>
     <!-- ================= 탭 1 · 🧠 마인드 (주파수 · 쿠폰) ================= -->
     <section class="view" id="view-home" role="tabpanel" aria-labelledby="tab-home" hidden>
+      <aside class="intro-note" aria-label="담대하라를 만든 이유와 아이콘 의미">
+        <p class="intro-reason">요즘 담대함과 긍정 주파수로 나아가는 영민을 위해, 정민이 마음을 담아 만든 작은 선물 💛</p>
+        <p class="intro-meaning">⚛️ 아이콘의 의미: 힘차게 도는 양자 궤도처럼, 담대한 생각과 긍정의 주파수가 현실로 퍼져 나가는 모습을 담았어요.</p>
+      </aside>
+      <aside class="pwa-banner" id="pwaInstallBanner" aria-label="홈 화면 앱 설치 안내" hidden>
+        <img class="pwa-banner-icon" src="./icon-192.png" alt="" width="20" height="20">
+        <div class="pwa-banner-text">
+          <p class="pwa-banner-title">홈 화면에 설치</p>
+          <p class="pwa-banner-desc" data-pwa-desc="default">메뉴에서 ‘앱으로 설치’</p>
+          <p class="pwa-banner-desc" data-pwa-desc="ios" hidden>사파리 하단 <b>[공유]</b> → <b>[홈 화면에 추가]</b></p>
+        </div>
+        <button type="button" class="pwa-banner-install" id="pwaInstallBtn" hidden>앱으로 설치</button>
+        <button type="button" class="pwa-banner-close" id="pwaInstallClose" aria-label="설치 안내 닫기">✕</button>
+      </aside>
       <div class="view-tabs" id="homeViewTabs" role="tablist" aria-label="마인드 보기 전환">
-        <button type="button" class="view-tab is-on" id="subtab-quantum" data-home-sub="quantum" role="tab" aria-selected="true" aria-controls="panel-quantum">🧠 주파수</button>
-        <button type="button" class="view-tab" id="subtab-heal" data-home-sub="heal" role="tab" aria-selected="false" aria-controls="panel-heal">🎟️ 쿠폰</button>
+        <button type="button" class="view-tab is-on" id="subtab-quantum" data-home-sub="quantum" role="tab" aria-selected="true" aria-controls="panel-quantum">주파수</button>
+        <button type="button" class="view-tab" id="subtab-heal" data-home-sub="heal" role="tab" aria-selected="false" aria-controls="panel-heal">쿠폰</button>
       </div>
       <div id="homeSubPanels">
 
@@ -1789,9 +2016,9 @@
     <!-- ================= 탭 2 · 🏡 꿈의숲 (캘린더 · 리모델링 · 자금) ================= -->
     <section class="view" id="view-dreams" role="tabpanel" aria-labelledby="tab-dreams" hidden>
       <div class="view-tabs" id="dreamsViewTabs" role="tablist" aria-label="꿈의숲 보기 전환">
-        <button type="button" class="view-tab is-on" id="subtab-dreamcheck" data-dreams-sub="dreamcheck" role="tab" aria-selected="true" aria-controls="panel-dreamcheck">📅 캘린더·체크리스트</button>
-        <button type="button" class="view-tab" id="subtab-vision" data-dreams-sub="vision" role="tab" aria-selected="false" aria-controls="panel-vision">🛠️ 리모델링·이사</button>
-        <button type="button" class="view-tab" id="subtab-fund" data-dreams-sub="fund" role="tab" aria-selected="false" aria-controls="panel-fund">💳 자금·차용증</button>
+        <button type="button" class="view-tab is-on" id="subtab-dreamcheck" data-dreams-sub="dreamcheck" role="tab" aria-selected="true" aria-controls="panel-dreamcheck">캘린더·체크리스트</button>
+        <button type="button" class="view-tab" id="subtab-vision" data-dreams-sub="vision" role="tab" aria-selected="false" aria-controls="panel-vision">리모델링·이사</button>
+        <button type="button" class="view-tab" id="subtab-fund" data-dreams-sub="fund" role="tab" aria-selected="false" aria-controls="panel-fund">자금·차용증</button>
       </div>
       <div id="dreamsSubPanels">
 
@@ -2235,9 +2462,9 @@
         <!-- v24 서브탭 · 한눈에 보기 / 📊 거래내역 / 상세·지표 / 🗺️ 로드맵 -->
         <div class="asset-subtabs asset-noprint" role="tablist" aria-label="자산·주식 보기 전환">
           <button type="button" class="asset-subtab is-on" id="assetSubGlance" data-ast-sub="glance" role="tab" aria-selected="true" aria-controls="assetSubPanelGlance">한눈에 보기</button>
-          <button type="button" class="asset-subtab" id="assetSubTrades" data-ast-sub="trades" role="tab" aria-selected="false" aria-controls="assetSubPanelTrades">📊 거래내역</button>
+          <button type="button" class="asset-subtab" id="assetSubTrades" data-ast-sub="trades" role="tab" aria-selected="false" aria-controls="assetSubPanelTrades">거래내역</button>
           <button type="button" class="asset-subtab" id="assetSubDetail" data-ast-sub="detail" role="tab" aria-selected="false" aria-controls="assetSubPanelDetail">상세·지표</button>
-          <button type="button" class="asset-subtab" id="assetSubRoadmap" data-ast-sub="roadmap" role="tab" aria-selected="false" aria-controls="assetSubPanelRoadmap">🗺️ 로드맵</button>
+          <button type="button" class="asset-subtab" id="assetSubRoadmap" data-ast-sub="roadmap" role="tab" aria-selected="false" aria-controls="assetSubPanelRoadmap">로드맵</button>
         </div>
 
         <!-- ==== 서브탭 ① 한눈에 보기 ==== -->
@@ -2590,8 +2817,8 @@
           </div>
         </div>
         <div class="view-tabs" id="gwSubTabs" role="tablist" aria-label="엠투 보기 전환">
-          <button type="button" class="view-tab is-on" id="gwSubListing" data-gw-sub="listing" role="tab" aria-selected="true" aria-controls="gwPaneListing">📍 매물 찾기</button>
-          <button type="button" class="view-tab" id="gwSubOps" data-gw-sub="ops" role="tab" aria-selected="false" aria-controls="gwPaneOps">📒 실제 운영</button>
+          <button type="button" class="view-tab is-on" id="gwSubListing" data-gw-sub="listing" role="tab" aria-selected="true" aria-controls="gwPaneListing">매물 찾기</button>
+          <button type="button" class="view-tab" id="gwSubOps" data-gw-sub="ops" role="tab" aria-selected="false" aria-controls="gwPaneOps">실제 운영</button>
         </div>
         <div id="gwBody"></div>
       </div>
@@ -2989,6 +3216,7 @@
     if (["home", "dreams", "assets", "gosiwon"].indexOf(name) < 0) name = "home";
     var onId = name === "home" ? "view-home" : (name === "dreams" ? "view-dreams" : (name === "assets" ? "panel-assets" : "panel-gosiwon"));
     views.forEach(function (v) { if (v) v.hidden = v.id !== onId; });
+    try { document.body.setAttribute("data-tab", name); } catch (e0) {}
     tabBtns.forEach(function (b) {
       var on = b.getAttribute("data-tab") === name;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -5818,6 +6046,11 @@
       parts.push('<text class="asset-axis" x="' + (L - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end">' + lbl + '</text>');
     }
     var series = [["total", "is-total"], ["net", "is-net"], ["netEx", "is-netex"]];
+    var totalD = "";
+    pts.forEach(function (p, i) { totalD += (i ? " L" : "M") + X(i).toFixed(1) + " " + Y(p.total).toFixed(1); });
+    var totalArea = totalD + " L" + X(n - 1).toFixed(1) + " " + (T + ph).toFixed(1) + " L" + X(0).toFixed(1) + " " + (T + ph).toFixed(1) + " Z";
+    parts.unshift('<defs><linearGradient id="assetGradTotal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A763C" stop-opacity=".16"/><stop offset=".65" stop-color="#9A763C" stop-opacity=".04"/><stop offset="1" stop-color="#9A763C" stop-opacity="0"/></linearGradient></defs>');
+    parts.unshift('<path class="asset-area" d="' + totalArea + '" style="fill:url(#assetGradTotal)"/>');
     series.forEach(function (s) {
       var d = "";
       pts.forEach(function (p, i) { d += (i ? " L" : "M") + X(i).toFixed(1) + " " + Y(p[s[0]]).toFixed(1); });
@@ -6099,7 +6332,13 @@
       var d = "";
       pts.forEach(function (p, i) { d += (i ? " L" : "M") + X(i).toFixed(1) + " " + Y(p.v).toFixed(1); });
       var area = d + " L" + X(n - 1).toFixed(1) + " " + (T + ph).toFixed(1) + " L" + X(0).toFixed(1) + " " + (T + ph).toFixed(1) + " Z";
-      parts.push('<path class="mk-area" d="' + area + '"/>');
+      var gid = "mkGrad-" + key;
+      var gcol = key === "vix" ? "#317D9E" : (key === "gold" ? "#9A763C" : "#3F9E84");
+      parts.push('<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="' + gcol + '" stop-opacity=".24"/>' +
+        '<stop offset=".6" stop-color="' + gcol + '" stop-opacity=".06"/>' +
+        '<stop offset="1" stop-color="' + gcol + '" stop-opacity="0"/></linearGradient></defs>');
+      parts.push('<path class="mk-area" d="' + area + '" style="fill:url(#' + gid + ')"/>');
       parts.push('<path class="mk-line" d="' + d + '"/>');
     }
     pts.forEach(function (p, i) {
@@ -6107,9 +6346,15 @@
       parts.push('<circle class="mk-dot" cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (n === 1 ? 5 : 3.4) + '"/>');
     });
     var lastI = n - 1;
-    var ly = Y(pts[lastI].v) - 11;
-    if (ly < 14) ly = Y(pts[lastI].v) + 19;
-    parts.push('<text class="mk-val" x="' + X(lastI).toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + (n === 1 ? "middle" : "end") + '">' + cfg.fmt(pts[lastI].v) + '</text>');
+    var lvY = Y(pts[lastI].v);
+    // 내려오는 선으로 끝나면 점 아래에, 올라오는 선이면 점 위에 — 선·점과 겹치지 않게
+    var lAbove = true;
+    if (n > 1 && Y(pts[lastI - 1].v) < lvY) lAbove = false;
+    if (lAbove && lvY - 12 < T + 4) lAbove = false;
+    if (!lAbove && lvY + 20 > T + ph - 1) lAbove = true;
+    var ly = lAbove ? lvY - 12 : lvY + 20;
+    var lx = n === 1 ? X(lastI) : X(lastI) + 4;
+    parts.push('<text class="mk-val" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + (n === 1 ? "middle" : "end") + '">' + cfg.fmt(pts[lastI].v) + '</text>');
     var idxs = [];
     if (n <= 6) { for (var a = 0; a < n; a++) idxs.push(a); }
     else {
@@ -7980,6 +8225,7 @@
     var installBtn = $("#pwaInstallBtn");
     var closeBtn = $("#pwaInstallClose");
     if (isSafari) {
+      banner.setAttribute("data-pwa-mode", "ios");
       if (descDefault) descDefault.hidden = true;
       if (descIOS) descIOS.hidden = false;
     }
@@ -7994,7 +8240,7 @@
       e.preventDefault();
       deferredPrompt = e;
       if (isSafari) return;
-      if (descDefault) descDefault.textContent = "이제 아래 버튼으로 홈 화면에 바로 설치할 수 있어요.";
+      if (descDefault) descDefault.textContent = "버튼 한 번으로 홈 화면에 바로 설치";
       if (installBtn) installBtn.hidden = false;
     });
     if (installBtn) {
@@ -8012,6 +8258,18 @@
       });
     }
     window.addEventListener("appinstalled", dismiss);
+  })();
+
+  /* ================= v26: 상단바 스크롤 유리 효과 ================= */
+  (function topbarGlass() {
+    var bar = document.getElementById("appTopbar");
+    if (!bar) return;
+    function sync() {
+      var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      bar.classList.toggle("is-scrolled", y > 4);
+    }
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
   })();
 
   /* ================= 초기화 ================= */
