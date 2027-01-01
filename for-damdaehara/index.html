@@ -1784,6 +1784,24 @@
   .ddays-date{font-size:14px}
   .ast-acc-name, .ast-grp-title{letter-spacing:-.02em}
 
+  /* ================= v27 · 꿈의숲 1/8 잔금 주고받을 돈 한눈에 카드 ================= */
+  .dc-money{margin-top:12px}
+  .dc-money h4{margin:0; font-size:15px; font-weight:800; line-height:1.35; letter-spacing:-.022em; color:var(--ink)}
+  .dc-money-block{margin-top:10px; padding:12px 12px 8px; border-radius:14px; background:var(--card-2); border:1px solid var(--v26-hair)}
+  .dc-money-block h5{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0 0 7px; font-size:13.5px; font-weight:800; line-height:1.35; letter-spacing:-.02em; color:var(--ink)}
+  .dc-money-time{display:inline-flex; align-items:center; padding:2px 8px 1px; border-radius:999px; background:var(--card); border:1px solid var(--v26-hair); font-size:10.5px; font-weight:800; letter-spacing:.01em; line-height:1.5; color:var(--red-deep); white-space:nowrap}
+  .dc-money-list{list-style:none; margin:0; padding:0}
+  .dc-money-row{padding:8px 0 7px; border-top:1px dashed var(--line)}
+  .dc-money-row:first-child{border-top:0; padding-top:1px}
+  .dc-money-k{display:inline-flex; align-items:center; padding:2px 8px 1px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:.01em; line-height:1.5; white-space:nowrap}
+  .dc-money-row.is-plus .dc-money-k{background:var(--coral-soft); color:var(--coral-deep); border:1px solid rgba(63,158,132,.22)}
+  .dc-money-row.is-minus .dc-money-k{background:var(--red-soft); color:var(--red-deep); border:1px solid rgba(49,125,158,.22)}
+  .dc-money-row.is-muted .dc-money-k{background:var(--card); color:var(--ink-3); border:1px solid var(--v26-hair)}
+  .dc-money-v{display:block; margin:4px 1px 0; font-size:12.5px; font-weight:600; line-height:1.55; letter-spacing:-.005em; color:var(--ink-2); word-break:keep-all}
+  .dc-money-v b{font-weight:800; color:var(--ink)}
+  .dc-money-memo{display:flex; flex-direction:column; gap:3px; margin:10px 0 0; padding:10px 12px 9px; border-radius:14px; background:var(--red-tint); border:1px dashed var(--line-2); font-size:12px; font-weight:700; line-height:1.55; color:var(--ink-2); word-break:keep-all}
+  .dc-money-memo b{font-size:10.5px; font-weight:800; letter-spacing:.015em; color:var(--red-deep)}
+
   /* ---- 인쇄: 새 상단바도 숨김 ---- */
   @media print{
     .topbar{display:none !important}
@@ -2037,6 +2055,46 @@
         <p class="dc-note">‘리모델링·이사’와 ‘자금·차용증’의 일정을 날짜 순서대로 그대로 모았어요.</p>
       </section>
       <div id="dcGroups"></div>
+      <template id="dcMoneyTpl">
+        <section class="asset-card ast-card dc-money" id="dcMoneyCard" aria-labelledby="dcMoneyTitle">
+          <h4 id="dcMoneyTitle">💰 1/8(금) 잔금일 주고받을 돈 한눈에</h4>
+          <div class="dc-money-block">
+            <h5>① 면목삼익 매도 <span class="dc-money-time">10:00</span></h5>
+            <ul class="dc-money-list">
+              <li class="dc-money-row is-plus">
+                <span class="dc-money-k">받는 돈 (+)</span>
+                <span class="dc-money-v">매도 잔금(계약서 금액) · 관리비 예치금(선수관리비)</span>
+              </li>
+              <li class="dc-money-row is-minus">
+                <span class="dc-money-k">주는 돈 (−)</span>
+                <span class="dc-money-v">1/1~1/8 당월 관리비·도시가스·수도·전기 일할분 · 중개보수(매도측)</span>
+              </li>
+              <li class="dc-money-row is-muted">
+                <span class="dc-money-k">장기수선충당금</span>
+                <span class="dc-money-v">실거주였으므로 없음 (매수인께 청구 X)</span>
+              </li>
+            </ul>
+          </div>
+          <div class="dc-money-block">
+            <h5>② 꿈의숲롯데캐슬 매수</h5>
+            <ul class="dc-money-list">
+              <li class="dc-money-row is-minus">
+                <span class="dc-money-k">주는 돈 (−)</span>
+                <span class="dc-money-v">매매 잔금 <b>8억 7,500만 원</b> (총 11.25억 중) · 관리비 예치금(선수관리비, 관리사무소 영수증 확인)</span>
+              </li>
+              <li class="dc-money-row is-plus">
+                <span class="dc-money-k">정산 받는 돈 (+)</span>
+                <span class="dc-money-v">1/1~1/8 당월 관리비·도시가스·수도·전기 일할분 (매도인이 완납 영수증 주면 0원)</span>
+              </li>
+              <li class="dc-money-row is-muted">
+                <span class="dc-money-k">장기수선충당금</span>
+                <span class="dc-money-v">매도인 직접 정산 영역이라 우리와 무관</span>
+              </li>
+            </ul>
+          </div>
+          <p class="dc-money-memo"><b>한 줄 메모</b><span>1/6(수) 09:30 면목동 도시가스·관리비·선수금 사전 정산 · 별도: 법무사 순수 329,700원 / 중개보수 매수측</span></p>
+        </section>
+      </template>
     </section>
 
     <!-- 꿈의숲 · ② 리모델링·이사 (기존 리모델링 화면 그대로) -->
@@ -7757,7 +7815,8 @@
   var DREAM_CHECK_GROUPS = [
     { title: "📅 1/4 (월)", sub: "D-4", items: [
       { id: "d04-1", text: "신용대출 실행 `5,210만` (케이뱅크 · 09:00)" },
-      { id: "d04-2", text: "ETAX 무이자 공지 확인 (09:30)" }
+      { id: "d04-2", text: "ETAX 무이자 공지 확인 (09:30)" },
+      { id: "d04-3", text: "세탁기 배수구 물 빼기" }
     ] },
     { title: "📅 1/5 (화)", sub: "보관이사 · 아르코 입실", items: [
       { id: "d05-1", text: "삼익 보관이사 `08:00` (로젠 · 약 3시간)" },
@@ -7767,6 +7826,9 @@
       { id: "d05-5", text: "차용증 재정산 (`1억 8,700만`) 확인" }
     ] },
     { title: "📅 1/8 (금)", sub: "잔금 · 등기 · 전출입 · 하자 권리유보", items: [
+      { id: "d08-10", text: "현관문 마스터키 챙기기" },
+      { id: "d08-11", text: "롯데캐슬 정문 패스키 챙기기" },
+      { id: "d08-12", text: "음식물 처리기 카드키 챙기기" },
       { id: "d08-1", text: "등기부 재열람" },
       { id: "d08-2", text: "`이광윤` 당일 전출 확인" },
       { id: "d08-3", text: "잔금 송금" },
@@ -7875,6 +7937,10 @@
       });
       sec.appendChild(ul);
       box.appendChild(sec);
+      if (g.title.indexOf("1/8") !== -1) {
+        var mt = document.getElementById("dcMoneyTpl");
+        if (mt && mt.content) box.appendChild(mt.content.cloneNode(true));
+      }
     });
     dreamCheckPaint();
   }
